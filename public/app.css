@@ -423,6 +423,36 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 .note{font-size:13px;color:var(--soft);margin:22px 0}
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}}
 
+/* testata compatta + icone duotone originali + onda KQ */
+.mesh{position:relative;overflow:hidden;padding-bottom:38px}
+.mesh>.wrap{position:relative;z-index:1}
+.wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%;pointer-events:none;z-index:0}
+.wave .w1,.wave .w2{stroke-dasharray:1400;stroke-dashoffset:1400;animation:wv 1.6s .15s cubic-bezier(.3,.7,.2,1) forwards}
+.wave .w1{filter:blur(6px)}
+@keyframes wv{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.wave .w1,.wave .w2{animation:none;stroke-dashoffset:0}}
+.cats{margin-top:10px;gap:2px;border-bottom:0}
+.cat{gap:6px;padding:6px 6px 4px;min-width:76px;font-size:13.5px;font-weight:700;color:#ffffffd9;border-radius:16px}
+.cat.on{background:none;color:#fff}
+.cico{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:inset 0 1.5px 0 #ffffff66,inset 0 -2px 0 #00000022,0 6px 14px -6px var(--c2);transition:transform .2s}
+.cico svg{width:26px;height:26px;filter:drop-shadow(0 1px 1px #0002)}
+.cat:hover .cico{transform:translateY(-2px)}
+.cat.on .cico{box-shadow:0 0 0 2.5px #fff,inset 0 1.5px 0 #ffffff66,0 8px 18px -6px var(--c2);transform:scale(1.04)}
+.cat.on::after{content:"";width:18px;height:3px;border-radius:2px;background:#fff;margin-top:1px}
+.sub{padding:8px 0 0}
+.ht{padding-top:14px}
+.ht h1{font-size:clamp(28px,4.2vw,44px);max-width:20ch;margin-bottom:6px}
+.ht p{font-size:16px}
+.bud{margin-top:12px}
+.budcta{padding:8px 16px;border-radius:18px}
+.budcta b{font-size:21px}
+.hist2{height:64px;margin-top:12px}
+#budr::-webkit-slider-thumb{width:32px;height:32px;border-width:6px;margin-top:16px}
+.budb.budm{background:var(--card);border:1px solid var(--line);color:var(--ink);margin:0 0 6px;padding:12px 14px;box-shadow:0 6px 18px #14142b12}
+.budb.budm em{color:var(--hot);font-weight:800;opacity:1}
+.budb.budm small{color:var(--soft);opacity:1}
+@media(max-width:560px){.cat{min-width:68px;font-size:12.5px}.cico{width:44px;height:44px;border-radius:15px}.ht h1{font-size:27px}}
+
 /* aggiunte del sito vero */
 .demo{background:#fff4d6;color:#5a4300;font-size:13px;text-align:center;padding:6px max(5vw,16px)}
 :root[data-kp=dark] .demo{background:#3a3000;color:#ffe9a6}
