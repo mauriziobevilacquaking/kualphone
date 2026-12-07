@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /vai/
+Sitemap: https://kualphone.com/sitemap.xml

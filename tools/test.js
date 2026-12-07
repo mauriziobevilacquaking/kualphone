@@ -1,0 +1,22 @@
+// Controllo automatico: apre ogni pagina da zero (come Google e i visitatori), poi prova i clic e il tasto indietro.
+const http=require("http"),fs=require("fs"),path=require("path"),{chromium}=require("playwright");
+const PUB=path.join(__dirname,"..","public");
+const srv=http.createServer((q,s)=>{let u=decodeURIComponent(q.url.split("?")[0]);let f=path.join(PUB,u);
+ if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,"index.html");if(!fs.existsSync(f))f=path.join(PUB,"index.html");
+ s.writeHead(200,{"content-type":{".js":"text/javascript",".css":"text/css",".jpg":"image/jpeg",".webp":"image/webp",".xml":"application/xml"}[path.extname(f)]||"text/html"});fs.createReadStream(f).pipe(s)}).listen(8788);
+(async()=>{const b=await chromium.launch(),bad=[];
+ const urls=fs.readFileSync(path.join(PUB,"sitemap.xml"),"utf8").match(/<loc>[^<]+/g).map(x=>x.replace(/<loc>https?:\/\/[^/]+/,""));
+ for(const w of [390,1280]){const ctx=await b.newContext({viewport:{width:w,height:860}});await ctx.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());const p=await ctx.newPage();
+  const errs=[];p.on("pageerror",e=>errs.push(e.message));
+  for(const u of urls){await p.goto("http://localhost:8788"+u);await p.waitForTimeout(30);
+   const r=await p.evaluate(()=>{const t=document.body.innerText,o=[];if(/undefined|NaN|\[object/.test(t))o.push("testo rotto");
+    if(document.documentElement.scrollWidth>innerWidth+1)o.push("esce dallo schermo");if(document.getElementById("app").innerText.trim().length<20)o.push("vuota");
+    if(document.querySelector('a[href^="#"]:not([href="#"])'))o.push("link # rimasti");return o});
+   if(r.length)bad.push(w+" "+u+": "+r.join(", "))}
+  // clic, indietro, link vecchi con #
+  await p.goto("http://localhost:8788/");await p.click('a[href^="/telefono/"] >> nth=0');await p.waitForTimeout(80);
+  if(!(await p.evaluate(()=>location.pathname.startsWith("/telefono/")&&!!document.querySelector("#app h1"))))bad.push("clic su telefono non funziona");
+  await p.goBack();await p.waitForTimeout(80);if(await p.evaluate(()=>location.pathname)!=="/")bad.push("indietro non torna alla home");
+  await p.goto("http://localhost:8788/#tv");await p.waitForTimeout(80);if(await p.evaluate(()=>location.pathname)!=="/tv/")bad.push("vecchio link #tv non convertito");
+  if(errs.length)bad.push(w+" errori JS: "+[...new Set(errs)].slice(0,3).join(" | "));await ctx.close()}
+ console.log("pagine provate:",urls.length,"x 2 schermi");console.log(bad.length?bad.join("\n"):"NESSUN PROBLEMA");await b.close();srv.close()})();

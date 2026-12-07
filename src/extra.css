@@ -1,0 +1,5 @@
+/* aggiunte del sito vero */
+.demo{background:#fff4d6;color:#5a4300;font-size:13px;text-align:center;padding:6px max(5vw,16px)}
+:root[data-kp=dark] .demo{background:#3a3000;color:#ffe9a6}
+[hidden]{display:none!important}
+img{max-width:100%}

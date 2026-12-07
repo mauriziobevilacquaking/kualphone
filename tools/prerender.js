@@ -1,0 +1,54 @@
+// Crea una pagina HTML vera per ogni indirizzo (Google la legge subito), più sitemap e robots.
+// Uso: node tools/prerender.js
+const http=require("http"),fs=require("fs"),path=require("path"),crypto=require("crypto");
+const {chromium}=require("playwright");
+const ROOT=path.join(__dirname,".."),PUB=path.join(ROOT,"public");
+const CFG=JSON.parse(fs.readFileSync(path.join(ROOT,"config.json"),"utf8"));
+const BODY=fs.readFileSync(path.join(ROOT,"src/body.html"),"utf8");
+const ver=f=>crypto.createHash("md5").update(fs.readFileSync(path.join(PUB,f))).digest("hex").slice(0,8);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function shell({title,desc,canon,noindex,app="",fab=""}){
+ return `<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${CFG.site}${canon}">${noindex?'\n<meta name="robots" content="noindex">':""}
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${CFG.site}${canon}"><meta property="og:image" content="${CFG.site}/img/logo.jpg"><meta property="og:locale" content="it_IT">
+<meta name="theme-color" content="#4a43b8"><link rel="icon" href="/img/logo.jpg"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css?v=${ver("app.css")}"></head><body>
+${CFG.demo?`<div class="demo">${esc(CFG.demoText)}</div>`:""}
+${BODY.replace('<div id="app"></div>',`<div id="app">${app}</div>`).replace('<div class="fab" id="fab"></div>',`<div class="fab" id="fab">${fab}</div>`)}
+<script src="/app.js?v=${ver("app.js")}"></script></body></html>`}
+const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html)};
+(async()=>{
+ // pagina base per il server di prova
+ write("/",shell({title:"KualPhone",desc:"",canon:"/",noindex:true}));
+ const srv=http.createServer((q,s)=>{let u=decodeURIComponent(q.url.split("?")[0]);let f=path.join(PUB,u);
+  if(!fs.existsSync(f)||fs.statSync(f).isDirectory())f=fs.existsSync(path.join(f,"index.html"))&&u!=="/"?path.join(f,"index.html"):path.join(PUB,"index.html");
+  const ext=path.extname(f);s.writeHead(200,{"content-type":{".js":"text/javascript",".css":"text/css",".jpg":"image/jpeg",".webp":"image/webp"}[ext]||"text/html"});fs.createReadStream(f).pipe(s)}).listen(8787);
+ const b=await chromium.launch(),ctx=await b.newContext({viewport:{width:390,height:860}});
+ await ctx.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
+ const p=await ctx.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));
+ await p.goto("http://localhost:8787/");await p.waitForTimeout(400);
+ const seen=new Set(),queue=["/"],pages=[];
+ while(queue.length){const u=queue.shift();if(seen.has(u))continue;seen.add(u);
+  await p.evaluate(u=>go(toRoute(u)),u);await p.waitForTimeout(40);
+  const r=await p.evaluate(u=>{const h1=document.querySelector("#app h1"),n=h1?h1.textContent.trim():"";
+   const hp=h1&&h1.nextElementSibling&&h1.nextElementSibling.tagName==="P"?h1.nextElementSibling.textContent.trim():"";
+   const ps=[...document.querySelectorAll("main p")].map(x=>x.textContent.trim()).filter(t=>t.length>40);
+   let d=u==="/"?"Confronta i prezzi dei telefoni nei negozi italiani, scopri il punteggio KQ e trova lo smartphone giusto per te in 1 minuto.":
+    /^\/(telefono\/|tv\/.|categoria\/[a-z]+--)/.test(u)?`${n}: prezzi a confronto nei negozi italiani, punteggio KQ, caratteristiche, pro e contro e quanto vale nel tempo.`:
+    /^\/confronto\//.test(u)?`${n}: confronto completo di prezzi, punteggio KQ, prestazioni, batteria e fotocamera. Scopri quale conviene.`:(hp||ps[0]||n);
+   d=d.replace(/\s+/g," ");if(d.length>158)d=d.slice(0,155).replace(/\s\S*$/,"")+"…";
+   return {title:document.title,desc:d,
+    app:document.getElementById("app").innerHTML,fab:document.getElementById("fab").innerHTML,
+    links:[...document.querySelectorAll('a[href^="/"]')].map(a=>a.getAttribute("href").split("?")[0])}},u);
+  pages.push({u,...r});
+  for(const l of r.links)if(!seen.has(l)&&!queue.includes(l)&&!l.startsWith("/vai/")&&l.endsWith("/"))queue.push(l)}
+ await b.close();srv.close();
+ for(const x of pages)write(x.u,shell({title:x.title,desc:x.desc,canon:x.u,noindex:CFG.demo||x.u==="/profilo/",app:x.app,fab:x.fab}));
+ const today=new Date().toISOString().slice(0,10);
+ fs.writeFileSync(path.join(PUB,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(x=>x.u!=="/profilo/").map(x=>`<url><loc>${CFG.site}${x.u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+ fs.writeFileSync(path.join(PUB,"robots.txt"),`User-agent: *\nDisallow: /vai/\nSitemap: ${CFG.site}/sitemap.xml\n`);
+ console.log("pagine:",pages.length,"errori JS:",errs.length?errs.slice(0,5):"nessuno");
+})();

@@ -1,0 +1,16 @@
+// Rotte con indirizzi veri (buoni per Google) al posto di #rotte.
+const PRE={p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"aiuto",top:"migliori-sotto",vai:"vai",info:"info"};
+const PREK=Object.fromEntries(Object.entries(PRE).map(([k,v])=>[v,k]));
+function toPath(r){if(!r||r==="home")return"/";const m=r.match(/^([a-z]+)-(.+)$/);return m&&PRE[m[1]]?`/${PRE[m[1]]}/${m[2]}/`:`/${r}/`}
+function toRoute(p){p=decodeURIComponent(p).replace(/^\/+|\/+$/g,"");if(!p||p==="index.html")return"home";const i=p.indexOf("/");if(i<0)return p;const a=p.slice(0,i),b=p.slice(i+1);return PREK[a]?PREK[a]+"-"+b:p}
+function R(){return toRoute(location.pathname)}
+function go(r){history.pushState(null,"",toPath(r));dispatchEvent(new PopStateEvent("popstate"))}
+// vecchi link con # → indirizzo vero
+function fromHash(){if(location.hash.length>1&&/^#[a-z]/.test(location.hash)){history.replaceState(null,"",toPath(location.hash.slice(1)));return true}}
+fromHash();addEventListener("hashchange",()=>{if(fromHash())dispatchEvent(new PopStateEvent("popstate"))});
+// trasforma i link #rotta in /indirizzo/ e aggiorna il titolo della pagina
+function fixLinks(){for(const a of document.querySelectorAll('a[href^="#"]')){const h=a.getAttribute("href");if(h.length>1)a.setAttribute("href",toPath(h.slice(1)))}
+ for(const a of document.querySelectorAll('a[href^="/vai/"]'))a.rel="nofollow sponsored";
+ const h1=document.querySelector("#app h1");const t=(h1?h1.textContent.trim():"")||"Scegli il telefono giusto";const nt=(R()==="home"?"KualPhone – Confronta prezzi e scegli il telefono giusto":t+" – KualPhone");if(document.title!==nt)document.title=nt}
+new MutationObserver(fixLinks).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target)return;const h=a.getAttribute("href");if(!h.startsWith("/")||h.startsWith("//")||/\.(xml|txt|jpg|webp|png)$/.test(h))return;e.preventDefault();if(toRoute(h)!==R()||location.hash)go(toRoute(h))});

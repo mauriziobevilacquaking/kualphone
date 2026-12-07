@@ -1,0 +1,736 @@
+// Rotte con indirizzi veri (buoni per Google) al posto di #rotte.
+const PRE={p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"aiuto",top:"migliori-sotto",vai:"vai",info:"info"};
+const PREK=Object.fromEntries(Object.entries(PRE).map(([k,v])=>[v,k]));
+function toPath(r){if(!r||r==="home")return"/";const m=r.match(/^([a-z]+)-(.+)$/);return m&&PRE[m[1]]?`/${PRE[m[1]]}/${m[2]}/`:`/${r}/`}
+function toRoute(p){p=decodeURIComponent(p).replace(/^\/+|\/+$/g,"");if(!p||p==="index.html")return"home";const i=p.indexOf("/");if(i<0)return p;const a=p.slice(0,i),b=p.slice(i+1);return PREK[a]?PREK[a]+"-"+b:p}
+function R(){return toRoute(location.pathname)}
+function go(r){history.pushState(null,"",toPath(r));dispatchEvent(new PopStateEvent("popstate"))}
+// vecchi link con # → indirizzo vero
+function fromHash(){if(location.hash.length>1&&/^#[a-z]/.test(location.hash)){history.replaceState(null,"",toPath(location.hash.slice(1)));return true}}
+fromHash();addEventListener("hashchange",()=>{if(fromHash())dispatchEvent(new PopStateEvent("popstate"))});
+// trasforma i link #rotta in /indirizzo/ e aggiorna il titolo della pagina
+function fixLinks(){for(const a of document.querySelectorAll('a[href^="#"]')){const h=a.getAttribute("href");if(h.length>1)a.setAttribute("href",toPath(h.slice(1)))}
+ for(const a of document.querySelectorAll('a[href^="/vai/"]'))a.rel="nofollow sponsored";
+ const h1=document.querySelector("#app h1");const t=(h1?h1.textContent.trim():"")||"Scegli il telefono giusto";const nt=(R()==="home"?"KualPhone – Confronta prezzi e scegli il telefono giusto":t+" – KualPhone");if(document.title!==nt)document.title=nt}
+new MutationObserver(fixLinks).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target)return;const h=a.getAttribute("href");if(!h.startsWith("/")||h.startsWith("//")||/\.(xml|txt|jpg|webp|png)$/.test(h))return;e.preventDefault();if(toRoute(h)!==R()||location.hash)go(toRoute(h))});
+
+
+{
+const D=[
+["Oppo Reno 14 F","Oppo",2025,6.57,180,8,256,6000,45,"Snapdragon 6 Gen 1",6,6,245,"IP69",158,75],
+["Oppo Reno 15 F","Oppo",2026,6.6,195,8,256,7000,45,"Snapdragon 6 Gen 1",6,6,293,"IP69",158,75],
+["Oppo Reno 15 FS","Oppo",2026,6.6,189,8,512,6500,45,"Snapdragon 6 Gen 1",6,7,300,"IP69",158,75],
+["Oppo Reno 13 Pro","Oppo",2025,6.83,195,12,512,5800,80,"Dimensity 8350",8,8,399,"IP69",162,76],
+["Redmi Note 15 5G","Xiaomi",2026,6.77,178,8,256,5520,45,"Snapdragon 6 Gen 3",7,6,249,"IP65",164,75],
+["Redmi Note 15 Pro 5G","Xiaomi",2025,6.83,204,8,256,6580,45,"Dimensity 7400",7,8,258,"IP68",164,78],
+["Redmi Note 17 Pro","Xiaomi",2026,6.8,226,8,256,8340,90,"Dimensity 7400",7,8,288,"IP68",163,77],
+["Poco X7 Pro","Xiaomi",2025,6.67,195,12,512,6000,90,"Dimensity 8400",9,6,299,"IP68",160,75],
+["Xiaomi 15T","Xiaomi",2025,6.83,194,12,256,5500,67,"Dimensity 8400",8,8,449,"IP68",163,78],
+["Xiaomi 15","Xiaomi",2025,6.36,191,12,256,5240,90,"Snapdragon 8 Elite",10,9,749,"IP68",152,72],
+["Galaxy A26 5G","Samsung",2025,6.7,200,8,128,5000,25,"Exynos 1380",5,6,229,"IP67",164,77],
+["Galaxy A56 5G","Samsung",2025,6.7,198,8,256,5000,45,"Exynos 1580",7,7,293,"IP67",162,78],
+["Galaxy S25 FE","Samsung",2025,6.7,190,8,256,4900,45,"Exynos 2400",9,8,529,"IP68",161,77],
+["Galaxy S25","Samsung",2025,6.2,162,12,256,4000,25,"Snapdragon 8 Elite",10,9,649,"IP68",147,71],
+["iPhone 16e","Apple",2025,6.1,167,8,128,4005,20,"A18",9,8,549,"IP68",147,72],
+["iPhone 16","Apple",2024,6.1,170,8,128,3561,25,"A18",10,9,749,"IP68",148,72],
+["Pixel 9a","Google",2025,6.3,186,8,128,5100,23,"Tensor G4",8,9,349,"IP68",154,73],
+["Moto Edge 60 Neo","Motorola",2025,6.36,172,12,256,4500,68,"Dimensity 7400",7,7,299,"IP69",154,72],
+["Moto G85","Motorola",2024,6.67,172,8,256,5000,30,"Snapdragon 6s Gen 3",6,6,199,"IP52",161,74],
+["Honor Magic7 Lite","Honor",2025,6.78,189,8,512,6600,66,"Snapdragon 6 Gen 1",6,6,279,"IP64",162,75],
+["Honor 400","Honor",2025,6.55,184,12,512,5300,66,"Snapdragon 7 Gen 3",8,8,449,"IP66",157,74],
+["Nothing Phone (3a)","Nothing",2025,6.77,201,12,256,5000,50,"Snapdragon 7s Gen 3",7,7,349,"IP64",164,78],
+["CMF Phone 2 Pro","Nothing",2025,6.77,185,8,256,5000,33,"Dimensity 7300",6,6,249,"IP54",164,78],
+["OnePlus Nord 5","OnePlus",2025,6.83,211,12,256,6800,80,"Snapdragon 8s Gen 3",9,7,449,"IP65",164,76],
+["OnePlus 13R","OnePlus",2025,6.78,206,12,256,6000,80,"Snapdragon 8 Gen 3",9,8,549,"IP65",162,76]
+];
+const COL={Oppo:["#3fb6d9","#7b5cff"],Xiaomi:["#ff8a3d","#ff4d8d"],Samsung:["#5b8cff","#19c3b3"],Apple:["#c9a7ff","#5b3cff"],Google:["#7ee0a8","#3f7bff"],Motorola:["#6a8cff","#c34dff"],Honor:["#ff7ab6","#7b5cff"],Nothing:["#d9d9e6","#555"],OnePlus:["#ff5a5a","#ffb03d"]};
+const SHOPS=["Amazon","eBay","MediaWorld","Unieuro","AliExpress","Euronics"];
+const UPD={Samsung:6,Apple:6,Google:7,Oppo:4,Xiaomi:4,Motorola:3,Honor:4,Nothing:5,OnePlus:4};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const P=D.map(a=>{const p={n:a[0],b:a[1],y:a[2],s:a[3],w:a[4],r:a[5],m:a[6],bat:a[7],ch:a[8],chip:a[9],perf:a[10],cam:a[11],pr:a[12],ip:a[13],h:a[14],wd:a[15]};p.id=slug(p.n);
+ p.score=Math.round((4+.25*p.perf+.15*p.cam+.1*Math.min(10,p.bat/700)+(p.ch>=60?.15:0))*10)/10;
+ const k=3+Math.floor(rnd()*3),sh=SHOPS.slice().sort(()=>rnd()-.5).slice(0,k);
+ p.offers=sh.map((s,i)=>({s,v:Math.round(p.pr*(i?1+rnd()*.14:1)),sp:rnd()<.55?0:4.99,it:s!=="AliExpress"&&rnd()<.85})).map(o=>(o.t=Math.round(o.v+o.sp),o)).sort((a,b)=>a.t-b.t);
+ if(!p.offers.some(o=>o.it))p.offers[p.offers.length-1].it=true;
+ p.pr=p.offers[0].t;p.ita=p.offers.find(o=>o.it).t;p.upd=p.y+(UPD[p.b]||3);
+ p.offers.forEach(o=>{o.zone=o.s==="AliExpress"?(rnd()<.5?"eu":"cn"):"it";o.cp=rnd()<.25?"KUAL"+(5+Math.floor(rnd()*6)):""});
+ p.vars=[{r:p.r,m:p.m,d:0,n:p.offers.length}];if(p.m<512)p.vars.push({r:p.r,m:p.m*2,d:Math.round(p.pr*.012)*10,n:Math.max(1,p.offers.length-1)});if(p.r<16)p.vars.push({r:p.r+4,m:Math.min(1024,p.m*2),d:Math.round(p.pr*.022)*10,n:Math.max(1,p.offers.length-2)});
+ p.used=[{s:"eBay",c:"Ricondizionato",t:Math.round(p.pr*(.68+rnd()*.16))},{s:"Amazon",c:"Usato, come nuovo",t:Math.round(p.pr*.86)}];
+ let v=p.pr*1.28;p.hist=Array.from({length:26},(_,i)=>{v=v-(v-p.pr)*.12+(rnd()-.5)*p.pr*.04;return i===25?p.pr:Math.round(v)});
+ p.deal=Math.round((p.hist[0]-p.pr)/p.hist[0]*100);
+ return p});
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+{const rs=P.map(p=>p.score/p.pr),a=Math.min(...rs),b=Math.max(...rs);P.forEach((p,i)=>p.val=Math.round((4+6*(rs[i]-a)/(b-a))*10)/10)}
+const CONDS=["Nuovo","Usato","Ricondizionato"];let AF="Tutte",OT="lampo";
+const AU=P.slice().sort(()=>rnd()-.5).slice(0,10).map(p=>{const c=CONDS[Math.floor(rnd()*3)];const val=c==="Nuovo"?p.pr:Math.round(p.pr*(c==="Usato"?.6:.72));const bids=1+Math.floor(rnd()*28);return{p,c,bids,bid:Math.round(val*(.35+rnd()*.45)),end:Date.now()+Math.round((5+rnd()*rnd()*600)*60000)}}).sort((a,b)=>a.end-b.end);
+const DL=P.slice().sort(()=>rnd()-.5).slice(0,6).map(p=>{const off=Math.round(10+rnd()*18);return{p,off,price:Math.round(p.pr*(1-off/100)),sold:Math.round(20+rnd()*75),shop:rnd()<.6?"Amazon":"eBay",end:Date.now()+Math.round((20+rnd()*600)*60000)}}).sort((a,b)=>a.end-b.end);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let gid=0;
+function ph(p,H){const W=H*p.wd/p.h,[c1,c2]=COL[p.b]||["#888","#444"],i=++gid;
+ return `<svg class="phs" viewBox="0 0 ${p.wd} ${p.h}" style="width:${W.toFixed(1)}px;height:${H}px;flex:none" aria-hidden="true"><defs><linearGradient id="a${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><linearGradient id="b${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+ <rect x="0.5" y="0.5" width="${p.wd-1}" height="${p.h-1}" rx="${p.wd*.15}" fill="#1a1a26"/><rect x="3" y="3" width="${p.wd-6}" height="${p.h-6}" rx="${p.wd*.12}" fill="url(#a${i})"/>
+ <path d="M3 ${p.h*.62} C ${p.wd*.35} ${p.h*.45}, ${p.wd*.6} ${p.h*.85}, ${p.wd-3} ${p.h*.55} L ${p.wd-3} ${p.h-10} Q ${p.wd-3} ${p.h-3} ${p.wd-12} ${p.h-3} L 12 ${p.h-3} Q 3 ${p.h-3} 3 ${p.h-10} Z" fill="#0b0b2a" opacity=".28"/>
+ <rect x="3" y="3" width="${p.wd-6}" height="${p.h*.45}" rx="${p.wd*.12}" fill="url(#b${i})"/><circle cx="${p.wd/2}" cy="9" r="2.6" fill="#0b0b14"/></svg>`}
+function ring(s,z=52){const r=z/2-5,c=2*Math.PI*r,col=s>=8.3?"var(--good)":s>=7.4?"#7cc242":"var(--mid)";
+ return `<svg class="ring" width="${z}" height="${z}" viewBox="0 0 ${z} ${z}" aria-label="Punteggio ${s}"><circle cx="${z/2}" cy="${z/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="${z/2}" cy="${z/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*s/10} ${c}" transform="rotate(-90 ${z/2} ${z/2})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-weight="800" font-size="${z*.34}" fill="currentColor">${s.toFixed(1).replace(".",",")}</text></svg>`}
+const I={
+ bell:'<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg>',
+ heart:'<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+ user:'<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13" cy="13" r="11"/><circle cx="13" cy="10.5" r="3.5"/><path d="M6.5 20.5c1.5-3 4-4 6.5-4s5 1 6.5 4"/></svg>',
+ search:'<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l4.5 4.5"/></svg>',
+ phone:'<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="3" width="12" height="22" rx="3"/><path d="M12.5 21.5h3"/></svg>',
+ fire:'<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 25c-5 0-8-3.3-8-7.5 0-4.5 4-6.5 4-11 3 1.5 4.5 4 4.5 6.5 1-1 1.5-2.5 1.5-4 3 2 6 5.5 6 9 0 4.2-3 7-8 7z"/></svg>',
+ quiz:'<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="14" r="11"/><path d="M11 11a3 3 0 1 1 4.2 2.8c-.8.4-1.2 1-1.2 1.9V17M14 20.5v.1"/></svg>',
+ gavel:'<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 6l6 6M7 9l6-6M13 15l6-6M10 12l-6 6M5 24h12"/></svg>',
+ tab:'<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="20" height="18" rx="3"/><path d="M12 19.5h4"/></svg>',
+ watch:'<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="8" width="14" height="12" rx="4"/><path d="M10 8l1-5h6l1 5M10 20l1 5h6l1-5"/></svg>',
+ moon:'<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18.5 13.5A7.5 7.5 0 1 1 8.5 3.5a6 6 0 0 0 10 10z"/></svg>',
+ sun:'<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="4"/><path d="M11 1.5v2.5M11 18v2.5M1.5 11H4M18 11h2.5M4.3 4.3l1.8 1.8M15.9 15.9l1.8 1.8M4.3 17.7l1.8-1.8M15.9 6.1l1.8-1.8"/></svg>',
+ tv:'<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="22" height="14" rx="2"/><path d="M10 24h8M14 19v5"/></svg>',
+ grid:'<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="8" height="8" rx="2"/><rect x="16" y="4" width="8" height="8" rx="2"/><rect x="4" y="16" width="8" height="8" rx="2"/><rect x="16" y="16" width="8" height="8" rx="2"/></svg>',
+ bolt:'<svg width="28" height="28" fill="currentColor"><path d="M16 2L5 16h7l-2 10 11-14h-7z"/></svg>',
+ list:'<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6"/><path d="M19 22s-5-3-5-6.5a2.6 2.6 0 0 1 5-1.2 2.6 2.6 0 0 1 5 1.2C24 19 19 22 19 22z"/></svg>',
+ sim:'<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3h9l5 5v17H8z"/><rect x="11" y="13" width="8" height="8" rx="1.5"/></svg>',
+ more:'<svg width="28" height="28" fill="currentColor"><circle cx="7" cy="14" r="2.4"/><circle cx="14" cy="14" r="2.4"/><circle cx="21" cy="14" r="2.4"/></svg>',
+ gift:'<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="11" width="20" height="13" rx="2"/><path d="M3 7h22v4H3zM14 7v17M14 7c-2-4-7-4-6-1s6 1 6 1zm0 0c2-4 7-4 6-1s-6 1-6 1z"/></svg>'};
+const F={max:800,w:230,ram:0,sort:"score",brands:new Set(),q:"",ita:false};
+const cmp=new Set();
+let T={step:0,a:{}},USER=null,SHEET=null;const VSEL={};let PTAB="new",CPH="oppo-reno-14-f";
+const OLD=[{id:"galaxy-a52s",n:"Galaxy A52s 5G",b:"Samsung",s:6.5,w:189,bat:4500,perf:5,cam:7,upd:2025,ch:25},
+{id:"iphone-13",n:"iPhone 13",b:"Apple",s:6.1,w:174,bat:3240,perf:8,cam:8,upd:2028,ch:20},
+{id:"iphone-11",n:"iPhone 11",b:"Apple",s:6.1,w:194,bat:3110,perf:6,cam:6,upd:2025,ch:18},
+{id:"galaxy-s21",n:"Galaxy S21",b:"Samsung",s:6.2,w:169,bat:4000,perf:7,cam:8,upd:2025,ch:25},
+{id:"redmi-note-12",n:"Redmi Note 12",b:"Xiaomi",s:6.67,w:183,bat:5000,perf:4,cam:5,upd:2025,ch:33},
+{id:"moto-g54",n:"Moto G54",b:"Motorola",s:6.5,w:177,bat:5000,perf:4,cam:5,upd:2025,ch:30}];
+OLD.forEach(c=>c.score=Math.round((4+.25*c.perf+.15*c.cam+.1*Math.min(10,c.bat/700)+(c.ch>=60?.15:0))*10)/10);
+const MINE=[...P.map(p=>({id:p.id,n:p.n,b:p.b,s:p.s,w:p.w,bat:p.bat,perf:p.perf,cam:p.cam,upd:p.upd,ch:p.ch,score:p.score})),...OLD].sort((a,b)=>a.n.localeCompare(b.n));
+let MY="";try{MY=localStorage.getItem("kp-my")||""}catch(x){}
+let MYAUTO=false,DETFAM="";
+const MCODE={"SM-A528B":"galaxy-a52s","SM-G991B":"galaxy-s21","SM-A566B":"galaxy-a56-5g","SM-A266B":"galaxy-a26-5g","SM-S931B":"galaxy-s25"};
+const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function matchModel(s){if(!s||s==="K")return null;const u=String(s).toUpperCase().split("/")[0];if(MCODE[u])return MCODE[u];const n=norm(s);if(n.length<4)return null;const f=MINE.find(x=>{const k=norm(x.n);return n===k||n.endsWith(k)||k.endsWith(n)});return f?f.id:null}
+function setAuto(id){if(MY&&!MYAUTO)return;MY=id;MYAUTO=true;try{localStorage.setItem("kp-my",MY)}catch(x){}if(typeof render==="function"&&$("app").innerHTML)render(true)}
+(function detectPhone(){const ua=navigator.userAgent||"";if(/iPhone/.test(ua))DETFAM="Apple";const m=ua.match(/Android [\d.]+; ([^;)]+?)(?: Build|\))/),id=matchModel(m&&m[1]);if(id){MY=MY||id;MYAUTO=MY===id;return}
+ try{navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues(["model"]).then(v=>{const i=matchModel(v.model);if(i&&!MY)setAuto(i)}).catch(()=>{})}catch(x){}})();
+let SEEN=[],LTAB="seen";try{SEEN=JSON.parse(localStorage.getItem("kp-seen")||"[]").filter(i=>byId[i])}catch(x){}
+const f1=v=>(+v).toFixed(1).replace(".",",");
+const BRAIN="/img/kq-cervello.webp";
+const ANIM=new Set(),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function kqGauge(p,H=118,anim){const s=subs(p),i0=++gid,W=Math.round(H*.66),col=v=>v>=8?["#3df0a6","#12b886"]:v>=6.5?["#c8f56a","#7cc242"]:["#ffd36b","#f0a500"];
+ return `<div class="kq3d${anim&&!RM?" anim":""}" style="width:${W}px;height:${H}px"><i class="kqsh"></i><svg viewBox="0 0 66 104" width="${W}" height="${H}" aria-hidden="true"><defs>
+ <linearGradient id="kb${i0}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a44"/><stop offset="1" stop-color="#0c1418"/></linearGradient>
+ <linearGradient id="ks${i0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f5e4a"/><stop offset="1" stop-color="#05201a"/></linearGradient>
+ ${s.map(([l,v],i)=>{const c=col(v);return `<linearGradient id="kc${i0}_${i}" x1="0" x2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient>`}).join("")}</defs>
+ <rect x="7" y="5" width="56" height="97" rx="12" fill="#06362a"/><rect x="2" y="2" width="56" height="97" rx="12" fill="url(#kb${i0})" stroke="#ffffffd9" stroke-width="1.8"/>
+ <rect x="6" y="6" width="48" height="89" rx="8.5" fill="url(#ks${i0})"/><rect x="24" y="9.5" width="12" height="2.6" rx="1.3" fill="#ffffff99"/>
+ ${s.map(([l,v],i)=>{const y=81-i*15;return `<rect x="11" y="${y}" width="38" height="10" rx="3" fill="#ffffff17"/><g class="kb" style="animation-delay:${(.25+i*.12).toFixed(2)}s"><rect x="11" y="${y}" width="${(38*v/10).toFixed(1)}" height="10" rx="3" fill="url(#kc${i0}_${i})"><title>${l} ${f1(v)}</title></rect><rect x="12.5" y="${y+1.2}" width="${Math.max(0,38*v/10-3).toFixed(1)}" height="3" rx="1.5" fill="#fff" opacity=".35"/></g>`}).join("")}
+ <path d="M6 30 L40 6 L54 6 L6 52 Z" fill="#fff" opacity=".07"/></svg></div>`}
+
+function subs(p){return [["Design e schermo",Math.min(10,5+(p.s-5.6)+(/6[89]/.test(p.ip)?1:0)+(p.w<190?.5:0))],["Prestazioni",p.perf],["Fotocamera",p.cam],["Connettività",/6[89]/.test(p.ip)?8.8:8.4],["Batteria e ricarica",Math.min(10,p.bat/700+(p.ch>=60?.6:0))]]}
+function proCon(p){const pr=[],co=[];
+ if(p.bat>=6000)pr.push("Batteria enorme");else if(p.bat>=5000)pr.push("Batteria buona");else co.push("Batteria piccola");
+ if(p.w<=180)pr.push("Leggero in mano");if(p.w>=205)co.push("Pesante");
+ if(/6[89]/.test(p.ip))pr.push("Resiste ad acqua e polvere");else co.push("Poco protetto dall'acqua");
+ if(p.upd>=2031)pr.push("Aggiornamenti lunghi");if(p.upd<=2028)co.push("Aggiornamenti brevi");
+ if(p.perf>=9)pr.push("Velocissimo");else if(p.perf<=6)co.push("Prestazioni nella media");
+ if(p.cam>=8)pr.push("Ottima fotocamera");else if(p.cam<=6)co.push("Fotocamera nella media");
+ if(p.ch>=60)pr.push("Ricarica rapida");else if(p.ch<=30)co.push("Ricarica lenta");
+ if(p.val>=8)pr.push("Ottimo rapporto qualità-prezzo");if(p.pr>=600)co.push("Prezzo alto");
+ return [pr.slice(0,4),co.slice(0,4)]}
+function euBox(p){const en=p.bat>=6000?"A":p.bat>=5000?"B":"C",rp=["Apple","Samsung","Google"].includes(p.b)?"B":"C",dr=/69/.test(p.ip)?"B":"C",cy=p.bat>5500?1400:1000,col={A:"#12a150",B:"#7cc242",C:"#e0c400"};
+ return `<div class="eu"><div class="eul" style="background:${col[en]}">${en}</div><div><b>Efficienza energetica</b><span class="st">scala A-G</span></div></div>
+ <div class="opr"><span>Riparabilità</span><b>${rp} <span class="st">(A-E)</span></b></div><div class="opr"><span>Resistenza alle cadute</span><b>${dr} <span class="st">(A-E)</span></b></div><div class="opr"><span>Cicli di ricarica della batteria</span><b>${cy}</b></div>
+ <p class="st" style="margin:8px 0 0">Dall'etichetta UE obbligatoria per gli smartphone. Dati di esempio nel prototipo.</p>`}
+function listsHtml(){const c=MINE.find(x=>x.id===MY),G={seen:SEEN,cmp:[...cmp],fav:[...FAV]},L=G[LTAB];
+ return `<div class="sp" role="dialog" aria-label="Le tue liste"><h3>Le tue liste <button class="btn ghost" data-close style="padding:8px 14px;min-height:0">Chiudi</button></h3>
+ <div class="seg seg3" style="margin-top:0">${[["seen","Ultimi visti"],["cmp","Confronto"],["fav","Preferiti"]].map(([k,l])=>`<button data-lt="${k}" aria-pressed="${LTAB===k}">${l}<small>${G[k].length}</small></button>`).join("")}</div>
+ <h4 class="zh">Il tuo telefono</h4><select id="mysel" aria-label="Il tuo telefono"><option value="">Scegli il tuo telefono attuale</option>${MINE.map(x=>`<option value="${x.id}"${x.id===MY?" selected":""}>${esc(x.n)}</option>`).join("")}</select>${c?`<p class="st" style="margin:6px 0 0">Ogni scheda ti dirà se conviene passare dal tuo ${esc(c.n)}.</p>`:""}
+ <h4 class="zh">${{seen:"Visti di recente",cmp:"Nel confronto",fav:"Salvati"}[LTAB]}</h4>
+ ${L.length?L.map(id=>{const p=byId[id];return p?`<a class="tl" href="#p-${p.id}">${ph(p,44)}<span><b>${esc(p.n)}</b><small>${p.r} GB · ${p.m} GB · da ${p.pr} €</small></span><span style="margin-left:auto;color:var(--pri);font-weight:800;white-space:nowrap">Scheda ›</span></a>`:""}).join(""):`<p class="empty">Ancora vuota.</p>`}
+ ${LTAB==="cmp"&&cmp.size>1?`<a class="btn" style="width:100%;margin-top:12px" href="#cmp-${[...cmp].join("-vs-")}">Confronta ${cmp.size} telefoni</a>`:""}</div>`}
+function scoreHtml(){const p=byId[R().slice(2)];if(!p)return"";
+ return `<div class="sp" role="dialog" aria-label="Punteggio" style="padding:0;overflow:auto"><div class="sgreen kqbg"><button class="btn ghost" data-close style="float:right;padding:8px 14px;min-height:0">Chiudi</button><div class="sbig"><img src="${BRAIN}" alt="" style="width:96px;height:auto">${f1(p.score)}<span>KQ<br>Quoziente Kual</span></div>
+ ${subs(p).map(([l,v])=>`<div class="srow"><b>${f1(v)}</b><span>${l} · peso ${[20,25,20,10,25][subs(p).findIndex(x=>x[0]===l)]}%</span></div>`).join("")}<div class="srow" style="border-top:1px solid #ffffff44;margin-top:8px;padding-top:12px"><b>${f1(p.val)}</b><span>KQ€ · qualità-prezzo, a parte</span></div></div>
+ <div style="padding:20px"><h3 style="display:block">Come lo calcoliamo</h3><p>Il <b>KQ</b>, il Quoziente Kual, misura <b>quanto è buono il telefono</b>: prestazioni, fotocamera, batteria e ricarica, schermo e connettività, dalle specifiche ufficiali.</p>
+ <p>Ogni area prende un voto confrontando il telefono con tutti quelli in vendita oggi, poi facciamo la media con i pesi indicati sopra. La durata (aggiornamenti, impermeabilità, riparabilità) conta dentro design e batteria.</p><p>Il <b>KQ€</b>, il rapporto qualità-prezzo, lo teniamo separato. Così vedi subito sia quanto vale il telefono, sia se a quel prezzo conviene. Altri siti mescolano le due cose e un telefono mediocre ma scontato sembra il migliore.</p>
+ <p><b>Le commissioni dei negozi non cambiano mai il punteggio.</b> Quando escono modelli nuovi la scala si aggiorna, e i telefoni più vecchi scendono un po'.</p></div></div>`}
+
+const TVD=[["Samsung QE55Q60D","Samsung",55,"QLED","Dolby Vision",60,"Tizen",499,110],["LG OLED55B4","LG",55,"OLED","Dolby Vision",120,"webOS",999,95],["Sony Bravia 7 55\"","Sony",55,"Mini LED","Dolby Vision",120,"Google TV",1299,120],["TCL 55C805","TCL",55,"Mini LED","Dolby Vision",144,"Google TV",599,115],["Hisense 65U7N","Hisense",65,"Mini LED","Dolby Vision",144,"VIDAA",849,140],["Samsung QE65S90D","Samsung",65,"OLED","HDR10+",120,"Tizen",1599,130],["LG 43UR78","LG",43,"LED","HDR10",60,"webOS",329,65],["Xiaomi TV A 43","Xiaomi",43,"LED","Dolby Vision",60,"Google TV",269,60],["Philips 55PUS8909 Ambilight","Philips",55,"LED","Dolby Vision",120,"Titan OS",649,105],["TCL 75C655","TCL",75,"QLED","Dolby Vision",60,"Google TV",749,165]];
+const TVC={Samsung:["#5b8cff","#19c3b3"],LG:["#ff5a8a","#7b4dff"],Sony:["#2b2b3a","#5f6b8a"],TCL:["#ff8a3d","#ff4d8d"],Hisense:["#19c3b3","#1f7ae0"],Xiaomi:["#ff8a3d","#ffcf6b"],Philips:["#3f7bff","#7ee0b8"]};
+const TV=TVD.map(a=>{const t={n:a[0],b:a[1],in:a[2],pan:a[3],hdr:a[4],hz:a[5],os:a[6],pr:a[7],wt:a[8]};t.id=slug(t.n);
+ const pic={OLED:9.5,"Mini LED":8.6,QLED:7.6,LED:6.3}[t.pan],flu=t.hz>=144?9.5:t.hz>=120?9:6.5,hd={"Dolby Vision":9,"HDR10+":8,HDR10:6.5}[t.hdr],sm={"Google TV":9,webOS:8.6,Tizen:8.6}[t.os]||7.2,eco=Math.max(4,Math.min(10,10-(t.wt/t.in-1.6)*4));
+ t.subs=[["Immagine",pic],["Fluidità",flu],["HDR",hd],["Smart TV",sm],["Consumi",eco]];t.score=Math.round((.35*pic+.2*flu+.15*hd+.15*sm+.15*eco)*10)/10;
+ const sh=["Amazon","MediaWorld","Unieuro","Euronics","eBay"].sort(()=>rnd()-.5).slice(0,3+Math.floor(rnd()*2));
+ t.offers=sh.map((s,i)=>({s,t:Math.round(t.pr*(i?1+rnd()*.12:1)),it:true})).sort((x,y)=>x.t-y.t);t.pr=t.offers[0].t;return t});
+{const rs=TV.map(t=>t.score/Math.sqrt(t.pr)),a=Math.min(...rs),b=Math.max(...rs);TV.forEach((t,i)=>t.val=Math.round((4+6*(rs[i]-a)/(b-a))*10)/10)}
+const tvById=Object.fromEntries(TV.map(t=>[t.id,t]));let TVS="all";
+function tvIll(t,W){const H=Math.round(W*.66),[c1,c2]=TVC[t.b]||["#888","#444"],i=++gid;return `<svg viewBox="0 0 160 106" width="${W}" height="${H}" aria-hidden="true" style="flex:none"><defs><linearGradient id="tv${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect x="2" y="2" width="156" height="90" rx="5" fill="#15151c"/><rect x="5" y="5" width="150" height="84" rx="3" fill="url(#tv${i})"/><path d="M5 60 C 50 40, 90 85, 155 55 L155 89 L5 89Z" fill="#0b0b2a" opacity=".25"/><rect x="5" y="5" width="150" height="34" fill="#fff" opacity=".1"/><path d="M62 92h36l6 12H56z" fill="#2a2a33"/></svg>`}
+const tvBars=t=>`<div class="bars">${t.subs.map(([l,v])=>`<div class="bar"><span>${l}</span><i><b style="width:${v*10}%"></b></i><em>${f1(v)}</em></div>`).join("")}</div>`;
+function tvList(){const L=applyFX("tv",TV.filter(t=>TVS==="all"||(TVS==="s"?t.in<50:TVS==="m"?t.in>=50&&t.in<60:t.in>=60)));
+ return top("tv","Televisori al prezzo più basso","Confrontiamo i negozi italiani: immagine, consumi in bolletta e distanza giusta dal divano.",`<div class="pills"><span>${TV.length} televisori</span><span>${TV.reduce((s,t)=>s+t.offers.length,0)} prezzi oggi</span></div>`)+
+ `<main class="g"><div class="wrap">${helpB("tv")}<div class="chips" style="margin-bottom:14px">${[["all","Tutti"],["s","Fino a 49\""],["m","50-59\""],["l","60\" e oltre"]].map(([k,l])=>`<button class="chip" data-tvs="${k}" aria-pressed="${TVS===k}">${l}</button>`).join("")}</div>
+ <div class="list">${L.map(t=>`<article class="pc"><div class="pch">${tvIll(t,104)}<div><a class="nm" href="#tv-${t.id}">${esc(t.n)}</a><div class="vr"><span class="tag ita">${t.pan}</span><span>${t.in}" · 4K</span></div><div class="st">${t.os} · ${t.hdr}</div></div>${cxBtn("tv",t)}</div>
+ <div class="pcb"><div class="spec"><div class="kqm">${ring(t.score)}<small>KQ</small></div><div class="mini"><span><small>Pollici</small>${t.in}"</span><span><small>Pannello</small>${t.pan}</span><span><small>Fluidità</small>${t.hz} Hz</span><span><small>In bolletta</small>${Math.round(t.wt*5*365/1000*.3)} €/anno</span></div></div>
+ <div class="pbox"><div class="st">${t.offers.length} negozi</div><a class="ppill" href="#tv-${t.id}">${t.pr} €</a><div class="st">su ${t.offers[0].s}</div></div></div></article>`).join("")}</div>
+ <p class="note">Esempio: modelli, prezzi e consumi indicativi. Nel sito vero arrivano dai negozi e dall'etichetta energetica UE.</p></div></main>`}
+function tvPage(t){const an=!ANIM.has(t.id);ANIM.add(t.id);const d=t.in*2.54/100,kwh=Math.round(t.wt*5*365/1000);
+ return top("tv","","",`<div class="crumb"><a href="#tv">Televisori</a> › <span>${esc(t.b)}</span><span class="cr2">Aggiornato oggi ${UPT}</span></div><div class="phero" style="grid-template-columns:auto minmax(0,1fr)">${tvIll(t,Math.min(200,90+t.in))}<div><div class="pills" style="margin:0 0 8px"><span>${t.pan} · ${t.in}" · 4K</span></div><h1 style="margin:0">${esc(t.n)}</h1><p>Da <b style="font-size:26px;color:#fff">${t.pr} €</b> su ${t.offers[0].s}</p></div></div>`)+
+ `<main class="g"><div class="wrap"><div class="two"><div class="box"><h2 style="margin-top:0">Sommario</h2><div class="sum"><button class="kcard" style="cursor:default"><img class="brain${an&&!RM?" anim":""}" src="${BRAIN}" alt="" width="360" height="297"><span class="kqt"><span class="kql">KQ</span><b class="kqnum"${an&&!RM?` data-v="${t.score}"`:""}>${f1(t.score)}</b><span class="kqe">KQ€ ${f1(t.val)}</span></span></button>${tvBars(t)}</div></div>
+ <div class="box" id="prezzi"><h2 style="margin-top:0">Prezzi</h2><p class="st" style="margin:-6px 0 4px">Aggiornati oggi alle ${UPT} · consegna inclusa</p>${t.offers.map((o,i)=>`<div class="offer${i?"":" cheap"}"><span>${i?"":'<span class="cheapl">Il più economico</span><br>'}<b>${o.s}</b><br><span class="tag ita">ITA</span></span><span class="v">${o.t} €</span><a class="btn${i?" ghost":""}" ${ext(o.s,t.n)} style="padding:9px 14px">Vai</a></div>`).join("")}</div></div>
+ <div class="two"><div class="box"><h2 style="margin-top:0">A che distanza dal divano?</h2><div class="cm"><b>${(d*1.2).toFixed(1).replace(".",",")} m</b><span>distanza ideale</span></div><p style="margin:6px 0 0">Va bene se il divano è tra <b>${d.toFixed(1).replace(".",",")}</b> e <b>${(d*1.6).toFixed(1).replace(".",",")} m</b>. Più lontano, meglio un ${t.in+10}" o più.</p></div>
+ <div class="box"><h2 style="margin-top:0">Quanto consuma in bolletta</h2><div class="cm"><b>${Math.round(kwh*.3)} €</b><span>l'anno</span></div><p style="margin:6px 0 0">Circa ${kwh} kWh guardandolo 5 ore al giorno, a 0,30 €/kWh.</p></div></div>
+ ${tvSim(t)}<div class="box"><h2 style="margin-top:0">Scheda tecnica</h2><div class="scroll"><table><tbody>${[["Diagonale",`${t.in}" (${Math.round(t.in*2.54)} cm)`],["Pannello",t.pan],["Risoluzione","4K Ultra HD"],["Frequenza",`${t.hz} Hz`],["HDR",t.hdr],["Sistema",t.os],["Consumo medio",`${t.wt} W`]].map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div></div></main>`}
+
+const SI={screen:'<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="12" height="18" rx="2.5"/><path d="M5 5h12M5 17h12"/></svg>',
+ruler:'<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 15L15 3l4 4L7 19z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg>',
+chip:'<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="12" height="12" rx="2"/><rect x="8.5" y="8.5" width="5" height="5"/><path d="M8 2v3M14 2v3M8 17v3M14 17v3M2 8h3M2 14h3M17 8h3M17 14h3"/></svg>',
+speed:'<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 15a8 8 0 1 1 16 0"/><path d="M11 15l4-5"/></svg>',
+batt:'<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="16" height="10" rx="2"/><path d="M20 9v4"/><rect x="5" y="9" width="8" height="4" fill="currentColor" stroke="none"/></svg>',
+cam:'<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7h3l2-3h6l2 3h3v11H3z"/><circle cx="11" cy="12" r="3.5"/></svg>',
+net:'<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="1.6" fill="currentColor"/><path d="M7.5 7.5a5 5 0 0 0 0 7M14.5 7.5a5 5 0 0 1 0 7M4.5 4.5a9.5 9.5 0 0 0 0 13M17.5 4.5a9.5 9.5 0 0 1 0 13"/></svg>',
+heart:'<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+have:'<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9 12l2 2 4-4"/></svg>'};
+const MASC={good:`<svg class="masc" viewBox="0 0 64 70" width="58" height="64" aria-hidden="true"><ellipse cx="32" cy="66" rx="16" ry="3" fill="#0003"/><path d="M14 40c-6-2-8-8-5-10M50 40c6-3 9-10 5-14" stroke="#0b8f68" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="12" y="10" width="40" height="50" rx="20" fill="#3ddc97"/><rect x="12" y="10" width="40" height="22" rx="20" fill="#7ef0bf"/><circle cx="25" cy="30" r="6" fill="#fff"/><circle cx="39" cy="30" r="6" fill="#fff"/><circle cx="26" cy="31" r="3" fill="#10231e"/><circle cx="40" cy="31" r="3" fill="#10231e"/><path d="M24 42q8 8 16 0" stroke="#10231e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M56 22l2-6M60 26l5-2" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"/></svg>`,
+bad:`<svg class="masc" viewBox="0 0 64 70" width="58" height="64" aria-hidden="true"><ellipse cx="32" cy="66" rx="16" ry="3" fill="#0003"/><rect x="12" y="10" width="40" height="50" rx="20" fill="#ff7a8a"/><rect x="12" y="10" width="40" height="22" rx="20" fill="#ffa3ae"/><path d="M19 24l10 4M45 24l-10 4" stroke="#10231e" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="32" r="5" fill="#fff"/><circle cx="39" cy="32" r="5" fill="#fff"/><circle cx="25" cy="33" r="2.5" fill="#10231e"/><circle cx="39" cy="33" r="2.5" fill="#10231e"/><path d="M25 47q7-6 14 0" stroke="#10231e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 44h36" stroke="#e23d78" stroke-width="5" stroke-linecap="round" opacity=".55"/></svg>`};
+const WANT=new Set(),HAVE=new Set();
+const hashN=(s,k)=>{let h=k;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h};
+const POP=P.slice().sort((a,b)=>(b.val+hashN(b.id,7)%30/10)-(a.val+hashN(a.id,7)%30/10)).slice(0,5).map(p=>p.id);
+function bento(p){const va=p.vars[VSEL[p.id]||0];
+ return `<div class="bento"><div><i>${SI.screen}</i><b>${String(p.s).replace(".",",")}" AMOLED</b><span>${p.s>=6.7?"Schermo grande":"Compatto"} · 120 Hz</span></div>
+ <div><i>${SI.ruler}</i><b>${p.w} g</b><span>${p.h} × ${p.wd} mm</span></div>
+ <div><i>${SI.chip}</i><b>${esc(p.chip)}</b><span>${va.r} GB RAM · ${va.m} GB</span></div>
+ <div><i>${SI.speed}</i><b>${(Math.round((p.perf*175000+p.r*20000)/1000)*1000).toLocaleString("it-IT")}</b><span>punti prestazioni</span></div>
+ <div><i>${SI.batt}</i><b>${p.bat} mAh · ${p.ch} W</b><span>circa ${Math.round(p.bat/90)} h di uso misto</span></div>
+ <div><i>${SI.cam}</i><b>Fotocamera ${f1(p.cam)}/10</b><span>${p.cam>=9?"Top anche di notte":p.cam>=8?"Ottima di giorno, buona di notte":p.cam>=7?"Buona di giorno":"Nella media"}</span></div>
+ <div class="w2"><i>${SI.net}</i><b>5G · NFC · Wi-Fi</b><span>Banda 20 per l'Italia ✓ · ${p.ip}</span></div></div>
+ <div class="acts2"><button class="act${WANT.has(p.id)?" on":""}" data-want="${p.id}">${SI.heart}<span><b>Lo voglio!</b><small>${hashN(p.id,3)%180+40+(WANT.has(p.id)?1:0)} persone</small></span></button><button class="act${HAVE.has(p.id)?" on":""}" data-have="${p.id}">${SI.have}<span><b>Ce l'ho</b><small>${hashN(p.id,5)%90+12+(HAVE.has(p.id)?1:0)} persone</small></span></button></div>`}
+function marche(){const B=[...new Set(P.map(p=>p.b))].map(b=>{const L=P.filter(p=>p.b===b);return{b,n:L.length,min:Math.min(...L.map(p=>p.pr)),best:L.slice().sort((x,y)=>y.score-x.score)[0]}}).sort((a,b)=>b.n-a.n);
+ return top("home","Marche","Scegli una marca: vedi tutti i suoi telefoni, dal più conveniente al migliore.")+`<main class="g"><div class="wrap"><div class="brands2">${B.map(x=>{const c=COL[x.b]||["#888","#444"];return `<button class="brc" data-brand="${x.b}"><span class="bri" style="background:linear-gradient(135deg,${c[0]},${c[1]})">${x.b[0]}</span><b>${x.b}</b><span class="st">${x.n} ${x.n>1?"modelli":"modello"} · da ${x.min} €</span><span class="st">Il migliore: ${esc(x.best.n)}</span></button>`}).join("")}</div></div></main>`}
+function ricond(){const L=P.map(p=>({p,u:Math.min(...p.used.map(u=>u.t))})).sort((a,b)=>(1-b.u/b.p.pr)-(1-a.u/a.p.pr));
+ return top("home","Ricondizionati","Telefoni controllati e garantiti, a molto meno del nuovo.")+`<main class="g"><div class="wrap"><div class="list">${L.map(({p,u})=>`<article class="pc"><div class="pch">${ph(p,70)}<div><a class="nm" href="#p-${p.id}">${esc(p.n)}</a><div class="vr"><span class="tag ita">Ricondizionato</span><span class="save">-${Math.round((1-u/p.pr)*100)}%</span></div><div class="st">Nuovo da ${p.pr} €</div></div><a class="ppill" href="#p-${p.id}" style="width:auto;padding:9px 16px">${u} €</a></div></article>`).join("")}</div>
+ <p class="note">Ricondizionati con garanzia di almeno 12 mesi dai negozi partner. Prezzi di esempio.</p></div></main>`}
+function topPage(max){const L=P.filter(p=>p.pr<=max).sort((a,b)=>b.score-a.score).slice(0,10),d=new Date().toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
+ return top("home",`I migliori telefoni sotto ${max} €`,`Classifica aggiornata il ${d}, con i prezzi di oggi.`)+`<main class="g"><div class="wrap" style="max-width:860px"><div class="chips" style="margin-bottom:14px">${[200,300,500,800].map(m=>`<a class="chip" href="#top-${m}" aria-pressed="${m===max}" style="text-decoration:none">Sotto ${m} €</a>`).join("")}</div>
+ ${L.length?L.map((p,i)=>{const [pr]=proCon(p);return `<article class="pc tpc"><span class="tr">${i+1}</span>${ph(p,76)}<div><a class="nm" href="#p-${p.id}">${esc(p.n)}</a><div class="st">KQ ${f1(p.score)} · ${pr.slice(0,2).join(" · ")||"Equilibrato"}</div><div class="pp"><b>${p.pr} €</b><span class="st">su ${p.offers[0].s}</span></div></div><a class="btn" href="#p-${p.id}" style="padding:9px 14px">Vedi</a></article>`}).join(""):`<p class="empty">Nessun telefono sotto questa cifra.</p>`}</div></main>`}
+
+const GC={
+watch:{n:"Smartwatch",sub:["Schermo","Batteria","Salute","Sport e GPS","App"],items:[
+["Apple Watch Series 10","Apple",399,{Schermo:'1,9"',Autonomia:"18 ore",GPS:"Sì",Pagamenti:"Apple Pay",Compatibile:"Solo iPhone"},[9.5,5,9,8.5,9.5]],
+["Samsung Galaxy Watch7","Samsung",229,{Schermo:'1,5"',Autonomia:"40 ore",GPS:"Sì",Pagamenti:"Google Wallet",Compatibile:"Android"},[9,6.5,8.5,8,9]],
+["Google Pixel Watch 3","Google",299,{Schermo:'1,7"',Autonomia:"24 ore",GPS:"Sì",Pagamenti:"Google Wallet",Compatibile:"Android"},[9,5.5,8.5,8.5,9]],
+["Xiaomi Watch S4","Xiaomi",159,{Schermo:'1,43"',Autonomia:"15 giorni",GPS:"Sì",Pagamenti:"NFC",Compatibile:"Android e iPhone"},[8.5,9.5,7.5,7.5,6.5]],
+["Huawei Watch GT 5","Huawei",199,{Schermo:'1,43"',Autonomia:"14 giorni",GPS:"Sì",Pagamenti:"Curve Pay",Compatibile:"Android e iPhone"},[9,9.5,8,8.5,6.5]],
+["Amazfit Balance","Amazfit",179,{Schermo:'1,5"',Autonomia:"14 giorni",GPS:"Sì",Pagamenti:"Zepp Pay",Compatibile:"Android e iPhone"},[8.5,9,8,8.5,6.5]],
+["Garmin Forerunner 265","Garmin",349,{Schermo:'1,3"',Autonomia:"13 giorni",GPS:"Sì, multibanda",Pagamenti:"Garmin Pay",Compatibile:"Android e iPhone"},[8.5,9,9,10,7]]]},
+buds:{n:"Auricolari",sub:["Suono","Cancellazione rumore","Batteria","Microfoni","Comfort"],items:[
+["Apple AirPods Pro 2","Apple",229,{"Cancellazione rumore":"Sì",Autonomia:"6 h + 30 h",Impermeabili:"IP54",Ricarica:"USB-C e wireless"},[8.5,9,7.5,8.5,9]],
+["Sony WF-1000XM5","Sony",249,{"Cancellazione rumore":"Sì",Autonomia:"8 h + 24 h",Impermeabili:"IPX4",Ricarica:"USB-C e wireless"},[9.5,9.5,8,8.5,8]],
+["Samsung Galaxy Buds3 Pro","Samsung",199,{"Cancellazione rumore":"Sì",Autonomia:"6 h + 26 h",Impermeabili:"IP57",Ricarica:"USB-C e wireless"},[8.5,8.5,7.5,8,8.5]],
+["Bose QuietComfort Ultra Earbuds","Bose",279,{"Cancellazione rumore":"Sì",Autonomia:"6 h + 18 h",Impermeabili:"IPX4",Ricarica:"USB-C"},[9,10,7,8,8.5]],
+["Nothing Ear","Nothing",129,{"Cancellazione rumore":"Sì",Autonomia:"8 h + 32 h",Impermeabili:"IP54",Ricarica:"USB-C e wireless"},[8.5,8,8,7.5,8]],
+["Soundcore Liberty 4 NC","Anker",79,{"Cancellazione rumore":"Sì",Autonomia:"10 h + 40 h",Impermeabili:"IPX4",Ricarica:"USB-C e wireless"},[8,8.5,9,7,8]],
+["Xiaomi Redmi Buds 6 Pro","Xiaomi",69,{"Cancellazione rumore":"Sì",Autonomia:"9 h + 36 h",Impermeabili:"IP54",Ricarica:"USB-C"},[7.5,8,8.5,7,7.5]]]},
+tablet:{n:"Tablet",sub:["Schermo","Prestazioni","Batteria","Penna e tastiera","Software"],items:[
+["Apple iPad A16","Apple",389,{Schermo:'11"',Memoria:"128 GB",Penna:"Apple Pencil USB-C",Peso:"477 g"},[8,8,8.5,7.5,9.5]],
+["Apple iPad Air M3 11\"","Apple",699,{Schermo:'11"',Memoria:"128 GB",Penna:"Apple Pencil Pro",Peso:"460 g"},[9,9.5,8.5,9,9.5]],
+["Samsung Galaxy Tab S10 FE","Samsung",449,{Schermo:'10,9"',Memoria:"128 GB",Penna:"S Pen inclusa",Peso:"497 g"},[8.5,7.5,8.5,9,8.5]],
+["Samsung Galaxy Tab A9+","Samsung",199,{Schermo:'11"',Memoria:"64 GB",Penna:"No",Peso:"480 g"},[7,6,8,5,8]],
+["Xiaomi Pad 7","Xiaomi",349,{Schermo:'11,2"',Memoria:"128 GB",Penna:"Focus Pen",Peso:"500 g"},[9,8.5,8.5,7.5,8]],
+["Lenovo Tab M11","Lenovo",179,{Schermo:'11"',Memoria:"128 GB",Penna:"Tab Pen inclusa",Peso:"465 g"},[7,5.5,8.5,7,7.5]]]},
+laptop:{n:"PC portatili",sub:["Prestazioni","Schermo","Batteria","Leggerezza","Costruzione"],items:[
+["Apple MacBook Air M3 13\"","Apple",999,{Processore:"Apple M3",RAM:"16 GB",Archivio:"256 GB SSD",Schermo:'13,6"',Peso:"1,24 kg"},[9,9,10,9.5,9.5]],
+["ASUS Vivobook 15","ASUS",549,{Processore:"Intel Core i5",RAM:"16 GB",Archivio:"512 GB SSD",Schermo:'15,6" Full HD',Peso:"1,7 kg"},[7,6.5,7,7,7]],
+["Lenovo IdeaPad Slim 5 14","Lenovo",699,{Processore:"AMD Ryzen 7",RAM:"16 GB",Archivio:"512 GB SSD",Schermo:'14" OLED',Peso:"1,4 kg"},[8,9,8,8.5,8]],
+["HP Pavilion Plus 14","HP",799,{Processore:"Intel Core Ultra 5",RAM:"16 GB",Archivio:"512 GB SSD",Schermo:'14" OLED',Peso:"1,4 kg"},[8,9,7.5,8.5,8.5]],
+["Acer Aspire 5","Acer",499,{Processore:"Intel Core i5",RAM:"8 GB",Archivio:"512 GB SSD",Schermo:'15,6" Full HD',Peso:"1,8 kg"},[6.5,6.5,6.5,7,6.5]],
+["ASUS TUF Gaming A15","ASUS",899,{Processore:"AMD Ryzen 7",RAM:"16 GB",Archivio:"1 TB SSD",Schermo:'15,6" 144 Hz',Peso:"2,3 kg"},[9.5,8,5.5,5,7.5]]]},
+console:{n:"Console",sub:["Giochi","Grafica","Portatile","Servizi online","Silenziosità"],items:[
+["PlayStation 5 Slim","Sony",449,{Archivio:"1 TB",Risoluzione:"4K",Lettore:"Blu-ray",Abbonamento:"PS Plus"},[9.5,9,3,8.5,8]],
+["Xbox Series X","Microsoft",499,{Archivio:"1 TB",Risoluzione:"4K",Lettore:"Blu-ray",Abbonamento:"Game Pass"},[8.5,9.5,3,9.5,8.5]],
+["Xbox Series S","Microsoft",299,{Archivio:"512 GB",Risoluzione:"1440p",Lettore:"No",Abbonamento:"Game Pass"},[8.5,7,4,9.5,9]],
+["Nintendo Switch 2","Nintendo",469,{Archivio:"256 GB",Risoluzione:"4K in TV",Lettore:"Cartucce",Abbonamento:"Switch Online"},[9,7.5,9.5,7.5,8.5]],
+["Nintendo Switch OLED","Nintendo",319,{Archivio:"64 GB",Risoluzione:"1080p in TV",Lettore:"Cartucce",Abbonamento:"Switch Online"},[9,5.5,9.5,7,9]],
+["Steam Deck OLED","Valve",569,{Archivio:"512 GB",Risoluzione:"800p",Lettore:"No",Abbonamento:"Steam"},[9,7,9,8,7.5]]]},
+robot:{n:"Robot aspirapolvere",sub:["Aspirazione","Lavaggio","Mappatura","Autonomia","Svuotamento"],items:[
+["Roborock Q7 Max+","Roborock",349,{Aspirazione:"4.200 Pa",Lavaggio:"Panno",Svuotamento:"Automatico",Autonomia:"180 min"},[8.5,7,9,8.5,9]],
+["Roborock S8 MaxV Ultra","Roborock",1199,{Aspirazione:"10.000 Pa",Lavaggio:"Rulli che si lavano da soli",Svuotamento:"Automatico",Autonomia:"180 min"},[10,9.5,9.5,9,10]],
+["Dreame L10s Ultra","Dreame",599,{Aspirazione:"7.000 Pa",Lavaggio:"Panni rotanti",Svuotamento:"Automatico",Autonomia:"170 min"},[9,9,9,8.5,9.5]],
+["iRobot Roomba Combo i5+","iRobot",399,{Aspirazione:"Standard",Lavaggio:"Panno",Svuotamento:"Automatico",Autonomia:"120 min"},[8,7,8,7.5,9]],
+["Xiaomi Robot Vacuum X20+","Xiaomi",499,{Aspirazione:"6.000 Pa",Lavaggio:"Panni rotanti",Svuotamento:"Automatico",Autonomia:"170 min"},[8.5,8.5,8.5,8.5,9.5]],
+["Ecovacs Deebot T30 Omni","Ecovacs",699,{Aspirazione:"11.000 Pa",Lavaggio:"Panni rotanti",Svuotamento:"Automatico",Autonomia:"180 min"},[9.5,9,9,8.5,9.5]]]},
+monitor:{n:"Monitor",sub:["Immagine","Fluidità","Colori","Ergonomia","Collegamenti"],items:[
+["Samsung Odyssey G5 27\"","Samsung",229,{Pollici:'27"',Risoluzione:"QHD",Frequenza:"165 Hz",Pannello:"VA curvo"},[8,9,7.5,6.5,7]],
+["LG UltraGear 27GR75Q","LG",279,{Pollici:'27"',Risoluzione:"QHD",Frequenza:"165 Hz",Pannello:"IPS"},[8.5,9,8,8,7.5]],
+["Dell S2725DS","Dell",249,{Pollici:'27"',Risoluzione:"QHD",Frequenza:"100 Hz",Pannello:"IPS"},[8,6.5,8,9,8]],
+["ASUS ProArt PA278CV","ASUS",399,{Pollici:'27"',Risoluzione:"QHD",Frequenza:"75 Hz",Pannello:"IPS calibrato"},[8.5,6,9.5,9,9.5]],
+["Xiaomi G27i","Xiaomi",149,{Pollici:'27"',Risoluzione:"Full HD",Frequenza:"165 Hz",Pannello:"IPS"},[7,9,7,6,6.5]],
+["LG 32UN650 4K","LG",379,{Pollici:'32"',Risoluzione:"4K",Frequenza:"60 Hz",Pannello:"IPS"},[9,6,8.5,8,8]]]}};
+Object.entries(GC).forEach(([k,c])=>{c.k=k;c.items=c.items.map(a=>{const t={n:a[0],b:a[1],pr:a[2],sp:a[3],subs:c.sub.map((l,i)=>[l,a[4][i]])};t.id=slug(t.n);t.score=Math.round(a[4].reduce((s,v)=>s+v,0)/5*10)/10;
+ const sh=["Amazon","MediaWorld","Unieuro","Euronics","eBay"].sort(()=>rnd()-.5).slice(0,3);t.offers=sh.map((s,i)=>({s,t:Math.round(t.pr*(i?1+rnd()*.12:1))})).sort((x,y)=>x.t-y.t);t.pr=t.offers[0].t;return t});
+ const rs=c.items.map(t=>t.score/Math.sqrt(t.pr)),a=Math.min(...rs),b=Math.max(...rs);c.items.forEach((t,i)=>t.val=Math.round((4+6*(rs[i]-a)/((b-a)||1))*10)/10)});
+const GPAL=[["#7b4dff","#ff4d8d"],["#1fb0d6","#5b5bff"],["#12b886","#19a3c3"],["#ff7a3d","#ff4d8d"],["#3f7bff","#7ee0b8"],["#b06dff","#5b8cff"]];
+const GSH={watch:'<rect x="34" y="4" width="32" height="24" rx="6" fill="#2a2a33"/><rect x="34" y="72" width="32" height="24" rx="6" fill="#2a2a33"/><rect x="24" y="22" width="52" height="56" rx="14" fill="#15151c"/><rect x="28" y="26" width="44" height="48" rx="10" fill="url(#G)"/><text x="50" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="sans-serif">10:09</text><rect x="76" y="40" width="4" height="12" rx="2" fill="#2a2a33"/>',
+buds:'<rect x="22" y="50" width="56" height="38" rx="17" fill="#fff" stroke="#c9ced8" stroke-width="2"/><path d="M22 63h56" stroke="#c9ced8" stroke-width="2"/><g fill="url(#G)"><ellipse cx="38" cy="28" rx="11" ry="12"/><rect x="34" y="32" width="7" height="20" rx="3.5"/><ellipse cx="64" cy="28" rx="11" ry="12"/><rect x="60" y="32" width="7" height="20" rx="3.5"/></g>',
+tablet:'<rect x="14" y="16" width="72" height="68" rx="8" fill="#15151c"/><rect x="18" y="20" width="64" height="60" rx="5" fill="url(#G)"/><path d="M18 60 C40 48,60 75,82 55 L82 75 Q82 80 77 80 L23 80 Q18 80 18 75Z" fill="#0b0b2a" opacity=".25"/>',
+laptop:'<rect x="18" y="20" width="64" height="44" rx="4" fill="#15151c"/><rect x="21" y="23" width="58" height="38" rx="2" fill="url(#G)"/><path d="M8 66h84l-6 10H14z" fill="#c9ccd4"/><rect x="42" y="66" width="16" height="3" rx="1.5" fill="#9aa0aa"/>',
+console:'<path d="M28 34h44c10 0 16 8 18 20l3 16c1 8-8 12-14 6l-9-10H30l-9 10c-6 6-15 2-14-6l3-16c2-12 8-20 18-20z" fill="url(#G)"/><path d="M30 46v12M24 52h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="48" r="3.5" fill="#fff"/><circle cx="74" cy="56" r="3.5" fill="#fff"/>',
+robot:'<ellipse cx="50" cy="86" rx="34" ry="5" fill="#0002"/><circle cx="50" cy="52" r="36" fill="url(#G)"/><circle cx="50" cy="52" r="28" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"/><circle cx="50" cy="30" r="8" fill="#15151c"/><rect x="42" y="58" width="16" height="4" rx="2" fill="#fff" opacity=".8"/>',
+monitor:'<rect x="8" y="16" width="84" height="52" rx="4" fill="#15151c"/><rect x="11" y="19" width="78" height="46" rx="2" fill="url(#G)"/><path d="M44 68h12l4 14H40z" fill="#2a2a33"/><rect x="30" y="82" width="40" height="5" rx="2.5" fill="#2a2a33"/>'};
+function gIll(k,t,W){const c=GPAL[hashN(t.b,1)%GPAL.length],i=++gid;return `<svg viewBox="0 0 100 100" width="${W}" height="${W}" aria-hidden="true" style="flex:none"><defs><linearGradient id="G${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>${GSH[k].replace(/url\(#G\)/g,`url(#G${i})`)}</svg>`}
+const CATLIST=[{n:"Telefoni",h:"#home",cnt:P.length,min:Math.min(...P.map(p=>p.pr)),big:()=>ph(byId["redmi-note-15-5g"],62),bg:"#efe9ff"},{n:"TV",h:"#tv",cnt:TV.length,min:Math.min(...TV.map(t=>t.pr)),big:()=>tvIll(TV[1],84),bg:"#e6efff"},
+ ...Object.values(GC).map((c,i)=>({n:c.n,h:"#c-"+c.k,cnt:c.items.length,min:Math.min(...c.items.map(t=>t.pr)),big:()=>gIll(c.k,c.items[0],66),bg:["#fff0e8","#e6f7f0","#fde9f1","#eef2f6","#f3ecff","#e6f6fb","#fff6dc"][i%7]}))];
+function catPage(){return top("categorie","Categorie","Tutto quello che confrontiamo, con il KQ e i prezzi di oggi.")+`<main class="g"><div class="wrap"><div class="catg">${CATLIST.map(c=>`<a class="cg" href="${c.h}"><span class="cgi" style="background:${c.bg}">${c.big()}</span><b>${c.n}</b><span class="st">${c.cnt} modelli · da ${c.min} €</span></a>`).join("")}</div><h2>Aiutami a scegliere</h2><p class="st" style="margin-top:-6px">Per chi non è esperto: poche domande semplici, a caratteri grandi.</p><div class="chips">${[["#guida","Telefono"],["#aiuto-tv","TV"],["#aiuto-laptop","PC portatile"],...Object.values(GC).filter(c=>c.k!=="laptop").map(c=>["#aiuto-"+c.k,c.n])].map(([hh,l])=>`<a class="chip" href="${hh}" style="text-decoration:none">${l}</a>`).join("")}</div><p class="note">Modelli, prezzi e voti di esempio.</p></div></main>`}
+function gList(c){const L=applyFX(c.k,c.items);
+ return top("categorie",c.n,`${c.items.length} modelli confrontati nei negozi italiani, dal migliore.`,`<div class="crumb"><a href="#categorie">Categorie</a> › <span>${c.n}</span></div>`)+`<main class="g"><div class="wrap">${helpB(c.k)}<div class="list">${L.length?"":`<p class="empty">Nessun risultato con questi filtri.</p>`}${L.map(t=>`<article class="pc"><div class="pch">${gIll(c.k,t,78)}<div><a class="nm" href="#c-${c.k}--${t.id}">${esc(t.n)}</a><div class="st">${esc(t.b)}</div></div>${cxBtn(c.k,t)}</div><div class="pcb"><div class="spec"><div class="kqm">${ring(t.score)}<small>KQ</small></div><div class="mini wrapv">${Object.entries(t.sp).slice(0,4).map(([k,v])=>`<span><small>${k}</small>${esc(v)}</span>`).join("")}</div></div><div class="pbox"><div class="st">${t.offers.length} negozi</div><a class="ppill" href="#c-${c.k}--${t.id}">${t.pr} €</a><div class="st">su ${t.offers[0].s}</div></div></div></article>`).join("")}</div><p class="note">Dati, prezzi e voti di esempio.</p></div></main>`}
+function gPage(c,t){const an=!ANIM.has(t.id);ANIM.add(t.id);
+ return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#c-${c.k}">${c.n}</a></div><div class="phero">${gIll(c.k,t,150)}<div><div class="pills" style="margin:0 0 8px"><span>${esc(t.b)}</span></div><h1 style="margin:0">${esc(t.n)}</h1><p>Da <b style="font-size:26px;color:#fff">${t.pr} €</b> su ${t.offers[0].s}</p></div></div>`)+
+ `<main class="g"><div class="wrap"><div class="two"><div class="box"><h2 style="margin-top:0">Sommario</h2><div class="sum"><button class="kcard" style="cursor:default"><img class="brain${an&&!RM?" anim":""}" src="${BRAIN}" alt="" width="360" height="297"><span class="kqt"><span class="kql">KQ</span><b class="kqnum"${an&&!RM?` data-v="${t.score}"`:""}>${f1(t.score)}</b><span class="kqe">KQ€ ${f1(t.val)}</span></span></button><div class="bars">${t.subs.map(([l,v])=>`<div class="bar"><span>${l}</span><i><b style="width:${v*10}%"></b></i><em>${f1(v)}</em></div>`).join("")}</div></div>${c.k==="watch"?`<p class="st" style="margin:12px 0 0">${t.b==="Apple"?"Funziona solo con iPhone.":/Samsung|Google/.test(t.b)?"Funziona solo con Android.":"Funziona con Android e iPhone."}</p>`:""}</div>
+ <div class="box" id="prezzi"><h2 style="margin-top:0">Prezzi</h2><p class="st" style="margin:-6px 0 4px">Aggiornati oggi alle ${UPT} · consegna inclusa</p>${t.offers.map((o,i)=>`<div class="offer${i?"":" cheap"}"><span>${i?"":'<span class="cheapl">Il più economico</span><br>'}<b>${o.s}</b><br><span class="tag ita">ITA</span></span><span class="v">${o.t} €</span><a class="btn${i?" ghost":""}" ${ext(o.s,t.n)} style="padding:9px 14px">Vai</a></div>`).join("")}</div></div>
+ <div class="two"><div class="box"><h2 style="margin-top:0">Scheda tecnica</h2><div class="scroll"><table><tbody>${Object.entries(t.sp).map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="box"><h2 style="margin-top:0">Altri ${c.n.toLowerCase()}</h2><div class="sug">${c.items.filter(x=>x!==t).sort((a,b)=>Math.abs(a.pr-t.pr)-Math.abs(b.pr-t.pr)).slice(0,4).map(x=>`<a href="#c-${c.k}--${x.id}"><span>${esc(x.n)}</span><b>${x.pr} €</b></a>`).join("")}</div></div></div></div></main>`}
+function tvSim(t){const w=i=>i*2.54*.8716,hh=i=>w(i)*9/16,floor=212,base=floor-70,S=[t.in,...[43,55,65,75].filter(s=>s!==t.in).sort((a,b)=>b-a)];
+ const svg=`<svg viewBox="0 0 360 222" width="100%" style="display:block;max-height:280px;margin:8px 0" role="img" aria-label="Il televisore da ${t.in} pollici confrontato con altri formati e con una persona alta 1,70 m"><defs><linearGradient id="tvg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#e23d78"/></linearGradient></defs><rect width="360" height="${floor}" rx="10" fill="var(--panel)"/><rect y="${floor}" width="360" height="10" fill="var(--line)"/><rect x="140" y="${base}" width="120" height="70" rx="3" fill="var(--line)"/>
+ ${S.map(s=>{const W=w(s),H=hh(s),on=s===t.in;return `<rect x="${(200-W/2).toFixed(1)}" y="${(base-H-4).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" rx="2" fill="${on?"url(#tvg)":"none"}" stroke="${on?"#e23d78":"var(--soft)"}" stroke-width="${on?2:1}" ${on?"":'stroke-dasharray="4 3"'}/><text x="${(200+W/2-4).toFixed(1)}" y="${(base-H+9).toFixed(1)}" text-anchor="end" font-size="10" font-weight="800" fill="${on?"#fff":"var(--soft)"}">${s}"</text>`}).join("")}
+ <g transform="translate(40 ${floor-170})" fill="var(--soft)"><circle cx="14" cy="12" r="11"/><rect x="2" y="26" width="24" height="70" rx="10"/><rect x="5" y="90" width="8" height="80" rx="4"/><rect x="15" y="90" width="8" height="80" rx="4"/></g><text x="54" y="${floor-176}" font-size="10" fill="var(--soft)" text-anchor="middle">1,70 m</text></svg>`;
+ return `<div class="box"><h2 style="margin-top:0">Prova la TV nel tuo salotto</h2><p class="st" style="margin:-6px 0 0">In colore il ${t.in}", tratteggiati gli altri formati, accanto a una persona alta 1,70 m.</p>${svg}
+ <h3 class="zh">In 3D, alla misura vera</h3><div id="tv3d" data-in="${t.in}" data-c="${(TVC[t.b]||["#5b8cff","#e23d78"]).join(",")}"></div>
+ <div class="chips" style="margin-top:10px">${[43,55,65,75].map(s=>`<button class="chip" data-tv3="${s}" aria-pressed="${s===t.in}">${s}"</button>`).join("")}</div>
+ <p class="st" style="margin:6px 0 0">Trascina col dito per girarle intorno. Prova gli altri formati per confrontarli.</p>
+ <button class="btn" data-ar style="width:100%;margin-top:12px">Vedi sulla tua parete con la fotocamera</button>
+ <div class="arinfo" id="arinfo" hidden><b>Sul sito e nell'app KualPhone</b><p style="margin:4px 0 0">Si apre la fotocamera, il telefono riconosce il muro e la TV da ${t.in}" compare appoggiata alla parete, alla misura vera. Puoi avvicinarti e girarle intorno. In questa anteprima la fotocamera non è disponibile.</p></div>
+ <h3 class="zh">Piano B: con una foto</h3><div class="wall" id="wall"><p style="margin:0 0 10px">Attacca un foglio A4 al muro dove vuoi la TV, poi fotografa la parete: te la mostriamo alla misura vera.</p><label class="btn">Scatta o scegli una foto<input type="file" accept="image/*" id="wallf" data-in="${t.in}" hidden></label></div></div>`}
+function placeWall(init){if(init&&$("tvov")&&$("wst")){const ww=$("wst").clientWidth,inch0=+$("tvov").dataset.in;$("a4s").value=Math.max(16,Math.min(220,Math.round(.55*ww*21/(inch0*2.54*.8716))))}const s=+$("a4s").value,a4=$("a4"),tv=$("tvov"),wst=$("wst");if(!a4)return;const inch=+tv.dataset.in,ppc=s/21,W=inch*2.54*.8716*ppc;
+ a4.style.width=s+"px";a4.style.height=(s*29.7/21)+"px";tv.style.width=W+"px";tv.style.height=(W*9/16)+"px";
+ if(init){a4.style.left="16px";a4.style.top="16px";tv.style.left=Math.max(0,(wst.clientWidth-W)/2)+"px";tv.style.top="30%"}}
+let AZ3=22;
+function box3(w,h,d,x,y,z,F){const f=(cls,W,H,tr,bg)=>`<div class="f3 ${cls}" style="width:${W}px;height:${H}px;left:${(w-W)/2}px;top:${(h-H)/2}px;transform:${tr};background:${bg}"></div>`;
+ return `<div class="b3 ${F.cls||""}" style="width:${w}px;height:${h}px;transform:translate3d(${x-w/2}px,${-(y+h)}px,${z}px)">${f("fr",w,h,`translateZ(${d/2}px)`,F.front)}${f("bk",w,h,`rotateY(180deg) translateZ(${d/2}px)`,F.side)}${f("rt",d,h,`rotateY(90deg) translateZ(${w/2}px)`,F.side)}${f("lt",d,h,`rotateY(-90deg) translateZ(${w/2}px)`,F.side)}${f("tp",w,d,`rotateX(90deg) translateZ(${h/2}px)`,F.top)}${f("bt",w,d,`rotateX(-90deg) translateZ(${h/2}px)`,F.side)}</div>`}
+function scene3(inch,cols,W){const tw=inch*.0254*.8716,th=tw*9/16,S=Math.min(170,(W-24)/(2*(tw/2+.75))),m=v=>v*S;
+ const scr=`linear-gradient(160deg,#ffffff22,transparent 45%),radial-gradient(120% 90% at 30% 110%,#0b0b2a55,transparent 60%),linear-gradient(135deg,${cols[0]},${cols[1]})`;
+ return `<div class="r3cam" id="r3cam" style="transform:rotateX(-7deg) rotateY(${AZ3}deg)"><div class="r3w">
+ <div class="pl3" style="width:${m(8)}px;height:${m(3.2)}px;transform:translate3d(${-m(4)}px,${-m(3.2)}px,0);background:linear-gradient(#e9e3da,#f3eee7 70%,#e6dfd5)"></div>
+ <div class="pl3" style="width:${m(8)}px;height:${m(4)}px;transform:translate3d(${-m(4)}px,${-m(2)}px,${m(2)}px) rotateX(90deg);background:repeating-linear-gradient(90deg,#c7ae8c 0 ${m(.18)}px,#bda281 ${m(.18)}px ${m(.19)}px)"></div>
+ ${box3(m(1.8),m(.45),m(.4),0,0,m(.2),{front:"linear-gradient(#9a7652,#86654a)",side:"#6e5139",top:"#b08a63"})}
+ ${box3(m(tw+.02),m(th+.02),Math.max(4,m(.035)),0,m(1.12-th/2),m(.03),{front:scr,side:"#1b1b22",top:"#2a2a33",cls:"tvb"})}
+ <div class="man3" style="width:${m(.46)}px;height:${m(1.7)}px;transform:translate3d(${-m(tw/2+.55)-m(.23)}px,${-m(1.7)}px,${m(.6)}px)"><svg viewBox="0 0 46 170" width="100%" height="100%" preserveAspectRatio="none"><g fill="#8a8f99"><circle cx="23" cy="12" r="11"/><rect x="9" y="26" width="28" height="70" rx="12"/><rect x="11" y="90" width="11" height="80" rx="5"/><rect x="24" y="90" width="11" height="80" rx="5"/></g></svg><span>1,70 m</span></div>
+ </div></div>`}
+function init3d(intro){const box=$("tv3d");if(!box)return;const W=box.clientWidth||340,inch=+box.dataset.in,cols=box.dataset.c.split(",");
+ if(intro)AZ3=48;box.innerHTML=scene3(inch,cols,W);
+ if(intro&&!RM)requestAnimationFrame(()=>requestAnimationFrame(()=>{AZ3=22;const c=$("r3cam");if(c)c.style.transform=`rotateX(-7deg) rotateY(${AZ3}deg)`}));else{AZ3=22;$("r3cam").style.transform=`rotateX(-7deg) rotateY(${AZ3}deg)`}}
+let D3=null;
+document.addEventListener("pointerdown",e=>{const b=e.target.closest("#tv3d");if(!b)return;D3={x:e.clientX,a:AZ3};b.classList.add("drag")});
+document.addEventListener("pointermove",e=>{if(!D3)return;AZ3=Math.max(-55,Math.min(55,D3.a+(e.clientX-D3.x)*.35));const c=$("r3cam");if(c)c.style.transform=`rotateX(-7deg) rotateY(${AZ3}deg)`});
+document.addEventListener("pointerup",()=>{if(!D3)return;D3=null;const b=$("tv3d");if(b)b.classList.remove("drag")});
+
+const CMPX={},FX={};
+const catItems=k=>k==="tv"?TV:GC[k].items, catName=k=>k==="tv"?"Televisori":GC[k].n;
+const itemHref=(k,t)=>k==="tv"?"#tv-"+t.id:"#c-"+k+"--"+t.id, itemIll=(k,t,W)=>k==="tv"?tvIll(t,W):gIll(k,t,W);
+const itemSpecs=(k,t)=>k==="tv"?{Pollici:t.in+'"',Pannello:t.pan,Frequenza:t.hz+" Hz",HDR:t.hdr,Sistema:t.os,"Consumo medio":t.wt+" W"}:t.sp;
+function catOf(h){if(!h||h==="home"||/^(p-|cmp-|vai-|top-)/.test(h)||["marche","ricond","guida"].includes(h))return"phone";if(h==="tv"||h.startsWith("tv-"))return"tv";
+ const m=h.match(/^(?:c|cx|aiuto)-([a-z]+)/);return m&&(GC[m[1]]||m[1]==="tv")?m[1]:null}
+function fx(k){return FX[k]||(FX[k]={max:Math.max(...catItems(k).map(t=>t.pr)),brands:new Set(),sort:"score"})}
+function applyFX(k,list){const f=fx(k);return list.filter(t=>t.pr<=f.max&&(!f.brands.size||f.brands.has(t.b))).sort((a,b)=>f.sort==="price"?a.pr-b.pr:f.sort==="val"?b.val-a.val:b.score-a.score)}
+const cxSet=k=>CMPX[k]||(CMPX[k]=new Set());
+const cxBtn=(k,t)=>`<div class="acts"><button class="add" data-cx="${k}|${t.id}" aria-pressed="${cxSet(k).has(t.id)}" aria-label="Confronta">${cxSet(k).has(t.id)?"✓":"+"}</button></div>`;
+const helpB=k=>`<a class="helpb" href="#aiuto-${k}"><span class="tic" style="background:#fde9f1;color:#e23d78">${I.quiz}</span><span><b>Non sai quale scegliere?</b><span>3 domande semplici, ti diciamo noi quale prendere</span></span><i>›</i></a>`;
+function fxHtml(){const k=catOf(R());if(!k||k==="phone")return"";const f=fx(k),L=catItems(k),mx=Math.max(...L.map(t=>t.pr)),mn=Math.min(...L.map(t=>t.pr)),B=[...new Set(L.map(t=>t.b))];
+ return `<div class="sp" role="dialog" aria-label="Filtri"><h3>Filtra e ordina <button class="btn ghost" data-close style="padding:8px 14px;min-height:0">Chiudi</button></h3>
+ <div class="f"><label class="t" for="fxMax">Prezzo massimo <span id="fxv">${f.max} €</span></label><input id="fxMax" type="range" min="${Math.floor(mn/10)*10}" max="${Math.ceil(mx/10)*10}" step="10" value="${f.max}"></div>
+ <div class="f"><label class="t">Ordina per</label><div class="chips">${[["score","KQ"],["price","Prezzo"],["val","Qualità-prezzo"]].map(([v,l])=>`<button class="chip" data-fxs="${v}" aria-pressed="${f.sort===v}">${l}</button>`).join("")}</div></div>
+ <div class="f"><label class="t">Marche</label><div class="chips">${B.map(b=>`<button class="chip" data-fxb="${b}" aria-pressed="${f.brands.has(b)}">${b}</button>`).join("")}</div></div>
+ <button class="btn" data-close style="width:100%">Mostra ${applyFX(k,L).length} risultati</button></div>`}
+function cxPage(k,ids){const L=ids.map(i=>catItems(k).find(t=>t.id===i)).filter(Boolean),act=k==="tv"?"tv":"categorie";
+ if(L.length<2)return top(act,"Confronto","Scegli almeno 2 prodotti con il pulsante +.")+`<main class="g"><div class="wrap"></div></main>`;
+ const keys=[...new Set(L.flatMap(t=>Object.keys(itemSpecs(k,t))))],subs=L[0].subs.map(s=>s[0]);
+ const rows=[["KQ",t=>t.score,1,f1],["KQ€ qualità-prezzo",t=>t.val,1,f1],["Prezzo",t=>t.pr,-1,v=>v+" €"],...subs.map((s,i)=>[s,t=>t.subs[i][1],1,f1]),...keys.map(kk=>[kk,t=>itemSpecs(k,t)[kk]||"–",0,v=>esc(v)])];
+ return top(act,L.map(t=>esc(t.n)).join(" vs "),"In verde il migliore per ogni voce.",`<div style="display:flex;gap:16px;align-items:flex-end;margin-top:14px;flex-wrap:wrap">${L.map(t=>itemIll(k,t,86)).join("")}</div>`)+
+ `<main class="g"><div class="wrap"><div class="box"><div class="scroll"><table class="cmpgrid"><thead><tr><th></th>${L.map(t=>`<th class="n"><a href="${itemHref(k,t)}">${esc(t.n)}</a></th>`).join("")}</tr></thead><tbody>${rows.map(([l,g,d,fm])=>{const v=L.map(g),b=d>0?Math.max(...v):d<0?Math.min(...v):null;return `<tr><th>${l}</th>${L.map(t=>`<td class="n${b!==null&&g(t)===b?" win":""}">${fm(g(t))}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div>
+ <button class="btn ghost" data-cmpclr="${k}">Svuota il confronto</button></div></main>`}
+let HT={k:"",step:0,a:{}};
+function budQ(k){const p=catItems(k).map(t=>t.pr).sort((a,b)=>a-b),q=i=>Math.ceil(p[Math.floor(p.length*i)]/10)*10;return["bud","Quanto vuoi spendere al massimo?",[[String(q(.34)),`Fino a ${q(.34)} €`],[String(q(.67)),`Fino a ${q(.67)} €`],["any","Non importa, voglio il migliore"]]]}
+function hQs(k){if(k==="tv")return[["dist","Quanto è lontano il divano dalla TV?",[["s","Meno di 1 metro e mezzo"],["m","Tra 1 metro e mezzo e 2 metri e mezzo"],["l","Più di 2 metri e mezzo"]]],["use","Cosa guardi di più?",[["tg","Telegiornale e programmi"],["film","Film e serie"],["sport","Sport e partite"],["game","Videogiochi"]]],["easy","Deve essere facile da usare?",[["y","Sì, il più semplice possibile"],["n","Non importa"]]],budQ(k)];
+ if(k==="laptop")return[["use","Per cosa lo userai?",[["web","Internet, posta e videochiamate"],["office","Ufficio e scuola"],["foto","Foto e video"],["game","Videogiochi"]]],["port","Lo porterai fuori casa?",[["y","Sì, deve essere leggero"],["n","No, resta quasi sempre a casa"]]],["big","Preferisci uno schermo grande?",[["y","Sì, ci vedo meglio in grande"],["n","Va bene normale"]]],budQ(k)];
+ return[["pri","Cosa è più importante per te?",GC[k].sub.map((s,i)=>[String(i),s])],budQ(k)]}
+function hScore(k,t,a){const S=Object.fromEntries(t.subs);let s=t.score*2-t.pr/400;
+ if(k==="tv"){const ok=a.dist==="s"?t.in<50:a.dist==="m"?t.in>=50&&t.in<60:t.in>=60;s+=ok?8:-6;s+={tg:S["Smart TV"],film:S.Immagine*2+S.HDR,sport:S["Fluidità"]*2,game:S["Fluidità"]+S.Immagine}[a.use]||0;if(a.easy==="y")s+=(["Google TV","webOS"].includes(t.os)?4:0)+S["Smart TV"]}
+ else if(k==="laptop"){s+={web:S.Batteria+(1000-t.pr)/100,office:S.Prestazioni+S.Batteria,foto:S.Schermo*2+S.Prestazioni,game:S.Prestazioni*3}[a.use]||0;if(a.port==="y")s+=S.Leggerezza*2+S.Batteria;if(a.big==="y")s+=/15/.test(t.sp.Schermo)?5:-2}
+ else s+=(t.subs[+a.pri]||[0,0])[1]*3;return s}
+function hWhy(k,t,a){const S=Object.fromEntries(t.subs),r=[];
+ if(k==="tv"){r.push(`${t.in}": giusto per la tua distanza dal divano`);r.push({tg:`Smart TV ${f1(S["Smart TV"])}/10, semplice da usare`,film:`Immagine ${f1(S.Immagine)}/10 e ${t.hdr}`,sport:`Immagini fluide, ${t.hz} Hz`,game:`${t.hz} Hz e immagine ${f1(S.Immagine)}/10`}[a.use]);if(a.easy==="y")r.push(`Sistema ${t.os}, facile con il telecomando`)}
+ else if(k==="laptop"){r.push({web:`Batteria ${f1(S.Batteria)}/10 e prezzo contenuto`,office:`Veloce e con buona batteria`,foto:`Schermo ${f1(S.Schermo)}/10`,game:`Prestazioni ${f1(S.Prestazioni)}/10`}[a.use]);if(a.port==="y")r.push(`Pesa ${t.sp.Peso}`);if(a.big==="y")r.push(`Schermo ${t.sp.Schermo}`)}
+ else{const p=t.subs[+a.pri];if(p)r.push(`${p[0]}: ${f1(p[1])}/10`);const top2=t.subs.slice().sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>x[0].toLowerCase());r.push(`Il meglio: ${top2.join(" e ")}`)}
+ r.push(`${t.pr} € su ${t.offers[0].s}`);return r.filter(Boolean)}
+function hPage(k){if(HT.k!==k)HT={k,step:0,a:{}};const Q=hQs(k),nm=catName(k),act=k==="tv"?"tv":"categorie";
+ if(HT.step<Q.length){const [key,q,o]=Q[HT.step];return top(act,`Ti aiutiamo a scegliere: ${nm}`,`Domanda ${HT.step+1} di ${Q.length}. Rispondi come ti viene, non serve essere esperti.`)+`<main class="g big-ui"><div class="wrap" style="max-width:720px"><div class="prog"><i style="width:${(HT.step+1)/Q.length*100}%"></i></div>
+  <h2 style="margin-top:6px">${q}</h2><div class="opts">${o.map(([v,l])=>`<button class="opt" data-ht="${key}" data-v="${v}">${l}</button>`).join("")}</div>${HT.step?`<button class="btn ghost" data-hback style="margin-top:14px">Indietro</button>`:""}</div></main>`}
+ const a=HT.a,lim=a.bud&&a.bud!=="any"?+a.bud:1e9,c=catItems(k).filter(t=>t.pr<=lim).map(t=>({t,s:hScore(k,t,a)})).sort((x,y)=>y.s-x.s).slice(0,3);
+ if(!c.length)return top(act,"Nessun risultato","Con questo budget non troviamo nulla. Prova ad alzarlo.")+`<main class="g"><div class="wrap"><button class="btn" data-hrestart>Ricomincia</button></div></main>`;
+ const R=["Il più adatto a te","Alternativa","Alternativa"];
+ return top(act,`Ecco cosa ti consigliamo`,`I ${c.length} ${nm.toLowerCase()} più adatti alle tue risposte.`)+`<main class="g big-ui"><div class="wrap"><div class="pod">${c.map((x,i)=>`<div class="podc${i?"":" first"}" style="animation-delay:${i*.12}s"><span class="rib r${i}">${R[i]}</span><div class="rank">${i+1}°</div>${itemIll(k,x.t,i?110:130)}<h3>${esc(x.t.n)}</h3><div class="pp"><b>${x.t.pr} €</b></div><div class="whyb"><b>Perché te lo consigliamo</b><ul class="dl">${hWhy(k,x.t,a).map(y=>`<li class="s1">${esc(y)}</li>`).join("")}</ul></div><a class="btn${i?" ghost":""}" href="${itemHref(k,x.t)}" style="width:100%">Vedi i prezzi</a></div>`).join("")}</div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" data-hrestart>Ricomincia</button><a class="btn ghost" href="${k==="tv"?"#tv":"#c-"+k}">Vedi tutti</a></div></div></main>`}
+
+let BUD=400;
+function budW(){const bins=[];for(let x=150;x<800;x+=50)bins.push([x,P.filter(p=>p.pr>=x&&p.pr<x+50).length]);const mx=Math.max(...bins.map(b=>b[1]),1);
+ return `<div class="bud"><button class="budcta" data-budgo><span><b id="budv"></b><small id="budn"></small></span><i>›</i></button>
+ <div class="hist2"><div class="bins">${bins.map(([x,n])=>`<i data-lo="${x}" style="height:${14+n/mx*86}%"></i>`).join("")}</div><input type="range" id="budr" min="150" max="800" step="10" value="${BUD}" aria-label="Quanto vuoi spendere"></div>
+ <div class="budl"><span>150 €</span><span>800 € e oltre</span></div><a class="budb" id="budb" href="#home"></a></div>`}
+function updBud(){const r=$("budr");if(!r)return;const L=P.filter(p=>p.pr<=BUD),b=L.slice().sort((x,y)=>y.score-x.score)[0];
+ $("budv").textContent=`Fino a ${BUD} €`;$("budn").textContent=`Vedi i ${L.length} telefoni`;
+ document.querySelectorAll(".bins i").forEach(i=>i.classList.toggle("in",+i.dataset.lo<BUD));
+ const bb=$("budb");if(b){bb.href="#p-"+b.id;bb.innerHTML=`${ph(b,40)}<span><small>Il migliore fino a ${BUD} €</small><b>${esc(b.n)}</b><em>KQ ${f1(b.score)} · ${b.pr} €</em></span><i>›</i>`}else{bb.removeAttribute("href");bb.innerHTML="<span><b>Nessun telefono a questa cifra</b></span>"}}
+
+let YRS=3;
+const ret=p=>p.b==="Apple"?[.6,.48]:p.b==="Samsung"?(/Galaxy S/.test(p.n)?[.45,.33]:[.35,.22]):p.b==="Google"?[.38,.27]:[.32,.2];
+P.forEach(p=>{const r=ret(p);p.res2=Math.round(p.pr*r[0]);p.res3=Math.round(p.pr*r[1]);p.cm2=Math.round((p.pr-p.res2)/24*10)/10;p.cm3=Math.round((p.pr-p.res3)/36*10)/10});
+const eur=v=>String(v).replace(".",",");
+function mineBox(p){const c=MINE.find(x=>x.id===MY),opts=DETFAM&&!c?MINE.filter(x=>x.b===DETFAM):MINE;
+ const sel=`<select id="mysel" aria-label="Il tuo telefono"><option value="">${c?"Cambia telefono":"Scegli il tuo telefono attuale"}</option>${opts.map(x=>`<option value="${x.id}"${x.id===MY?" selected":""}>${esc(x.n)}</option>`).join("")}</select>`;
+ if(!c)return `<p class="st" style="margin-top:0">${DETFAM==="Apple"?"Hai un iPhone: dicci quale. Dal sito Apple non fa leggere il modello, l'app KualPhone lo riconosce da sola.":"Non siamo riusciti a riconoscerlo da qui: sceglilo una volta e lo ricordiamo. L'app KualPhone lo riconosce da sola."}</p>${sel}`;
+ const head=`<div class="det">${ph(MINE.find(x=>x.id===c.id)&&byId[c.id]?byId[c.id]:{wd:72,h:150,b:c.b},44)}<div><small>${MYAUTO?"Riconosciuto in automatico":"Il tuo telefono"}</small><b>${esc(c.n)}</b></div></div>`;
+ if(c.id===p.id)return `${head}<p class="ok" style="margin:12px 0 0">È il telefono che hai già.</p><details class="chg"><summary>Non è il tuo telefono?</summary>${sel}</details>`;
+ const db=Math.round((p.bat-c.bat)/c.bat*100),dw=p.w-c.w,dp=p.perf-c.perf,dc=p.cam-c.cam,g=p.score-c.score;
+ const L=[[`Batteria ${db>=0?"+":""}${db}%`,db>=10?1:db<=-10?-1:0],[`Peso ${dw>=0?"+":""}${dw} g`,dw<=-10?1:dw>=15?-1:0],[`Velocità ${dp>0?"più alta":dp<0?"più bassa":"uguale"}`,Math.sign(dp)],[`Fotocamera ${dc>0?"migliore":dc<0?"peggiore":"simile"}`,Math.sign(dc)],[`Aggiornamenti fino al ${p.upd} (il tuo: ${c.upd})`,p.upd>c.upd?1:0]];
+ const v=c.upd<2026?["Ti conviene cambiare","Il tuo non riceve più aggiornamenti di sicurezza.",1]:g>=.8?["Ti conviene cambiare",`Il salto è netto: KQ ${f1(p.score)} contro ${f1(c.score)}.`,1]:g>0?["Miglioramento piccolo",`KQ ${f1(p.score)} contro ${f1(c.score)}: valuta se vale la spesa.`,0]:["Non ti conviene cambiare",`Il tuo è già allo stesso livello (KQ ${f1(c.score)} contro ${f1(p.score)}).`,-1];
+ return `${head}<div class="verd v${v[2]}"><b>${v[0]}</b><span>${v[1]}</span></div><ul class="dl">${L.map(([t,s])=>`<li class="s${s}">${t}</li>`).join("")}</ul><details class="chg"><summary>Non è il tuo telefono?</summary>${sel}</details>`}
+const ret4=p=>p.b==="Apple"?[.75,.6,.35]:p.b==="Samsung"?(/Galaxy S/.test(p.n)?[.62,.45,.2]:[.55,.35,.12]):p.b==="Google"?[.55,.38,.15]:[.5,.32,.1];
+P.forEach(p=>{p.res2=Math.round(p.pr*ret4(p)[1])});
+function costBox(p){const r=ret4(p),v=r.map(x=>Math.round(p.pr*x)),keep=r[1]>=.45;
+ return `<p style="margin-top:0">Se un giorno lo rivendi, ecco quanto vale circa:</p><div class="vt">${[1,2,4].map((y,i)=>`<div><i style="height:${Math.round(r[i]*100)}%"></i><small>Tra ${y} ${y>1?"anni":"anno"}</small><b>${v[i]} €</b></div>`).join("")}</div>
+ <p class="${keep?"ok":"st"}" style="margin:12px 0 0">${keep?"Tiene bene il valore: è un acquisto sicuro.":"Perde valore come la media dei telefoni della sua fascia."}</p><p class="st" style="margin:4px 0 0">Stima dall'andamento dell'usato per marca.</p>`}
+function updRate(){const o=$("rres");if(!o)return;const r=+$("rR").value||0,m=+$("rM").value||0,a=+$("rA").value||0,tot=Math.round(a+r*m),pr=+o.dataset.pr,d=tot-pr;
+ o.innerHTML=d>0?`A rate paghi <b>${tot} €</b>: <b class="bad">${d} € in più</b> che comprarlo qui a ${pr} € con una SIM separata.`:`A rate paghi ${tot} €: <b class="ok">${-d} € in meno</b>, l'offerta dell'operatore conviene.`}
+function realBox(p){const h=Math.round((p.bat/880+(p.perf>8?-.4:.3))*60),hh=Math.floor(h/60),mm=h%60;
+ return `<span class="tag" style="background:var(--deal);color:#fff">Anteprima</span><div class="opr"><span>Schermo acceso, media al giorno</span><b>${hh} h ${mm} min</b></div><div class="opr"><span>Batteria dopo 1 anno</span><b>${p.bat>5500?93:90}%</b></div><div class="opr"><span>Si scalda giocando</span><b>${p.perf>=9?"Un po'":"Poco"}</b></div><div class="opr"><span>Ricarica 0-100%</span><b>${Math.round(5800/p.ch+22)} min</b></div>
+ <p class="st" style="margin:10px 0 0">Dati di esempio. Con l'app KualPhone, chi ha questo telefono li condividerà in modo anonimo, se lo autorizza: misure vere degli utenti italiani, non di laboratorio.</p>`}
+let CAP="";
+const OPS=[["Iliad","150 GB","9,99"],["ho. Mobile","200 GB","9,99"],["Very Mobile","220 GB","6,99"],["WindTre","200 GB","12,99"],["Vodafone","150 GB","13,99"],["TIM","150 GB","14,99"]];
+function simPage(){let res="";
+ if(/^\d{5}$/.test(CAP)){let s=+CAP;const r=OPS.map(o=>{s=s*16807%2147483647;return{o,c:78+s%21}}).sort((a,b)=>b.c-a.c);
+  res=`<h2>Zona ${CAP}: le migliori</h2>${r.slice(0,4).map((x,i)=>`<div class="simc${i?"":" top"}"><div><b>${i+1}. ${x.o[0]}</b><span class="st">Copertura 4G/5G in zona: ${x.c}%</span></div><div style="text-align:right"><b>${x.o[2]} €/mese</b><span class="st">${x.o[1]}</span></div><button class="btn${i?" ghost":""}" data-soon="Attivazione ${x.o[0]}" style="padding:9px 14px">Attiva</button></div>`).join("")}
+  <p class="st">Esempio: nel sito vero copertura dalle mappe ufficiali degli operatori e offerte aggiornate ogni giorno.</p>`}
+ return top("sim","La SIM giusta per la tua zona","Inserisci il CAP: ti diciamo chi prende meglio dove vivi e quale offerta abbinare al telefono.")+`<main class="g"><div class="wrap" style="max-width:760px"><div class="box">
+ <form id="capf" class="alert" style="margin:0"><input id="cap" inputmode="numeric" maxlength="5" placeholder="CAP, es. 00063" value="${esc(CAP)}" aria-label="CAP" style="width:10em"><button class="btn">Cerca</button></form>${res}</div></div></main>`}
+
+const ILL={test:`<svg viewBox="0 0 64 64" width="62" height="62"><rect x="16" y="6" width="30" height="52" rx="7" fill="#fff"/><rect x="19" y="11" width="24" height="40" rx="4" fill="#efe7ff"/><circle cx="31" cy="31" r="10" fill="#7b4dff"/><path d="M26 31l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffe066"/><circle cx="10" cy="46" r="3" fill="#ffe066"/></svg>`,
+bolt:`<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="30" cy="32" r="23" fill="#fff" opacity=".22"/><path d="M34 5L15 36h13l-4 23 21-33H33z" fill="#ffe066" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(41 38) rotate(-12)"><rect width="19" height="15" rx="4" fill="#fff"/><text x="9.5" y="11.5" text-anchor="middle" font-size="11" font-weight="800" fill="#ff4d8d" font-family="sans-serif">%</text></g></svg>`,
+gavel:`<svg viewBox="0 0 64 64" width="62" height="62"><g transform="rotate(-35 32 30)"><rect x="18" y="12" width="26" height="12" rx="3" fill="#ffd27a"/><rect x="15" y="9" width="6" height="18" rx="2" fill="#fff"/><rect x="41" y="9" width="6" height="18" rx="2" fill="#fff"/><rect x="29" y="24" width="5" height="26" rx="2.5" fill="#fff"/></g><rect x="8" y="51" width="32" height="7" rx="3" fill="#fff" opacity=".9"/><path d="M47 43c3 2 5 5 5 9M52 38c4 3 7 8 7 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/></svg>`,
+sim:`<svg viewBox="0 0 64 64" width="62" height="62"><path d="M16 8h22l12 12v36a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" fill="#fff"/><rect x="20" y="28" width="22" height="19" rx="3" fill="#ffd27a"/><path d="M20 34h22M20 41h22M31 28v19" stroke="#e0a400" stroke-width="1.5"/><path d="M47 5a13 13 0 0 1 11 11M45 11a7 7 0 0 1 7 6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`};
+const FAV=new Set(),ALERTS=[],REV={};let revOpen=false;
+const now=new Date(),UPT=String(now.getHours()).padStart(2,"0")+":"+String(Math.floor(now.getMinutes()/15)*15).padStart(2,"0");
+const SURL={Amazon:"https://www.amazon.it/s?k=",eBay:"https://www.ebay.it/sch/i.html?_nkw=",MediaWorld:"https://www.mediaworld.it/it/search.html?query=",Unieuro:"https://www.unieuro.it/online/?q=",AliExpress:"https://it.aliexpress.com/wholesale?SearchText=",Euronics:"https://www.euronics.it/search?q="};
+const ext=(s,n)=>`href="${(SURL[s]||SURL.Amazon)+encodeURIComponent(n)}" target="_blank" rel="noopener sponsored"`;
+function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
+
+function top(active,title,sub,extra=""){
+ const cats=[["home","Telefoni",I.phone],["tv","TV",I.tv],["offerte","Offerte",I.fire],["guida","Test",I.quiz],["aste","Aste eBay",I.gavel],["sim","SIM",I.sim],["invita","Invita",I.gift],["categorie","Categorie",I.grid],["","Più",I.more,2]];
+ return `<header class="mesh g th-${({home:"home",tv:"tv",offerte:"offerte",aste:"aste",guida:"guida",sim:"sim",invita:"invita",profilo:"invita",categorie:"cat"})[active]||"home"}"><div class="wrap"><div class="hd"><a class="logo" href="#home" aria-label="KualPhone"><img src="/img/logo.jpg" alt="KualPhone" width="640" height="231"></a>
+ <label class="search">${I.search}<input id="q" type="search" placeholder="Cerca un telefono" value="${esc(F.q)}" aria-label="Cerca"></label>
+ <a class="ic xs" href="#profilo" aria-label="Avvisi prezzo">${I.bell}${ALERTS.length?"<i></i>":""}</a><button class="ic" data-lists aria-label="Le tue liste">${I.list}</button><button class="ic" data-th aria-label="Cambia tema chiaro o scuro">${document.documentElement.dataset.kp==="dark"?I.sun:I.moon}</button><a class="ic" href="#profilo" aria-label="Profilo">${I.user}</a></div>
+ <nav class="cats">${cats.map(([h,l,ic,soon])=>soon===2?`<button class="cat" data-more>${ic}${l}</button>`:soon?`<button class="cat soon" data-soon="${l}">${ic}${l}<small>presto</small></button>`:`<a class="cat${h===active?" on":""}" href="#${h}">${ic}${l}</a>`).join("")}</nav>
+ ${active==="home"?(()=>{const hh=R()||"home";return `<nav class="sub">${[["home","Tutti i telefoni"],["marche","Marche"],["ricond","Ricondizionati"],["top-300","Migliori sotto 300 €"],["top-500","Sotto 500 €"],["top-200","Sotto 200 €"]].map(([k,l])=>`<a href="#${k}" class="${hh===k?"on":""}">${l}</a>`).join("")}</nav>`})():""}<div class="ht">${title?`<h1>${title}</h1>`:""}${sub?`<p>${sub}</p>`:""}${extra}</div></div></header>`;
+}
+function filtered(){return P.filter(p=>p.pr<=F.max&&p.w<=F.w&&p.r>=F.ram&&(!F.brands.size||F.brands.has(p.b))&&(!F.q||p.n.toLowerCase().includes(F.q))&&(!F.ita||p.offers.some(o=>o.it&&o.t<=F.max)))
+ .sort((a,b)=>F.sort==="price"?a.pr-b.pr:F.sort==="w"?a.w-b.w:F.sort==="bat"?b.bat-a.bat:b.score-a.score)}
+function card(p){const pr=F.ita?p.ita:p.pr,o=F.ita?p.offers.find(x=>x.it):p.offers[0];
+ return `<article class="pc"><div class="pch">${ph(p,74)}<div><a class="nm" href="#p-${p.id}">${esc(p.n)}</a>
+ <div class="vr">${o.it?'<span class="tag ita">ITA</span>':'<span class="tag">Global</span>'}<span>${p.r} GB · ${p.m} GB</span></div><div class="st">${p.y} · aggiornamenti fino al ${p.upd}</div></div>
+ <div class="acts"><button class="add fav" data-f="${p.id}" aria-pressed="${FAV.has(p.id)}" aria-label="Preferiti">${FAV.has(p.id)?"♥":"♡"}</button><button class="add" data-c="${p.id}" aria-pressed="${cmp.has(p.id)}" aria-label="Confronta">${cmp.has(p.id)?"✓":"+"}</button></div></div>
+ <div class="pcb"><div class="spec"><div class="kqm">${ring(p.score)}<small>KQ</small></div><div><div class="mini"><span><small>Schermo</small>${String(p.s).replace(".",",")}"</span><span><small>Peso</small>${p.w} g</span><span><small>Batteria</small>${p.bat} mAh</span><span><small>Ricarica</small>${p.ch} W</span></div><div class="nets" style="margin-top:6px"><span>5G</span><span>NFC</span><span>${p.ip}</span></div></div></div>
+ <div class="pbox">${POP.includes(p.id)?`<span class="bsl">N° ${POP.indexOf(p.id)+1} più venduti</span>`:""}${!F.ita&&!o.it?`<div class="st">Versione italiana ${p.ita} €</div>`:`<div class="st">${p.offers.length} negozi</div>`}<a class="ppill" href="#p-${p.id}">${pr} €</a><div class="st">su ${o.s} · ore ${UPT}</div></div></div></article>`}
+
+function home(){
+ const shown=filtered(),best=P.slice().sort((a,b)=>b.deal-a.deal).slice(0,10),nOff=P.reduce((t,p)=>t+p.offers.length,0);
+ return top("home","Quanto vuoi spendere per il tuo prossimo telefono?",`Sposta il cursore: ti mostriamo subito il migliore. Prezzi da ${SHOPS.length} negozi, aggiornati ogni ora.`,budW())+
+ `<main class="g"><div class="wrap"><section><h2 class="hoth">Offerte del momento</h2><div class="carw"><div class="car" id="car">${DL.map(d=>`<a class="dc" href="#p-${d.p.id}">${ph(d.p,84)}<span class="dci"><span class="cond hotc">-${d.off}%</span><b>${esc(d.p.n)}</b><span class="st">${d.p.r} GB · ${d.p.m} GB · ${d.shop}</span><span class="dp"><s>${d.p.pr} €</s> <b>${d.price} €</b></span><span class="cd st" data-end="${d.end}"></span></span></a>`).join("")}</div><button class="carb l" data-car="-1" aria-label="Offerte precedenti">‹</button><button class="carb r" data-car="1" aria-label="Offerte successive">›</button></div></section>
+ <section><h2>Categorie</h2><div class="catstrip">${CATLIST.map(c=>`<a class="cs" href="${c.h}"><span class="csi" style="background:${c.bg}">${c.big()}</span><span>${c.n}</span></a>`).join("")}<a class="cs" href="#categorie"><span class="csi" style="background:var(--panel);font-size:22px;font-weight:800">›</span><span>Tutte</span></a></div></section>
+ <div class="cols"><section><h2>Top 10 · <em>i migliori affari di oggi</em></h2><ol class="top">${best.map((p,i)=>`<li><a href="#p-${p.id}"><span class="rk">${i+1}</span>${ph(p,46)}<span class="tn">${esc(p.n)}<span>-${p.deal}% in 6 mesi</span></span><span class="tp">${p.pr} €</span></a></li>`).join("")}</ol></section>
+ <section><h2>Non sai cosa scegliere?</h2><div class="tiles">
+ <a class="tile" href="#guida" style="background:linear-gradient(135deg,#7b4dff,#ff4d8d)"><span class="ill">${ILL.test}</span><b>Test</b><span>Il telefono per te in 6 domande</span></a>
+ <a class="tile" href="#offerte" style="background:linear-gradient(135deg,#ff7a3d,#ff4d8d)"><span class="ill">${ILL.bolt}</span><b>Offerte lampo</b><span>${DL.length} sconti, fino a -${Math.max(...DL.map(d=>d.off))}%</span></a>
+ <a class="tile" href="#aste" style="background:linear-gradient(135deg,#1fb0d6,#5b5bff)"><span class="ill">${ILL.gavel}</span><b>Aste eBay</b><span>${AU.length} aste, da ${Math.min(...AU.map(a=>a.bid))} €</span></a>
+ <a class="tile" href="#sim" style="background:linear-gradient(135deg,#12b886,#19a3c3)"><span class="ill">${ILL.sim}</span><b>SIM per la tua zona</b><span class="ops"><i>TIM</i><i>Vodafone</i><i>WindTre</i><i>Iliad</i></span></a></div></section></div>
+ <h2 id="tutti">Tutti i telefoni <span class="st" style="font-weight:600">${shown.length} risultati</span></h2>
+ <div class="list">${shown.length?shown.map(card).join(""):`<p class="empty">Nessun telefono con questi filtri.</p>`}</div>
+ <p class="note">Prototipo: dati, prezzi e storico sono di esempio. Nel sito vero arrivano in automatico dai negozi, con le foto ufficiali.</p></div></main>`;
+}
+function sheet(p){
+ const an=!ANIM.has(p.id);ANIM.add(p.id);
+ const vi=VSEL[p.id]||0,va=p.vars[vi],del=va.d,offs=p.offers.map((o,i)=>({...o,t:o.t+del,i})),best=offs[0],ita=offs.find(o=>o.it);
+ const mn=Math.min(...p.hist),mx=Math.max(...p.hist),pts=p.hist.map((v,i)=>`${i/(p.hist.length-1)*300},${8+(mx-v)/(mx-mn||1)*84}`).join(" ");
+ const sim=P.filter(x=>x!==p&&Math.abs(x.pr-p.pr)<90).sort((a,b)=>Math.abs(a.pr-p.pr)-Math.abs(b.pr-p.pr)).slice(0,4);
+ const spec=[["Schermo",`${p.s}" AMOLED`],["Dimensioni",`${p.h} × ${p.wd} mm`],["Peso",`${p.w} g`],["Processore",p.chip],["RAM",`${va.r} GB`],["Memoria",`${va.m} GB`],["Batteria",`${p.bat} mAh`],["Ricarica",`${p.ch} W`],["Resistenza",p.ip],["Uscita",p.y],["Aggiornamenti",`fino al ${p.upd} (indicativo)`]];
+ const row=o=>`<div class="offer${o===best?" cheap":""}"><span>${o===best?'<span class="cheapl">Il più economico</span><br>':""}<b>${o.s}</b><br><span class="tag${o.it?" ita":""}">${o.it?"ITA":"Global"}</span> <span class="st">${o.sp?"+ "+o.sp.toFixed(2).replace(".",",")+" € sped.":"sped. gratis"}${o.cp?" · coupon":""}</span></span><span class="v">${o.t} €</span><a class="btn${o===best?"":" ghost"}" href="#vai-${o.i}-${p.id}" style="padding:9px 14px">Vai</a></div>`;
+ const zones=[["Spedizione dall'Italia","it"],["Magazzino in Europa","eu"],["Spedizione dalla Cina","cn"]];
+ const newHtml=zones.map(([l,z])=>{const l2=offs.filter(o=>o.zone===z);return l2.length?`<h3 class="zh">${l}</h3>${l2.map(row).join("")}${z==="cn"?'<p class="st" style="margin:6px 0 0">Dalla Cina: consegna più lenta, garanzia del venditore. Il prezzo include già le spese indicate dal negozio.</p>':""}`:""}).join("");
+ const au=AU.filter(a=>a.p===p),usedHtml=p.used.map(u=>`<div class="offer"><span><b>${u.s}</b><br><span class="st">${u.c}</span></span><span class="v">${u.t+Math.round(del*.8)} €</span><a class="btn ghost" ${ext(u.s,p.n+" "+u.c)} style="padding:9px 14px">Vai</a></div>`).join("")+au.map(a=>`<div class="offer"><span><b>Asta eBay</b><br><span class="st">${a.c} · ${a.bids} offerte · <span class="cd" data-end="${a.end}"></span></span></span><span class="v">${a.bid} €</span><a class="btn ghost" ${ext("eBay",p.n)} style="padding:9px 14px">Vai</a></div>`).join("");
+ const usedMin=Math.min(...p.used.map(u=>u.t+Math.round(del*.8)),...au.map(a=>a.bid));
+ const bars=[["Prestazioni",p.perf],["Fotocamera",p.cam],["Batteria",Math.min(10,p.bat/700)],["Schermo",subs(p)[0][1]],["KQ€ qualità-prezzo",p.val]];
+ return top("home","","",`<div class="crumb"><a href="#home">Telefoni</a> › <span>${esc(p.b)}</span><span class="cr2">Aggiornato oggi ${UPT}</span><button class="hbtn" data-share="">Condividi</button></div><div class="phero">${ph(p,190)}<div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><button class="rbtn" data-score aria-label="Come calcoliamo il KQ">${ring(p.score,64).replace('fill="currentColor"','fill="#fff"').replace('stroke="var(--line)"','stroke="#ffffff33"')}</button><span class="pills" style="margin:0"><span>${esc(p.b)} · ${p.y}</span></span><button class="hbtn" data-f="${p.id}">${FAV.has(p.id)?"♥ Salvato":"♡ Salva"}</button></div><h1 style="margin:0">${esc(p.n)}</h1>
+ <button class="vsel" data-vs><span>${best.it?"Italia":"Global"} · ${va.r} GB · ${va.m} GB<small>${p.vars.length} versioni da ${p.pr} €</small></span><i>⌄</i></button></div></div>`)+
+ `<main class="g"><div class="wrap">${best.it?"":`<div class="warn"><b>Il prezzo più basso è una versione Global</b><br>Funziona in Italia, ma la garanzia non è italiana e il caricabatterie può avere la spina diversa. Versione italiana da ${ita.t} €.</div>`}
+ <div class="two"><div class="box"><h2 style="margin-top:0">Sommario</h2><div class="sum"><button class="kcard" data-score><img class="brain${an&&!RM?" anim":""}" src="${BRAIN}" alt="" width="360" height="297"><span class="kqt"><span class="kql">KQ</span><b class="kqnum"${an&&!RM?` data-v="${p.score}"`:""}>${f1(p.score)}</b><span class="kqe">KQ€ ${f1(p.val)}</span><small>Come lo calcoliamo ›</small></span></button>
+ <div class="bars">${bars.map(([l,v])=>`<div class="bar"><span>${l}</span><i><b style="width:${v*10}%"></b></i><em>${f1(v)}</em></div>`).join("")}</div></div>
+ ${(()=>{const [pr,co]=proCon(p),rv=REV[p.id]||[];return `<div class="pc2"><div class="pcc good">${MASC.good}<b>Punti forti</b><ul class="dl">${pr.map(x=>`<li class="s1">${x}</li>`).join("")}</ul></div><div class="pcc bad">${MASC.bad}<b>Da sapere</b><ul class="dl">${co.map(x=>`<li class="s-1">${x}</li>`).join("")||'<li class="s0">Niente di rilevante</li>'}</ul></div></div><p class="st" style="margin:10px 0 0">Valutazione utenti: ${rv.length?(rv.reduce((a,r)=>a+r.s,0)/rv.length).toFixed(1).replace(".",",")+"/5 su "+rv.length:"ancora nessuna"}</p>`})()}</div>
+ <div class="box"><h2 style="margin-top:0">Funziona in Italia?</h2>${["TIM","Vodafone","WindTre","Iliad","Fastweb"].map(o=>`<div class="opr"><b>${o}</b><span class="ok">✓ 4G e 5G</span></div>`).join("")}<p class="st" style="margin:10px 0 0">Ha la banda 4G 20 (800 MHz), quella che copre campagne e interni, e il 5G n78. Le versioni cinesi spesso non la hanno: per quelle te lo segnaliamo.</p><a class="btn ghost" href="#sim" style="margin-top:12px">Trova la SIM migliore per la tua zona</a></div></div>
+ <div class="box"><h2 style="margin-top:0">Caratteristiche in breve</h2>${bento(p)}</div>
+ <div class="two"><div class="box"><h2 style="margin-top:0">Rispetto al tuo telefono</h2>${mineBox(p)}</div><div class="box"><h2 style="margin-top:0">Quanto vale nel tempo</h2>${costBox(p)}</div></div>
+ <div class="two"><section class="box" id="prezzi"><h2 style="margin-top:0">Prezzi</h2><p class="st" style="margin:-6px 0 0">Aggiornati oggi alle ${UPT} · ${va.r} GB · ${va.m} GB · spedizione inclusa</p>
+ <div class="seg"><button data-pt="new" aria-pressed="${PTAB==="new"}">Nuovo<small>da ${best.t} €</small></button><button data-pt="used" aria-pressed="${PTAB==="used"}">Usato e ricondizionato<small>da ${usedMin} €</small></button></div>
+ ${PTAB==="new"?newHtml:usedHtml}</section>
+ <div class="box"><h2 style="margin-top:0">Storico prezzi, 6 mesi</h2><div class="hist" id="hist" data-id="${p.id}"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--pri)" stroke-width="3" vector-effect="non-scaling-stroke"/><line id="hx" y1="0" y2="100" stroke="var(--soft)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/></svg><div id="htip" class="htip" hidden></div></div>
+ <div class="st" style="display:flex;justify-content:space-between"><span>Massimo ${mx} €</span><span>Minimo ${mn} €</span></div><p class="st" style="margin:4px 0 0">Trascina il dito sul grafico</p>
+ <h2>Avvisami se scende</h2><form class="alert" id="al"><input id="alv" type="number" inputmode="numeric" value="${Math.round(p.pr*.9)}" aria-label="Prezzo"><button class="btn">Crea avviso</button></form><div id="alok"></div></div></div>
+ <div class="two"><div class="box"><h2 style="margin-top:0">Etichetta UE</h2>${euBox(p)}</div><div class="box"><h2 style="margin-top:0">Dati reali degli utenti</h2>${realBox(p)}</div></div>
+ <div class="two"><div class="box"><h2 style="margin-top:0">Scheda tecnica</h2><div class="scroll"><table><tbody>${spec.map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div>
+ <div><div class="box"><h2 style="margin-top:0">Confrontalo con</h2><div class="sug">${sim.map(x=>`<a href="#cmp-${p.id}-vs-${x.id}"><span>${esc(x.n)}</span><b>${x.pr} €</b></a>`).join("")}</div></div>
+ <div class="box"><h2 style="margin-top:0">Opinioni degli utenti</h2>${opinions(p)}</div></div></div></div></main>`;
+}
+function vai(i,p){const o=p.offers[i];if(!o)return home();const va=p.vars[VSEL[p.id]||0],t=o.t+va.d,lo=Math.min(...p.hist)+va.d;
+ return top("",`Stai andando su ${o.s}`,"Controlla il riepilogo, poi prosegui sul sito del negozio.")+`<main class="g"><div class="wrap" style="max-width:640px"><div class="box">
+ <div style="display:flex;gap:14px;align-items:center">${ph(p,84)}<div><b style="font-size:21px">${esc(p.n)}</b><div class="st">${o.it?"Versione italiana":"Versione Global"} · ${va.r} GB · ${va.m} GB</div></div></div>
+ <div class="rcp" style="margin-top:14px"><div><span>Prezzo</span><span>${o.v+va.d} €</span></div><div><span>Spedizione</span><span>${o.sp?o.sp.toFixed(2).replace(".",",")+" €":"gratis"}</span></div><div class="tot"><span>Totale</span><span>${t} €</span></div></div>
+ <p class="st" style="margin:6px 0 0">Aggiornato oggi alle ${UPT}. Minimo degli ultimi 6 mesi: ${lo} €.</p>
+ <p style="margin:10px 0 0">${t<=lo*1.03?"<b class='ok'>Ottimo momento: è vicino al minimo degli ultimi 6 mesi.</b>":"Di solito questo telefono scende: puoi <a href='#p-"+p.id+"'>creare un avviso</a>."}</p>
+ <p class="st">${o.it?"Garanzia italiana di 2 anni dal venditore.":"Versione Global: funziona in Italia, garanzia del venditore, spina del caricabatterie forse diversa."}</p>
+ ${o.cp?`<div style="text-align:center;margin-top:8px"><b>Codice sconto</b><div class="cpn">${o.cp}</div></div>`:""}
+ <a class="btn" ${ext(o.s,p.n)}${o.cp?` data-cp="${o.cp}"`:""} style="width:100%;font-size:17px">${o.cp?"Copia il codice e continua":"Continua su "+o.s}</a>
+ <p class="st" style="text-align:center;margin:12px 0 0">Se compri da questo link riceviamo una commissione, senza costi in più per te.${o.cp?" Codice di esempio nel prototipo.":""}</p></div></div></main>`}
+function versHtml(){const p=byId[R().slice(2)];if(!p)return"";const vi=VSEL[p.id]||0;
+ return `<div class="sp" role="dialog" aria-label="Versioni"><h3>Scegli una versione <button class="btn ghost" data-close style="padding:8px 14px;min-height:0">Chiudi</button></h3><p class="st" style="margin:-8px 0 8px">Compatibilità per l'Italia</p><div class="mk"><b>Italia e Global</b><span class="nets"><span>5G</span><span>4G</span><span>B20</span></span></div>
+ ${p.vars.map((v,i)=>`<button class="vl" data-vi="${i}" aria-pressed="${i===vi}"><span><b>${v.r} GB · ${v.m} GB</b><br><span style="opacity:.75">${v.n} negozi</span></span><b>${p.pr+v.d} €</b></button>`).join("")}
+ <div class="mk" style="margin-top:18px;opacity:.7"><b>Versione Cina</b><span class="nets"><span style="border-color:var(--mid);color:var(--mid)">no B20</span></span></div>
+ ${p.vars.map(v=>`<div class="vl" style="opacity:.55;cursor:default"><span><b>${v.r} GB · ${v.m} GB</b><br><span>${Math.round((p.pr+v.d)*.82)} € · importazione</span></span><span class="st">Sconsigliata</span></div>`).join("")}
+ <p class="st" style="margin:10px 0 0">Costa meno, ma manca la banda 20 (copertura in campagna e dentro casa), la garanzia non vale in Italia e alcuni servizi Google possono mancare. Per questo non la mostriamo tra i prezzi.</p></div>`}
+function moreHtml(){const T2=[["#ff4d8d",I.fire,"Canale Telegram offerte","Le offerte migliori appena escono",""],["#19c3b3",I.phone,"Funziona in Italia?","Controlla operatori e bande","#compat"],["#12b886",I.quiz,"Test: lo smartphone per te","La tua classifica di 3","#guida"],["#ff8a3d",I.gift,"App KualPhone","Per Android e iPhone",""]];
+ return `<div class="sp" role="dialog" aria-label="Strumenti"><h3>Strumenti <button class="btn ghost" data-close style="padding:8px 14px;min-height:0">Chiudi</button></h3>
+ ${T2.map(([c,ic,t,s,h])=>h?`<a class="tl" href="${h}"><span class="ti" style="background:${c}">${ic}</span><span><b>${t}</b><small>${s}</small></span></a>`:`<button class="tl" data-soon="${t}"><span class="ti" style="background:${c}">${ic}</span><span><b>${t}</b><small>${s} · presto</small></span></button>`).join("")}
+ <h3 style="margin-top:18px">Seguici</h3>${["Instagram","TikTok","YouTube"].map(s=>`<button class="tl" data-soon="${s}"><span><b>${s}</b><small>presto</small></span></button>`).join("")}</div>`}
+function compat(){const p=byId[CPH]||P[0];
+ return top("","Funziona in Italia?","Scegli un telefono e controlla se va bene con il tuo operatore.")+`<main class="g"><div class="wrap" style="max-width:720px"><div class="box">
+ <label class="st" for="cph">Telefono</label><select id="cph">${P.map(x=>`<option value="${x.id}"${x===p?" selected":""}>${esc(x.n)}</option>`).join("")}</select>
+ <h2>${esc(p.n)}, versione italiana o Global</h2>${["TIM","Vodafone","WindTre","Iliad","Fastweb","Ho. Mobile","Kena","Very Mobile"].map(o=>`<div class="opr"><b>${o}</b><span class="ok">✓ 4G e 5G</span></div>`).join("")}
+ <p class="st" style="margin:12px 0 0">Bande 4G: 1, 3, 7, 20 (800 MHz) · 5G: n1, n28, n78. La banda 20 è quella che conta di più in Italia per campagne e interni: le versioni cinesi spesso non ce l'hanno.</p></div></div></main>`}
+function compare(ids){
+ const cs=ids.map(i=>byId[i]).filter(Boolean);
+ if(cs.length<2)return top("home","Confronto","Scegli almeno 2 telefoni con il pulsante +.")+`<main class="g"><div class="wrap"></div></main>`;
+ const R=[["KQ","score","",1],["KQ€ qualità-prezzo","val","",1],["Prezzo migliore","pr"," €",-1],["Versione italiana","ita"," €",-1],["Peso","w"," g",-1],["Schermo","s",'"',0],["RAM","r"," GB",1],["Memoria","m"," GB",1],["Batteria","bat"," mAh",1],["Ricarica","ch"," W",1],["Prestazioni","perf","/10",1],["Fotocamera","cam","/10",1],["Aggiornamenti fino al","upd","",1],["Valore tra 2 anni","res2"," €",1],["Processore","chip","",0],["Resistenza","ip","",0]];
+ return top("home",cs.map(c=>esc(c.n)).join(" vs "),"In verde il migliore per ogni voce.",`<div style="display:flex;gap:22px;align-items:flex-end;margin-top:18px">${cs.map(c=>ph(c,130)).join("")}</div>`)+
+ `<main class="g"><div class="wrap"><div class="box"><div class="scroll"><table><thead><tr><th></th>${cs.map(c=>`<th class="n"><a href="#p-${c.id}">${esc(c.n)}</a></th>`).join("")}</tr></thead><tbody>
+ ${R.map(([l,k,u,d])=>{const v=cs.map(c=>c[k]),b=d>0?Math.max(...v):d<0?Math.min(...v):null;return `<tr><th>${l}</th>${cs.map(c=>`<td class="n${b!==null&&c[k]===b?" win":""}">${esc(c[k])}${u}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div></div></main>`;
+}
+function offerte(lampo){
+ const cardA=(p,inner)=>`<div class="auc">${ph(p,96)}<div>${inner}</div></div>`;
+ const nm=p=>`<div style="font-weight:800;font-size:18px;line-height:1.15;margin:4px 0"><a href="#p-${p.id}" style="text-decoration:none">${esc(p.n)}</a></div>`;
+ if(lampo)return top("offerte","Offerte lampo","Sconti a tempo dei negozi: finito il timer, torna il prezzo pieno.")+
+ `<main class="g"><div class="wrap"><div class="au">${DL.map(d=>cardA(d.p,`<span class="cond hotc">-${d.off}%</span>${nm(d.p)}<div style="font-size:22px;font-weight:800">${d.price} € <s>${d.p.pr} €</s></div><div class="st">su ${d.shop} · <span class="cd" data-end="${d.end}"></span></div><div class="sold"><i style="width:${d.sold}%"></i></div><div class="st">${d.sold}% già venduto</div><a class="btn deal" ${ext(d.shop,d.p.n)} style="margin-top:8px;padding:9px 16px">Prendi l'offerta</a>`)).join("")}</div>
+ <p class="note">Esempio: nel sito vero arrivano in automatico da Amazon ed eBay.</p></div></main>`;
+ const l=AU.filter(a=>AF==="Tutte"||a.c===AF);
+ return top("aste","Aste eBay in scadenza","Aste vere di altri venditori su eBay, ordinate per chi finisce prima.")+
+ `<main class="g"><div class="wrap"><div class="chips" style="margin-bottom:14px">${["Tutte",...CONDS].map(c=>`<button class="chip" data-ac="${c}" aria-pressed="${AF===c}">${c}</button>`).join("")}</div>
+ <div class="au">${l.map(a=>cardA(a.p,`<span class="cond">${a.c}</span>${nm(a.p)}<div style="font-size:22px;font-weight:800">${a.bid} €</div><div class="st">${a.bids} offerte · <span class="cd" data-end="${a.end}"></span></div><div class="st">Nuovo da ${a.p.pr} € · <span class="save">-${Math.round((1-a.bid/a.p.pr)*100)}%</span></div><a class="btn" ${ext("eBay",a.p.n)} style="margin-top:8px;padding:9px 16px">Fai un'offerta su eBay</a>`)).join("")||`<p class="empty">Nessuna asta in questa categoria.</p>`}</div>
+ <p class="note">Esempio: nel sito vero le aste arrivano da eBay Partner Network e il pulsante porta all'asta.</p></div></main>`;
+}
+const TQ=[
+["bud","Quanto vuoi spendere al massimo?",[["200","Fino a 200 €"],["300","Fino a 300 €"],["450","Fino a 450 €"],["650","Fino a 650 €"],["900","Senza limiti"]]],
+["br","Hai una marca preferita?",[["any","Nessuna, voglio il migliore"],["Samsung","Samsung"],["Apple","Apple (iPhone)"],["Xiaomi","Xiaomi"],["Oppo","Oppo"],["Motorola","Motorola"]]],
+["sz","Come lo vuoi in mano?",[["light","Piccolo e leggero"],["any","Normale"],["big","Grande, schermo ampio"]]],
+["use","Cosa ci fai di più?",[["social","WhatsApp, social, internet"],["foto","Foto e video"],["game","Giochi"],["work","Lavoro, sempre in giro"]]],
+["keep","Quanto pensi di tenerlo?",[["2","1-2 anni"],["4","3-4 anni"],["6","5 anni o più"]]],
+["pri","Cosa conta di più per te?",[["price","Spendere poco"],["bat","Batteria"],["cam","Fotocamera"],["perf","Velocità"]]]];
+function tScore(p,a){let s=p.score*2;
+ if(a.sz==="light")s+=(190-p.w)*.5+(6.6-p.s)*8;if(a.sz==="big")s+=(p.s-6.5)*25;
+ s+={social:p.bat/800,foto:p.cam*3,game:p.perf*3,work:p.bat/400}[a.use]||0;
+ if(a.keep!=="2")s+=(p.upd-2026)*(a.keep==="6"?3:1.5);
+ s+={price:(+a.bud-p.pr)/15,bat:p.bat/300,cam:p.cam*3,perf:p.perf*3}[a.pri]||0;return s}
+function tWhy(p,a){const r=[];
+ if(a.sz==="light")r.push(`Pesa ${p.w} g, schermo ${p.s}"`);if(a.sz==="big")r.push(`Schermo ampio da ${p.s}"`);
+ if(a.use==="foto"||a.pri==="cam")r.push(`Fotocamera ${p.cam}/10`);if(a.use==="game"||a.pri==="perf")r.push(`Prestazioni ${p.perf}/10`);
+ if(a.use==="work"||a.use==="social"||a.pri==="bat")r.push(`Batteria ${p.bat} mAh`);
+ if(a.keep!=="2")r.push(`Aggiornamenti fino al ${p.upd}`);r.push(`${p.pr} € su ${p.offers[0].s}`);return r}
+function test(){
+ if(T.step<TQ.length){const [k,t,o]=TQ[T.step];
+  return top("guida","Test: lo smartphone per te",`Domanda ${T.step+1} di ${TQ.length}`)+`<main class="g"><div class="wrap" style="max-width:720px"><div class="prog"><i style="width:${(T.step+1)/TQ.length*100}%"></i></div>
+  <h2 style="margin-top:6px;font-size:28px">${t}</h2><div class="opts">${o.map(([v,l])=>`<button class="opt" data-t="${k}" data-v="${v}">${l}</button>`).join("")}</div>
+  ${T.step?`<button class="btn ghost" data-back style="margin-top:14px">Indietro</button>`:""}</div></main>`}
+ const a=T.a,c=P.filter(p=>p.pr<=+a.bud&&(a.br==="any"||p.b===a.br)).map(p=>({p,s:tScore(p,a)})).sort((x,y)=>y.s-x.s).slice(0,3);
+ if(!c.length)return top("guida","Nessun telefono trovato","Con questo budget non ci sono modelli di quella marca.")+`<main class="g"><div class="wrap"><button class="btn" data-restart>Rifai il test</button></div></main>`;
+ const pct=x=>Math.max(55,Math.round(96-(c[0].s-x.s)*1.2)),f=c[0].p;
+ const dif=(p,q)=>{const L=[],db=Math.round((p.bat-q.bat)/q.bat*100),dw=p.w-q.w,dp=p.pr-q.pr;
+  if(dp<=-10)L.push([1,`${-dp} € in meno`,"price"]);if(dp>=10)L.push([0,`${dp} € in più`,"price"]);
+  if(Math.abs(db)>=5)L.push([db>0?1:0,`Batteria ${db>0?"+":""}${db}%`,"bat"]);
+  if(p.cam!==q.cam)L.push([p.cam>q.cam?1:0,`Fotocamera ${p.cam>q.cam?"migliore":"meno buona"}`,"cam"]);
+  if(p.perf!==q.perf)L.push([p.perf>q.perf?1:0,p.perf>q.perf?"Più veloce":"Meno veloce","perf"]);
+  if(Math.abs(dw)>=8)L.push([dw<0?1:0,`${Math.abs(dw)} g ${dw<0?"più leggero":"più pesante"}`,"w"]);
+  if(p.upd!==q.upd)L.push([p.upd>q.upd?1:0,`Aggiornamenti fino al ${p.upd}`,"upd"]);return L};
+ const SC={price:"vuoi spendere meno",bat:"vuoi più autonomia",cam:"le foto contano di più",perf:"giochi o usi app pesanti",w:"lo vuoi più leggero",upd:"vuoi tenerlo più a lungo"};
+ const role=(x,i)=>{if(!i)return"Scelta KualPhone";const d=x.p.pr-f.pr;return d<=-20?"Spendi meno":d>=20?"Più completo":"Alternativa"};
+ return top("guida","La tua classifica",`I ${c.length} telefoni più adatti a te, e perché.`)+`<main class="g"><div class="wrap">
+ <div class="pod">${c.map((x,i)=>{const p=x.p,D=i?dif(p,f):[],g=D.filter(d=>d[0]),l=D.filter(d=>!d[0]);
+  return `<div class="podc${i?"":" first"}" style="animation-delay:${i*.12}s"><span class="rib r${i}">${role(x,i)}</span><div class="rank">${i+1}°</div>${ph(p,128)}<div class="match" style="margin-top:8px">${pct(x)}% adatto a te</div><h3>${esc(p.n)}</h3>
+  <div class="pp"><b>${p.pr} €</b>${p.deal>3?`<s>${p.hist[0]} €</s>`:""}</div><div class="st">su ${p.offers[0].s}${p.deal>3?` · sceso del ${p.deal}% in 6 mesi`:""}</div>
+  <div class="whyb"><b>Perché è ${i+1}°</b>${i?`<ul class="dl">${g.slice(0,2).map(d=>`<li class="s1">${d[1]} del 1°</li>`).join("")}${l.slice(0,1).map(d=>`<li class="s-1">${d[1]}</li>`).join("")}</ul><p class="sc">Sceglilo se ${g[0]?SC[g[0][2]]:"preferisci questa marca"}.</p>`
+   :`<ul class="dl">${tWhy(p,a).slice(0,3).map(y=>`<li class="s1">${esc(y)}</li>`).join("")}</ul><p class="sc">È quello che risponde meglio a tutto ciò che hai chiesto.</p>`}</div>
+  <a class="btn${i?" ghost":""}" href="#p-${p.id}" style="width:100%">Vedi le offerte</a></div>`}).join("")}</div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px">${c.length>1?`<a class="btn" href="#cmp-${c.map(x=>x.p.id).join("-vs-")}">Confronta i ${c.length}</a>`:""}<button class="btn ghost" data-restart>Rifai il test</button><button class="btn ghost" data-share="">Condividi</button><span id="shok" class="ok"></span></div></div></main>`;
+}
+function invita(){return top("invita","Invita gli amici, sblocca di più","Ogni amico che si registra con il tuo link ti fa salire di livello.")+`<main class="g"><div class="wrap" style="max-width:820px"><div class="box">
+ <div class="keys"><div>Amici invitati<b>3</b></div><div>Livello<b>Avvisi illimitati</b></div><div>Prossimo<b>tra 2 amici</b></div></div>
+ <p><b>Livelli</b><br>3 amici: avvisi prezzo illimitati<br>5 amici: offerte lampo in anteprima, 1 ora prima<br>10 amici: badge Esperto KualPhone sulle tue opinioni</p>
+ <div class="alert"><input readonly value="kualphone.com/i/TUONOME" style="width:15em" aria-label="Il tuo link"><button class="btn" data-share="https://kualphone.com/i/TUONOME">Copia il link</button></div><p id="shok" class="ok"></p>
+ <p class="note">Esempio di area personale dopo l'accesso.</p></div></div></main>`}
+
+function opinions(p){const l=REV[p.id]||[];
+ const list=l.length?l.map(r=>`<div class="rv"><b style="color:var(--mid)">${"★".repeat(r.s)}${"☆".repeat(5-r.s)}</b> <span class="st">${esc(r.u)} · oggi</span><p style="margin:4px 0 0">${esc(r.t)}</p></div>`).join(""):`<p class="empty" style="padding-top:0">Ancora nessuna opinione. Scrivi la prima.</p>`;
+ if(!revOpen)return list+`<button class="btn ghost" data-ro style="margin-top:10px">Scrivi un'opinione</button>`;
+ if(!USER)return list+`<div class="login"><b>Accedi per scrivere</b><p class="st" style="margin:4px 0 10px">Solo chi accede può lasciare un'opinione: così restano vere.</p><button class="btn" data-login="">Continua con Google</button></div>`;
+ return list+`<form id="rvf" style="margin-top:10px"><div class="stars">${[1,2,3,4,5].map(n=>`<label class="chip"><input type="radio" name="s" value="${n}"${n===5?" checked":""}> ${n} ★</label>`).join("")}</div><textarea id="rvt" required placeholder="Com'è il telefono dopo qualche settimana d'uso?" style="margin-top:10px"></textarea><button class="btn" style="margin-top:8px">Pubblica</button></form>`}
+function profilo(){const fl=[...FAV].map(i=>byId[i]);
+ return top("profilo","Il tuo profilo",USER?"Accesso fatto con Google.":"Accedi con Google per salvare preferiti e avvisi su tutti i tuoi dispositivi.",USER?"":`<div class="pills"><button class="hbtn" data-login="">Continua con Google</button></div>`)+
+ `<main class="g"><div class="wrap"><div class="two"><div class="box"><h2 style="margin-top:0">Preferiti</h2>${fl.length?`<div class="sug">${fl.map(p=>`<a href="#p-${p.id}"><span>${esc(p.n)}</span><b>${p.pr} €</b></a>`).join("")}</div>`:`<p class="empty">Tocca ♡ su un telefono per salvarlo qui.</p>`}</div>
+ <div class="box"><h2 style="margin-top:0">Avvisi prezzo</h2>${ALERTS.length?ALERTS.map((a,i)=>{const p=byId[a.id];return p?`<div class="offer"><span><b>${esc(p.n)}</b><br><span class="st">sotto ${a.v} € · oggi ${p.pr} €</span></span><span></span><button class="btn ghost" data-ra="${i}" style="padding:8px 12px">Togli</button></div>`:""}).join(""):`<p class="empty">Nessun avviso. Crealo dalla scheda di un telefono.</p>`}</div></div>
+ <div class="box"><h2 style="margin-top:0">Invita gli amici</h2><p>Sblocca avvisi illimitati, offerte in anteprima e il badge Esperto.</p><a class="btn" href="#invita">Vai agli inviti</a></div></div></main>`}
+const INFO={chi:["Chi siamo","KualPhone ti aiuta a scegliere lo smartphone giusto e a trovarlo al prezzo più basso tra i negozi italiani. Confrontiamo prezzi, specifiche e durata degli aggiornamenti, in modo chiaro e senza costi per te."],
+ guadagno:["Come guadagniamo","Il sito è gratis. Quando compri tramite un nostro link, il negozio ci riconosce una piccola commissione e tu paghi lo stesso prezzo. Le commissioni non cambiano la classifica: il punteggio dipende solo da specifiche e prezzo. In qualità di Affiliato Amazon, KualPhone riceve un guadagno dagli acquisti idonei."],
+ privacy:["Privacy","Testo da far preparare a un legale prima del lancio: quali dati raccogliamo (email per l'accesso con Google e per gli avvisi), perché, per quanto tempo e come chiederne la cancellazione."],
+ cookie:["Cookie","Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie dei negozi partner per riconoscere gli acquisti fatti dai nostri link. Testo completo da far preparare a un legale prima del lancio."],
+ contatti:["Contatti","Scrivici a info@kualphone.com (indirizzo da attivare insieme al dominio)."]};
+function info(k){const [t,x]=INFO[k]||INFO.chi;return top("",t,"")+`<main class="g"><div class="wrap" style="max-width:760px"><div class="box"><p style="margin:0">${x}</p>${k==="cookie"?`<button class="btn ghost" id="ckReset" style="margin-top:12px">Cambia scelta cookie</button>`:""}</div></div></main>`}
+function fab(){const h=R()||"home",n=filtered().length,k=catOf(h);
+ const act=(F.brands.size?1:0)+(F.max<800?1:0)+(F.w<230?1:0)+(F.ram?1:0)+(F.ita?1:0);
+ const pp=h.startsWith("p-")&&byId[h.slice(2)];let out="";
+ if(pp)out=`<button class="fpill" id="goP"><span>Prezzi<small>in ${pp.offers.length} negozi</small></span><span class="b pink">Da ${pp.pr+pp.vars[VSEL[pp.id]||0].d} €</span></button>`;
+ else if(h==="home")out=`<button class="fpill" id="openF"><span>Filtra<small>${act?act+" filtri attivi · ":""}${n} telefoni</small></span><span class="b">Apri</span></button>`;
+ else if(h==="tv"||(k&&k!=="phone"&&h==="c-"+k)){const f=fx(k),L=catItems(k),na=(f.brands.size?1:0)+(f.max<Math.max(...L.map(t=>t.pr))?1:0);out=`<button class="fpill" data-fxopen><span>Filtra<small>${na?na+" filtri attivi · ":""}${applyFX(k,L).length} ${catName(k).toLowerCase()}</small></span><span class="b">Apri</span></button>`}
+ if(k==="phone"&&cmp.size&&!pp)out+=`<a class="fpill c" href="#cmp-${[...cmp].join("-vs-")}">Confronta ${cmp.size}</a><button class="fpill xx" data-cmpclr="phone" aria-label="Svuota confronto">×</button>`;
+ else if(k&&k!=="phone"&&cxSet(k).size&&!h.startsWith("cx-"))out+=`<a class="fpill c" href="#cx-${k}--${[...cxSet(k)].join("--")}">Confronta ${cxSet(k).size}</a><button class="fpill xx" data-cmpclr="${k}" aria-label="Svuota confronto">×</button>`;
+ $("fab").innerHTML=out;
+}
+function drawSheet(){const s=$("sheet");s.hidden=!SHEET;if(!SHEET)return;if(SHEET!=="f"){s.innerHTML=({v:versHtml,m:moreHtml,l:listsHtml,s:scoreHtml,fx:fxHtml}[SHEET])();return}const brands=[...new Set(P.map(p=>p.b))];
+ s.innerHTML=`<div class="sp" role="dialog" aria-label="Filtri"><h3>Filtra e ordina <button class="btn ghost" data-close style="padding:8px 14px;min-height:0">Chiudi</button></h3>
+ <div class="f"><label class="t" for="fMax">Prezzo massimo <span>${F.max} €</span></label><input id="fMax" type="range" min="150" max="800" step="10" value="${F.max}"></div>
+ <div class="f"><label class="t" for="fW">Peso massimo <span>${F.w} g</span></label><input id="fW" type="range" min="160" max="230" value="${F.w}"></div>
+ <div class="f"><label class="t">RAM minima</label><div class="chips">${[0,8,12].map(v=>`<button class="chip" data-ram="${v}" aria-pressed="${F.ram===v}">${v?v+" GB":"Qualsiasi"}</button>`).join("")}</div></div>
+ <div class="f"><label class="t">Ordina per</label><div class="chips">${[["score","KQ"],["price","Prezzo"],["w","Più leggeri"],["bat","Batteria"]].map(([v,l])=>`<button class="chip" data-sort="${v}" aria-pressed="${F.sort===v}">${l}</button>`).join("")}</div></div>
+ <div class="f"><label class="t">Marche</label><div class="chips">${brands.map(b=>`<button class="chip" data-b="${b}" aria-pressed="${F.brands.has(b)}">${b}</button>`).join("")}</div></div>
+ <div class="f"><label class="t">Mercato</label><div class="chips"><button class="chip" data-ita="0" aria-pressed="${!F.ita}">Tutti i prezzi</button><button class="chip" data-ita="1" aria-pressed="${F.ita}">Solo versione italiana</button></div></div>
+ <button class="btn" data-close style="width:100%">Mostra ${filtered().length} telefoni</button></div>`}
+function bindHist(){const hs=$("hist");if(!hs)return;const p=byId[hs.dataset.id],n=p.hist.length,mx=Math.max(...p.hist),mn=Math.min(...p.hist);
+ const mv=e=>{const r=hs.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),i=Math.round(f*(n-1)),x=i/(n-1)*300,hx=$("hx");
+  hx.setAttribute("x1",x);hx.setAttribute("x2",x);hx.setAttribute("visibility","visible");
+  const d=new Date();d.setDate(d.getDate()-(n-1-i)*7);const tip=$("htip");tip.hidden=false;
+  tip.textContent=d.toLocaleDateString("it-IT",{day:"numeric",month:"short"})+": "+p.hist[i]+" €";
+  tip.style.left=Math.min(r.width-120,Math.max(0,f*r.width-60))+"px";tip.style.top=Math.max(0,(8+(mx-p.hist[i])/(mx-mn||1)*84)/100*r.height-36)+"px"};
+ hs.addEventListener("pointerdown",mv);hs.addEventListener("pointermove",mv)}
+const fmt=ms=>{if(ms<=0)return"Terminata";const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return "finisce tra "+(h?h+"h ":"")+m+"m "+String(x).padStart(2,"0")+"s"};
+function tick(){document.querySelectorAll(".cd").forEach(el=>{const ms=+el.dataset.end-Date.now();el.textContent=fmt(ms);el.classList.toggle("hot",ms<3600000)})}
+const ticker=setInterval(tick,1000);
+function render(keep){
+ const h=R()||"home",y=scrollY;let html;
+ if(h.startsWith("p-")&&byId[h.slice(2)])html=sheet(byId[h.slice(2)]);
+ else if(h.startsWith("cmp-"))html=compare(h.slice(4).split("-vs-"));
+ else if(h==="guida")html=test();
+ else if(h==="offerte")html=offerte(true);
+ else if(h==="aste")html=offerte(false);
+ else if(h==="invita")html=invita();
+ else if(h==="profilo")html=profilo();
+ else if(h==="compat")html=compat();
+ else if(h==="sim")html=simPage();
+ else if(h==="tv")html=tvList();
+ else if(h==="marche")html=marche();
+ else if(h==="categorie")html=catPage();
+ else if(h.startsWith("cx-")){const m=h.slice(3).split("--");html=(m[0]==="tv"||GC[m[0]])?cxPage(m[0],m.slice(1)):home()}
+ else if(h.startsWith("aiuto-")&&(h.slice(6)==="tv"||GC[h.slice(6)]))html=hPage(h.slice(6));
+ else if(h.startsWith("c-")){const m=h.slice(2).split("--"),c=GC[m[0]],t=c&&m[1]&&c.items.find(x=>x.id===m[1]);html=c?(t?gPage(c,t):gList(c)):home()}
+ else if(h==="ricond")html=ricond();
+ else if(/^top-\d+$/.test(h))html=topPage(+h.slice(4));
+ else if(h.startsWith("tv-")&&tvById[h.slice(3)])html=tvPage(tvById[h.slice(3)]);
+ else if(h.startsWith("vai-")){const m=h.match(/^vai-(\d+)-(.+)$/);html=m&&byId[m[2]]?vai(+m[1],byId[m[2]]):home()}
+ else if(h.startsWith("info-"))html=info(h.slice(5));
+ else html=home();
+ const qf=document.activeElement&&document.activeElement.id==="q";
+ if(h.startsWith("p-")&&byId[h.slice(2)]){const id=h.slice(2);SEEN=[id,...SEEN.filter(x=>x!==id)].slice(0,12);try{localStorage.setItem("kp-seen",JSON.stringify(SEEN))}catch(x){}}
+ $("app").innerHTML=html;fab();drawSheet();tick();bindHist();updRate();updBud();if($("tv3d"))init3d(!keep);
+ {const co=document.querySelector(".cat.on");if(co)co.parentElement.scrollLeft=co.offsetLeft-co.parentElement.clientWidth/2+co.clientWidth/2}
+ document.querySelectorAll(".kqnum[data-v]").forEach(el=>{const v=+el.dataset.v,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=f1(v*e);if(k<1)requestAnimationFrame(st)};el.textContent="0,0";setTimeout(()=>requestAnimationFrame(st),250)});
+ if(keep)scrollTo(0,y);if(qf){const q=$("q");q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+}
+window.addEventListener("popstate",()=>{SHEET=null;revOpen=false;render();scrollTo(0,0)});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.id==="budr"){BUD=+t.value;updBud();return}
+ if(t.id==="a4s"){placeWall();return}
+ if(t.id==="mysel"){MY=t.value;MYAUTO=false;try{localStorage.setItem("kp-my",MY)}catch(x){}render(true);return}
+ if(t.id==="rR"||t.id==="rM"||t.id==="rA"){updRate();return}
+ if(t.id==="cph"){CPH=t.value;render(true);return}
+ if(t.id==="q"){F.q=t.value.trim().toLowerCase();if(R()!=="home")go("home");else render(true);return}
+ if(t.id==="fxMax"){fx(catOf(R())).max=+t.value;$("fxv").textContent=t.value+" €";return}
+ if(t.id==="fMax")F.max=+t.value;else if(t.id==="fW")F.w=+t.value;else return;
+ t.previousElementSibling.querySelector("span").textContent=t.id==="fMax"?F.max+" €":F.w+" g"});
+document.addEventListener("change",e=>{if(["fMax","fW","fxMax"].includes(e.target.id))render(true)});
+document.addEventListener("click",e=>{const ca=e.target.closest("a[data-cp]");if(ca){try{navigator.clipboard.writeText(ca.dataset.cp)}catch(x){}}
+ const t=e.target.closest("button");
+ if(e.target.id==="sheet"){SHEET=null;drawSheet();return}
+ if(!t)return;const d=t.dataset;
+ if(t.id==="ckOk"||t.id==="ckNo"){try{localStorage.setItem("kp-ck",t.id)}catch(x){}$("ck").hidden=true;document.body.classList.remove("ckon");return}
+ if(t.id==="goP"){const z=$("prezzi");if(z)z.scrollIntoView({behavior:"smooth"});return}
+ if(d.vs!==undefined){SHEET="v";drawSheet();return}
+ if(d.vi!==undefined){VSEL[R().slice(2)]=+d.vi;SHEET=null;render(true);return}
+ if(d.more!==undefined){SHEET="m";drawSheet();return}
+ if(d.pt){PTAB=d.pt;render(true);return}
+ if(d.tvs){TVS=d.tvs;render(true);return}
+ if(d.fxopen!==undefined){SHEET="fx";drawSheet();return}
+ if(d.fxs){fx(catOf(R())).sort=d.fxs;render(true);return}
+ if(d.fxb){const f=fx(catOf(R()));f.brands.has(d.fxb)?f.brands.delete(d.fxb):f.brands.add(d.fxb);render(true);return}
+ if(d.cx){const [k,id]=d.cx.split("|"),s=cxSet(k);if(s.has(id))s.delete(id);else if(s.size<3)s.add(id);else{toast("Puoi confrontare al massimo 3 prodotti");return}render(true);return}
+ if(d.cmpclr){if(d.cmpclr==="phone")cmp.clear();else cxSet(d.cmpclr).clear();if(R().startsWith("cx-")||R().startsWith("cmp-"))history.back();else render(true);return}
+ if(d.ht){HT.a[d.ht]=d.v;HT.step++;render();scrollTo(0,0);return}
+ if(d.hback!==undefined){HT.step=Math.max(0,HT.step-1);render();return}
+ if(d.hrestart!==undefined){HT={k:"",step:0,a:{}};render();return}
+ if(d.tv3){const b=$("tv3d");b.dataset.in=d.tv3;document.querySelectorAll("[data-tv3]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tv3===d.tv3));init3d(false);return}
+ if(d.ar!==undefined){const a=$("arinfo");a.hidden=!a.hidden;return}
+ if(d.budgo!==undefined){F.max=Math.min(800,BUD);render(true);const z=$("tutti");if(z)z.scrollIntoView({behavior:"smooth"});return}
+ if(d.car){const c=$("car");c.scrollBy({left:+d.car*c.clientWidth*.8,behavior:"smooth"});return}
+ if(d.want){if(WANT.has(d.want))WANT.delete(d.want);else{WANT.add(d.want);FAV.add(d.want);toast("Aggiunto a Lo voglio e ai preferiti")}render(true);return}
+ if(d.have){HAVE.has(d.have)?HAVE.delete(d.have):HAVE.add(d.have);render(true);return}
+ if(d.brand){F.brands=new Set([d.brand]);go("home");return}
+ if(d.lists!==undefined){SHEET="l";drawSheet();return}
+ if(d.lt){LTAB=d.lt;drawSheet();return}
+ if(d.score!==undefined){SHEET="s";drawSheet();return}
+ if(d.yr){YRS=+d.yr;render(true);return}
+ if(t.id==="ckReset"){$("ck").hidden=false;document.body.classList.add("ckon");return}
+ if(d.f){if(FAV.has(d.f))FAV.delete(d.f);else{FAV.add(d.f);toast("Salvato nei preferiti")}render(true);return}
+ if(d.soon){toast(d.soon+": in arrivo presto");return}
+ if(d.ro!==undefined){revOpen=true;render(true);return}
+ if(d.ra){ALERTS.splice(+d.ra,1);render(true);return}
+ if(d.th!==undefined){const r=document.documentElement,n=r.dataset.kp==="dark"?"light":"dark";r.dataset.kp=n;try{localStorage.setItem("kp-theme",n)}catch(x){}render(true);return}
+ if(t.id==="openF"){SHEET="f";drawSheet();return}
+ if(d.close!==undefined){SHEET=null;drawSheet();return}
+ if(d.share!==undefined){const u=d.share||location.href,ok=$("shok"),say=m=>{if(ok)ok.textContent=m;else toast(m)};try{navigator.clipboard.writeText(u).then(()=>say("Link copiato"),()=>say("Copia: "+u))}catch(x){say("Copia: "+u)}return}
+ if(d.login!==undefined){USER="Tu";if(d.login){ALERTS.push({id:R().slice(2),v:+d.login});toast("Accesso fatto, avviso creato")}else toast("Accesso fatto");render(true);return}
+ if(d.b){F.brands.has(d.b)?F.brands.delete(d.b):F.brands.add(d.b)}
+ else if(d.ram!==undefined)F.ram=+d.ram;else if(d.sort)F.sort=d.sort;else if(d.ita!==undefined)F.ita=d.ita==="1";
+ else if(d.c){if(cmp.has(d.c))cmp.delete(d.c);else if(cmp.size<3)cmp.add(d.c);else{toast("Puoi confrontare al massimo 3 telefoni");return}}
+ else if(d.t){T.a[d.t]=d.v;T.step++}
+ else if(d.restart!==undefined)T={step:0,a:{}};
+ else if(d.back!==undefined)T.step=Math.max(0,T.step-1);
+ else if(d.ac)AF=d.ac;
+ else return;
+ render(true)});
+document.addEventListener("change",e=>{if(e.target.id!=="wallf")return;const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),inch=e.target.dataset.in;
+ $("wall").innerHTML=`<div class="wst" id="wst"><img id="wimg" src="${u}" alt="La tua parete"><div class="a4" id="a4" data-drag><span>A4</span></div><div class="tvov" id="tvov" data-drag data-in="${esc(inch)}"><span>${esc(inch)}"</span></div></div><label class="st" for="a4s" style="display:block;margin-top:10px">Allarga o stringi il riquadro A4 finché copre il tuo foglio</label><input type="range" id="a4s" min="16" max="220" value="60"><p class="st" style="margin:4px 0 0">Poi trascina il riquadro A4 sopra il foglio e la TV dove la vuoi.</p>`;
+ $("wimg").onload=()=>placeWall(true)});
+let DRG=null;
+document.addEventListener("pointerdown",e=>{const el=e.target.closest("[data-drag]");if(!el)return;const r=el.getBoundingClientRect();DRG={el,dx:e.clientX-r.left,dy:e.clientY-r.top};el.setPointerCapture(e.pointerId);e.preventDefault()});
+document.addEventListener("pointermove",e=>{if(!DRG)return;const w=$("wst").getBoundingClientRect();DRG.el.style.left=(e.clientX-w.left-DRG.dx)+"px";DRG.el.style.top=(e.clientY-w.top-DRG.dy)+"px"});
+document.addEventListener("pointerup",()=>{DRG=null});
+document.addEventListener("submit",e=>{e.preventDefault();
+ if(e.target.id==="capf"){CAP=$("cap").value.trim();render(true);return}
+ if(e.target.id==="rvf"){const c=e.target.querySelector("input[name=s]:checked"),s=c?+c.value:5,tx=$("rvt").value.trim();if(!tx)return;const id=R().slice(2);(REV[id]=REV[id]||[]).unshift({s,t:tx,u:"Tu"});revOpen=false;toast("Opinione pubblicata");render(true);return}
+ const v=$("alv").value;if(USER){ALERTS.push({id:R().slice(2),v:+v});setTimeout(()=>render(true),1800)}
+ $("alok").innerHTML=USER?`<p class="ok">Avviso creato: ti scriviamo quando scende sotto ${esc(v)} €.</p>`:`<div class="login"><b>Accedi per ricevere l'avviso</b><p class="st" style="margin:4px 0 10px">Un tocco con il tuo account Google, senza password. Ti avvisiamo via email e notifica.</p><button class="btn" data-login="${esc(v)}">Continua con Google</button></div>`});
+try{const s=localStorage.getItem("kp-theme");if(s)document.documentElement.dataset.kp=s}catch(x){}
+{let c=null;try{c=localStorage.getItem("kp-ck")}catch(x){}if(!c){$("ck").hidden=false;document.body.classList.add("ckon")}}
+render();
+}

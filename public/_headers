@@ -1,0 +1,8 @@
+/app.js
+  Cache-Control: public, max-age=31536000, immutable
+/app.css
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=604800
+/vai/*
+  X-Robots-Tag: noindex, nofollow
