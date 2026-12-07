@@ -1,5 +1,16 @@
 {
   "site": "https://kualphone.com",
   "demo": true,
-  "demoText": "Anteprima: prezzi, offerte e aste sono esempi. I prezzi reali dei negozi arrivano a breve."
+  "demoText": "Anteprima: prezzi, offerte e aste sono esempi. I prezzi reali dei negozi arrivano a breve.",
+  "d1": {
+    "nome": "kualphone-prezzi",
+    "id": "de6b3cce-32fe-4502-b8e7-e36a5a476941",
+    "tabelle": [
+      "prodotti",
+      "negozi",
+      "offerte",
+      "storico",
+      "avvisi"
+    ]
+  }
 }
