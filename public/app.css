@@ -478,6 +478,22 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 @media(max-width:560px){.hd button[data-th]{display:none}.hd{gap:8px}.search{min-width:120px;padding:0 12px}}
 .legal p:first-child{margin-top:0}.legal ul{padding-left:20px}.legal li{margin:6px 0}
 
+/* riquadri compatti */
+.tile{min-height:0!important;justify-content:flex-start!important;gap:3px!important;padding:14px!important}
+.tile .tg{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.tile .tg .ill{position:static!important;filter:drop-shadow(0 4px 6px #0003)}
+.tile .tg .ill svg{width:54px;height:54px}
+.tile .tgo{font-style:normal;width:30px;height:30px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;font-size:20px;font-weight:800;line-height:1}
+.tile b{font-size:18px!important}
+.tile>span:not(.tg):not(.ops){color:#ffffffeb!important;font-size:14px;line-height:1.3}
+.tile .tf{margin-top:8px;align-self:flex-start;max-width:100%;font-style:normal;font-size:12.5px;font-weight:800;background:#ffffff2e;border-radius:10px;padding:4px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .ops{margin-top:8px}
+.tile .cd,.tile .cd.hot{color:#fff}
+.add.shr{color:var(--soft)}
+.add.shr svg{width:20px;height:20px}
+.acts .add{width:42px;height:42px}
+@media(max-width:420px){.hd .ic.lst{display:none}}
+
 /* aggiunte del sito vero */
 .demo{background:#fff4d6;color:#5a4300;font-size:13px;text-align:center;padding:6px max(5vw,16px)}
 :root[data-kp=dark] .demo{background:#3a3000;color:#ffe9a6}
