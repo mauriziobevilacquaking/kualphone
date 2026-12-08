@@ -17,6 +17,8 @@ const srv=http.createServer((q,s)=>{let u=decodeURIComponent(q.url.split("?")[0]
   await p.goto("http://localhost:8788/");await p.click('a[href^="/telefono/"] >> nth=0');await p.waitForTimeout(80);
   if(!(await p.evaluate(()=>location.pathname.startsWith("/telefono/")&&!!document.querySelector("#app h1"))))bad.push("clic su telefono non funziona");
   await p.goBack();await p.waitForTimeout(80);if(await p.evaluate(()=>location.pathname)!=="/")bad.push("indietro non torna alla home");
+  await p.goto("http://localhost:8788/telefono/oppo-reno-14-f/");await p.click("a.logo");await p.waitForTimeout(80);if(await p.evaluate(()=>location.pathname)!=="/")bad.push("il logo non porta alla home");
+  for(const pg of ["/offerte/","/aste/"]){await p.goto("http://localhost:8788"+pg);const n0=await p.locator(".auc").count();const ks=await p.locator("[data-ofk]").count();if(ks<4)bad.push(pg+" ha poche categorie: "+ks);await p.click('[data-ofk="tv"]');await p.waitForTimeout(60);const n1=await p.locator(".auc").count();if(!(n1>0&&n1<n0))bad.push(pg+" filtro TV non funziona "+n0+"/"+n1)}
   await p.goto("http://localhost:8788/#tv");await p.waitForTimeout(80);if(await p.evaluate(()=>location.pathname)!=="/tv/")bad.push("vecchio link #tv non convertito");
   if(errs.length)bad.push(w+" errori JS: "+[...new Set(errs)].slice(0,3).join(" | "));await ctx.close()}
  console.log("pagine provate:",urls.length,"x 2 schermi");console.log(bad.length?bad.join("\n"):"NESSUN PROBLEMA");await b.close();srv.close()})();

@@ -64,8 +64,8 @@ const P=D.map(a=>{const p={n:a[0],b:a[1],y:a[2],s:a[3],w:a[4],r:a[5],m:a[6],bat:
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 {const rs=P.map(p=>p.score/p.pr),a=Math.min(...rs),b=Math.max(...rs);P.forEach((p,i)=>p.val=Math.round((4+6*(rs[i]-a)/(b-a))*10)/10)}
 const CONDS=["Nuovo","Usato","Ricondizionato"];let AF="Tutte",OT="lampo";
-const AU=P.slice().sort(()=>rnd()-.5).slice(0,10).map(p=>{const c=CONDS[Math.floor(rnd()*3)];const val=c==="Nuovo"?p.pr:Math.round(p.pr*(c==="Usato"?.6:.72));const bids=1+Math.floor(rnd()*28);return{p,c,bids,bid:Math.round(val*(.35+rnd()*.45)),end:Date.now()+Math.round((5+rnd()*rnd()*600)*60000)}}).sort((a,b)=>a.end-b.end);
-const DL=P.slice().sort(()=>rnd()-.5).slice(0,6).map(p=>{const off=Math.round(10+rnd()*18);return{p,off,price:Math.round(p.pr*(1-off/100)),sold:Math.round(20+rnd()*75),shop:rnd()<.6?"Amazon":"eBay",end:Date.now()+Math.round((20+rnd()*600)*60000)}}).sort((a,b)=>a.end-b.end);
+let AU=[],OFK="all";
+let DL=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 let gid=0;
@@ -383,6 +383,19 @@ const CI={
  grid:'<svg viewBox="0 0 24 24" width="26" height="26"><rect x="2.5" y="2.5" width="8.5" height="8.5" rx="2.6" fill="#fff"/><rect x="13" y="2.5" width="8.5" height="8.5" rx="4.25" fill="#fff" opacity=".6"/><rect x="2.5" y="13" width="8.5" height="8.5" rx="2.6" fill="#fff" opacity=".6"/><rect x="13" y="13" width="8.5" height="8.5" rx="2.6" fill="#fff"/></svg>',
  more:'<svg viewBox="0 0 24 24" width="26" height="26"><circle cx="5" cy="12" r="2.6" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#fff" opacity=".75"/><circle cx="19" cy="12" r="2.6" fill="#fff" opacity=".5"/></svg>'};
 const CIC={home:["#ff4d8d","#a03cff"],tv:["#2fa8ff","#3b4cff"],offerte:["#ff9b3d","#ff3d5a"],guida:["#b07bff","#5b3cff"],aste:["#1fd1c1","#1f7fd6"],sim:["#3ddc84","#0fa58f"],invita:["#ffcc4d","#ff6aa8"],categorie:["#ffd43d","#ff8a3d"],"":["#ffffff55","#ffffff22"]};
+
+const CATN={phone:"Telefoni",tv:"TV"};Object.entries(GC).forEach(([k,c])=>CATN[k]=c.n);
+const CATC={phone:["#ff4d8d","#a03cff"],tv:["#2fa8ff","#3b4cff"],watch:["#3ddc84","#0fa58f"],buds:["#ffb03d","#ff4d8d"],tablet:["#b07bff","#5b3cff"],laptop:["#1fd1c1","#1f7fd6"],console:["#ff6a3d","#ff3d5a"],robot:["#7ee0b8","#12b886"],monitor:["#5b8cff","#19c3b3"]};
+const ITEMS=[...P.map(p=>({k:"phone",id:p.id,n:p.n,b:p.b,pr:p.pr,h:"#p-"+p.id,ill:W=>ph(p,W),sub:`${p.r} GB · ${p.m} GB`})),
+ ...TV.map(t=>({k:"tv",id:t.id,n:t.n,b:t.b,pr:t.pr,h:"#tv-"+t.id,ill:W=>tvIll(t,Math.round(W*1.25)),sub:`${t.in}" · ${t.pan}`})),
+ ...Object.entries(GC).flatMap(([k,c])=>c.items.map(t=>({k,id:t.id,n:t.n,b:t.b,pr:t.pr,h:`#c-${k}--${t.id}`,ill:W=>gIll(k,t,W),sub:c.n})))];
+{const pick=(k,n)=>ITEMS.filter(x=>x.k===k).sort(()=>rnd()-.5).slice(0,n);
+ const dl=[...pick("phone",5),...pick("tv",2),...Object.keys(GC).flatMap(k=>pick(k,1))];
+ DL=dl.map(p=>{const off=Math.round(10+rnd()*18);return{p,off,price:Math.round(p.pr*(1-off/100)),sold:Math.round(20+rnd()*75),shop:rnd()<.6?"Amazon":"eBay",end:Date.now()+Math.round((20+rnd()*600)*60000)}}).sort((a,b)=>a.end-b.end);
+ const au=[...pick("phone",6),...pick("tv",2),...Object.keys(GC).flatMap(k=>pick(k,1))];
+ AU=au.map(p=>{const c=CONDS[Math.floor(rnd()*3)];const val=c==="Nuovo"?p.pr:Math.round(p.pr*(c==="Usato"?.6:.72));const bids=1+Math.floor(rnd()*28);return{p,c,bids,bid:Math.round(val*(.35+rnd()*.45)),end:Date.now()+Math.round((5+rnd()*rnd()*600)*60000)}}).sort((a,b)=>a.end-b.end)}
+const kchips=L=>{const ks=Object.keys(CATN).filter(k=>L.some(x=>x.p.k===k));return `<div class="chips kch">${[["all","Tutte"],...ks.map(k=>[k,CATN[k]])].map(([k,l])=>`<button class="chip" data-ofk="${k}" aria-pressed="${OFK===k}">${l}</button>`).join("")}</div>`};
+const dcard=d=>{const c=CATC[d.p.k]||CATC.phone;return `<a class="dc" href="${d.p.h}" style="--c1:${c[0]};--c2:${c[1]}"><span class="dct"><span class="dcill">${d.p.ill(70)}</span><span class="dci"><span class="cond hotc">-${d.off}%</span><b>${esc(d.p.n)}</b><span class="st">${CATN[d.p.k]} · ${esc(d.p.sub)}</span></span></span><span class="dcb"><span class="cd st" data-end="${d.end}"></span><span class="dp"><s>${d.p.pr} €</s> <b>${d.price} €</b></span></span></a>`};
 let BUD=400;
 function budW(){const bins=[];for(let x=150;x<800;x+=50)bins.push([x,P.filter(p=>p.pr>=x&&p.pr<x+50).length]);const mx=Math.max(...bins.map(b=>b[1]),1);
  return `<div class="bud"><button class="budcta" data-budgo><span><b id="budv"></b><small id="budn"></small></span><i>›</i></button>
@@ -436,10 +449,10 @@ const ext=(s,n)=>`href="${(SURL[s]||SURL.Amazon)+encodeURIComponent(n)}" target=
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
 
 function top(active,title,sub,extra=""){
- const cats=[["home","Telefoni",CI.phone],["tv","TV",CI.tv],["offerte","Offerte",CI.deal],["guida","Test",CI.quiz],["aste","Aste eBay",CI.timer],["sim","SIM",CI.sim],["invita","Invita",CI.gift],["categorie","Categorie",CI.grid],["","Più",CI.more,2]];
+ const cats=[["home","Telefoni",CI.phone],["tv","TV",CI.tv],["offerte","Offerte",CI.deal],["categorie","Categorie",CI.grid],["guida","Test",CI.quiz],["aste","Aste eBay",CI.timer],["sim","SIM",CI.sim],["invita","Invita",CI.gift],["","Più",CI.more,2]];
  const cico=(h,ic)=>{const c=CIC[h]||CIC[""];return `<span class="cico" style="--c1:${c[0]};--c2:${c[1]};color:${c[1]}">${ic}</span>`};
  return `<header class="mesh g th-${({home:"home",tv:"tv",offerte:"offerte",aste:"aste",guida:"guida",sim:"sim",invita:"invita",profilo:"invita",categorie:"cat"})[active]||"home"}"><svg class="wave" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#3ddc84"/><stop offset=".55" stop-color="#19c3b3"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs><path class="w1" d="M-20 380 C 180 300, 260 420, 430 300 S 640 120, 820 150" fill="none" stroke="url(#wg)" stroke-width="34" stroke-linecap="round" opacity=".28"/><path class="w2" d="M-20 380 C 180 300, 260 420, 430 300 S 640 120, 820 150" fill="none" stroke="url(#wg)" stroke-width="6" stroke-linecap="round"/><path class="w3" d="M-20 410 C 200 330, 280 440, 460 330 S 660 170, 820 190" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".35"/></svg><div class="wrap"><div class="hd"><a class="logo" href="#home" aria-label="KualPhone"><img src="/img/logo.jpg" alt="KualPhone" width="640" height="231"></a>
- <label class="search">${I.search}<input id="q" type="search" placeholder="Cerca un telefono" value="${esc(F.q)}" aria-label="Cerca"></label>
+ <label class="search">${I.search}<input id="q" type="search" placeholder="Cerca" value="${esc(F.q)}" aria-label="Cerca"></label>
  <a class="ic xs" href="#profilo" aria-label="Avvisi prezzo">${I.bell}${ALERTS.length?"<i></i>":""}</a><button class="ic" data-lists aria-label="Le tue liste">${I.list}</button><button class="ic" data-th aria-label="Cambia tema chiaro o scuro">${document.documentElement.dataset.kp==="dark"?I.sun:I.moon}</button><a class="ic" href="#profilo" aria-label="Profilo">${I.user}</a></div>
  <nav class="cats">${cats.map(([h,l,ic,soon])=>soon===2?`<button class="cat" data-more>${cico(h,ic)}${l}</button>`:soon?`<button class="cat soon" data-soon="${l}">${cico(h,ic)}${l}<small>presto</small></button>`:`<a class="cat${h===active?" on":""}" href="#${h}">${cico(h,ic)}${l}</a>`).join("")}</nav>
  ${active==="home"?(()=>{const hh=R()||"home";return `<nav class="sub">${[["home","Tutti i telefoni"],["marche","Marche"],["ricond","Ricondizionati"],["top-300","Migliori sotto 300 €"],["top-500","Sotto 500 €"],["top-200","Sotto 200 €"]].map(([k,l])=>`<a href="#${k}" class="${hh===k?"on":""}">${l}</a>`).join("")}</nav>`})():""}<div class="ht">${title?`<h1>${title}</h1>`:""}${sub?`<p>${sub}</p>`:""}${extra}</div></div></header>`;
@@ -456,7 +469,7 @@ function card(p){const pr=F.ita?p.ita:p.pr,o=F.ita?p.offers.find(x=>x.it):p.offe
 function home(){
  const shown=filtered(),best=P.slice().sort((a,b)=>b.deal-a.deal).slice(0,10),nOff=P.reduce((t,p)=>t+p.offers.length,0);
  return top("home","Quanto vuoi spendere per il tuo prossimo telefono?",`Sposta il cursore: ti mostriamo subito il migliore.`,budW())+
- `<main class="g"><div class="wrap"><a class="budb budm" id="budb" href="#home"></a><section><h2 class="hoth">Offerte del momento</h2><div class="carw"><div class="car" id="car">${DL.map(d=>`<a class="dc" href="#p-${d.p.id}">${ph(d.p,84)}<span class="dci"><span class="cond hotc">-${d.off}%</span><b>${esc(d.p.n)}</b><span class="st">${d.p.r} GB · ${d.p.m} GB · ${d.shop}</span><span class="dp"><s>${d.p.pr} €</s> <b>${d.price} €</b></span><span class="cd st" data-end="${d.end}"></span></span></a>`).join("")}</div><button class="carb l" data-car="-1" aria-label="Offerte precedenti">‹</button><button class="carb r" data-car="1" aria-label="Offerte successive">›</button></div></section>
+ `<main class="g"><div class="wrap"><a class="budb budm" id="budb" href="#home"></a><section><div class="sech"><h2 class="hoth">Offerte del momento</h2><a href="#offerte">Vedi tutte ›</a></div><div class="carw"><div class="car" id="car">${DL.map(dcard).join("")}</div><button class="carb l" data-car="-1" aria-label="Offerte precedenti">‹</button><button class="carb r" data-car="1" aria-label="Offerte successive">›</button></div></section>
  <section><h2>Categorie</h2><div class="catstrip">${CATLIST.map(c=>`<a class="cs" href="${c.h}"><span class="csi" style="background:${c.bg}">${c.big()}</span><span>${c.n}</span></a>`).join("")}<a class="cs" href="#categorie"><span class="csi" style="background:var(--panel);font-size:22px;font-weight:800">›</span><span>Tutte</span></a></div></section>
  <div class="cols"><section><h2>Top 10 · <em>i migliori affari di oggi</em></h2><ol class="top">${best.map((p,i)=>`<li><a href="#p-${p.id}"><span class="rk">${i+1}</span>${ph(p,46)}<span class="tn">${esc(p.n)}<span>-${p.deal}% in 6 mesi</span></span><span class="tp">${p.pr} €</span></a></li>`).join("")}</ol></section>
  <section><h2>Non sai cosa scegliere?</h2><div class="tiles">
@@ -534,15 +547,15 @@ function compare(ids){
  ${R.map(([l,k,u,d])=>{const v=cs.map(c=>c[k]),b=d>0?Math.max(...v):d<0?Math.min(...v):null;return `<tr><th>${l}</th>${cs.map(c=>`<td class="n${b!==null&&c[k]===b?" win":""}">${esc(c[k])}${u}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div></div></main>`;
 }
 function offerte(lampo){
- const cardA=(p,inner)=>`<div class="auc">${ph(p,96)}<div>${inner}</div></div>`;
- const nm=p=>`<div style="font-weight:800;font-size:18px;line-height:1.15;margin:4px 0"><a href="#p-${p.id}" style="text-decoration:none">${esc(p.n)}</a></div>`;
- if(lampo)return top("offerte","Offerte lampo","Sconti a tempo dei negozi: finito il timer, torna il prezzo pieno.")+
- `<main class="g"><div class="wrap"><div class="au">${DL.map(d=>cardA(d.p,`<span class="cond hotc">-${d.off}%</span>${nm(d.p)}<div style="font-size:22px;font-weight:800">${d.price} € <s>${d.p.pr} €</s></div><div class="st">su ${d.shop} · <span class="cd" data-end="${d.end}"></span></div><div class="sold"><i style="width:${d.sold}%"></i></div><div class="st">${d.sold}% già venduto</div><a class="btn deal" ${ext(d.shop,d.p.n)} style="margin-top:8px;padding:9px 16px">Prendi l'offerta</a>`)).join("")}</div>
- <p class="note">Esempio: nel sito vero arrivano in automatico da Amazon ed eBay.</p></div></main>`;
- const l=AU.filter(a=>AF==="Tutte"||a.c===AF);
- return top("aste","Aste eBay in scadenza","Aste vere di altri venditori su eBay, ordinate per chi finisce prima.")+
- `<main class="g"><div class="wrap"><div class="chips" style="margin-bottom:14px">${["Tutte",...CONDS].map(c=>`<button class="chip" data-ac="${c}" aria-pressed="${AF===c}">${c}</button>`).join("")}</div>
- <div class="au">${l.map(a=>cardA(a.p,`<span class="cond">${a.c}</span>${nm(a.p)}<div style="font-size:22px;font-weight:800">${a.bid} €</div><div class="st">${a.bids} offerte · <span class="cd" data-end="${a.end}"></span></div><div class="st">Nuovo da ${a.p.pr} € · <span class="save">-${Math.round((1-a.bid/a.p.pr)*100)}%</span></div><a class="btn" ${ext("eBay",a.p.n)} style="margin-top:8px;padding:9px 16px">Fai un'offerta su eBay</a>`)).join("")||`<p class="empty">Nessuna asta in questa categoria.</p>`}</div>
+ const cardA=(p,inner)=>`<div class="auc">${p.ill(96)}<div>${inner}</div></div>`;
+ const nm=p=>`<div class="st" style="margin-top:4px">${CATN[p.k]}</div><div style="font-weight:800;font-size:18px;line-height:1.15;margin:2px 0 4px"><a href="${p.h}" style="text-decoration:none">${esc(p.n)}</a></div>`;
+ if(lampo){const l=DL.filter(d=>OFK==="all"||d.p.k===OFK);return top("offerte","Offerte lampo","Sconti a tempo su telefoni, TV, smartwatch e altro: finito il timer, torna il prezzo pieno.")+
+ `<main class="g"><div class="wrap">${kchips(DL)}<div class="au">${l.map(d=>cardA(d.p,`<span class="cond hotc">-${d.off}%</span>${nm(d.p)}<div style="font-size:22px;font-weight:800">${d.price} € <s>${d.p.pr} €</s></div><div class="st">su ${d.shop} · <span class="cd" data-end="${d.end}"></span></div><div class="sold"><i style="width:${d.sold}%"></i></div><div class="st">${d.sold}% già venduto</div><a class="btn deal" ${ext(d.shop,d.p.n)} style="margin-top:8px;padding:9px 16px">Prendi l'offerta</a>`)).join("")||`<p class="empty">Nessuna offerta in questa categoria.</p>`}</div>
+ <p class="note">Esempio: nel sito vero arrivano in automatico da Amazon ed eBay.</p></div></main>`}
+ const l=AU.filter(a=>(AF==="Tutte"||a.c===AF)&&(OFK==="all"||a.p.k===OFK));
+ return top("aste","Aste eBay in scadenza","Aste vere di altri venditori su eBay, di ogni categoria, ordinate per chi finisce prima.")+
+ `<main class="g"><div class="wrap">${kchips(AU)}<div class="chips" style="margin-bottom:14px">${["Tutte",...CONDS].map(c=>`<button class="chip" data-ac="${c}" aria-pressed="${AF===c}">${c==="Tutte"?"Ogni condizione":c}</button>`).join("")}</div>
+ <div class="au">${l.map(a=>cardA(a.p,`<span class="cond">${a.c}</span>${nm(a.p)}<div style="font-size:22px;font-weight:800">${a.bid} €</div><div class="st">${a.bids} offerte · <span class="cd" data-end="${a.end}"></span></div><div class="st">Nuovo da ${a.p.pr} € · <span class="save">-${Math.round((1-a.bid/a.p.pr)*100)}%</span></div><a class="btn" ${ext("eBay",a.p.n)} style="margin-top:8px;padding:9px 16px">Fai un'offerta su eBay</a>`)).join("")||`<p class="empty">Nessuna asta con questi filtri.</p>`}</div>
  <p class="note">Esempio: nel sito vero le aste arrivano da eBay Partner Network e il pulsante porta all'asta.</p></div></main>`;
 }
 const TQ=[
@@ -728,6 +741,7 @@ document.addEventListener("click",e=>{const ca=e.target.closest("a[data-cp]");if
  else if(d.restart!==undefined)T={step:0,a:{}};
  else if(d.back!==undefined)T.step=Math.max(0,T.step-1);
  else if(d.ac)AF=d.ac;
+ else if(d.ofk)OFK=d.ofk;
  else return;
  render(true)});
 document.addEventListener("change",e=>{if(e.target.id!=="wallf")return;const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),inch=e.target.dataset.in;
