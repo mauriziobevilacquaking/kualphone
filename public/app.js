@@ -218,6 +218,76 @@ function topPage(max){const L=P.filter(p=>p.pr<=max).sort((a,b)=>b.score-a.score
  ${L.length?L.map((p,i)=>{const [pr]=proCon(p);return `<article class="pc tpc"><span class="tr">${i+1}</span>${ph(p,76)}<div><a class="nm" href="#p-${p.id}">${esc(p.n)}</a><div class="st">KQ ${f1(p.score)} · ${pr.slice(0,2).join(" · ")||"Equilibrato"}</div><div class="pp"><b>${p.pr} €</b><span class="st">su ${p.offers[0].s}</span></div></div><a class="btn" href="#p-${p.id}" style="padding:9px 14px">Vedi</a></article>`}).join(""):`<p class="empty">Nessun telefono sotto questa cifra.</p>`}</div></main>`}
 
 const GC={
+caffe:{n:"Macchine da caffè",sub:["Qualità caffè","Latte","Facilità d'uso","Pulizia","Rumorosità"],items:[
+["De'Longhi Magnifica S ECAM22.110","De'Longhi",299,{Tipo:"Automatica a grani",Pressione:"15 bar",Montalatte:"Lancia vapore",Macinacaffè:"13 livelli"},[8,6.5,8,7.5,7]],
+["De'Longhi Dinamica Plus ECAM370.95","De'Longhi",699,{Tipo:"Automatica a grani",Pressione:"19 bar",Montalatte:"LatteCrema automatico",Macinacaffè:"13 livelli"},[9,9.5,9,8,7.5]],
+["Philips Serie 3300 LatteGo","Philips",449,{Tipo:"Automatica a grani",Pressione:"15 bar",Montalatte:"LatteGo automatico",Macinacaffè:"12 livelli"},[8.5,8.5,9,9.5,7.5]],
+["Gaggia Classic Evo Pro","Gaggia",449,{Tipo:"Manuale a leva",Pressione:"15 bar",Montalatte:"Lancia vapore",Macinacaffè:"Non incluso"},[9.5,8,5.5,7,8]],
+["Sage Barista Express","Sage",599,{Tipo:"Manuale con macinino",Pressione:"15 bar",Montalatte:"Lancia vapore",Macinacaffè:"16 livelli"},[9.5,8.5,6.5,7,7]],
+["Nespresso Vertuo Pop","Nespresso",99,{Tipo:"Capsule",Pressione:"Centrifuga",Montalatte:"No",Macinacaffè:"No"},[7,4,10,9,7]]]},
+friggitrice:{n:"Friggitrici ad aria",sub:["Cottura","Capacità","Facilità d'uso","Pulizia","Consumi"],items:[
+["Philips Airfryer Serie 3000 XL","Philips",129,{Capacità:"6,2 l",Potenza:"2000 W",Cestelli:"1",Finestra:"No"},[8.5,8,9,8.5,8]],
+["Ninja Foodi Dual Zone AF300EU","Ninja",179,{Capacità:"7,6 l",Potenza:"2470 W",Cestelli:"2",Finestra:"No"},[9,9.5,8.5,8,7.5]],
+["Cosori Pro LE 4,7 l","Cosori",89,{Capacità:"4,7 l",Potenza:"1500 W",Cestelli:"1",Finestra:"No"},[8,7,9,8.5,9]],
+["Tefal Easy Fry & Grill XXL","Tefal",119,{Capacità:"6,5 l",Potenza:"1830 W",Cestelli:"1",Finestra:"No"},[8.5,8.5,8.5,8,8]],
+["Xiaomi Smart Air Fryer 6,5 l","Xiaomi",99,{Capacità:"6,5 l",Potenza:"1800 W",Cestelli:"1",Finestra:"Sì"},[8,8.5,8.5,8,8]],
+["De'Longhi MultiFry FH1394","De'Longhi",229,{Capacità:"1,7 kg",Potenza:"2300 W",Cestelli:"1",Finestra:"Sì"},[8.5,8,8,7.5,7]]]},
+scopa:{n:"Scope elettriche",sub:["Aspirazione","Autonomia","Peso","Filtri","Accessori"],items:[
+["Dyson V15 Detect","Dyson",649,{Aspirazione:"240 AW",Autonomia:"60 min",Peso:"3,1 kg",Lavaggio:"No"},[10,9,7,9.5,9.5]],
+["Dyson V8 Advanced","Dyson",329,{Aspirazione:"130 AW",Autonomia:"40 min",Peso:"2,6 kg",Lavaggio:"No"},[8,7.5,8,8.5,8]],
+["Dreame R20","Dreame",299,{Aspirazione:"190 AW",Autonomia:"90 min",Peso:"1,6 kg",Lavaggio:"No"},[9,9.5,9,8.5,8.5]],
+["Xiaomi Vacuum Cleaner G20","Xiaomi",229,{Aspirazione:"150 AW",Autonomia:"65 min",Peso:"1,6 kg",Lavaggio:"No"},[8.5,8.5,9,8,8]],
+["Rowenta X-Force Flex 11.60","Rowenta",279,{Aspirazione:"185 AW",Autonomia:"45 min",Peso:"2,9 kg",Lavaggio:"No"},[8.5,7.5,7.5,8,8.5]],
+["Dreame H14 Pro lava e aspira","Dreame",449,{Aspirazione:"18.000 Pa",Autonomia:"40 min",Peso:"4,9 kg",Lavaggio:"Sì"},[8.5,7,6,8.5,9]]]},
+lavatrice:{n:"Lavatrici",sub:["Lavaggio","Consumi","Rumorosità","Programmi","Affidabilità"],items:[
+["Samsung WW90T534DAW","Samsung",449,{Carico:"9 kg",Classe:"A",Centrifuga:"1400 giri",Rumore:"72 dB"},[8.5,9,8,8.5,8]],
+["LG F4WV309S6E","LG",499,{Carico:"9 kg",Classe:"A",Centrifuga:"1400 giri",Rumore:"71 dB"},[9,9,8.5,8.5,8.5]],
+["Bosch Serie 6 WGG24409IT","Bosch",599,{Carico:"9 kg",Classe:"A",Centrifuga:"1400 giri",Rumore:"71 dB"},[9,9,8.5,8.5,9.5]],
+["Beko WUX81282AI","Beko",329,{Carico:"8 kg",Classe:"A",Centrifuga:"1200 giri",Rumore:"76 dB"},[7.5,8.5,7,7.5,7.5]],
+["Candy Smart Pro CO4 1072","Candy",279,{Carico:"7 kg",Classe:"A",Centrifuga:"1000 giri",Rumore:"77 dB"},[7,8,6.5,7.5,7]],
+["Electrolux PerfectCare 700 EW7F494UBY","Electrolux",649,{Carico:"9 kg",Classe:"A",Centrifuga:"1400 giri",Rumore:"71 dB"},[9.5,9,8.5,9,9]]]},
+frigo:{n:"Frigoriferi",sub:["Freschezza","Consumi","Spazio","Rumorosità","Funzioni"],items:[
+["Samsung RB34C600EWW","Samsung",599,{Capacità:"344 l",Classe:"E",Tipo:"Combinato No Frost",Rumore:"36 dB"},[8.5,7.5,8,8.5,8]],
+["LG GBB72PZVCN1","LG",749,{Capacità:"384 l",Classe:"D",Tipo:"Combinato No Frost",Rumore:"35 dB"},[9,8,8.5,9,8.5]],
+["Bosch Serie 4 KGN39VLCT","Bosch",699,{Capacità:"363 l",Classe:"C",Tipo:"Combinato No Frost",Rumore:"35 dB"},[9,9,8,9,8]],
+["Beko B5RCNE405HXB","Beko",499,{Capacità:"355 l",Classe:"D",Tipo:"Combinato No Frost",Rumore:"36 dB"},[8,8,8,8.5,7.5]],
+["Haier HTF-520IP7 Side by Side","Haier",1199,{Capacità:"528 l",Classe:"F",Tipo:"4 porte No Frost",Rumore:"39 dB"},[9,6.5,10,7.5,9]],
+["Hisense RB390N4AWF","Hisense",399,{Capacità:"304 l",Classe:"E",Tipo:"Combinato No Frost",Rumore:"38 dB"},[7.5,7.5,7.5,7.5,7]]]},
+lavastoviglie:{n:"Lavastoviglie",sub:["Lavaggio","Consumi","Rumorosità","Asciugatura","Programmi"],items:[
+["Bosch Serie 4 SMS4HVI33E","Bosch",549,{Coperti:"13",Classe:"D",Rumore:"44 dB",Larghezza:"60 cm"},[9,8,8.5,8,8.5]],
+["Samsung DW60M6050FS","Samsung",449,{Coperti:"14",Classe:"E",Rumore:"44 dB",Larghezza:"60 cm"},[8.5,7.5,8.5,8,8]],
+["Beko BDFN26430X","Beko",399,{Coperti:"14",Classe:"D",Rumore:"43 dB",Larghezza:"60 cm"},[8.5,8,8.5,8.5,8]],
+["Electrolux EEM48321L","Electrolux",699,{Coperti:"14",Classe:"D",Rumore:"44 dB",Larghezza:"60 cm"},[9,8,8.5,9,8.5]],
+["Candy CDPN 2D360PW","Candy",299,{Coperti:"13",Classe:"E",Rumore:"47 dB",Larghezza:"60 cm"},[7.5,7.5,7,7,7.5]],
+["Bosch Serie 2 SPS2HKW58E slim","Bosch",449,{Coperti:"10",Classe:"E",Rumore:"46 dB",Larghezza:"45 cm"},[8.5,7.5,7.5,8,8]]]},
+clima:{n:"Condizionatori",sub:["Raffrescamento","Consumi","Rumorosità","Riscaldamento","App e smart"],items:[
+["Daikin Perfera 12000 BTU","Daikin",1099,{Potenza:"12000 BTU",Classe:"A+++",Rumore:"19 dB","Wi-Fi":"Sì"},[9.5,9.5,9.5,9,9]],
+["Mitsubishi MSZ-LN35VG","Mitsubishi Electric",1199,{Potenza:"12000 BTU",Classe:"A+++",Rumore:"19 dB","Wi-Fi":"Sì"},[9.5,9.5,9.5,9,9]],
+["Samsung WindFree Comfort 12000","Samsung",799,{Potenza:"12000 BTU",Classe:"A++",Rumore:"21 dB","Wi-Fi":"Sì"},[9,8.5,9,8.5,9]],
+["LG Dualcool Premium 12000","LG",749,{Potenza:"12000 BTU",Classe:"A++",Rumore:"19 dB","Wi-Fi":"Sì"},[9,8.5,9,8.5,8.5]],
+["Hisense Energy Pro 12000","Hisense",549,{Potenza:"12000 BTU",Classe:"A++",Rumore:"21 dB","Wi-Fi":"Sì"},[8.5,8,8,8,8]],
+["De'Longhi Pinguino PAC EM90 portatile","De'Longhi",449,{Potenza:"10700 BTU",Classe:"A",Rumore:"63 dB","Wi-Fi":"No"},[7,6,5,6,6]]]},
+stampa:{n:"Stampanti 3D",sub:["Qualità","Velocità","Facilità","Multicolore","Volume"],items:[
+["Bambu Lab A1 mini","Bambu Lab",219,{Volume:"18×18×18 cm",Velocità:"500 mm/s",Multicolore:"Con AMS lite",Livellamento:"Automatico"},[8.5,9,9.5,8,6]],
+["Bambu Lab A1","Bambu Lab",349,{Volume:"25×25×25 cm",Velocità:"500 mm/s",Multicolore:"Con AMS lite",Livellamento:"Automatico"},[9,9,9.5,8,8.5]],
+["Bambu Lab P1S","Bambu Lab",599,{Volume:"25×25×25 cm",Velocità:"500 mm/s",Multicolore:"Con AMS",Livellamento:"Automatico"},[9.5,9.5,9,9,8.5]],
+["Creality K1C","Creality",449,{Volume:"22×22×25 cm",Velocità:"600 mm/s",Multicolore:"No",Livellamento:"Automatico"},[8.5,9.5,8,5,8]],
+["Anycubic Kobra 3 Combo","Anycubic",399,{Volume:"25×25×26 cm",Velocità:"600 mm/s",Multicolore:"Sì, 4 colori",Livellamento:"Automatico"},[8.5,9,8.5,8.5,8.5]],
+["Elegoo Neptune 4 Pro","Elegoo",249,{Volume:"22,5×22,5×26,5 cm",Velocità:"500 mm/s",Multicolore:"No",Livellamento:"Automatico"},[8,8.5,7.5,5,8]]]},
+foto:{n:"Fotocamere",sub:["Qualità foto","Video","Autofocus","Facilità","Ottiche"],items:[
+["Sony Alpha 6400","Sony",799,{Sensore:"APS-C 24 MP",Video:"4K 30p",Stabilizzatore:"No",Peso:"403 g"},[8.5,8.5,9.5,8,9]],
+["Canon EOS R50","Canon",699,{Sensore:"APS-C 24 MP",Video:"4K 30p",Stabilizzatore:"Digitale",Peso:"375 g"},[8.5,8.5,9,9.5,8]],
+["Nikon Z50 II","Nikon",899,{Sensore:"APS-C 21 MP",Video:"4K 60p",Stabilizzatore:"Digitale",Peso:"550 g"},[8.5,9,9,9,8]],
+["Fujifilm X-T30 II","Fujifilm",899,{Sensore:"APS-C 26 MP",Video:"4K 30p",Stabilizzatore:"No",Peso:"378 g"},[9,8,8.5,8,9]],
+["Sony ZV-1 II","Sony",799,{Sensore:"1 pollice 20 MP",Video:"4K 30p",Stabilizzatore:"Digitale",Peso:"292 g"},[8,9,8.5,9.5,6]],
+["DJI Osmo Pocket 3","DJI",519,{Sensore:"1 pollice",Video:"4K 120p",Stabilizzatore:"Gimbal 3 assi",Peso:"179 g"},[7.5,9.5,8.5,9.5,5]]]},
+casse:{n:"Casse Bluetooth",sub:["Suono","Bassi","Batteria","Resistenza","Volume"],items:[
+["JBL Charge 5","JBL",149,{Autonomia:"20 ore",Impermeabile:"IP67",Potenza:"40 W",Peso:"960 g"},[8.5,8.5,9,9,8.5]],
+["JBL Flip 6","JBL",109,{Autonomia:"12 ore",Impermeabile:"IP67",Potenza:"30 W",Peso:"550 g"},[8,8,7.5,9,8]],
+["Bose SoundLink Flex","Bose",149,{Autonomia:"12 ore",Impermeabile:"IP67",Potenza:"—",Peso:"600 g"},[9,8,7.5,9,7.5]],
+["Sony ULT Field 1","Sony",129,{Autonomia:"12 ore",Impermeabile:"IP67",Potenza:"—",Peso:"650 g"},[8.5,9,7.5,9,8]],
+["Marshall Emberton III","Marshall",169,{Autonomia:"32 ore",Impermeabile:"IP67",Potenza:"38 W",Peso:"680 g"},[8.5,8,10,8.5,8]],
+["Anker Soundcore Motion 300","Anker",79,{Autonomia:"13 ore",Impermeabile:"IPX7",Potenza:"30 W",Peso:"780 g"},[8,7.5,8,8,7.5]]]},
 watch:{n:"Smartwatch",sub:["Schermo","Batteria","Salute","Sport e GPS","App"],items:[
 ["Apple Watch Series 10","Apple",399,{Schermo:'1,9"',Autonomia:"18 ore",GPS:"Sì",Pagamenti:"Apple Pay",Compatibile:"Solo iPhone"},[9.5,5,9,8.5,9.5]],
 ["Samsung Galaxy Watch7","Samsung",229,{Schermo:'1,5"',Autonomia:"40 ore",GPS:"Sì",Pagamenti:"Google Wallet",Compatibile:"Android"},[9,6.5,8.5,8,9]],
@@ -273,7 +343,17 @@ Object.entries(GC).forEach(([k,c])=>{c.k=k;c.items=c.items.map(a=>{const t={n:a[
  const sh=["Amazon","MediaWorld","Unieuro","Euronics","eBay"].sort(()=>rnd()-.5).slice(0,3);t.offers=sh.map((s,i)=>({s,t:Math.round(t.pr*(i?1+rnd()*.12:1))})).sort((x,y)=>x.t-y.t);t.pr=t.offers[0].t;return t});
  const rs=c.items.map(t=>t.score/Math.sqrt(t.pr)),a=Math.min(...rs),b=Math.max(...rs);c.items.forEach((t,i)=>t.val=Math.round((4+6*(rs[i]-a)/((b-a)||1))*10)/10)});
 const GPAL=[["#7b4dff","#ff4d8d"],["#1fb0d6","#5b5bff"],["#12b886","#19a3c3"],["#ff7a3d","#ff4d8d"],["#3f7bff","#7ee0b8"],["#b06dff","#5b8cff"]];
-const GSH={watch:'<rect x="34" y="4" width="32" height="24" rx="6" fill="#2a2a33"/><rect x="34" y="72" width="32" height="24" rx="6" fill="#2a2a33"/><rect x="24" y="22" width="52" height="56" rx="14" fill="#15151c"/><rect x="28" y="26" width="44" height="48" rx="10" fill="url(#G)"/><text x="50" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="sans-serif">10:09</text><rect x="76" y="40" width="4" height="12" rx="2" fill="#2a2a33"/>',
+const GSH={caffe:'<rect x="22" y="14" width="56" height="16" rx="6" fill="url(#G)"/><rect x="26" y="28" width="48" height="60" rx="8" fill="url(#G)"/><rect x="36" y="40" width="28" height="18" rx="3" fill="#1f1f2a"/><path d="M40 62h20v14a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#fff"/><path d="M45 34c0-3 3-3 3-6M52 34c0-3 3-3 3-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+friggitrice:'<rect x="22" y="12" width="56" height="78" rx="18" fill="url(#G)"/><rect x="30" y="44" width="40" height="34" rx="8" fill="#1f1f2a" opacity=".85"/><rect x="40" y="58" width="20" height="5" rx="2.5" fill="#fff"/><circle cx="50" cy="28" r="7" fill="#fff" opacity=".9"/><circle cx="50" cy="28" r="2.5" fill="#1f1f2a"/>',
+scopa:'<rect x="46" y="6" width="9" height="62" rx="4.5" fill="url(#G)"/><rect x="38" y="10" width="26" height="22" rx="8" fill="url(#G)"/><rect x="42" y="14" width="10" height="14" rx="4" fill="#fff" opacity=".7"/><path d="M30 80h40l4 10H26z" fill="#1f1f2a"/><rect x="47" y="64" width="7" height="18" rx="3" fill="#1f1f2a"/>',
+lavatrice:'<rect x="18" y="8" width="64" height="84" rx="10" fill="url(#G)"/><rect x="18" y="8" width="64" height="16" rx="10" fill="#fff" opacity=".35"/><circle cx="50" cy="56" r="22" fill="#fff"/><circle cx="50" cy="56" r="16" fill="#1f1f2a" opacity=".8"/><path d="M38 58c6-6 12 6 24-2" stroke="#7ee0ff" stroke-width="3" fill="none"/><circle cx="30" cy="16" r="3" fill="#1f1f2a"/>',
+frigo:'<rect x="24" y="4" width="52" height="92" rx="9" fill="url(#G)"/><path d="M24 40h52" stroke="#fff" stroke-width="2.5" opacity=".8"/><rect x="66" y="16" width="4" height="16" rx="2" fill="#fff"/><rect x="66" y="50" width="4" height="22" rx="2" fill="#fff"/>',
+lavastoviglie:'<rect x="18" y="8" width="64" height="84" rx="9" fill="url(#G)"/><rect x="18" y="8" width="64" height="16" rx="9" fill="#fff" opacity=".35"/><rect x="38" y="13" width="24" height="5" rx="2.5" fill="#1f1f2a"/><circle cx="38" cy="58" r="10" fill="#fff" opacity=".9"/><circle cx="62" cy="58" r="10" fill="#fff" opacity=".9"/><circle cx="50" cy="70" r="8" fill="#fff" opacity=".7"/>',
+clima:'<rect x="8" y="22" width="84" height="36" rx="10" fill="url(#G)"/><rect x="16" y="46" width="68" height="5" rx="2.5" fill="#1f1f2a" opacity=".6"/><circle cx="78" cy="32" r="3" fill="#fff"/><path d="M28 66c-4 6 4 10 0 16M50 66c-4 6 4 10 0 16M72 66c-4 6 4 10 0 16" stroke="#7ee0ff" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+stampa:'<rect x="12" y="8" width="76" height="84" rx="8" fill="url(#G)"/><rect x="20" y="18" width="60" height="62" rx="4" fill="#1f1f2a" opacity=".85"/><rect x="26" y="26" width="48" height="5" rx="2" fill="#fff" opacity=".8"/><rect x="44" y="22" width="12" height="12" rx="2" fill="#fff"/><path d="M40 72l10-22 10 22z" fill="#ffb03d"/><rect x="30" y="72" width="40" height="5" rx="2" fill="#fff" opacity=".6"/>',
+foto:'<rect x="8" y="26" width="84" height="58" rx="10" fill="url(#G)"/><rect x="18" y="18" width="22" height="12" rx="4" fill="url(#G)"/><circle cx="54" cy="56" r="22" fill="#1f1f2a"/><circle cx="54" cy="56" r="14" fill="#3a3a4d"/><circle cx="49" cy="51" r="4" fill="#fff" opacity=".7"/><circle cx="80" cy="36" r="3.5" fill="#fff"/>',
+casse:'<rect x="10" y="30" width="80" height="44" rx="22" fill="url(#G)"/><circle cx="32" cy="52" r="13" fill="#1f1f2a" opacity=".85"/><circle cx="68" cy="52" r="13" fill="#1f1f2a" opacity=".85"/><circle cx="32" cy="52" r="5" fill="#fff" opacity=".6"/><circle cx="68" cy="52" r="5" fill="#fff" opacity=".6"/><rect x="44" y="36" width="12" height="4" rx="2" fill="#fff"/>',
+watch:'<rect x="34" y="4" width="32" height="24" rx="6" fill="#2a2a33"/><rect x="34" y="72" width="32" height="24" rx="6" fill="#2a2a33"/><rect x="24" y="22" width="52" height="56" rx="14" fill="#15151c"/><rect x="28" y="26" width="44" height="48" rx="10" fill="url(#G)"/><text x="50" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="sans-serif">10:09</text><rect x="76" y="40" width="4" height="12" rx="2" fill="#2a2a33"/>',
 buds:'<rect x="22" y="50" width="56" height="38" rx="17" fill="#fff" stroke="#c9ced8" stroke-width="2"/><path d="M22 63h56" stroke="#c9ced8" stroke-width="2"/><g fill="url(#G)"><ellipse cx="38" cy="28" rx="11" ry="12"/><rect x="34" y="32" width="7" height="20" rx="3.5"/><ellipse cx="64" cy="28" rx="11" ry="12"/><rect x="60" y="32" width="7" height="20" rx="3.5"/></g>',
 tablet:'<rect x="14" y="16" width="72" height="68" rx="8" fill="#15151c"/><rect x="18" y="20" width="64" height="60" rx="5" fill="url(#G)"/><path d="M18 60 C40 48,60 75,82 55 L82 75 Q82 80 77 80 L23 80 Q18 80 18 75Z" fill="#0b0b2a" opacity=".25"/>',
 laptop:'<rect x="18" y="20" width="64" height="44" rx="4" fill="#15151c"/><rect x="21" y="23" width="58" height="38" rx="2" fill="url(#G)"/><path d="M8 66h84l-6 10H14z" fill="#c9ccd4"/><rect x="42" y="66" width="16" height="3" rx="1.5" fill="#9aa0aa"/>',
@@ -386,7 +466,7 @@ const CI={
 const CIC={home:["#ff4d8d","#a03cff"],tv:["#2fa8ff","#3b4cff"],offerte:["#ff9b3d","#ff3d5a"],guida:["#b07bff","#5b3cff"],aste:["#1fd1c1","#1f7fd6"],sim:["#3ddc84","#0fa58f"],invita:["#ffcc4d","#ff6aa8"],categorie:["#ffd43d","#ff8a3d"],"":["#ffffff55","#ffffff22"]};
 
 const CATN={phone:"Telefoni",tv:"TV"};Object.entries(GC).forEach(([k,c])=>CATN[k]=c.n);
-const CATC={phone:["#ff4d8d","#a03cff"],tv:["#2fa8ff","#3b4cff"],watch:["#3ddc84","#0fa58f"],buds:["#ffb03d","#ff4d8d"],tablet:["#b07bff","#5b3cff"],laptop:["#1fd1c1","#1f7fd6"],console:["#ff6a3d","#ff3d5a"],robot:["#7ee0b8","#12b886"],monitor:["#5b8cff","#19c3b3"]};
+const CATC={phone:["#ff4d8d","#a03cff"],tv:["#2fa8ff","#3b4cff"],watch:["#3ddc84","#0fa58f"],buds:["#ffb03d","#ff4d8d"],tablet:["#b07bff","#5b3cff"],laptop:["#1fd1c1","#1f7fd6"],console:["#ff6a3d","#ff3d5a"],robot:["#7ee0b8","#12b886"],monitor:["#5b8cff","#19c3b3"],caffe:["#c98a5a","#7a4a2a"],friggitrice:["#ff9b3d","#ff5a3d"],scopa:["#b07bff","#5b3cff"],lavatrice:["#2fa8ff","#19c3b3"],frigo:["#7ee0ff","#3f7bff"],lavastoviglie:["#19c3b3","#3f7bff"],clima:["#7ee0ff","#1f7fd6"],stampa:["#ffb03d","#ff4d8d"],foto:["#5b5bff","#1f1f2a"],casse:["#ff4d8d","#b06dff"]};
 const ITEMS=[...P.map(p=>({k:"phone",id:p.id,n:p.n,b:p.b,pr:p.pr,h:"#p-"+p.id,ill:W=>ph(p,W),sub:`${p.r} GB · ${p.m} GB`})),
  ...TV.map(t=>({k:"tv",id:t.id,n:t.n,b:t.b,pr:t.pr,h:"#tv-"+t.id,ill:W=>tvIll(t,Math.round(W*1.25)),sub:`${t.in}" · ${t.pan}`})),
  ...Object.entries(GC).flatMap(([k,c])=>c.items.map(t=>({k,id:t.id,n:t.n,b:t.b,pr:t.pr,h:`#c-${k}--${t.id}`,ill:W=>gIll(k,t,W),sub:c.n})))];
