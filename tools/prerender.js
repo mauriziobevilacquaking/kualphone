@@ -18,7 +18,7 @@ function shell({title,desc,canon,noindex,app="",fab=""}){
 <link rel="stylesheet" href="/app.css?v=${ver("app.css")}"></head><body>
 ${CFG.demo?`<div class="demo">${esc(CFG.demoText)}</div>`:""}
 ${BODY.replace('<div id="app"></div>',`<div id="app">${app}</div>`).replace('<div class="fab" id="fab"></div>',`<div class="fab" id="fab">${fab}</div>`)}
-<script src="/app.js?v=${ver("app.js")}"></script></body></html>`}
+<script src="/data/prezzi.js"></script><script src="/app.js?v=${ver("app.js")}"></script></body></html>`}
 const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html)};
 (async()=>{
  // pagina base per il server di prova
@@ -30,6 +30,9 @@ const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdir
  await ctx.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
  const p=await ctx.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));
  await p.goto("http://localhost:8787/");await p.waitForTimeout(400);
+ // elenco prodotti per l'aggiornamento automatico dei prezzi (tools/prezzi/aggiorna.js)
+ const cat=await p.evaluate(()=>window.KP_CAT());
+ fs.writeFileSync(path.join(ROOT,"tools/prezzi/catalogo.json"),JSON.stringify(cat,null,0).replace(/\},\{/g,"},\n{"));
  const seen=new Set(),queue=["/"],pages=[];
  while(queue.length){const u=queue.shift();if(seen.has(u))continue;seen.add(u);
   await p.evaluate(u=>go(toRoute(u)),u);await p.waitForTimeout(40);

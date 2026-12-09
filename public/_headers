@@ -15,3 +15,5 @@
   X-Robots-Tag: noindex, nofollow
 /giramondo/media/*
   Access-Control-Allow-Origin: *
+/data/*
+  Cache-Control: public, max-age=600

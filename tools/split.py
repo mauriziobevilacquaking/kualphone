@@ -15,7 +15,6 @@ src = take_b64(src, 'data:image/jpeg;base64,', 'img/logo.jpg')
 
 css = src[src.find('<style>') + 7: src.find('</style>')]
 body = src[src.find('</style>') + 8: src.find('<script')]
-body = body.replace(' In qualità di Affiliato Amazon, KualPhone riceve un guadagno dagli acquisti idonei.', '')  # solo dopo l'approvazione Amazon
 js = src[src.find('<script>') + 8: src.rfind('</script>')]
 
 rep = [

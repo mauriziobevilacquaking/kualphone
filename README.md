@@ -15,7 +15,11 @@ Sito per confrontare prezzi e caratteristiche di telefoni, TV e altri prodotti n
 python3 tools/split.py && node tools/prerender.js && node tools/test.js
 ```
 
+## Prezzi veri
+- `.github/workflows/prezzi.yml` gira ogni 3 ore: `tools/prezzi/aggiorna.js` scarica i prezzi (eBay, AliExpress, Awin), poi ricostruisce e pubblica.
+- Chiavi da inserire nei Secrets di GitHub: vedi `docs/chiavi.md`.
+
 ## Prossimi passi
-1. Pubblicazione su Cloudflare Pages + dominio kualphone.com.
-2. Feed prezzi reali (Awin, eBay Partner Network, AliExpress) aggiornati ogni ora con Cloudflare.
+1. Inserire le chiavi (docs/chiavi.md) e lanciare "Prezzi veri" da Actions.
+2. Sostituire offerte lampo, aste e codici sconto di esempio con quelli dei feed.
 3. `demo: false` quando i prezzi sono reali.

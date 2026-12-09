@@ -1,0 +1,160 @@
+// Aggiorna i prezzi veri di KualPhone dai programmi di affiliazione.
+// Uso: node tools/prezzi/aggiorna.js   (gira da solo ogni 3 ore con GitHub Actions)
+// Legge le chiavi dalle variabili d'ambiente (Secrets di GitHub). Un negozio senza chiavi viene saltato.
+//   eBay:       EBAY_CLIENT_ID, EBAY_CLIENT_SECRET, EBAY_CAMPAIGN_ID
+//   AliExpress: ALI_APP_KEY, ALI_APP_SECRET, ALI_TRACKING_ID
+//   Awin:       AWIN_FEED_KEY  (chiave di "Create-a-Feed"; usa i feed dei negozi che ti hanno approvato)
+// Scrive public/data/prezzi.js (letto dal sito) e tools/prezzi/storico.json (minimo giornaliero).
+"use strict";
+const fs = require("fs"), path = require("path"), zlib = require("zlib"), crypto = require("crypto"), readline = require("readline");
+const { Readable } = require("stream");
+const ROOT = path.join(__dirname, "..", "..");
+const CAT = JSON.parse(fs.readFileSync(path.join(__dirname, "catalogo.json"), "utf8"));
+const STO_F = path.join(__dirname, "storico.json");
+const OUT_F = path.join(ROOT, "public", "data", "prezzi.js");
+const env = process.env;
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+
+// ---------- riconoscimento del prodotto giusto ----------
+const norm = s => String(s || "").toLowerCase().replace(/(\d)\s*\+\s*(\d)/g, "$1 $2").replace(/\+/g, " plus ").replace(/["”″]/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+const toks = s => norm(s).split(" ").filter(Boolean);
+const MOD = new Set(["pro", "plus", "max", "ultra", "lite", "fe", "mini", "neo", "se", "fold", "flip", "edge", "air", "slim", "oled", "combo"]);
+const NO = /\b(cover|custodia|custodie|pellicol|vetro temperato|case|cavo|caricatore|caricabatter|alimentatore|supporto|ricambi|compatibile|per iphone|per samsung|per xiaomi|staffa|telecomando|cinturino|skin|adesiv|batteria di ricambio|display lcd|scocca|guscio|portafoglio|stand|dock|filtro|sacchett|cialde|capsule|accessori)\b/;
+const PROD = CAT.map(p => {
+  const t = toks(p.n).filter(w => w !== "5g" && w !== "4g");
+  if (p.b && !t.includes(norm(p.b)) && !/^(apple|google)$/i.test(p.b)) t.unshift(norm(p.b).split(" ")[0]);
+  return { ...p, t, mods: new Set(t.filter(w => MOD.has(w))) };
+});
+function match(title, price) {
+  const lt = toks(title);
+  if (!lt.length || NO.test(" " + norm(title) + " ")) return null;
+  const set = new Set(lt);
+  let best = null;
+  for (const p of PROD) {
+    if (!p.t.every(w => set.has(w))) continue;
+    if (lt.some(w => MOD.has(w) && !p.mods.has(w))) continue;          // "16 Pro" non è il "16"
+    if (price < p.pr * 0.45 || price > p.pr * 1.8) continue;            // scarta accessori e prezzi assurdi
+    if (!best || p.t.length > best.t.length) best = p;                  // il nome più specifico vince
+  }
+  return best;
+}
+const found = {}; // chiave prodotto -> { negozio -> offerta più economica }
+function add(p, o) {
+  if (!(o.v > 0) || !o.u) return;
+  const s = (found[p.k] ||= {});
+  const tot = o.v + (o.sp || 0), cur = s[o.s];
+  if (!cur || tot < cur.v + (cur.sp || 0)) s[o.s] = o;
+}
+
+// ---------- eBay (Browse API) ----------
+const EBAY_CAT = { telefono: "9355", tv: "11071", tablet: "171485", laptop: "177", watch: "178893", buds: "112529", console: "139971", monitor: "80053" };
+async function ebay() {
+  if (!env.EBAY_CLIENT_ID || !env.EBAY_CLIENT_SECRET || !env.EBAY_CAMPAIGN_ID) return log("eBay: chiavi mancanti, salto");
+  const tr = await fetch("https://api.ebay.com/identity/v1/oauth2/token", {
+    method: "POST",
+    headers: { Authorization: "Basic " + Buffer.from(env.EBAY_CLIENT_ID + ":" + env.EBAY_CLIENT_SECRET).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" },
+    body: "grant_type=client_credentials&scope=" + encodeURIComponent("https://api.ebay.com/oauth/api_scope")
+  });
+  if (!tr.ok) return log("eBay: accesso rifiutato", tr.status, (await tr.text()).slice(0, 200));
+  const tok = (await tr.json()).access_token;
+  let n = 0;
+  for (const p of PROD) {
+    const q = new URLSearchParams({ q: p.n, limit: "50", sort: "price",
+      filter: `buyingOptions:{FIXED_PRICE},conditions:{NEW},price:[${Math.round(p.pr * 0.45)}..${Math.round(p.pr * 1.8)}],priceCurrency:EUR,deliveryCountry:IT,itemLocationCountry:IT` });
+    if (EBAY_CAT[p.c]) q.set("category_ids", EBAY_CAT[p.c]);
+    const r = await fetch("https://api.ebay.com/buy/browse/v1/item_summary/search?" + q, { headers: {
+      Authorization: "Bearer " + tok, "X-EBAY-C-MARKETPLACE-ID": "EBAY_IT",
+      "X-EBAY-C-ENDUSERCTX": `affiliateCampaignId=${env.EBAY_CAMPAIGN_ID},affiliateReferenceId=kualphone` } });
+    if (!r.ok) { log("eBay:", p.n, r.status); continue; }
+    for (const it of (await r.json()).itemSummaries || []) {
+      const v = +it.price?.value, sp = +(it.shippingOptions?.[0]?.shippingCost?.value || 0);
+      if (match(it.title, v) !== p) continue;
+      add(p, { s: "eBay", v, sp, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: true }); n++; break;
+    }
+    await new Promise(r => setTimeout(r, 150));
+  }
+  log("eBay: offerte trovate", n);
+}
+
+// ---------- AliExpress (Affiliate API) ----------
+async function aliexpress() {
+  if (!env.ALI_APP_KEY || !env.ALI_APP_SECRET || !env.ALI_TRACKING_ID) return log("AliExpress: chiavi mancanti, salto");
+  let n = 0;
+  for (const p of PROD) {
+    const prm = { method: "aliexpress.affiliate.product.query", app_key: env.ALI_APP_KEY, timestamp: String(Date.now()), sign_method: "sha256",
+      keywords: p.n, target_currency: "EUR", target_language: "IT", ship_to_country: "IT", tracking_id: env.ALI_TRACKING_ID,
+      page_size: "40", sort: "SALE_PRICE_ASC", min_sale_price: String(Math.round(p.pr * 0.45)), max_sale_price: String(Math.round(p.pr * 1.8)) };
+    const base = Object.keys(prm).sort().map(k => k + prm[k]).join("");
+    prm.sign = crypto.createHmac("sha256", env.ALI_APP_SECRET).update(base).digest("hex").toUpperCase();
+    const r = await fetch("https://api-sg.aliexpress.com/sync", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" }, body: new URLSearchParams(prm) });
+    if (!r.ok) { log("AliExpress:", p.n, r.status); continue; }
+    const j = await r.json();
+    if (j.error_response) { log("AliExpress: errore", JSON.stringify(j.error_response).slice(0, 200)); return; }
+    const list = j.aliexpress_affiliate_product_query_response?.resp_result?.result?.products?.product || [];
+    for (const it of list) {
+      const v = +(it.target_sale_price || it.sale_price);
+      if (match(it.product_title, v) !== p) continue;
+      add(p, { s: "AliExpress", v, sp: 0, u: it.promotion_link, it: false, z: "cn" }); n++; break;
+    }
+    await new Promise(r => setTimeout(r, 250));
+  }
+  log("AliExpress: offerte trovate", n);
+}
+
+// ---------- Awin (cataloghi dei negozi approvati) ----------
+function csvRow(line) { const out = []; let cur = "", q = false;
+  for (let i = 0; i < line.length; i++) { const c = line[i];
+    if (q) { if (c === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true; else if (c === ",") { out.push(cur); cur = ""; } else cur += c; }
+  out.push(cur); return out; }
+const shopName = s => String(s).replace(/\s*(IT|Italia|Italy|\.it)\s*$/i, "").trim();
+async function awin() {
+  const key = env.AWIN_FEED_KEY;
+  if (!key) return log("Awin: chiave mancante, salto");
+  const lr = await fetch(`https://productdata.awin.com/datafeed/list/apikey/${key}`);
+  if (!lr.ok) return log("Awin: elenco feed non disponibile", lr.status);
+  const rows = (await lr.text()).split(/\r?\n/).filter(Boolean).map(csvRow), h = rows.shift().map(x => x.toLowerCase());
+  const col = n => h.findIndex(x => x.includes(n));
+  const iF = col("feed id"), iS = col("membership"), iL = col("language"), iN = col("advertiser name");
+  const feeds = rows.filter(r => /join|active/i.test(r[iS] || "") && /^it/i.test(r[iL] || "it")).map(r => ({ id: r[iF], nome: r[iN] }));
+  log("Awin: feed dei negozi approvati", feeds.map(f => f.nome).join(", ") || "nessuno");
+  let n = 0;
+  for (const f of feeds) {
+    const url = `https://productdata.awin.com/datafeed/download/apikey/${key}/language/it/fid/${f.id}/columns/aw_deep_link,product_name,merchant_name,search_price,delivery_cost,in_stock/format/csv/delimiter/%2C/compression/gzip/adultcontent/0/`;
+    const r = await fetch(url);
+    if (!r.ok || !r.body) { log("Awin:", f.nome, r.status); continue; }
+    const rl = readline.createInterface({ input: Readable.fromWeb(r.body).pipe(zlib.createGunzip()), crlfDelay: Infinity });
+    let head = null;
+    for await (const line of rl) {
+      const c = csvRow(line);
+      if (!head) { head = c; continue; }
+      const o = Object.fromEntries(head.map((k, i) => [k, c[i]]));
+      if (o.in_stock === "0") continue;
+      const v = +o.search_price, p = match(o.product_name, v);
+      if (!p) continue;
+      add(p, { s: shopName(o.merchant_name || f.nome), v, sp: +o.delivery_cost || 0, u: o.aw_deep_link, it: true }); n++;
+    }
+  }
+  log("Awin: righe abbinate", n);
+}
+
+// ---------- salvataggio ----------
+(async () => {
+  for (const f of [ebay, aliexpress, awin]) { try { await f(); } catch (e) { log(f.name + ": errore", e.message); } }
+  const keys = Object.keys(found);
+  if (!keys.length) { log("Nessun prezzo trovato: non cambio niente."); return; }
+  const sto = fs.existsSync(STO_F) ? JSON.parse(fs.readFileSync(STO_F, "utf8")) : {};
+  const day = new Date().toISOString().slice(0, 10), out = {};
+  for (const k of keys) {
+    const o = Object.values(found[k]).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, ...(x.z ? { z: x.z } : {}) }));
+    const min = Math.min(...o.map(x => x.v + x.sp));
+    const st = (sto[k] ||= {}); st[day] = Math.round(Math.min(st[day] ?? Infinity, min));
+    const days = Object.keys(st).sort().slice(-183); for (const d of Object.keys(st)) if (!days.includes(d)) delete st[d];
+    const vals = days.map(d => st[d]), step = Math.max(1, Math.ceil(vals.length / 26));
+    const hist = vals.filter((_, i) => (vals.length - 1 - i) % step === 0);
+    out[k] = { o, h: hist };
+  }
+  fs.writeFileSync(STO_F, JSON.stringify(sto));
+  fs.writeFileSync(OUT_F, "window.KP_PREZZI=" + JSON.stringify({ agg: new Date().toISOString(), p: out }) + ";\n");
+  log("Prodotti con prezzi veri:", keys.length, "su", CAT.length);
+})();
