@@ -13,3 +13,5 @@
   Cache-Control: public, max-age=604800
 /vai/*
   X-Robots-Tag: noindex, nofollow
+/giramondo/media/*
+  Access-Control-Allow-Origin: *
