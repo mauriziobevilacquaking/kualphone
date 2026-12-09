@@ -15,7 +15,3 @@
   X-Robots-Tag: noindex, nofollow
 /giramondo/media/*
   Access-Control-Allow-Origin: *
-/giramondo/tmp-985ed6f95396e69bb6bea264/*
-  Access-Control-Allow-Origin: https://play.google.com
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-store
