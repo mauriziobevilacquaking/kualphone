@@ -213,6 +213,26 @@ function marche(){const B=[...new Set(P.map(p=>p.b))].map(b=>{const L=P.filter(p
 function ricond(){const L=P.map(p=>({p,u:Math.min(...p.used.map(u=>u.t))})).sort((a,b)=>(1-b.u/b.p.pr)-(1-a.u/a.p.pr));
  return top("home","Ricondizionati","Telefoni controllati e garantiti, a molto meno del nuovo.")+`<main class="g"><div class="wrap"><div class="list">${L.map(({p,u})=>`<article class="pc"><div class="pch">${ph(p,70)}<div><a class="nm" href="#p-${p.id}">${esc(p.n)}</a><div class="vr"><span class="tag ita">Ricondizionato</span><span class="save">-${Math.round((1-u/p.pr)*100)}%</span></div><div class="st">Nuovo da ${p.pr} €</div></div><a class="ppill" href="#p-${p.id}" style="width:auto;padding:9px 16px">${u} €</a></div></article>`).join("")}</div>
  <p class="note">Ricondizionati con garanzia di almeno 12 mesi dai negozi partner. Prezzi di esempio.</p></div></main>`}
+// Modalità senza prezzi: finché i prezzi veri non arrivano dai negozi, niente prezzi, aste, offerte o dati utenti di esempio.
+const NOP=true;
+const STORES=["Amazon","MediaWorld","Unieuro","eBay","AliExpress"];
+function storeBox(n){return `<h2 style="margin-top:0">Dove comprarlo</h2><p class="st" style="margin:-6px 0 10px">Controlla il prezzo di oggi direttamente nei negozi.</p>${STORES.map((s,i)=>`<div class="offer${i?"":" cheap"}"><span><b>${s}</b></span><a class="btn${i?" ghost":""}" ${ext(s,n)} style="padding:9px 14px">Vedi prezzo</a></div>`).join("")}<p class="st" style="margin:10px 0 0">I prezzi aggiornati, lo storico e gli avvisi di ribasso arrivano a breve.</p>`}
+const NOPX=".bud,.budb,.sp,.f,label,.chips,h1,h2,h3,.cm,input,select,option,script,style,.foot";
+function noPrice(root){if(!NOP||!root||!root.querySelectorAll)return;
+ const h1=document.querySelector("#app h1"),nm=h1?h1.textContent.trim():"";
+ root.querySelectorAll("#prezzi").forEach(b=>{b.innerHTML=storeBox(nm)});
+ root.querySelectorAll("#hist").forEach(h=>{const b=h.closest(".box");if(b)b.remove()});
+ root.querySelectorAll("h2").forEach(h=>{if(/^(Dati reali degli utenti|Opinioni degli utenti|Offerte del momento)$/.test(h.textContent.trim())){const b=h.closest(".box,section");if(b)b.remove()}});
+ root.querySelectorAll("ol.top").forEach(o=>{const b=o.closest("section");if(b)b.remove()});
+ root.querySelectorAll('a[href="#offerte"],a[href="#aste"],a[href="#ricond"],a[href="/offerte/"],a[href="/aste/"],a[href="/ricond/"],.bsl,.warn,.cr2,.acts2 small,.vr .tag,.note').forEach(e=>e.remove());
+ root.querySelectorAll(".ppill").forEach(e=>{e.textContent="Vedi prezzi"});
+ root.querySelectorAll(".pp,.tp,.v").forEach(e=>e.remove());
+ root.querySelectorAll("p").forEach(p=>{if(/Valutazione utenti/.test(p.textContent))p.remove()});
+ const re=/\d[\d.]*(,\d+)? €/,tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),hit=[];
+ while(tw.nextNode()){const t=tw.currentNode;if(re.test(t.nodeValue)&&!/otto|kWh/.test(t.nodeValue)&&!(t.parentElement&&t.parentElement.closest(NOPX)))hit.push(t)}
+ for(const t of hit){const e=t.parentElement;if(!e||!e.isConnected)continue;const c=e.closest("td");if(c){c.textContent="Vedi nei negozi";continue}
+  const x=e.closest("b,small,.st,em,span,p,li,div");if(x&&x!==root)x.remove()}}
+new MutationObserver(m=>{if(!NOP)return;for(const r of m)for(const n of r.addedNodes)if(n.nodeType===1&&!n.closest("#app"))noPrice(n)}).observe(document.documentElement,{childList:true,subtree:true});
 function topPage(max){const L=P.filter(p=>p.pr<=max).sort((a,b)=>b.score-a.score).slice(0,10),d=new Date().toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
  return top("home",`I migliori telefoni sotto ${max} €`,`Classifica aggiornata il ${d}, con i prezzi di oggi.`)+`<main class="g"><div class="wrap" style="max-width:860px"><div class="chips" style="margin-bottom:14px">${[200,300,500,800].map(m=>`<a class="chip" href="#top-${m}" aria-pressed="${m===max}" style="text-decoration:none">Sotto ${m} €</a>`).join("")}</div>
  ${L.length?L.map((p,i)=>{const [pr]=proCon(p);return `<article class="pc tpc"><span class="tr">${i+1}</span>${ph(p,76)}<div><a class="nm" href="#p-${p.id}">${esc(p.n)}</a><div class="st">KQ ${f1(p.score)} · ${pr.slice(0,2).join(" · ")||"Equilibrato"}</div><div class="pp"><b>${p.pr} €</b><span class="st">su ${p.offers[0].s}</span></div></div><a class="btn" href="#p-${p.id}" style="padding:9px 14px">Vedi</a></article>`}).join(""):`<p class="empty">Nessun telefono sotto questa cifra.</p>`}</div></main>`}
@@ -786,7 +806,8 @@ function render(keep){
  else html=home();
  const qf=document.activeElement&&document.activeElement.id==="q";
  if(h.startsWith("p-")&&byId[h.slice(2)]){const id=h.slice(2);SEEN=[id,...SEEN.filter(x=>x!==id)].slice(0,12);try{localStorage.setItem("kp-seen",JSON.stringify(SEEN))}catch(x){}}
- $("app").innerHTML=html;fab();drawSheet();tick();bindHist();updRate();updBud();if($("tv3d"))init3d(!keep);
+ if(NOP&&(/^(offerte|aste|ricond)$/.test(h)||h.startsWith("vai-")))html=home();
+ $("app").innerHTML=html;noPrice($("app"));fab();drawSheet();tick();bindHist();updRate();updBud();if($("tv3d"))init3d(!keep);
  {const co=document.querySelector(".cat.on");if(co)co.parentElement.scrollLeft=co.offsetLeft-co.parentElement.clientWidth/2+co.clientWidth/2}
  document.querySelectorAll(".kqnum[data-v]").forEach(el=>{const v=+el.dataset.v,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=f1(v*e);if(k<1)requestAnimationFrame(st)};el.textContent="0,0";setTimeout(()=>requestAnimationFrame(st),250)});
  if(keep)scrollTo(0,y);if(qf){const q=$("q");q.focus();q.setSelectionRange(q.value.length,q.value.length)}
