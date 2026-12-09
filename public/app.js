@@ -217,6 +217,25 @@ function topPage(max){const L=P.filter(p=>p.pr<=max).sort((a,b)=>b.score-a.score
  return top("home",`I migliori telefoni sotto ${max} €`,`Classifica aggiornata il ${d}, con i prezzi di oggi.`)+`<main class="g"><div class="wrap" style="max-width:860px"><div class="chips" style="margin-bottom:14px">${[200,300,500,800].map(m=>`<a class="chip" href="#top-${m}" aria-pressed="${m===max}" style="text-decoration:none">Sotto ${m} €</a>`).join("")}</div>
  ${L.length?L.map((p,i)=>{const [pr]=proCon(p);return `<article class="pc tpc"><span class="tr">${i+1}</span>${ph(p,76)}<div><a class="nm" href="#p-${p.id}">${esc(p.n)}</a><div class="st">KQ ${f1(p.score)} · ${pr.slice(0,2).join(" · ")||"Equilibrato"}</div><div class="pp"><b>${p.pr} €</b><span class="st">su ${p.offers[0].s}</span></div></div><a class="btn" href="#p-${p.id}" style="padding:9px 14px">Vedi</a></article>`}).join(""):`<p class="empty">Nessun telefono sotto questa cifra.</p>`}</div></main>`}
 
+const GIFTS=[50,100,300];
+function giftChips(cur){return `<div class="chips" style="margin-bottom:14px">${GIFTS.map(m=>`<a class="chip" href="#regali-${m}" aria-pressed="${cur===m}" style="text-decoration:none">Sotto ${m} €</a>`).join("")}<a class="chip" href="#regalo-telefono" aria-pressed="${cur==="tel"}" style="text-decoration:none">Telefono da regalare</a></div>`}
+function giftCard(x,i,why){return `<article class="pc tpc"><span class="tr">${i+1}</span>${x.ill(64)}<div><a class="nm" href="${x.h}">${esc(x.n)}</a><div class="st">${esc(CATN[x.k]||x.sub)} · KQ ${f1(x.sc)}${why?" · "+esc(why):""}</div><div class="pp"><b>${x.pr} €</b></div></div><a class="btn" href="${x.h}" style="padding:9px 14px">Vedi</a></article>`}
+function giftPage(max){const sc=x=>x.k==="phone"?byId[x.id].score:x.k==="tv"?tvById[x.id].score:GC[x.k].items.find(t=>t.id===x.id).score;
+ const L=ITEMS.filter(x=>x.pr<=max).map(x=>({...x,sc:sc(x)})).sort((a,b)=>b.sc-a.sc),per={},out=[];
+ for(const x of L){if((per[x.k]||0)>=2)continue;per[x.k]=(per[x.k]||0)+1;out.push(x);if(out.length>=12)break}
+ const kinds=[...new Set(out.map(x=>CATN[x.k]))];
+ return top("home",`Regali tech sotto ${max} €`,`Idee regalo di Natale scelte per qualità e prezzo: ${kinds.slice(0,4).join(", ").toLowerCase()} e altro.`)+`<main class="g"><div class="wrap" style="max-width:860px">${giftChips(max)}
+ ${out.length?out.map((x,i)=>giftCard(x,i)).join(""):`<p class="empty">Nessun regalo sotto questa cifra.</p>`}
+ <p class="note">Ordinati per punteggio KQ, massimo due per tipo di prodotto. Prima di comprare controlla sulla pagina del negozio la data di consegna prevista: per gli ordini sotto Natale fa la differenza.</p></div></main>`}
+function giftPhone(){const W=p=>({k:"phone",id:p.id,n:p.n,h:"#p-"+p.id,pr:p.pr,sc:p.score,ill:w=>ph(p,w)}),best=(f,s)=>P.filter(f).sort(s||((a,b)=>b.score-a.score))[0];
+ const G=[["Per mamma, papà o i nonni","Semplice, batteria lunga, sotto 300 €",best(p=>p.pr<=300&&p.bat>=5000)],
+  ["Per un ragazzo o una ragazza","Il migliore sotto 250 €",best(p=>p.pr<=250)],
+  ["Per chi ama le foto","La fotocamera migliore sotto 600 €",best(p=>p.pr<=600,(a,b)=>b.cam-a.cam||b.score-a.score)],
+  ["Il regalo che fa colpo","Il punteggio KQ più alto",best(()=>true)],
+  ["Il più conveniente","Il miglior rapporto qualità-prezzo",best(()=>true,(a,b)=>b.score/Math.sqrt(b.pr)-a.score/Math.sqrt(a.pr))]].filter(g=>g[2]);
+ return top("home","Telefono da regalare a Natale","Il telefono giusto per chi lo riceve, non per chi lo compra: cinque scelte rapide.")+`<main class="g"><div class="wrap" style="max-width:860px">${giftChips("tel")}
+ ${G.map(([t,w,p],i)=>`<h2 style="margin:18px 0 8px">${t}</h2>${giftCard(W(p),i,w)}`).join("")}
+ <p class="note">Non sai cosa preferisce? Fai il <a href="#guida">test da 1 minuto</a> pensando a chi riceverà il regalo.</p></div></main>`}
 const GC={
 caffe:{n:"Macchine da caffè",sub:["Qualità caffè","Latte","Facilità d'uso","Pulizia","Rumorosità"],items:[
 ["De'Longhi Magnifica S ECAM22.110","De'Longhi",299,{Tipo:"Automatica a grani",Pressione:"15 bar",Montalatte:"Lancia vapore",Macinacaffè:"13 livelli"},[8,6.5,8,7.5,7]],
@@ -282,6 +301,8 @@ foto:{n:"Fotocamere",sub:["Qualità foto","Video","Autofocus","Facilità","Ottic
 ["Sony ZV-1 II","Sony",799,{Sensore:"1 pollice 20 MP",Video:"4K 30p",Stabilizzatore:"Digitale",Peso:"292 g"},[8,9,8.5,9.5,6]],
 ["DJI Osmo Pocket 3","DJI",519,{Sensore:"1 pollice",Video:"4K 120p",Stabilizzatore:"Gimbal 3 assi",Peso:"179 g"},[7.5,9.5,8.5,9.5,5]]]},
 casse:{n:"Casse Bluetooth",sub:["Suono","Bassi","Batteria","Resistenza","Volume"],items:[
+["JBL Go 4","JBL",49,{Autonomia:"7 ore",Impermeabile:"IP67",Potenza:"4,2 W",Peso:"190 g"},[6.5,5.5,6,9,6]],
+["Anker Soundcore 2","Anker",35,{Autonomia:"24 ore",Impermeabile:"IPX7",Potenza:"12 W",Peso:"414 g"},[7,6.5,9.5,8,7]],
 ["JBL Charge 5","JBL",149,{Autonomia:"20 ore",Impermeabile:"IP67",Potenza:"40 W",Peso:"960 g"},[8.5,8.5,9,9,8.5]],
 ["JBL Flip 6","JBL",109,{Autonomia:"12 ore",Impermeabile:"IP67",Potenza:"30 W",Peso:"550 g"},[8,8,7.5,9,8]],
 ["Bose SoundLink Flex","Bose",149,{Autonomia:"12 ore",Impermeabile:"IP67",Potenza:"—",Peso:"600 g"},[9,8,7.5,9,7.5]],
@@ -289,6 +310,7 @@ casse:{n:"Casse Bluetooth",sub:["Suono","Bassi","Batteria","Resistenza","Volume"
 ["Marshall Emberton III","Marshall",169,{Autonomia:"32 ore",Impermeabile:"IP67",Potenza:"38 W",Peso:"680 g"},[8.5,8,10,8.5,8]],
 ["Anker Soundcore Motion 300","Anker",79,{Autonomia:"13 ore",Impermeabile:"IPX7",Potenza:"30 W",Peso:"780 g"},[8,7.5,8,8,7.5]]]},
 watch:{n:"Smartwatch",sub:["Schermo","Batteria","Salute","Sport e GPS","App"],items:[
+["Xiaomi Smart Band 9","Xiaomi",39,{Schermo:'1,62"',Autonomia:"21 giorni",GPS:"No (usa il telefono)",Pagamenti:"No",Compatibile:"Android e iPhone"},[7,9.5,7,6,6.5]],
 ["Apple Watch Series 10","Apple",399,{Schermo:'1,9"',Autonomia:"18 ore",GPS:"Sì",Pagamenti:"Apple Pay",Compatibile:"Solo iPhone"},[9.5,5,9,8.5,9.5]],
 ["Samsung Galaxy Watch7","Samsung",229,{Schermo:'1,5"',Autonomia:"40 ore",GPS:"Sì",Pagamenti:"Google Wallet",Compatibile:"Android"},[9,6.5,8.5,8,9]],
 ["Google Pixel Watch 3","Google",299,{Schermo:'1,7"',Autonomia:"24 ore",GPS:"Sì",Pagamenti:"Google Wallet",Compatibile:"Android"},[9,5.5,8.5,8.5,9]],
@@ -297,6 +319,8 @@ watch:{n:"Smartwatch",sub:["Schermo","Batteria","Salute","Sport e GPS","App"],it
 ["Amazfit Balance","Amazfit",179,{Schermo:'1,5"',Autonomia:"14 giorni",GPS:"Sì",Pagamenti:"Zepp Pay",Compatibile:"Android e iPhone"},[8.5,9,8,8.5,6.5]],
 ["Garmin Forerunner 265","Garmin",349,{Schermo:'1,3"',Autonomia:"13 giorni",GPS:"Sì, multibanda",Pagamenti:"Garmin Pay",Compatibile:"Android e iPhone"},[8.5,9,9,10,7]]]},
 buds:{n:"Auricolari",sub:["Suono","Cancellazione rumore","Batteria","Microfoni","Comfort"],items:[
+["Xiaomi Redmi Buds 6 Active","Xiaomi",25,{"Cancellazione rumore":"No",Autonomia:"6 h + 30 h",Impermeabili:"IPX4",Ricarica:"USB-C"},[6.5,3,8,6.5,7.5]],
+["Soundcore P20i","Anker",29,{"Cancellazione rumore":"No",Autonomia:"10 h + 30 h",Impermeabili:"IPX5",Ricarica:"USB-C"},[7,3,9,6.5,7.5]],
 ["Apple AirPods Pro 2","Apple",229,{"Cancellazione rumore":"Sì",Autonomia:"6 h + 30 h",Impermeabili:"IP54",Ricarica:"USB-C e wireless"},[8.5,9,7.5,8.5,9]],
 ["Sony WF-1000XM5","Sony",249,{"Cancellazione rumore":"Sì",Autonomia:"8 h + 24 h",Impermeabili:"IPX4",Ricarica:"USB-C e wireless"},[9.5,9.5,8,8.5,8]],
 ["Samsung Galaxy Buds3 Pro","Samsung",199,{"Cancellazione rumore":"Sì",Autonomia:"6 h + 26 h",Impermeabili:"IP57",Ricarica:"USB-C e wireless"},[8.5,8.5,7.5,8,8.5]],
@@ -410,7 +434,7 @@ const CMPX={},FX={};
 const catItems=k=>k==="tv"?TV:GC[k].items, catName=k=>k==="tv"?"Televisori":GC[k].n;
 const itemHref=(k,t)=>k==="tv"?"#tv-"+t.id:"#c-"+k+"--"+t.id, itemIll=(k,t,W)=>k==="tv"?tvIll(t,W):gIll(k,t,W);
 const itemSpecs=(k,t)=>k==="tv"?{Pollici:t.in+'"',Pannello:t.pan,Frequenza:t.hz+" Hz",HDR:t.hdr,Sistema:t.os,"Consumo medio":t.wt+" W"}:t.sp;
-function catOf(h){if(!h||h==="home"||/^(p-|cmp-|vai-|top-)/.test(h)||["marche","ricond","guida"].includes(h))return"phone";if(h==="tv"||h.startsWith("tv-"))return"tv";
+function catOf(h){if(!h||h==="home"||/^(p-|cmp-|vai-|top-|regali-|regalo-)/.test(h)||["marche","ricond","guida"].includes(h))return"phone";if(h==="tv"||h.startsWith("tv-"))return"tv";
  const m=h.match(/^(?:c|cx|aiuto)-([a-z]+)/);return m&&(GC[m[1]]||m[1]==="tv")?m[1]:null}
 function fx(k){return FX[k]||(FX[k]={max:Math.max(...catItems(k).map(t=>t.pr)),brands:new Set(),sort:"score"})}
 function applyFX(k,list){const f=fx(k);return list.filter(t=>t.pr<=f.max&&(!f.brands.size||f.brands.has(t.b))).sort((a,b)=>f.sort==="price"?a.pr-b.pr:f.sort==="val"?b.val-a.val:b.score-a.score)}
@@ -536,7 +560,7 @@ function top(active,title,sub,extra=""){
  <label class="search">${I.search}<input id="q" type="search" placeholder="Cerca" value="${esc(F.q)}" aria-label="Cerca"></label>
  <a class="ic xs" href="#profilo" aria-label="Avvisi prezzo">${I.bell}${ALERTS.length?"<i></i>":""}</a><button class="ic" data-share="" aria-label="Condividi">${I.share}</button><button class="ic lst" data-lists aria-label="Le tue liste">${I.list}</button><button class="ic" data-th aria-label="Cambia tema chiaro o scuro">${document.documentElement.dataset.kp==="dark"?I.sun:I.moon}</button><a class="ic" href="#profilo" aria-label="Profilo">${I.user}</a></div>
  <nav class="cats">${cats.map(([h,l,ic,soon])=>soon===2?`<button class="cat" data-more>${cico(h,ic)}${l}</button>`:soon?`<button class="cat soon" data-soon="${l}">${cico(h,ic)}${l}<small>presto</small></button>`:`<a class="cat${h===active?" on":""}" href="#${h}">${cico(h,ic)}${l}</a>`).join("")}</nav>
- ${active==="home"?(()=>{const hh=R()||"home";return `<nav class="sub">${[["home","Tutti i telefoni"],["marche","Marche"],["ricond","Ricondizionati"],["top-300","Migliori sotto 300 €"],["top-500","Sotto 500 €"],["top-200","Sotto 200 €"]].map(([k,l])=>`<a href="#${k}" class="${hh===k?"on":""}">${l}</a>`).join("")}</nav>`})():""}<div class="ht">${title?`<h1>${title}</h1>`:""}${sub?`<p>${sub}</p>`:""}${extra}</div></div></header>`;
+ ${active==="home"?(()=>{const hh=R()||"home";return `<nav class="sub">${[["home","Tutti i telefoni"],["regali-100","🎁 Regali di Natale"],["marche","Marche"],["ricond","Ricondizionati"],["top-300","Migliori sotto 300 €"],["top-500","Sotto 500 €"],["top-200","Sotto 200 €"]].map(([k,l])=>`<a href="#${k}" class="${hh===k?"on":""}">${l}</a>`).join("")}</nav>`})():""}<div class="ht">${title?`<h1>${title}</h1>`:""}${sub?`<p>${sub}</p>`:""}${extra}</div></div></header>`;
 }
 function filtered(){return P.filter(p=>p.pr<=F.max&&p.w<=F.w&&p.r>=F.ram&&(!F.brands.size||F.brands.has(p.b))&&(!F.q||p.n.toLowerCase().includes(F.q))&&(!F.ita||p.offers.some(o=>o.it&&o.t<=F.max)))
  .sort((a,b)=>F.sort==="price"?a.pr-b.pr:F.sort==="w"?a.w-b.w:F.sort==="bat"?b.bat-a.bat:b.score-a.score)}
@@ -753,6 +777,8 @@ function render(keep){
  else if(h.startsWith("c-")){const m=h.slice(2).split("--"),c=GC[m[0]],t=c&&m[1]&&c.items.find(x=>x.id===m[1]);html=c?(t?gPage(c,t):gList(c)):home()}
  else if(h==="ricond")html=ricond();
  else if(/^top-\d+$/.test(h))html=topPage(+h.slice(4));
+ else if(/^regali-(50|100|300)$/.test(h))html=giftPage(+h.slice(7));
+ else if(h==="regalo-telefono")html=giftPhone();
  else if(h.startsWith("tv-")&&tvById[h.slice(3)])html=tvPage(tvById[h.slice(3)]);
  else if(h.startsWith("vai-")){const m=h.match(/^vai-(\d+)-(.+)$/);html=m&&byId[m[2]]?vai(+m[1],byId[m[2]]):home()}
  else if(h.startsWith("info-"))html=info(h.slice(5));
