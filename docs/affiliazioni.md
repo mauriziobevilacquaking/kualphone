@@ -21,10 +21,10 @@ KualPhone aiuta gli utenti italiani a scegliere smartphone, televisori, smartwat
 3. AliExpress Portals – prodotti con spedizione dall'UE.
 4. Amazon Associates – da attivare dopo le prime vendite (richiede 3 vendite in 180 giorni).
 
-## Stato (8 dicembre 2026)
+## Stato (9 dicembre 2026)
 - Email info@kualphone.com → bevilacquaking@gmail.com (Cloudflare Email Routing, attiva)
 - Cloudflare: Bot Fight Mode e AI Labyrinth attivi
-- Awin: candidatura inviata (Comparatore + Editorial Content, 11 settori elettronica/telco)
-- eBay Partner Network: candidatura inviata (account "KualPhone", EUR, Ricerca/Confronto)
-- AliExpress Portals: candidatura inviata (Non-network, Content › Review sites, Italia)
+- Awin: APPROVATO l'8/12, publisher ID 3180851. Da fare: completare il profilo e candidarsi ai programmi dei negozi.
+- eBay Partner Network: candidatura ricevuta, in revisione (account ID 8412506)
+- AliExpress Portals: account APPROVATO l'8/12 (portals.aliexpress.com)
 - Amazon: dopo le prime vendite
