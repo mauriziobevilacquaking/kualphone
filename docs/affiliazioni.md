@@ -27,4 +27,4 @@ KualPhone aiuta gli utenti italiani a scegliere smartphone, televisori, smartwat
 - Awin: APPROVATO l'8/12, publisher ID 3180851. Da fare: completare il profilo e candidarsi ai programmi dei negozi.
 - eBay Partner Network: candidatura ricevuta, in revisione (account ID 8412506)
 - AliExpress Portals: account APPROVATO l'8/12 (portals.aliexpress.com)
-- Amazon: dopo le prime vendite
+- Amazon Associates: ISCRITTO il 9/12, ID kualphone-21 (inserito nei link Amazon). Servono 3 vendite entro 180 giorni. Dati fiscali e pagamento ancora da inserire.

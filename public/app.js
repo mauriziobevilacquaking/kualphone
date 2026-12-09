@@ -550,7 +550,8 @@ sim:`<svg viewBox="0 0 64 64" width="62" height="62"><path d="M16 8h22l12 12v36a
 const FAV=new Set(),ALERTS=[],REV={};let revOpen=false;
 const now=new Date(),UPT=String(now.getHours()).padStart(2,"0")+":"+String(Math.floor(now.getMinutes()/15)*15).padStart(2,"0");
 const SURL={Amazon:"https://www.amazon.it/s?k=",eBay:"https://www.ebay.it/sch/i.html?_nkw=",MediaWorld:"https://www.mediaworld.it/it/search.html?query=",Unieuro:"https://www.unieuro.it/online/?q=",AliExpress:"https://it.aliexpress.com/wholesale?SearchText=",Euronics:"https://www.euronics.it/search?q="};
-const ext=(s,n)=>`href="${(SURL[s]||SURL.Amazon)+encodeURIComponent(n)}" target="_blank" rel="noopener sponsored"`;
+const ATAG={Amazon:"&tag=kualphone-21"};
+const ext=(s,n)=>{const k=SURL[s]?s:"Amazon";return `href="${SURL[k]+encodeURIComponent(n)+(ATAG[k]||"")}" target="_blank" rel="noopener sponsored"`};
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
 
 function top(active,title,sub,extra=""){
