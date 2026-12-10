@@ -146,9 +146,32 @@ async function awin() {
   log("Awin: righe abbinate", n);
 }
 
+// ---------- Kelkoo (prezzi di migliaia di negozi, pagamento a clic) ----------
+// Secret KELKOO_TOKEN (token JWT dal Publisher Center Kelkoo). Da verificare i nomi dei campi al primo collegamento.
+async function kelkoo() {
+  const tok = env.KELKOO_TOKEN;
+  if (!tok) return log("Kelkoo: token mancante, salto");
+  let n = 0;
+  for (const p of PROD) {
+    const q = new URLSearchParams({ country: "it", query: p.n, pageSize: "30", fieldsAlias: "all" });
+    const r = await fetch("https://api.kelkoogroup.net/publisher/shopping/v2/search/offers?" + q, { headers: { Authorization: "Bearer " + tok, "Accept-Encoding": "gzip" } });
+    if (r.status === 401 || r.status === 403) return log("Kelkoo: token non valido", r.status);
+    if (!r.ok) { log("Kelkoo:", p.n, r.status); continue; }
+    const j = await r.json();
+    for (const it of j.offers || []) {
+      const v = +(it.price ?? it.priceWithoutRebate), sp = +(it.deliveryCost || 0);
+      if (match(it.title, v) !== p) continue;
+      const shop = it.merchant?.name || "Negozio";
+      add(p, { s: shopName(shop), v, sp, u: it.goUrl || it.offerUrl, it: !/cn|hk/i.test(it.merchant?.country || "") }); n++;
+    }
+    await new Promise(r => setTimeout(r, 120));
+  }
+  log("Kelkoo: offerte abbinate", n);
+}
+
 // ---------- salvataggio ----------
 (async () => {
-  for (const f of [ebay, aliexpress, awin]) { try { await f(); } catch (e) { log(f.name + ": errore", e.message); } }
+  for (const f of [ebay, aliexpress, awin, kelkoo]) { try { await f(); } catch (e) { log(f.name + ": errore", e.message); } }
   const keys = Object.keys(found);
   if (!keys.length) { log("Nessun prezzo trovato: non cambio niente."); return; }
   const sto = fs.existsSync(STO_F) ? JSON.parse(fs.readFileSync(STO_F, "utf8")) : {};

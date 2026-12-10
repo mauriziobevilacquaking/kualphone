@@ -14,6 +14,7 @@ si incollano in GitHub → repository **kualphone** → Settings → Secrets and
 | `ALI_TRACKING_ID` | portals.aliexpress.com → Tracking ID (es. `kualphone`) |
 | `AWIN_FEED_KEY` | Awin → Strumenti → **Create-a-Feed** → "Scarica lista Feed": la chiave è il codice lungo nell'indirizzo, dopo `/publisher/3180851/` |
 | `TELEGRAM_BOT_TOKEN` | Telegram → @BotFather → il token di @kualphone_offerte_bot (il bot è già amministratore di @kualphoneofferte) |
+| `KELKOO_TOKEN` | Kelkoo Publisher Center → API / Token (dopo l'approvazione, max 2 giorni lavorativi) |
 
 Basta anche un solo negozio: quelli senza chiavi vengono saltati.
 Per Awin servono anche le candidature ai negozi (MediaWorld, Unieuro, Euronics…): appena un negozio approva, i suoi prezzi entrano da soli.
