@@ -18,31 +18,31 @@ addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlK
 
 {
 const D=[
-["Oppo Reno 14 F","Oppo",2025,6.57,180,8,256,6000,45,"Snapdragon 6 Gen 1",6,6,245,"IP69",158,75],
-["Oppo Reno 15 F","Oppo",2026,6.6,195,8,256,7000,45,"Snapdragon 6 Gen 1",6,6,293,"IP69",158,75],
-["Oppo Reno 15 FS","Oppo",2026,6.6,189,8,512,6500,45,"Snapdragon 6 Gen 1",6,7,300,"IP69",158,75],
-["Oppo Reno 13 Pro","Oppo",2025,6.83,195,12,512,5800,80,"Dimensity 8350",8,8,399,"IP69",162,76],
-["Redmi Note 15 5G","Xiaomi",2026,6.77,178,8,256,5520,45,"Snapdragon 6 Gen 3",7,6,249,"IP65",164,75],
-["Redmi Note 15 Pro 5G","Xiaomi",2025,6.83,204,8,256,6580,45,"Dimensity 7400",7,8,258,"IP68",164,78],
-["Redmi Note 17 Pro","Xiaomi",2026,6.8,226,8,256,8340,90,"Dimensity 7400",7,8,288,"IP68",163,77],
-["Poco X7 Pro","Xiaomi",2025,6.67,195,12,512,6000,90,"Dimensity 8400",9,6,299,"IP68",160,75],
+["Oppo Reno 14 F","Oppo",2025,6.57,180,8,256,6000,45,"Snapdragon 6 Gen 1",6,6,380,"IP69",158,75],
+["Oppo Reno 15 F","Oppo",2026,6.6,195,8,256,7000,45,"Snapdragon 6 Gen 1",6,6,400,"IP69",158,75],
+["Oppo Reno 15 FS","Oppo",2026,6.6,189,8,512,6500,45,"Snapdragon 6 Gen 1",6,7,470,"IP69",158,75],
+["Oppo Reno 13 Pro","Oppo",2025,6.83,195,12,512,5800,80,"Dimensity 8350",8,8,800,"IP69",162,76],
+["Redmi Note 15 5G","Xiaomi",2026,6.77,178,8,256,5520,45,"Snapdragon 6 Gen 3",7,6,300,"IP65",164,75],
+["Redmi Note 15 Pro 5G","Xiaomi",2025,6.83,204,8,256,6580,45,"Dimensity 7400",7,8,380,"IP68",164,78],
+["Redmi Note 17 Pro","Xiaomi",2026,6.8,226,12,256,8340,90,"Dimensity 7400",7,8,550,"IP68",163,77],
+["Poco X7 Pro","Xiaomi",2025,6.67,195,12,512,6000,90,"Dimensity 8400",9,6,400,"IP68",160,75],
 ["Xiaomi 15T","Xiaomi",2025,6.83,194,12,256,5500,67,"Dimensity 8400",8,8,449,"IP68",163,78],
-["Xiaomi 15","Xiaomi",2025,6.36,191,12,256,5240,90,"Snapdragon 8 Elite",10,9,749,"IP68",152,72],
+["Xiaomi 15","Xiaomi",2025,6.36,191,12,256,5240,90,"Snapdragon 8 Elite",10,9,1000,"IP68",152,72],
 ["Galaxy A26 5G","Samsung",2025,6.7,200,8,128,5000,25,"Exynos 1380",5,6,229,"IP67",164,77],
-["Galaxy A56 5G","Samsung",2025,6.7,198,8,256,5000,45,"Exynos 1580",7,7,293,"IP67",162,78],
+["Galaxy A56 5G","Samsung",2025,6.7,198,8,256,5000,45,"Exynos 1580",7,7,499,"IP67",162,78],
 ["Galaxy S25 FE","Samsung",2025,6.7,190,8,256,4900,45,"Exynos 2400",9,8,529,"IP68",161,77],
-["Galaxy S25","Samsung",2025,6.2,162,12,256,4000,25,"Snapdragon 8 Elite",10,9,649,"IP68",147,71],
-["iPhone 16e","Apple",2025,6.1,167,8,128,4005,20,"A18",9,8,549,"IP68",147,72],
-["iPhone 16","Apple",2024,6.1,170,8,128,3561,25,"A18",10,9,749,"IP68",148,72],
-["Pixel 9a","Google",2025,6.3,186,8,128,5100,23,"Tensor G4",8,9,349,"IP68",154,73],
-["Moto Edge 60 Neo","Motorola",2025,6.36,172,12,256,4500,68,"Dimensity 7400",7,7,299,"IP69",154,72],
+["Galaxy S25","Samsung",2025,6.2,162,12,256,4000,25,"Snapdragon 8 Elite",10,9,989,"IP68",147,71],
+["iPhone 16e","Apple",2025,6.1,167,8,128,4005,20,"A18",9,8,729,"IP68",147,72],
+["iPhone 16","Apple",2024,6.1,170,8,128,3561,25,"A18",10,9,979,"IP68",148,72],
+["Pixel 9a","Google",2025,6.3,186,8,128,5100,23,"Tensor G4",8,9,549,"IP68",154,73],
+["Moto Edge 60 Neo","Motorola",2025,6.36,172,8,256,4500,68,"Dimensity 7400",7,7,399,"IP69",154,72],
 ["Moto G85","Motorola",2024,6.67,172,8,256,5000,30,"Snapdragon 6s Gen 3",6,6,199,"IP52",161,74],
 ["Honor Magic7 Lite","Honor",2025,6.78,189,8,512,6600,66,"Snapdragon 6 Gen 1",6,6,279,"IP64",162,75],
 ["Honor 400","Honor",2025,6.55,184,12,512,5300,66,"Snapdragon 7 Gen 3",8,8,449,"IP66",157,74],
-["Nothing Phone (3a)","Nothing",2025,6.77,201,12,256,5000,50,"Snapdragon 7s Gen 3",7,7,349,"IP64",164,78],
-["CMF Phone 2 Pro","Nothing",2025,6.77,185,8,256,5000,33,"Dimensity 7300",6,6,249,"IP54",164,78],
+["Nothing Phone (3a)","Nothing",2025,6.77,201,12,256,5000,50,"Snapdragon 7s Gen 3",7,7,379,"IP64",164,78],
+["CMF Phone 2 Pro","Nothing",2025,6.77,185,8,256,5000,33,"Dimensity 7300",6,6,279,"IP54",164,78],
 ["OnePlus Nord 5","OnePlus",2025,6.83,211,12,256,6800,80,"Snapdragon 8s Gen 3",9,7,449,"IP65",164,76],
-["OnePlus 13R","OnePlus",2025,6.78,206,12,256,6000,80,"Snapdragon 8 Gen 3",9,8,549,"IP65",162,76]
+["OnePlus 13R","OnePlus",2025,6.78,206,12,256,6000,80,"Snapdragon 8 Gen 3",9,8,699,"IP65",162,76]
 ];
 const COL={Oppo:["#3fb6d9","#7b5cff"],Xiaomi:["#ff8a3d","#ff4d8d"],Samsung:["#5b8cff","#19c3b3"],Apple:["#c9a7ff","#5b3cff"],Google:["#7ee0a8","#3f7bff"],Motorola:["#6a8cff","#c34dff"],Honor:["#ff7ab6","#7b5cff"],Nothing:["#d9d9e6","#555"],OnePlus:["#ff5a5a","#ffb03d"]};
 const SHOPS=["Amazon","eBay","MediaWorld","Unieuro","AliExpress","Euronics"];
@@ -51,11 +51,13 @@ const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 // Prezzi veri: arrivano da /data/prezzi.js (window.KP_PREZZI), creato in automatico dai feed dei negozi.
 const KPR=(window.KP_PREZZI&&window.KP_PREZZI.p)||{};
 // Finché un prodotto non ha prezzi veri: prezzo di listino al lancio + pulsante verso Amazon (unico negozio affiliato attivo).
-const LST=t=>[{s:"Amazon",v:t.pr,sp:0,t:t.pr,it:true,zone:"it",cp:"",est:1}];
+// Prezzi di lancio controllati su fonti ufficiali (10/12/2026). Gli altri sono indicativi finché non arrivano i feed dei negozi.
+const VERP=new Set(["Oppo Reno 14 F","Oppo Reno 15 F","Oppo Reno 15 FS","Oppo Reno 13 Pro","Redmi Note 15 5G","Redmi Note 15 Pro 5G","Redmi Note 17 Pro","Moto Edge 60 Neo","Galaxy S25","iPhone 16e","iPhone 16","Pixel 9a","Xiaomi 15","OnePlus 13R","Nothing Phone (3a)","CMF Phone 2 Pro","Galaxy A56 5G","Poco X7 Pro"]);
+const LST=t=>[{s:"Amazon",v:t.pr,sp:0,t:t.pr,it:true,zone:"it",cp:"",est:VERP.has(t.n)?1:2}];
 const isL=t=>!!(t.offers&&t.offers[0]&&t.offers[0].est);
-const suS=t=>isL(t)?"di listino":"su "+t.offers[0].s;
+const suS=t=>isL(t)?(t.offers[0].est===1?"di listino":"indicativo"):"su "+t.offers[0].s;
 const nNeg=t=>isL(t)?"":t.offers.length+" negozi";
-const lstRow=(t,n)=>`<div class="offer cheap"><span><b>Amazon</b><br><span class="st">Prezzo e disponibilità di oggi sul sito</span></span><span></span><a class="btn" ${ext("Amazon",n)} style="padding:9px 14px">Vedi prezzo</a></div><p class="st" style="margin:8px 0 0">${t.pr} € è il prezzo di listino al lancio: di solito oggi costa meno. Il confronto tra più negozi arriva a breve.</p>`;
+const lstRow=(t,n)=>`<div class="offer cheap"><span><b>Amazon</b><br><span class="st">Prezzo e disponibilità di oggi sul sito</span></span><span></span><a class="btn" ${ext("Amazon",n)} style="padding:9px 14px">Vedi prezzo</a></div><p class="st" style="margin:8px 0 0">${t.offers[0].est===1?`${t.pr} € è il prezzo di listino al lancio: di solito oggi costa meno.`:`${t.pr} € è un prezzo indicativo, non ancora verificato: quello vero lo vedi sul negozio.`} Il confronto tra più negozi arriva a breve.</p>`;
 function kpReal(t,key,phone){const r=KPR[key];if(!r||!r.o||!r.o.length)return;
  const o=r.o.map(x=>({s:x.s,v:Math.round(x.v),sp:x.sp||0,t:Math.round(x.v+(x.sp||0)),it:x.it!==false,zone:x.z||"it",cp:x.c||"",u:x.u})).sort((a,b)=>a.t-b.t);
  t.offers=o;t.pr=o[0].t;t.real=true;if(!phone&&r.h&&r.h.length>1){t.hist=r.h.slice(-26);t.hist[t.hist.length-1]=t.pr}
@@ -213,7 +215,7 @@ function tvList(){const L=applyFX("tv",TV.filter(t=>TVS==="all"||(TVS==="s"?t.in
  <div class="list">${L.map(t=>`<article class="pc"><div class="pch">${tvIll(t,104)}<div><a class="nm" href="#tv-${t.id}">${esc(t.n)}</a><div class="vr"><span class="tag ita">${t.pan}</span><span>${t.in}" · 4K</span></div><div class="st">${t.os} · ${t.hdr}</div></div>${cxBtn("tv",t)}</div>
  <div class="pcb"><div class="spec"><div class="kqm">${ring(t.score)}<small>KQ</small></div><div class="mini"><span><small>Pollici</small>${t.in}"</span><span><small>Pannello</small>${t.pan}</span><span><small>Fluidità</small>${t.hz} Hz</span><span><small>In bolletta</small>${Math.round(t.wt*5*365/1000*.3)} €/anno</span></div></div>
  <div class="pbox"><div class="st">${nNeg(t)}</div><a class="ppill" href="#tv-${t.id}">${t.pr} €</a><div class="st">${suS(t)}</div></div></div></article>`).join("")}</div>
- <p class="note">Prezzi di listino al lancio e consumi indicativi. Il prezzo di oggi lo vedi sul negozio.</p></div></main>`}
+ <p class="note">Prezzi e consumi indicativi. Il prezzo di oggi lo vedi sul negozio.</p></div></main>`}
 function tvPage(t){const an=!ANIM.has(t.id);ANIM.add(t.id);const d=t.in*2.54/100,kwh=Math.round(t.wt*5*365/1000);
  return top("tv","","",`<div class="crumb"><a href="#tv">Televisori</a> › <span>${esc(t.b)}</span>${isL(t)?"":`<span class="cr2">Aggiornato oggi ${UPT}</span>`}<button class="hbtn" data-share="">Condividi</button></div><div class="phero" style="grid-template-columns:auto minmax(0,1fr)">${tvIll(t,Math.min(200,90+t.in))}<div><div class="pills" style="margin:0 0 8px"><span>${t.pan} · ${t.in}" · 4K</span></div><h1 style="margin:0">${esc(t.n)}</h1><p>Da <b style="font-size:26px;color:#fff">${t.pr} €</b> ${suS(t)}</p></div></div>`)+
  `<main class="g"><div class="wrap"><div class="two"><div class="box"><h2 style="margin-top:0">Sommario</h2><div class="sum"><button class="kcard" style="cursor:default"><img class="brain${an&&!RM?" anim":""}" src="${BRAIN}" alt="" width="360" height="297"><span class="kqt"><span class="kql">KQ</span><b class="kqnum"${an&&!RM?` data-v="${t.score}"`:""}>${f1(t.score)}</b><span class="kqe">KQ€ ${f1(t.val)}</span></span></button>${tvBars(t)}</div></div>
@@ -426,9 +428,9 @@ monitor:'<rect x="8" y="16" width="84" height="52" rx="4" fill="#15151c"/><rect 
 function gIll(k,t,W){const c=GPAL[hashN(t.b,1)%GPAL.length],i=++gid;return `<svg viewBox="0 0 100 100" width="${W}" height="${W}" aria-hidden="true" style="flex:none"><defs><linearGradient id="G${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>${GSH[k].replace(/url\(#G\)/g,`url(#G${i})`)}</svg>`}
 const CATLIST=[{n:"Telefoni",h:"#home",cnt:P.length,min:Math.min(...P.map(p=>p.pr)),big:()=>ph(byId["redmi-note-15-5g"],62),bg:"#efe9ff"},{n:"TV",h:"#tv",cnt:TV.length,min:Math.min(...TV.map(t=>t.pr)),big:()=>tvIll(TV[1],84),bg:"#e6efff"},
  ...Object.values(GC).map((c,i)=>({n:c.n,h:"#c-"+c.k,cnt:c.items.length,min:Math.min(...c.items.map(t=>t.pr)),big:()=>gIll(c.k,c.items[0],66),bg:["#fff0e8","#e6f7f0","#fde9f1","#eef2f6","#f3ecff","#e6f6fb","#fff6dc"][i%7]}))];
-function catPage(){return top("categorie","Categorie","Tutto quello che confrontiamo, con il KQ e i prezzi di oggi.")+`<main class="g"><div class="wrap"><div class="catg">${CATLIST.map(c=>`<a class="cg" href="${c.h}"><span class="cgi" style="background:${c.bg}">${c.big()}</span><b>${c.n}</b><span class="st">${c.cnt} modelli · da ${c.min} €</span></a>`).join("")}</div><h2>Aiutami a scegliere</h2><p class="st" style="margin-top:-6px">Per chi non è esperto: poche domande semplici, a caratteri grandi.</p><div class="chips">${[["#guida","Telefono"],["#aiuto-tv","TV"],["#aiuto-laptop","PC portatile"],...Object.values(GC).filter(c=>c.k!=="laptop").map(c=>["#aiuto-"+c.k,c.n])].map(([hh,l])=>`<a class="chip" href="${hh}" style="text-decoration:none">${l}</a>`).join("")}</div><p class="note">Prezzi di listino al lancio; voti KualPhone indicativi.</p></div></main>`}
+function catPage(){return top("categorie","Categorie","Tutto quello che confrontiamo, con il KQ e i prezzi di oggi.")+`<main class="g"><div class="wrap"><div class="catg">${CATLIST.map(c=>`<a class="cg" href="${c.h}"><span class="cgi" style="background:${c.bg}">${c.big()}</span><b>${c.n}</b><span class="st">${c.cnt} modelli · da ${c.min} €</span></a>`).join("")}</div><h2>Aiutami a scegliere</h2><p class="st" style="margin-top:-6px">Per chi non è esperto: poche domande semplici, a caratteri grandi.</p><div class="chips">${[["#guida","Telefono"],["#aiuto-tv","TV"],["#aiuto-laptop","PC portatile"],...Object.values(GC).filter(c=>c.k!=="laptop").map(c=>["#aiuto-"+c.k,c.n])].map(([hh,l])=>`<a class="chip" href="${hh}" style="text-decoration:none">${l}</a>`).join("")}</div><p class="note">Prezzi e voti KualPhone indicativi.</p></div></main>`}
 function gList(c){const L=applyFX(c.k,c.items);
- return top("categorie",c.n,`${c.items.length} modelli a confronto, dal migliore.`,`<div class="crumb"><a href="#categorie">Categorie</a> › <span>${c.n}</span></div>`)+`<main class="g"><div class="wrap">${helpB(c.k)}<div class="list">${L.length?"":`<p class="empty">Nessun risultato con questi filtri.</p>`}${L.map(t=>`<article class="pc"><div class="pch">${gIll(c.k,t,78)}<div><a class="nm" href="#c-${c.k}--${t.id}">${esc(t.n)}</a><div class="st">${esc(t.b)}</div></div>${cxBtn(c.k,t)}</div><div class="pcb"><div class="spec"><div class="kqm">${ring(t.score)}<small>KQ</small></div><div class="mini wrapv">${Object.entries(t.sp).slice(0,4).map(([k,v])=>`<span><small>${k}</small>${esc(v)}</span>`).join("")}</div></div><div class="pbox"><div class="st">${nNeg(t)}</div><a class="ppill" href="#c-${c.k}--${t.id}">${t.pr} €</a><div class="st">${suS(t)}</div></div></div></article>`).join("")}</div><p class="note">Prezzi di listino al lancio; voti KualPhone indicativi.</p></div></main>`}
+ return top("categorie",c.n,`${c.items.length} modelli a confronto, dal migliore.`,`<div class="crumb"><a href="#categorie">Categorie</a> › <span>${c.n}</span></div>`)+`<main class="g"><div class="wrap">${helpB(c.k)}<div class="list">${L.length?"":`<p class="empty">Nessun risultato con questi filtri.</p>`}${L.map(t=>`<article class="pc"><div class="pch">${gIll(c.k,t,78)}<div><a class="nm" href="#c-${c.k}--${t.id}">${esc(t.n)}</a><div class="st">${esc(t.b)}</div></div>${cxBtn(c.k,t)}</div><div class="pcb"><div class="spec"><div class="kqm">${ring(t.score)}<small>KQ</small></div><div class="mini wrapv">${Object.entries(t.sp).slice(0,4).map(([k,v])=>`<span><small>${k}</small>${esc(v)}</span>`).join("")}</div></div><div class="pbox"><div class="st">${nNeg(t)}</div><a class="ppill" href="#c-${c.k}--${t.id}">${t.pr} €</a><div class="st">${suS(t)}</div></div></div></article>`).join("")}</div><p class="note">Prezzi e voti KualPhone indicativi.</p></div></main>`}
 function gPage(c,t){const an=!ANIM.has(t.id);ANIM.add(t.id);
  return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#c-${c.k}">${c.n}</a><button class="hbtn cr2" data-share="">Condividi</button></div><div class="phero">${gIll(c.k,t,150)}<div><div class="pills" style="margin:0 0 8px"><span>${esc(t.b)}</span></div><h1 style="margin:0">${esc(t.n)}</h1><p>Da <b style="font-size:26px;color:#fff">${t.pr} €</b> ${suS(t)}</p></div></div>`)+
  `<main class="g"><div class="wrap"><div class="two"><div class="box"><h2 style="margin-top:0">Sommario</h2><div class="sum"><button class="kcard" style="cursor:default"><img class="brain${an&&!RM?" anim":""}" src="${BRAIN}" alt="" width="360" height="297"><span class="kqt"><span class="kql">KQ</span><b class="kqnum"${an&&!RM?` data-v="${t.score}"`:""}>${f1(t.score)}</b><span class="kqe">KQ€ ${f1(t.val)}</span></span></button><div class="bars">${t.subs.map(([l,v])=>`<div class="bar"><span>${l}</span><i><b style="width:${v*10}%"></b></i><em>${f1(v)}</em></div>`).join("")}</div></div>${c.k==="watch"?`<p class="st" style="margin:12px 0 0">${t.b==="Apple"?"Funziona solo con iPhone.":/Samsung|Google/.test(t.b)?"Funziona solo con Android.":"Funziona con Android e iPhone."}</p>`:""}</div>
@@ -630,7 +632,7 @@ function card(p){const pr=F.ita?p.ita:p.pr,o=F.ita?p.offers.find(x=>x.it):p.offe
  <div class="vr">${o.it?'<span class="tag ita">ITA</span>':'<span class="tag">Global</span>'}<span>${p.r} GB · ${p.m} GB</span></div><div class="st">${p.y} · aggiornamenti fino al ${p.upd}</div></div>
  <div class="acts"><button class="add fav" data-f="${p.id}" aria-pressed="${FAV.has(p.id)}" aria-label="Preferiti">${FAV.has(p.id)?"♥":"♡"}</button><button class="add" data-c="${p.id}" aria-pressed="${cmp.has(p.id)}" aria-label="Confronta">${cmp.has(p.id)?"✓":"+"}</button><button class="add shr" data-share="${toPath("p-"+p.id)}" data-st="${esc(p.n)} su KualPhone" aria-label="Condividi ${esc(p.n)}">${I.share}</button></div></div>
  <div class="pcb"><div class="spec"><div class="kqm">${ring(p.score)}<small>KQ</small></div><div><div class="mini"><span><small>Schermo</small>${String(p.s).replace(".",",")}"</span><span><small>Peso</small>${p.w} g</span><span><small>Batteria</small>${p.bat} mAh</span><span><small>Ricarica</small>${p.ch} W</span></div><div class="nets" style="margin-top:6px"><span>5G</span><span>NFC</span><span>${p.ip}</span></div></div></div>
- <div class="pbox">${!F.ita&&!o.it?`<div class="st">Versione italiana ${p.ita} €</div>`:`<div class="st">${nNeg(p)}</div>`}<a class="ppill" href="#p-${p.id}">${pr} €</a><div class="st">${o.est?"prezzo di listino":"su "+o.s+" · ore "+UPT}</div></div></div></article>`}
+ <div class="pbox">${!F.ita&&!o.it?`<div class="st">Versione italiana ${p.ita} €</div>`:`<div class="st">${nNeg(p)}</div>`}<a class="ppill" href="#p-${p.id}">${pr} €</a><div class="st">${o.est?(o.est===1?"prezzo di listino":"prezzo indicativo"):"su "+o.s+" · ore "+UPT}</div></div></div></article>`}
 
 function home(){
  const shown=filtered(),best=P.slice().sort((a,b)=>b.val-a.val).slice(0,10),nOff=P.reduce((t,p)=>t+p.offers.length,0);
@@ -643,7 +645,7 @@ function home(){
  <a class="tile" href="#sim" style="background:linear-gradient(135deg,#12b886,#19a3c3)"><span class="tg"><span class="ill">${ILL.sim}</span><i class="tgo">›</i></span><b>Offerte SIM</b><span>Tariffe aggiornate ogni 3 ore, anche eSIM</span></a></div></section></div>
  <h2 id="tutti">Tutti i telefoni <span class="st" style="font-weight:600">${shown.length} risultati</span></h2>
  <div class="list">${shown.length?shown.map(card).join(""):`<p class="empty">Nessun telefono con questi filtri.</p>`}</div>
- <p class="note">I prezzi mostrati sono di listino al lancio; il prezzo di oggi lo vedi sul negozio. Se compri dai nostri link riceviamo una commissione, senza costi in più per te.</p></div></main>`;
+ <p class="note">I prezzi mostrati sono di listino al lancio o indicativi; il prezzo di oggi lo vedi sul negozio. Se compri dai nostri link riceviamo una commissione, senza costi in più per te.</p></div></main>`;
 }
 function sheet(p){
  const an=!ANIM.has(p.id);ANIM.add(p.id);
@@ -657,7 +659,7 @@ function sheet(p){
  const usedMin=Math.min(...p.used.map(u=>u.t+Math.round(del*.8)),...au.map(a=>a.bid));
  const bars=[["Prestazioni",p.perf],["Fotocamera",p.cam],["Batteria",Math.min(10,p.bat/700)],["Schermo",subs(p)[0][1]],["KQ€ qualità-prezzo",p.val]];
  return top("home","","",`<div class="crumb"><a href="#home">Telefoni</a> › <span>${esc(p.b)}</span>${isL(p)?"":`<span class="cr2">Aggiornato oggi ${UPT}</span>`}<button class="hbtn" data-share="">Condividi</button></div><div class="phero">${ph(p,190)}<div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><button class="rbtn" data-score aria-label="Come calcoliamo il KQ">${ring(p.score,64).replace('fill="currentColor"','fill="#fff"').replace('stroke="var(--line)"','stroke="#ffffff33"')}</button><span class="pills" style="margin:0"><span>${esc(p.b)} · ${p.y}</span></span><button class="hbtn" data-f="${p.id}">${FAV.has(p.id)?"♥ Salvato":"♡ Salva"}</button></div><h1 style="margin:0">${esc(p.n)}</h1>
- <button class="vsel" data-vs><span>${best.it?"Italia":"Global"} · ${va.r} GB · ${va.m} GB<small>${p.vars.length>1?p.vars.length+" versioni da":"Listino"} ${p.pr} €</small></span><i>⌄</i></button></div></div>`)+
+ <button class="vsel" data-vs><span>${best.it?"Italia":"Global"} · ${va.r} GB · ${va.m} GB<small>${p.vars.length>1?p.vars.length+" versioni da":(VERP.has(p.n)?"Listino":"Indicativo")} ${p.pr} €</small></span><i>⌄</i></button></div></div>`)+
  `<main class="g"><div class="wrap">${best.it?"":`<div class="warn"><b>Il prezzo più basso è una versione Global</b><br>Funziona in Italia, ma la garanzia non è italiana e il caricabatterie può avere la spina diversa. Versione italiana da ${ita.t} €.</div>`}
  <div class="two"><div class="box"><h2 style="margin-top:0">Sommario</h2><div class="sum"><button class="kcard" data-score><img class="brain${an&&!RM?" anim":""}" src="${BRAIN}" alt="" width="360" height="297"><span class="kqt"><span class="kql">KQ</span><b class="kqnum"${an&&!RM?` data-v="${p.score}"`:""}>${f1(p.score)}</b><span class="kqe">KQ€ ${f1(p.val)}</span><small>Come lo calcoliamo ›</small></span></button>
  <div class="bars">${bars.map(([l,v])=>`<div class="bar"><span>${l}</span><i><b style="width:${v*10}%"></b></i><em>${f1(v)}</em></div>`).join("")}</div></div>
@@ -793,7 +795,7 @@ function info(k){const [t,x]=INFO[k]||INFO.chi;return top("",t,"")+`<main class=
 function fab(){const h=R()||"home",n=filtered().length,k=catOf(h);
  const act=(F.brands.size?1:0)+(F.max<800?1:0)+(F.w<230?1:0)+(F.ram?1:0)+(F.ita?1:0);
  const pp=h.startsWith("p-")&&byId[h.slice(2)];let out="";
- if(pp)out=`<button class="fpill" id="goP"><span>Prezzi<small>${isL(pp)?"listino al lancio":"in "+pp.offers.length+" negozi"}</small></span><span class="b pink">Da ${pp.pr+pp.vars[VSEL[pp.id]||0].d} €</span></button>`;
+ if(pp)out=`<button class="fpill" id="goP"><span>Prezzi<small>${isL(pp)?(pp.offers[0].est===1?"listino al lancio":"indicativo"):"in "+pp.offers.length+" negozi"}</small></span><span class="b pink">Da ${pp.pr+pp.vars[VSEL[pp.id]||0].d} €</span></button>`;
  else if(h==="home")out=`<button class="fpill" id="openF"><span>Filtra<small>${act?act+" filtri attivi · ":""}${n} telefoni</small></span><span class="b">Apri</span></button>`;
  else if(h==="tv"||(k&&k!=="phone"&&h==="c-"+k)){const f=fx(k),L=catItems(k),na=(f.brands.size?1:0)+(f.max<Math.max(...L.map(t=>t.pr))?1:0);out=`<button class="fpill" data-fxopen><span>Filtra<small>${na?na+" filtri attivi · ":""}${applyFX(k,L).length} ${catName(k).toLowerCase()}</small></span><span class="b">Apri</span></button>`}
  if(k==="phone"&&cmp.size&&!pp)out+=`<a class="fpill c" href="#cmp-${[...cmp].join("-vs-")}">Confronta ${cmp.size}</a><button class="fpill xx" data-cmpclr="phone" aria-label="Svuota confronto">×</button>`;
