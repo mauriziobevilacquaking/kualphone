@@ -94,7 +94,9 @@ async function aliexpress() {
     for (const it of list) {
       const v = +(it.target_sale_price || it.sale_price);
       if (match(it.product_title, v) !== p) continue;
-      add(p, { s: "AliExpress", v, sp: 0, u: it.promotion_link, it: false, z: "cn" }); n++; break;
+      const pc = it.promo_code_info || {};
+      const c = pc.promo_code && (!pc.code_mini_spend || +String(pc.code_mini_spend).replace(/[^0-9.]/g, "") <= v) ? String(pc.promo_code) : "";
+      add(p, { s: "AliExpress", v, sp: 0, u: it.promotion_link, it: false, z: "cn", ...(c ? { c } : {}) }); n++; break;
     }
     await new Promise(r => setTimeout(r, 250));
   }
@@ -146,7 +148,7 @@ async function awin() {
   const sto = fs.existsSync(STO_F) ? JSON.parse(fs.readFileSync(STO_F, "utf8")) : {};
   const day = new Date().toISOString().slice(0, 10), out = {};
   for (const k of keys) {
-    const o = Object.values(found[k]).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, ...(x.z ? { z: x.z } : {}) }));
+    const o = Object.values(found[k]).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, ...(x.z ? { z: x.z } : {}), ...(x.c ? { c: x.c } : {}) }));
     const min = Math.min(...o.map(x => x.v + x.sp));
     const st = (sto[k] ||= {}); st[day] = Math.round(Math.min(st[day] ?? Infinity, min));
     const days = Object.keys(st).sort().slice(-183); for (const d of Object.keys(st)) if (!days.includes(d)) delete st[d];

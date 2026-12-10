@@ -506,7 +506,7 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 <div class="fab" id="fab"></div>
 <div class="sheet" id="sheet" hidden></div>
 <footer class="foot g"><div class="wrap"><nav><a href="#info-chi">Chi siamo</a><a href="#info-guadagno">Come guadagniamo</a><a href="#info-privacy">Privacy</a><a href="#info-cookie">Cookie</a><a href="#info-contatti">Contatti</a><a href="#info-termini">Termini d'uso</a><button class="ftheme" data-share="/" data-st="KualPhone: scegli il telefono giusto al prezzo migliore">Condividi KualPhone</button><button class="ftheme" data-th>Tema chiaro / scuro</button></nav>
-<p>KualPhone partecipa a programmi di affiliazione: se compri tramite i nostri link riceviamo una piccola commissione dal negozio, senza costi in più per te. In qualità di Affiliato Amazon, KualPhone riceve un guadagno dagli acquisti idonei.</p><p style="margin:0">© 2026 KualPhone · P.IVA da inserire</p></div></footer>
+<p>KualPhone partecipa a programmi di affiliazione: se compri tramite i nostri link riceviamo una piccola commissione dal negozio, senza costi in più per te. In qualità di Affiliato Amazon, KualPhone riceve un guadagno dagli acquisti idonei.</p><p>Prezzi, disponibilità e spese di spedizione sono quelli comunicati dai negozi al momento dell'ultimo aggiornamento e possono cambiare: quello che conta è il prezzo che vedi sul sito del negozio prima di pagare. Schede tecniche e punteggi sono curati con attenzione, ma possono contenere errori: se ne trovi uno, <a href="#info-contatti">scrivici</a>. I marchi citati appartengono ai rispettivi proprietari.</p><p style="margin:0">© 2026 KualPhone · P.IVA da inserire</p></div></footer>
 <div class="toast" id="toast" hidden></div>
 <div class="ck" id="ck" hidden><b>Cookie</b><p style="margin:4px 0 0">Usiamo cookie tecnici e, solo se accetti, cookie dei negozi partner per riconoscere gli acquisti fatti dai nostri link. <a href="#info-cookie">Dettagli</a></p><div class="row2"><button class="btn ghost" id="ckNo">Rifiuta</button><button class="btn ghost" id="ckOk">Accetta</button></div></div>
 
@@ -546,10 +546,39 @@ const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 // Prezzi veri: arrivano da /data/prezzi.js (window.KP_PREZZI), creato in automatico dai feed dei negozi.
 const KPR=(window.KP_PREZZI&&window.KP_PREZZI.p)||{};
 function kpReal(t,key,phone){const r=KPR[key];if(!r||!r.o||!r.o.length)return;
- const o=r.o.map(x=>({s:x.s,v:Math.round(x.v),sp:x.sp||0,t:Math.round(x.v+(x.sp||0)),it:x.it!==false,zone:x.z||"it",cp:"",u:x.u})).sort((a,b)=>a.t-b.t);
- t.offers=o;t.pr=o[0].t;t.real=true;
+ const o=r.o.map(x=>({s:x.s,v:Math.round(x.v),sp:x.sp||0,t:Math.round(x.v+(x.sp||0)),it:x.it!==false,zone:x.z||"it",cp:x.c||"",u:x.u})).sort((a,b)=>a.t-b.t);
+ t.offers=o;t.pr=o[0].t;t.real=true;if(!phone&&r.h&&r.h.length>1){t.hist=r.h.slice(-26);t.hist[t.hist.length-1]=t.pr}
  if(phone){t.ita=(o.find(x=>x.it)||o[0]).t;t.vars=[{r:t.r,m:t.m,d:0,n:o.length}];t.used=[];
   t.hist=r.h&&r.h.length>1?r.h.slice(-26):Array(26).fill(t.pr);t.hist[t.hist.length-1]=t.pr;t.deal=Math.max(0,Math.round((t.hist[0]-t.pr)/t.hist[0]*100))}}
+const HMAP={};
+function histBox(t,k){HMAP[k]=t;const h=t.hist;let g;
+ if(h&&h.length>1){const mn=Math.min(...h),mx=Math.max(...h),pts=h.map((v,i)=>`${i/(h.length-1)*300},${8+(mx-v)/(mx-mn||1)*84}`).join(" ");
+  g=`<div class="hist" id="hist" data-id="${k}"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--pri)" stroke-width="3" vector-effect="non-scaling-stroke"/><line id="hx" y1="0" y2="100" stroke="var(--soft)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/></svg><div id="htip" class="htip" hidden></div></div><div class="st" style="display:flex;justify-content:space-between"><span>Massimo ${mx} €</span><span>Minimo ${mn} €</span></div><p class="st" style="margin:4px 0 0">Trascina il dito sul grafico</p>`}
+ else g=`<p class="st" style="margin:0">Il grafico si riempie da solo giorno per giorno, da quando arrivano i prezzi veri dei negozi.</p>`;
+ return `<div class="box"><h2 style="margin-top:0">Storico prezzi</h2>${g}<h2>Avvisami se scende</h2><form class="alert" id="al"><input id="alv" type="number" inputmode="numeric" value="${Math.round(t.pr*.9)}" aria-label="Prezzo"><button class="btn">Crea avviso</button></form><div id="alok"></div></div>`}
+// Accessori da abbinare: ricerche su Amazon con il nostro tag (si guadagna su tutto il carrello)
+const AZ=q=>`href="https://www.amazon.it/s?k=${encodeURIComponent(q)}&tag=kualphone-21" target="_blank" rel="noopener sponsored nofollow"`;
+const ACC={
+ tv:t=>[["Soundbar","soundbar TV","Audio molto più pieno delle casse della TV"],["Staffa a muro",`staffa TV ${t.in} pollici VESA`,`Per ${t.in}", controlla l'attacco VESA`],["Cavo HDMI 2.1","cavo HDMI 2.1 8K","Per console e 4K a 120 Hz"],["Chiavetta streaming","chiavetta streaming 4K","Se vuoi app in più o più veloci"]],
+ laptop:t=>[["Mouse senza fili","mouse wireless silenzioso",""],["Custodia",`custodia ${t.n}`,""],["Hub USB-C","hub USB-C HDMI",""]],
+ tablet:t=>[["Cover",`cover ${t.n}`,""],["Pellicola",`pellicola ${t.n}`,""],["Pennino","pennino tablet",""]],
+ watch:t=>[["Cinturino",`cinturino ${t.n}`,""],["Pellicola",`pellicola ${t.n}`,""],["Caricatore di ricambio",`caricatore ${t.n}`,""]],
+ console:t=>[["Controller in più",`controller ${t.n}`,""],["Cuffie da gioco","cuffie gaming",""],["Memoria in più",`SSD ${t.n}`,""]],
+ monitor:t=>[["Braccio da scrivania","braccio monitor",""],["Cavo DisplayPort","cavo DisplayPort",""]],
+ foto:t=>[["Scheda di memoria","scheda SD V30",""],["Borsa",`borsa fotocamera`,""],["Batteria in più",`batteria ${t.n}`,""]],
+ stampa:t=>[["Filamento PLA","filamento PLA 1,75",""],["Piatto di stampa",`piatto ${t.n}`,""]],
+ caffe:t=>[["Decalcificante",`decalcificante ${t.b}`,""],["Caffè in grani","caffè in grani 1 kg",""]],
+ friggitrice:t=>[["Carta forno su misura","carta forno friggitrice ad aria",""],["Accessori",`accessori ${t.n}`,""]],
+ robot:t=>[["Ricambi",`ricambi ${t.n}`,"Spazzole e filtri da cambiare ogni tanto"]],
+ scopa:t=>[["Ricambi",`filtro ${t.n}`,""]],
+ lavatrice:t=>[["Anticalcare","anticalcare lavatrice",""]],
+ lavastoviglie:t=>[["Pastiglie","pastiglie lavastoviglie",""]],
+ buds:t=>[["Custodia",`custodia ${t.n}`,""]]};
+function accBox(list){if(!list||!list.length)return"";
+ return `<div class="box"><h2 style="margin-top:0">Abbinali</h2>${list.map(([l,q,d])=>`<div class="offer"><span><b>${esc(l)}</b>${d?`<br><span class="st">${esc(d)}</span>`:""}</span><span></span><a class="btn ghost" ${AZ(q)} style="padding:9px 14px">Vedi</a></div>`).join("")}<p class="st" style="margin:8px 0 0">Si aprono su Amazon.</p></div>`}
+function accPhone(p){const bd=((GC.buds&&GC.buds.items)||[]).slice().sort((a,b)=>b.val-a.val).slice(0,3);
+ return `<div class="box"><h2 style="margin-top:0">Abbinali</h2>${[["Cover",`cover ${p.n}`,"Proteggila dal primo giorno"],["Vetro temperato",`vetro temperato ${p.n}`,"Lo schermo è la riparazione più cara"],["Caricatore rapido",`caricatore USB-C ${p.ch}W`,`Spesso non è nella scatola: serve almeno ${p.ch} W`]].map(([l,q,d])=>`<div class="offer"><span><b>${l}</b><br><span class="st">${esc(d)}</span></span><span></span><a class="btn ghost" ${AZ(q)} style="padding:9px 14px">Vedi</a></div>`).join("")}
+ ${bd.length?`<h3 class="zh">Auricolari che consigliamo</h3><div class="sug">${bd.map(x=>`<a href="#c-buds--${x.id}"><span>${esc(x.n)}</span><b>${x.pr} €</b></a>`).join("")}</div>`:""}<p class="st" style="margin:8px 0 0">Cover, vetro e caricatore si aprono su Amazon.</p></div>`}
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const P=D.map(a=>{const p={n:a[0],b:a[1],y:a[2],s:a[3],w:a[4],r:a[5],m:a[6],bat:a[7],ch:a[8],chip:a[9],perf:a[10],cam:a[11],pr:a[12],ip:a[13],h:a[14],wd:a[15]};p.id=slug(p.n);
  p.score=Math.round((4+.25*p.perf+.15*p.cam+.1*Math.min(10,p.bat/700)+(p.ch>=60?.15:0))*10)/10;
@@ -687,7 +716,7 @@ function tvPage(t){const an=!ANIM.has(t.id);ANIM.add(t.id);const d=t.in*2.54/100
  <div class="box" id="prezzi"><h2 style="margin-top:0">Prezzi</h2><p class="st" style="margin:-6px 0 4px">Aggiornati oggi alle ${UPT} · consegna inclusa</p>${t.offers.map((o,i)=>`<div class="offer${i?"":" cheap"}"><span>${i?"":'<span class="cheapl">Il più economico</span><br>'}<b>${o.s}</b><br><span class="tag ita">ITA</span></span><span class="v">${o.t} €</span><a class="btn${i?" ghost":""}" ${ext(o.s,t.n,o.u)} style="padding:9px 14px">Vai</a></div>`).join("")}</div></div>
  <div class="two"><div class="box"><h2 style="margin-top:0">A che distanza dal divano?</h2><div class="cm"><b>${(d*1.2).toFixed(1).replace(".",",")} m</b><span>distanza ideale</span></div><p style="margin:6px 0 0">Va bene se il divano è tra <b>${d.toFixed(1).replace(".",",")}</b> e <b>${(d*1.6).toFixed(1).replace(".",",")} m</b>. Più lontano, meglio un ${t.in+10}" o più.</p></div>
  <div class="box"><h2 style="margin-top:0">Quanto consuma in bolletta</h2><div class="cm"><b>${Math.round(kwh*.3)} €</b><span>l'anno</span></div><p style="margin:6px 0 0">Circa ${kwh} kWh guardandolo 5 ore al giorno, a 0,30 €/kWh.</p></div></div>
- ${tvSim(t)}<div class="box"><h2 style="margin-top:0">Scheda tecnica</h2><div class="scroll"><table><tbody>${[["Diagonale",`${t.in}" (${Math.round(t.in*2.54)} cm)`],["Pannello",t.pan],["Risoluzione","4K Ultra HD"],["Frequenza",`${t.hz} Hz`],["HDR",t.hdr],["Sistema",t.os],["Consumo medio",`${t.wt} W`]].map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div></div></main>`}
+ ${tvSim(t)}<div class="two">${histBox(t,"tv:"+t.id)}${accBox(ACC.tv(t))}</div><div class="box"><h2 style="margin-top:0">Scheda tecnica</h2><div class="scroll"><table><tbody>${[["Diagonale",`${t.in}" (${Math.round(t.in*2.54)} cm)`],["Pannello",t.pan],["Risoluzione","4K Ultra HD"],["Frequenza",`${t.hz} Hz`],["HDR",t.hdr],["Sistema",t.os],["Consumo medio",`${t.wt} W`]].map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div></div></main>`}
 
 const SI={screen:'<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="12" height="18" rx="2.5"/><path d="M5 5h12M5 17h12"/></svg>',
 ruler:'<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 15L15 3l4 4L7 19z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg>',
@@ -901,7 +930,7 @@ function gPage(c,t){const an=!ANIM.has(t.id);ANIM.add(t.id);
  `<main class="g"><div class="wrap"><div class="two"><div class="box"><h2 style="margin-top:0">Sommario</h2><div class="sum"><button class="kcard" style="cursor:default"><img class="brain${an&&!RM?" anim":""}" src="${BRAIN}" alt="" width="360" height="297"><span class="kqt"><span class="kql">KQ</span><b class="kqnum"${an&&!RM?` data-v="${t.score}"`:""}>${f1(t.score)}</b><span class="kqe">KQ€ ${f1(t.val)}</span></span></button><div class="bars">${t.subs.map(([l,v])=>`<div class="bar"><span>${l}</span><i><b style="width:${v*10}%"></b></i><em>${f1(v)}</em></div>`).join("")}</div></div>${c.k==="watch"?`<p class="st" style="margin:12px 0 0">${t.b==="Apple"?"Funziona solo con iPhone.":/Samsung|Google/.test(t.b)?"Funziona solo con Android.":"Funziona con Android e iPhone."}</p>`:""}</div>
  <div class="box" id="prezzi"><h2 style="margin-top:0">Prezzi</h2><p class="st" style="margin:-6px 0 4px">Aggiornati oggi alle ${UPT} · consegna inclusa</p>${t.offers.map((o,i)=>`<div class="offer${i?"":" cheap"}"><span>${i?"":'<span class="cheapl">Il più economico</span><br>'}<b>${o.s}</b><br><span class="tag ita">ITA</span></span><span class="v">${o.t} €</span><a class="btn${i?" ghost":""}" ${ext(o.s,t.n,o.u)} style="padding:9px 14px">Vai</a></div>`).join("")}</div></div>
  <div class="two"><div class="box"><h2 style="margin-top:0">Scheda tecnica</h2><div class="scroll"><table><tbody>${Object.entries(t.sp).map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div>
- <div class="box"><h2 style="margin-top:0">Altri ${c.n.toLowerCase()}</h2><div class="sug">${c.items.filter(x=>x!==t).sort((a,b)=>Math.abs(a.pr-t.pr)-Math.abs(b.pr-t.pr)).slice(0,4).map(x=>`<a href="#c-${c.k}--${x.id}"><span>${esc(x.n)}</span><b>${x.pr} €</b></a>`).join("")}</div></div></div></div></main>`}
+ <div class="box"><h2 style="margin-top:0">Altri ${c.n.toLowerCase()}</h2><div class="sug">${c.items.filter(x=>x!==t).sort((a,b)=>Math.abs(a.pr-t.pr)-Math.abs(b.pr-t.pr)).slice(0,4).map(x=>`<a href="#c-${c.k}--${x.id}"><span>${esc(x.n)}</span><b>${x.pr} €</b></a>`).join("")}</div></div></div>${(()=>{const ac=accBox(ACC[c.k]&&ACC[c.k](t));return ac?`<div class="two">${histBox(t,c.k+":"+t.id)}${ac}</div>`:histBox(t,c.k+":"+t.id)})()}</div></main>`}
 function tvSim(t){const w=i=>i*2.54*.8716,hh=i=>w(i)*9/16,floor=212,base=floor-70,S=[t.in,...[43,55,65,75].filter(s=>s!==t.in).sort((a,b)=>b-a)];
  const svg=`<svg viewBox="0 0 360 222" width="100%" style="display:block;max-height:280px;margin:8px 0" role="img" aria-label="Il televisore da ${t.in} pollici confrontato con altri formati e con una persona alta 1,70 m"><defs><linearGradient id="tvg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#e23d78"/></linearGradient></defs><rect width="360" height="${floor}" rx="10" fill="var(--panel)"/><rect y="${floor}" width="360" height="10" fill="var(--line)"/><rect x="140" y="${base}" width="120" height="70" rx="3" fill="var(--line)"/>
  ${S.map(s=>{const W=w(s),H=hh(s),on=s===t.in;return `<rect x="${(200-W/2).toFixed(1)}" y="${(base-H-4).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" rx="2" fill="${on?"url(#tvg)":"none"}" stroke="${on?"#e23d78":"var(--soft)"}" stroke-width="${on?2:1}" ${on?"":'stroke-dasharray="4 3"'}/><text x="${(200+W/2-4).toFixed(1)}" y="${(base-H+9).toFixed(1)}" text-anchor="end" font-size="10" font-weight="800" fill="${on?"#fff":"var(--soft)"}">${s}"</text>`}).join("")}
@@ -1120,6 +1149,7 @@ function sheet(p){
  <div class="box"><h2 style="margin-top:0">Storico prezzi, 6 mesi</h2><div class="hist" id="hist" data-id="${p.id}"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--pri)" stroke-width="3" vector-effect="non-scaling-stroke"/><line id="hx" y1="0" y2="100" stroke="var(--soft)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/></svg><div id="htip" class="htip" hidden></div></div>
  <div class="st" style="display:flex;justify-content:space-between"><span>Massimo ${mx} €</span><span>Minimo ${mn} €</span></div><p class="st" style="margin:4px 0 0">Trascina il dito sul grafico</p>
  <h2>Avvisami se scende</h2><form class="alert" id="al"><input id="alv" type="number" inputmode="numeric" value="${Math.round(p.pr*.9)}" aria-label="Prezzo"><button class="btn">Crea avviso</button></form><div id="alok"></div></div></div>
+ ${accPhone(p)}
  <div class="two"><div class="box"><h2 style="margin-top:0">Etichetta UE</h2>${euBox(p)}</div><div class="box"><h2 style="margin-top:0">Dati reali degli utenti</h2>${realBox(p)}</div></div>
  <div class="two"><div class="box"><h2 style="margin-top:0">Scheda tecnica</h2><div class="scroll"><table><tbody>${spec.map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div>
  <div><div class="box"><h2 style="margin-top:0">Confrontalo con</h2><div class="sug">${sim.map(x=>`<a href="#cmp-${p.id}-vs-${x.id}"><span>${esc(x.n)}</span><b>${x.pr} €</b></a>`).join("")}</div></div>
@@ -1134,7 +1164,7 @@ function vai(i,p){const o=p.offers[i];if(!o)return home();const va=p.vars[VSEL[p
  <p class="st">${o.it?"Garanzia italiana di 2 anni dal venditore.":"Versione Global: funziona in Italia, garanzia del venditore, spina del caricabatterie forse diversa."}</p>
  ${o.cp?`<div style="text-align:center;margin-top:8px"><b>Codice sconto</b><div class="cpn">${o.cp}</div></div>`:""}
  <a class="btn" ${ext(o.s,p.n,o.u)}${o.cp?` data-cp="${o.cp}"`:""} style="width:100%;font-size:17px">${o.cp?"Copia il codice e continua":"Continua su "+o.s}</a>
- <p class="st" style="text-align:center;margin:12px 0 0">Se compri da questo link riceviamo una commissione, senza costi in più per te.${o.cp?" Codice di esempio nel prototipo.":""}</p></div></div></main>`}
+ <p class="st" style="text-align:center;margin:12px 0 0">Se compri da questo link riceviamo una commissione, senza costi in più per te.${o.cp&&!o.u?" Codice di esempio nel prototipo.":""}</p></div></div></main>`}
 function versHtml(){const p=byId[location.hash.slice(3)];if(!p)return"";const vi=VSEL[p.id]||0;
  return `<div class="sp" role="dialog" aria-label="Versioni"><h3>Scegli una versione <button class="btn ghost" data-close style="padding:8px 14px;min-height:0">Chiudi</button></h3><p class="st" style="margin:-8px 0 8px">Compatibilità per l'Italia</p><div class="mk"><b>Italia e Global</b><span class="nets"><span>5G</span><span>4G</span><span>B20</span></span></div>
  ${p.vars.map((v,i)=>`<button class="vl" data-vi="${i}" aria-pressed="${i===vi}"><span><b>${v.r} GB · ${v.m} GB</b><br><span style="opacity:.75">${v.n} negozi</span></span><b>${p.pr+v.d} €</b></button>`).join("")}
@@ -1255,7 +1285,7 @@ function drawSheet(){const s=$("sheet");s.hidden=!SHEET;if(!SHEET)return;if(SHEE
  <div class="f"><label class="t">Marche</label><div class="chips">${brands.map(b=>`<button class="chip" data-b="${b}" aria-pressed="${F.brands.has(b)}">${b}</button>`).join("")}</div></div>
  <div class="f"><label class="t">Mercato</label><div class="chips"><button class="chip" data-ita="0" aria-pressed="${!F.ita}">Tutti i prezzi</button><button class="chip" data-ita="1" aria-pressed="${F.ita}">Solo versione italiana</button></div></div>
  <button class="btn" data-close style="width:100%">Mostra ${filtered().length} telefoni</button></div>`}
-function bindHist(){const hs=$("hist");if(!hs)return;const p=byId[hs.dataset.id],n=p.hist.length,mx=Math.max(...p.hist),mn=Math.min(...p.hist);
+function bindHist(){const hs=$("hist");if(!hs)return;const p=byId[hs.dataset.id]||HMAP[hs.dataset.id],n=p.hist.length,mx=Math.max(...p.hist),mn=Math.min(...p.hist);
  const mv=e=>{const r=hs.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),i=Math.round(f*(n-1)),x=i/(n-1)*300,hx=$("hx");
   hx.setAttribute("x1",x);hx.setAttribute("x2",x);hx.setAttribute("visibility","visible");
   const d=new Date();d.setDate(d.getDate()-(n-1-i)*7);const tip=$("htip");tip.hidden=false;
