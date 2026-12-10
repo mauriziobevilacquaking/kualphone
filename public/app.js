@@ -773,7 +773,7 @@ function info(k){const [t,x]=INFO[k]||INFO.chi;return top("",t,"")+`<main class=
 function fab(){const h=R()||"home",n=filtered().length,k=catOf(h);
  const act=(F.brands.size?1:0)+(F.max<800?1:0)+(F.w<230?1:0)+(F.ram?1:0)+(F.ita?1:0);
  const pp=h.startsWith("p-")&&byId[h.slice(2)];let out="";
- if(pp)out=`<button class="fpill" id="goP"><span>Prezzi<small>in ${pp.offers.length} negozi</small></span><span class="b pink">Da ${pp.pr+pp.vars[VSEL[pp.id]||0].d} €</span></button>`;
+ if(pp)out=`<button class="fpill" id="goP"><span>Prezzi<small>${isL(pp)?"listino al lancio":"in "+pp.offers.length+" negozi"}</small></span><span class="b pink">Da ${pp.pr+pp.vars[VSEL[pp.id]||0].d} €</span></button>`;
  else if(h==="home")out=`<button class="fpill" id="openF"><span>Filtra<small>${act?act+" filtri attivi · ":""}${n} telefoni</small></span><span class="b">Apri</span></button>`;
  else if(h==="tv"||(k&&k!=="phone"&&h==="c-"+k)){const f=fx(k),L=catItems(k),na=(f.brands.size?1:0)+(f.max<Math.max(...L.map(t=>t.pr))?1:0);out=`<button class="fpill" data-fxopen><span>Filtra<small>${na?na+" filtri attivi · ":""}${applyFX(k,L).length} ${catName(k).toLowerCase()}</small></span><span class="b">Apri</span></button>`}
  if(k==="phone"&&cmp.size&&!pp)out+=`<a class="fpill c" href="#cmp-${[...cmp].join("-vs-")}">Confronta ${cmp.size}</a><button class="fpill xx" data-cmpclr="phone" aria-label="Svuota confronto">×</button>`;
