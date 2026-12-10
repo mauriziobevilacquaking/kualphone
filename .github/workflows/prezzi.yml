@@ -36,11 +36,16 @@ jobs:
           npm i --no-save playwright@1
           npx playwright install --with-deps chromium
           python3 tools/split.py && node tools/prerender.js && node tools/test.js
+      - name: Offerte sul canale Telegram
+        if: steps.diff.outputs.si
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: node tools/telegram/posta.js
       - name: Pubblica
         if: steps.diff.outputs.si
         run: |
           git config user.name "KualPhone bot"
           git config user.email "info@kualphone.com"
-          git add -A public tools/prezzi
+          git add -A public tools/prezzi tools/telegram
           git commit -m "Prezzi aggiornati $(date -u +'%d/%m %H:%M')"
           git push
