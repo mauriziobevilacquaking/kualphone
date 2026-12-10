@@ -579,6 +579,8 @@ function accBox(list){if(!list||!list.length)return"";
 function accPhone(p){const bd=((GC.buds&&GC.buds.items)||[]).slice().sort((a,b)=>b.val-a.val).slice(0,3);
  return `<div class="box"><h2 style="margin-top:0">Abbinali</h2>${[["Cover",`cover ${p.n}`,"Proteggila dal primo giorno"],["Vetro temperato",`vetro temperato ${p.n}`,"Lo schermo è la riparazione più cara"],["Caricatore rapido",`caricatore USB-C ${p.ch}W`,`Spesso non è nella scatola: serve almeno ${p.ch} W`]].map(([l,q,d])=>`<div class="offer"><span><b>${l}</b><br><span class="st">${esc(d)}</span></span><span></span><a class="btn ghost" ${AZ(q)} style="padding:9px 14px">Vedi</a></div>`).join("")}
  ${bd.length?`<h3 class="zh">Auricolari che consigliamo</h3><div class="sug">${bd.map(x=>`<a href="#c-buds--${x.id}"><span>${esc(x.n)}</span><b>${x.pr} €</b></a>`).join("")}</div>`:""}<p class="st" style="margin:8px 0 0">Cover, vetro e caricatore si aprono su Amazon.</p></div>`}
+let BQ="";const bHid=b=>BQ&&!b.toLowerCase().includes(BQ.toLowerCase())?" hidden":"";
+const bIn=()=>`<input class="bsrch" type="search" placeholder="Scrivi una marca…" value="${esc(BQ)}" aria-label="Cerca marca" autocomplete="off" style="width:100%;font:16px 'Plus Jakarta Sans',sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);margin:6px 0 10px">`;
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const P=D.map(a=>{const p={n:a[0],b:a[1],y:a[2],s:a[3],w:a[4],r:a[5],m:a[6],bat:a[7],ch:a[8],chip:a[9],perf:a[10],cam:a[11],pr:a[12],ip:a[13],h:a[14],wd:a[15]};p.id=slug(p.n);
  p.score=Math.round((4+.25*p.perf+.15*p.cam+.1*Math.min(10,p.bat/700)+(p.ch>=60?.15:0))*10)/10;
@@ -980,7 +982,7 @@ function fxHtml(){const k=catOf(location.hash.slice(1));if(!k||k==="phone")retur
  return `<div class="sp" role="dialog" aria-label="Filtri"><h3>Filtra e ordina <button class="btn ghost" data-close style="padding:8px 14px;min-height:0">Chiudi</button></h3>
  <div class="f"><label class="t" for="fxMax">Prezzo massimo <span id="fxv">${f.max} €</span></label><input id="fxMax" type="range" min="${Math.floor(mn/10)*10}" max="${Math.ceil(mx/10)*10}" step="10" value="${f.max}"></div>
  <div class="f"><label class="t">Ordina per</label><div class="chips">${[["score","KQ"],["price","Prezzo"],["val","Qualità-prezzo"]].map(([v,l])=>`<button class="chip" data-fxs="${v}" aria-pressed="${f.sort===v}">${l}</button>`).join("")}</div></div>
- <div class="f"><label class="t">Marche</label><div class="chips">${B.map(b=>`<button class="chip" data-fxb="${b}" aria-pressed="${f.brands.has(b)}">${b}</button>`).join("")}</div></div>
+ <div class="f"><label class="t">Marche</label>${bIn()}<div class="chips">${B.map(b=>`<button class="chip"${bHid(b)} data-fxb="${b}" aria-pressed="${f.brands.has(b)}">${b}</button>`).join("")}</div></div>
  <button class="btn" data-close style="width:100%">Mostra ${applyFX(k,L).length} risultati</button></div>`}
 function cxPage(k,ids){const L=ids.map(i=>catItems(k).find(t=>t.id===i)).filter(Boolean),act=k==="tv"?"tv":"categorie";
  if(L.length<2)return top(act,"Confronto","Scegli almeno 2 prodotti con il pulsante +.")+`<main class="g"><div class="wrap"></div></main>`;
@@ -1283,7 +1285,7 @@ function drawSheet(){const s=$("sheet");s.hidden=!SHEET;if(!SHEET)return;if(SHEE
  <div class="f"><label class="t" for="fW">Peso massimo <span>${F.w} g</span></label><input id="fW" type="range" min="160" max="230" value="${F.w}"></div>
  <div class="f"><label class="t">RAM minima</label><div class="chips">${[0,8,12].map(v=>`<button class="chip" data-ram="${v}" aria-pressed="${F.ram===v}">${v?v+" GB":"Qualsiasi"}</button>`).join("")}</div></div>
  <div class="f"><label class="t">Ordina per</label><div class="chips">${[["score","KQ"],["price","Prezzo"],["w","Più leggeri"],["bat","Batteria"]].map(([v,l])=>`<button class="chip" data-sort="${v}" aria-pressed="${F.sort===v}">${l}</button>`).join("")}</div></div>
- <div class="f"><label class="t">Marche</label><div class="chips">${brands.map(b=>`<button class="chip" data-b="${b}" aria-pressed="${F.brands.has(b)}">${b}</button>`).join("")}</div></div>
+ <div class="f"><label class="t">Marche</label>${bIn()}<div class="chips">${brands.map(b=>`<button class="chip"${bHid(b)} data-b="${b}" aria-pressed="${F.brands.has(b)}">${b}</button>`).join("")}</div></div>
  <div class="f"><label class="t">Mercato</label><div class="chips"><button class="chip" data-ita="0" aria-pressed="${!F.ita}">Tutti i prezzi</button><button class="chip" data-ita="1" aria-pressed="${F.ita}">Solo versione italiana</button></div></div>
  <button class="btn" data-close style="width:100%">Mostra ${filtered().length} telefoni</button></div>`}
 function bindHist(){const hs=$("hist");if(!hs)return;const p=byId[hs.dataset.id]||HMAP[hs.dataset.id],n=p.hist.length,mx=Math.max(...p.hist),mn=Math.min(...p.hist);
@@ -1330,6 +1332,9 @@ function render(keep){
 }
 window.addEventListener("hashchange",()=>{SHEET=null;revOpen=false;render();scrollTo(0,0)});
 document.addEventListener("input",e=>{const t=e.target;
+ if(t.classList&&t.classList.contains("bsrch")){BQ=t.value;const q=BQ.trim().toLowerCase(),box=t.nextElementSibling;let n=0;
+  box.querySelectorAll(".chip").forEach(c=>{const ok=!q||c.textContent.toLowerCase().includes(q);c.hidden=!ok;if(ok)n++});
+  let em=box.querySelector(".bnone");if(!n){if(!em){em=document.createElement("span");em.className="st bnone";box.appendChild(em)}em.textContent="Nessuna marca trovata";em.hidden=false}else if(em)em.hidden=true;return}
  if(t.id==="budr"){BUD=+t.value;updBud();return}
  if(t.id==="a4s"){placeWall();return}
  if(t.id==="mysel"){MY=t.value;MYAUTO=false;try{localStorage.setItem("kp-my",MY)}catch(x){}render(true);return}
