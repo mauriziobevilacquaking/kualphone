@@ -18,7 +18,7 @@ function shell({title,desc,canon,noindex,app="",fab=""}){
 <link rel="stylesheet" href="/app.css?v=${ver("app.css")}"></head><body>
 ${CFG.demo?`<div class="demo">${esc(CFG.demoText)}</div>`:""}
 ${BODY.replace('<div id="app"></div>',`<div id="app">${app}</div>`).replace('<div class="fab" id="fab"></div>',`<div class="fab" id="fab">${fab}</div>`)}
-<script src="/data/prezzi.js"></script><script src="/app.js?v=${ver("app.js")}"></script></body></html>`}
+<script src="/data/prezzi.js"></script><script src="/data/sim.js"></script><script src="/app.js?v=${ver("app.js")}"></script></body></html>`}
 const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html)};
 (async()=>{
  // pagina base per il server di prova

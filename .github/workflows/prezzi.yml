@@ -30,7 +30,7 @@ jobs:
         run: node tools/prezzi/aggiorna.js
       - name: Ci sono novità?
         id: diff
-        run: git diff --quiet public/data/prezzi.js || echo "si=1" >> "$GITHUB_OUTPUT"
+        run: git diff --quiet public/data/prezzi.js public/data/sim.js || echo "si=1" >> "$GITHUB_OUTPUT"
       - name: Ricostruisci le pagine
         if: steps.diff.outputs.si
         run: |

@@ -110,6 +110,8 @@ function csvRow(line) { const out = []; let cur = "", q = false;
     else if (c === '"') q = true; else if (c === ",") { out.push(cur); cur = ""; } else cur += c; }
   out.push(cur); return out; }
 const shopName = s => String(s).replace(/\s*(IT|Italia|Italy|\.it)\s*$/i, "").trim();
+const SIM = [];
+const TELCO = /lyca|very mobile|ho\.? ?mobile|windtre|wind tre|vodafone|iliad|kena|fastweb|tim\b|sky wifi|lebara|saily|holafly|airalo|o2|congstar|giffgaff|voxi|smarty|simyo|odido|sfr|ee mobile|three/i;
 async function awin() {
   // Nuovo formato Awin (feed Google): elenco feed e download con publisher ID + chiave di Create-a-Feed
   const key = env.AWIN_FEED_KEY, pub = env.AWIN_PUBLISHER_ID || "3180851";
@@ -120,7 +122,7 @@ async function awin() {
   const rows = (await lr.text()).split(/\r?\n/).filter(Boolean).map(csvRow), h = rows.shift().map(x => x.toLowerCase());
   const col = n => h.findIndex(x => x === n);
   const iS = col("membership status"), iL = col("language"), iN = col("advertiser name"), iU = col("url"), iR = col("primary region");
-  const feeds = rows.filter(r => /^(joined|active)$/i.test(r[iS] || "") && /ital/i.test(r[iL] || "") ).map(r => ({ nome: r[iN], url: r[iU], reg: r[iR] }));
+  const feeds = rows.filter(r => /^(joined|active)$/i.test(r[iS] || "") && /ital/i.test(r[iL] || "") ).map(r => ({ nome: r[iN], url: r[iU], reg: r[iR], telco: TELCO.test(r[iN]) || /telco/i.test(r[col("vertical")] || "") }));
   log("Awin: feed dei negozi approvati", feeds.map(f => f.nome).join(", ") || "nessuno");
   const num = x => { const m = String(x || "").replace(",", ".").match(/[0-9]+(\.[0-9]+)?/); return m ? +m[0] : NaN; };
   let n = 0;
@@ -135,12 +137,17 @@ async function awin() {
       const c = csvRow(buf); buf = "";
       if (!head) { head = c; continue; }
       const o = Object.fromEntries(head.map((k, i) => [k, c[i]]));
-      if (/out.of.stock|esaurit/i.test(o.availability || "")) continue;
+      // due formati: feed "Google" (title, price, sale_price, shipping) e feed classico Awin (product_name, search_price, delivery_cost)
+      const title = o.title || o.product_name, shop = o.advertiser_name || o.merchant_name || f.nome;
+      if (/out.of.stock|esaurit/i.test(o.availability || "") || o.in_stock === "0") continue;
       if (o.condition && !/new|nuovo/i.test(o.condition)) continue;
-      const v = num(o.sale_price) || num(o.price), p = match(o.title, v);
+      const v = num(o.sale_price) || num(o.price) || num(o.search_price);
+      const sp = num((o.shipping || "").split(":").pop()) || num(o.delivery_cost) || 0;
+      const link = o.aw_deep_link || o.link;
+      if (f.telco) { SIM.push({ op: shopName(shop), n: title, v, u: link, img: o.image_link || o.aw_image_url || "", d: String(o.description || "").slice(0, 220) }); continue; }
+      const p = match(title, v);
       if (!p) continue;
-      const sp = num((o.shipping || "").split(":").pop()) || 0;
-      add(p, { s: shopName(o.advertiser_name || f.nome), v, sp, u: o.aw_deep_link || o.link, it: true }); n++;
+      add(p, { s: shopName(shop), v, sp, u: link, it: true }); n++;
     }
   }
   log("Awin: righe abbinate", n);
@@ -172,6 +179,7 @@ async function kelkoo() {
 // ---------- salvataggio ----------
 (async () => {
   for (const f of [ebay, aliexpress, awin, kelkoo]) { try { await f(); } catch (e) { log(f.name + ": errore", e.message); } }
+  if (SIM.length) { SIM.sort((a, b) => a.v - b.v); fs.writeFileSync(path.join(ROOT, "public", "data", "sim.js"), "window.KP_SIM=" + JSON.stringify({ agg: new Date().toISOString(), o: SIM }) + ";\n"); log("SIM vere:", SIM.length); }
   const keys = Object.keys(found);
   if (!keys.length) { log("Nessun prezzo trovato: non cambio niente."); return; }
   const sto = fs.existsSync(STO_F) ? JSON.parse(fs.readFileSync(STO_F, "utf8")) : {};
