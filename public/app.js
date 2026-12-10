@@ -648,7 +648,7 @@ function top(active,title,sub,extra=""){
  <nav class="cats">${cats.map(([h,l,ic,soon])=>soon===2?`<button class="cat" data-more>${cico(h,ic)}${l}</button>`:soon?`<button class="cat soon" data-soon="${l}">${cico(h,ic)}${l}<small>presto</small></button>`:`<a class="cat${h===active?" on":""}" href="#${h}">${cico(h,ic)}${l}</a>`).join("")}</nav>
  ${active==="home"?(()=>{const hh=R()||"home";return `<nav class="sub">${[["home","Tutti i telefoni"],["regali-100","🎁 Regali di Natale"],["marche","Marche"],["top-300","Migliori sotto 300 €"],["top-500","Sotto 500 €"],["top-200","Sotto 200 €"]].map(([k,l])=>`<a href="#${k}" class="${hh===k?"on":""}">${l}</a>`).join("")}</nav>`})():""}<div class="ht">${title?`<h1>${title}</h1>`:""}${sub?`<p>${sub}</p>`:""}${extra}</div></div></header>`;
 }
-function filtered(){return P.filter(p=>p.pr<=F.max&&p.w<=F.w&&p.r>=F.ram&&(!F.brands.size||F.brands.has(p.b))&&(!F.q||p.n.toLowerCase().includes(F.q))&&(!F.ita||p.offers.some(o=>o.it&&o.t<=F.max)))
+function filtered(){return P.filter(p=>(F.max>=800||p.pr<=F.max)&&p.w<=F.w&&p.r>=F.ram&&(!F.brands.size||F.brands.has(p.b))&&(!F.q||p.n.toLowerCase().includes(F.q))&&(!F.ita||p.offers.some(o=>o.it&&(F.max>=800||o.t<=F.max))))
  .sort((a,b)=>F.sort==="price"?a.pr-b.pr:F.sort==="w"?a.w-b.w:F.sort==="bat"?b.bat-a.bat:b.score-a.score)}
 function card(p){const pr=F.ita?p.ita:p.pr,o=F.ita?p.offers.find(x=>x.it):p.offers[0];
  return `<article class="pc" style="--a:${(COL[p.b]||["#888","#444"])[0]};--b:${(COL[p.b]||["#888","#444"])[1]}"><div class="pch">${ph(p,74)}<div><a class="nm" href="#p-${p.id}">${esc(p.n)}</a>
@@ -827,7 +827,7 @@ function fab(){const h=R()||"home",n=filtered().length,k=catOf(h);
 }
 function drawSheet(){const s=$("sheet");s.hidden=!SHEET;if(!SHEET)return;if(SHEET!=="f"){s.innerHTML=({v:versHtml,m:moreHtml,l:listsHtml,s:scoreHtml,fx:fxHtml}[SHEET])();return}const brands=[...new Set(P.map(p=>p.b))];
  s.innerHTML=`<div class="sp" role="dialog" aria-label="Filtri"><h3>Filtra e ordina <button class="btn ghost" data-close style="padding:8px 14px;min-height:0">Chiudi</button></h3>
- <div class="f"><label class="t" for="fMax">Prezzo massimo <span>${F.max} €</span></label><input id="fMax" type="range" min="150" max="800" step="10" value="${F.max}"></div>
+ <div class="f"><label class="t" for="fMax">Prezzo massimo <span>${F.max>=800?"nessun limite":F.max+" €"}</span></label><input id="fMax" type="range" min="150" max="800" step="10" value="${F.max}"></div>
  <div class="f"><label class="t" for="fW">Peso massimo <span>${F.w} g</span></label><input id="fW" type="range" min="160" max="230" value="${F.w}"></div>
  <div class="f"><label class="t">RAM minima</label><div class="chips">${[0,8,12].map(v=>`<button class="chip" data-ram="${v}" aria-pressed="${F.ram===v}">${v?v+" GB":"Qualsiasi"}</button>`).join("")}</div></div>
  <div class="f"><label class="t">Ordina per</label><div class="chips">${[["score","KQ"],["price","Prezzo"],["w","Più leggeri"],["bat","Batteria"]].map(([v,l])=>`<button class="chip" data-sort="${v}" aria-pressed="${F.sort===v}">${l}</button>`).join("")}</div></div>
@@ -888,7 +888,7 @@ document.addEventListener("input",e=>{const t=e.target;
  if(t.id==="q"){F.q=t.value.trim().toLowerCase();if(R()!=="home")go("home");else render(true);return}
  if(t.id==="fxMax"){fx(catOf(R())).max=+t.value;$("fxv").textContent=t.value+" €";return}
  if(t.id==="fMax")F.max=+t.value;else if(t.id==="fW")F.w=+t.value;else return;
- t.previousElementSibling.querySelector("span").textContent=t.id==="fMax"?F.max+" €":F.w+" g"});
+ t.previousElementSibling.querySelector("span").textContent=t.id==="fMax"?(F.max>=800?"nessun limite":F.max+" €"):F.w+" g"});
 document.addEventListener("change",e=>{if(["fMax","fW","fxMax"].includes(e.target.id))render(true)});
 document.addEventListener("click",e=>{const ca=e.target.closest("a[data-cp]");if(ca){try{navigator.clipboard.writeText(ca.dataset.cp)}catch(x){}}
  const t=e.target.closest("button");
