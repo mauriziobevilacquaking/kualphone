@@ -25,6 +25,7 @@ jobs:
           ALI_APP_SECRET: ${{ secrets.ALI_APP_SECRET }}
           ALI_TRACKING_ID: ${{ secrets.ALI_TRACKING_ID }}
           AWIN_FEED_KEY: ${{ secrets.AWIN_FEED_KEY }}
+          AWIN_PUBLISHER_ID: "3180851"
         run: node tools/prezzi/aggiorna.js
       - name: Ci sono novità?
         id: diff

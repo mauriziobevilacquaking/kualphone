@@ -12,7 +12,7 @@ si incollano in GitHub → repository **kualphone** → Settings → Secrets and
 | `ALI_APP_KEY` | portals.aliexpress.com → Tools / API → App Key |
 | `ALI_APP_SECRET` | stessa pagina → App Secret |
 | `ALI_TRACKING_ID` | portals.aliexpress.com → Tracking ID (es. `kualphone`) |
-| `AWIN_FEED_KEY` | Awin → Toolbox → **Create-a-Feed** → la chiave nell'indirizzo del feed (dopo `apikey/`) |
+| `AWIN_FEED_KEY` | Awin → Strumenti → **Create-a-Feed** → "Scarica lista Feed": la chiave è il codice lungo nell'indirizzo, dopo `/publisher/3180851/` |
 
 Basta anche un solo negozio: quelli senza chiavi vengono saltati.
 Per Awin servono anche le candidature ai negozi (MediaWorld, Unieuro, Euronics…): appena un negozio approva, i suoi prezzi entrano da soli.

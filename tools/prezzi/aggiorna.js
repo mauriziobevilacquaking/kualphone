@@ -3,7 +3,7 @@
 // Legge le chiavi dalle variabili d'ambiente (Secrets di GitHub). Un negozio senza chiavi viene saltato.
 //   eBay:       EBAY_CLIENT_ID, EBAY_CLIENT_SECRET, EBAY_CAMPAIGN_ID
 //   AliExpress: ALI_APP_KEY, ALI_APP_SECRET, ALI_TRACKING_ID
-//   Awin:       AWIN_FEED_KEY  (chiave di "Create-a-Feed"; usa i feed dei negozi che ti hanno approvato)
+//   Awin:       AWIN_FEED_KEY (chiave di Create-a-Feed), AWIN_PUBLISHER_ID (3180851)
 // Scrive public/data/prezzi.js (letto dal sito) e tools/prezzi/storico.json (minimo giornaliero).
 "use strict";
 const fs = require("fs"), path = require("path"), zlib = require("zlib"), crypto = require("crypto"), readline = require("readline");
@@ -111,30 +111,36 @@ function csvRow(line) { const out = []; let cur = "", q = false;
   out.push(cur); return out; }
 const shopName = s => String(s).replace(/\s*(IT|Italia|Italy|\.it)\s*$/i, "").trim();
 async function awin() {
-  const key = env.AWIN_FEED_KEY;
+  // Nuovo formato Awin (feed Google): elenco feed e download con publisher ID + chiave di Create-a-Feed
+  const key = env.AWIN_FEED_KEY, pub = env.AWIN_PUBLISHER_ID || "3180851";
   if (!key) return log("Awin: chiave mancante, salto");
-  const lr = await fetch(`https://productdata.awin.com/datafeed/list/apikey/${key}`);
+  const base = `https://ui.awin.com/productdata-darwin-download/publisher/${pub}/${key}/1`;
+  const lr = await fetch(`${base}/feedList`);
   if (!lr.ok) return log("Awin: elenco feed non disponibile", lr.status);
   const rows = (await lr.text()).split(/\r?\n/).filter(Boolean).map(csvRow), h = rows.shift().map(x => x.toLowerCase());
-  const col = n => h.findIndex(x => x.includes(n));
-  const iF = col("feed id"), iS = col("membership"), iL = col("language"), iN = col("advertiser name");
-  const feeds = rows.filter(r => /join|active/i.test(r[iS] || "") && /^it/i.test(r[iL] || "it")).map(r => ({ id: r[iF], nome: r[iN] }));
+  const col = n => h.findIndex(x => x === n);
+  const iS = col("membership status"), iL = col("language"), iN = col("advertiser name"), iU = col("url"), iR = col("primary region");
+  const feeds = rows.filter(r => /^(joined|active)$/i.test(r[iS] || "") && /ital/i.test(r[iL] || "") ).map(r => ({ nome: r[iN], url: r[iU], reg: r[iR] }));
   log("Awin: feed dei negozi approvati", feeds.map(f => f.nome).join(", ") || "nessuno");
+  const num = x => { const m = String(x || "").replace(",", ".").match(/[0-9]+(\.[0-9]+)?/); return m ? +m[0] : NaN; };
   let n = 0;
   for (const f of feeds) {
-    const url = `https://productdata.awin.com/datafeed/download/apikey/${key}/language/it/fid/${f.id}/columns/aw_deep_link,product_name,merchant_name,search_price,delivery_cost,in_stock/format/csv/delimiter/%2C/compression/gzip/adultcontent/0/`;
-    const r = await fetch(url);
+    const r = await fetch(f.url);
     if (!r.ok || !r.body) { log("Awin:", f.nome, r.status); continue; }
     const rl = readline.createInterface({ input: Readable.fromWeb(r.body).pipe(zlib.createGunzip()), crlfDelay: Infinity });
-    let head = null;
+    let head = null, buf = "";
     for await (const line of rl) {
-      const c = csvRow(line);
+      buf = buf ? buf + "\n" + line : line;
+      if ((buf.match(/"/g) || []).length % 2) continue;   // campo tra virgolette su più righe
+      const c = csvRow(buf); buf = "";
       if (!head) { head = c; continue; }
       const o = Object.fromEntries(head.map((k, i) => [k, c[i]]));
-      if (o.in_stock === "0") continue;
-      const v = +o.search_price, p = match(o.product_name, v);
+      if (/out.of.stock|esaurit/i.test(o.availability || "")) continue;
+      if (o.condition && !/new|nuovo/i.test(o.condition)) continue;
+      const v = num(o.sale_price) || num(o.price), p = match(o.title, v);
       if (!p) continue;
-      add(p, { s: shopName(o.merchant_name || f.nome), v, sp: +o.delivery_cost || 0, u: o.aw_deep_link, it: true }); n++;
+      const sp = num((o.shipping || "").split(":").pop()) || 0;
+      add(p, { s: shopName(o.advertiser_name || f.nome), v, sp, u: o.aw_deep_link || o.link, it: true }); n++;
     }
   }
   log("Awin: righe abbinate", n);
