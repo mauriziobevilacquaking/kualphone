@@ -567,9 +567,12 @@ function mineBox(p){const c=MINE.find(x=>x.id===MY),opts=DETFAM&&!c?MINE.filter(
  return `${head}<div class="verd v${v[2]}"><b>${v[0]}</b><span>${v[1]}</span></div><ul class="dl">${L.map(([t,s])=>`<li class="s${s}">${t}</li>`).join("")}</ul><details class="chg"><summary>Non è il tuo telefono?</summary>${sel}</details>`}
 const ret4=p=>p.b==="Apple"?[.75,.6,.35]:p.b==="Samsung"?(/Galaxy S/.test(p.n)?[.62,.45,.2]:[.55,.35,.12]):p.b==="Google"?[.55,.38,.15]:[.5,.32,.1];
 P.forEach(p=>{p.res2=Math.round(p.pr*ret4(p)[1])});
-function costBox(p){const r=ret4(p),v=r.map(x=>Math.round(p.pr*x)),keep=r[1]>=.45;
- return `<p style="margin-top:0">Se un giorno lo rivendi, ecco quanto vale circa:</p><div class="vt">${[1,2,4].map((y,i)=>`<div><i style="height:${Math.round(r[i]*100)}%"></i><small>Tra ${y} ${y>1?"anni":"anno"}</small><b>${v[i]} €</b></div>`).join("")}</div>
- <p class="${keep?"ok":"st"}" style="margin:12px 0 0">${keep?"Tiene bene il valore: è un acquisto sicuro.":"Perde valore come la media dei telefoni della sua fascia."}</p><p class="st" style="margin:4px 0 0">Stima dall'andamento dell'usato per marca.</p>`}
+function costBox(p){const r=ret4(p),v=r.map(x=>Math.round(p.pr*x)),m2=Math.max(1,Math.round((p.pr-v[1])/24)),m4=Math.max(1,Math.round((p.pr-v[2])/48)),keep=r[1]>=.45;
+ return `<p style="margin-top:0">Usandolo e poi rivendendolo, ti costa davvero:</p>
+ <div class="cxm"><div><b>${m2} €</b><small>al mese<br>se lo tieni 2 anni</small></div><div><b>${m4} €</b><small>al mese<br>se lo tieni 4 anni</small></div></div>
+ <p class="st" style="margin:12px 0 4px">Quanto puoi recuperare rivendendolo:</p>
+ <div class="cxr">${[1,2,4].map((y,i)=>`<span>Dopo ${y} ${y>1?"anni":"anno"} <b>~${v[i]} €</b></span>`).join("")}</div>
+ <p class="${keep?"ok":"st"}" style="margin:10px 0 0">${keep?"Tiene bene il valore nel tempo.":"Più lo tieni, meno ti costa al mese."}</p><p class="st" style="margin:4px 0 0">Stima sul prezzo di lancio, dall'andamento dell'usato per marca.</p>`}
 function updRate(){const o=$("rres");if(!o)return;const r=+$("rR").value||0,m=+$("rM").value||0,a=+$("rA").value||0,tot=Math.round(a+r*m),pr=+o.dataset.pr,d=tot-pr;
  o.innerHTML=d>0?`A rate paghi <b>${tot} €</b>: <b class="bad">${d} € in più</b> che comprarlo qui a ${pr} € con una SIM separata.`:`A rate paghi ${tot} €: <b class="ok">${-d} € in meno</b>, l'offerta dell'operatore conviene.`}
 function realBox(p){const h=Math.round((p.bat/880+(p.perf>8?-.4:.3))*60),hh=Math.floor(h/60),mm=h%60;
@@ -689,7 +692,7 @@ function sheet(p){
  ${(()=>{const [pr,co]=proCon(p),rv=REV[p.id]||[];return `<div class="pc2"><div class="pcc good">${MASC.good}<b>Punti forti</b><ul class="dl">${pr.map(x=>`<li class="s1">${x}</li>`).join("")}</ul></div><div class="pcc bad">${MASC.bad}<b>Da sapere</b><ul class="dl">${co.map(x=>`<li class="s-1">${x}</li>`).join("")||'<li class="s0">Niente di rilevante</li>'}</ul></div></div><p class="st" style="margin:10px 0 0">Valutazione utenti: ${rv.length?(rv.reduce((a,r)=>a+r.s,0)/rv.length).toFixed(1).replace(".",",")+"/5 su "+rv.length:"ancora nessuna"}</p>`})()}</div>
  <div class="box"><h2 style="margin-top:0">Funziona in Italia?</h2>${["TIM","Vodafone","WindTre","Iliad","Fastweb"].map(o=>`<div class="opr"><b>${o}</b><span class="ok">✓ 4G e 5G</span></div>`).join("")}<p class="st" style="margin:10px 0 0">Ha la banda 4G 20 (800 MHz), quella che copre campagne e interni, e il 5G n78. Le versioni cinesi spesso non la hanno: per quelle te lo segnaliamo.</p><a class="btn ghost" href="#sim" style="margin-top:12px">Vedi le offerte SIM</a></div></div>
  <div class="box"><h2 style="margin-top:0">Caratteristiche in breve</h2>${bento(p)}</div>
- <div class="two"><div class="box"><h2 style="margin-top:0">Rispetto al tuo telefono</h2>${mineBox(p)}</div><div class="box"><h2 style="margin-top:0">Quanto vale nel tempo</h2>${costBox(p)}</div></div>
+ <div class="two"><div class="box"><h2 style="margin-top:0">Rispetto al tuo telefono</h2>${mineBox(p)}</div><div class="box"><h2 style="margin-top:0">Quanto ti costa davvero</h2>${costBox(p)}</div></div>
  <div class="two"><section class="box" id="prezzi"><h2 style="margin-top:0">Prezzi</h2>${isL(p)?lstRow(p,p.n):`<p class="st" style="margin:-6px 0 0">Aggiornati oggi alle ${UPT} · ${va.r} GB · ${va.m} GB · spedizione inclusa</p>`}
  ${isL(p)?"":`<div class="seg"><button data-pt="new" aria-pressed="${PTAB==="new"}">Nuovo<small>da ${best.t} €</small></button><button data-pt="used" aria-pressed="${PTAB==="used"}">Usato e ricondizionato<small>da ${usedMin} €</small></button></div>
  ${PTAB==="new"?newHtml:usedHtml}`}</section>

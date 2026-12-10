@@ -512,6 +512,8 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 .pc:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px var(--b,#0004)}
 .pc a.nm::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
 .pc button,.pc a:not(.nm),.pc input,.pc label{position:relative;z-index:2}
+.cxm{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cxm>div{border-radius:18px;padding:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--ok,#12b886) 18%,var(--card)),var(--card))}.cxm b{font-size:30px;font-weight:800;display:block}.cxm small{font-size:13px;opacity:.8}
+.cxr{display:flex;flex-wrap:wrap;gap:8px}.cxr span{background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px}
 
 /* aggiunte del sito vero */
 .demo{background:#fff4d6;color:#5a4300;font-size:13px;text-align:center;padding:6px max(5vw,16px)}
