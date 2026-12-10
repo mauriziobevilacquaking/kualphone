@@ -1187,8 +1187,13 @@ function compare(ids){
  const cs=ids.map(i=>byId[i]).filter(Boolean);
  if(cs.length<2)return top("home","Confronto","Scegli almeno 2 telefoni con il pulsante +.")+`<main class="g"><div class="wrap"></div></main>`;
  const R=[["KQ","score","",1],["KQ€ qualità-prezzo","val","",1],["Prezzo migliore","pr"," €",-1],["Versione italiana","ita"," €",-1],["Peso","w"," g",-1],["Schermo","s",'"',0],["RAM","r"," GB",1],["Memoria","m"," GB",1],["Batteria","bat"," mAh",1],["Ricarica","ch"," W",1],["Prestazioni","perf","/10",1],["Fotocamera","cam","/10",1],["Aggiornamenti fino al","upd","",1],["Valore tra 2 anni","res2"," €",1],["Processore","chip","",0],["Resistenza","ip","",0]];
- return top("home",cs.map(c=>esc(c.n)).join(" vs "),"In verde il migliore per ogni voce.",`<div style="display:flex;gap:22px;align-items:flex-end;margin-top:18px">${cs.map(c=>ph(c,130)).join("")}</div>`)+
- `<main class="g"><div class="wrap"><div class="box"><div class="scroll"><table><thead><tr><th></th>${cs.map(c=>`<th class="n"><a href="#p-${c.id}">${esc(c.n)}</a></th>`).join("")}</tr></thead><tbody>
+ const V=[["📸","Foto e video","cam",1],["⚡","Velocità e giochi","perf",1],["🔋","Batteria","bat",1],["🪶","Più leggero","w",-1],["🔄","Aggiornamenti più lunghi","upd",1],["💶","Prezzo più basso","pr",-1],["⭐","Qualità-prezzo","val",1]];
+ const wins=Object.fromEntries(cs.map(c=>[c.id,0]));
+ const rows=V.map(([ic,l,k,d])=>{const vs=cs.map(c=>+c[k]),b=d>0?Math.max(...vs):Math.min(...vs),w=cs.filter(c=>+c[k]===b);if(w.length===cs.length)return `<div class="offer"><span>${ic} <b>${l}</b></span><span></span><span class="st">Pari</span></div>`;w.forEach(c=>wins[c.id]++);return `<div class="offer"><span>${ic} <b>${l}</b></span><span></span><b class="win">${w.map(c=>esc(c.n)).join(" e ")}</b></div>`}).join("");
+ const best=cs.slice().sort((a,b)=>wins[b.id]-wins[a.id]||b.val-a.val)[0],cheap=cs.slice().sort((a,b)=>a.pr-b.pr)[0],dear=cs.slice().sort((a,b)=>b.pr-a.pr)[0];
+ const verdict=`<div class="box"><h2 style="margin-top:0">In breve</h2><p style="margin:0 0 6px;font-size:18px"><b>${esc(best.n)}</b> vince in ${wins[best.id]} cose su ${V.length}.</p>${cheap!==dear?`<p class="st" style="margin:0 0 10px">${esc(dear.n)} costa ${dear.pr-cheap.pr} € in più di ${esc(cheap.n)}.</p>`:""}${rows}<p class="st" style="margin:10px 0 0">Sotto trovi tutti i numeri, il migliore per ogni voce è in verde.</p></div>`;
+ return top("home",cs.map(c=>esc(c.n)).join(" vs "),"Chi vince e in cosa, spiegato semplice.",`<div style="display:flex;gap:22px;align-items:flex-end;margin-top:18px">${cs.map(c=>ph(c,130)).join("")}</div>`)+
+ `<main class="g"><div class="wrap">${verdict}<div class="box"><div class="scroll"><table><thead><tr><th></th>${cs.map(c=>`<th class="n"><a href="#p-${c.id}">${esc(c.n)}</a></th>`).join("")}</tr></thead><tbody>
  ${R.map(([l,k,u,d])=>{const v=cs.map(c=>c[k]),b=d>0?Math.max(...v):d<0?Math.min(...v):null;return `<tr><th>${l}</th>${cs.map(c=>`<td class="n${b!==null&&c[k]===b?" win":""}">${esc(c[k])}${u}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div></div></main>`;
 }
 function offerte(lampo){
