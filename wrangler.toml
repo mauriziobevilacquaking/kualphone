@@ -1,0 +1,9 @@
+# Configurazione di Cloudflare Pages (letta a ogni pubblicazione da GitHub)
+name = "kualphone"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kualphone-prezzi"
+database_id = "de6b3cce-32fe-4502-b8e7-e36a5a476941"
