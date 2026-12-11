@@ -15,29 +15,31 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // Categorie del sito: nome italiano della categoria Icecat (regex) -> categoria KualPhone, con quanti prodotti tenere.
 const MAP = [
-  ["telefoni", "Smartphone", /^smartphone$|^telefoni cellulari|^cellulari/i, 1500],
-  ["tv", "Televisori", /^tv$|televisor/i, 700],
-  ["tablet", "Tablet", /^tablet$/i, 300],
-  ["smartwatch", "Smartwatch e fitness", /smartwatch|orologi.*intelligent|activity tracker|fitness tracker/i, 300],
-  ["cuffie", "Cuffie e auricolari", /cuffi|auricolar/i, 400],
-  ["portatili", "PC portatili", /^notebook|portatil/i, 500],
-  ["monitor", "Monitor", /^monitor/i, 300],
-  ["console", "Console", /^console/i, 80],
+  ["telefoni", "Smartphone", /^smartphone|^cellulari$|^telefoni cellulari/i, 1500],
+  ["tv", "Televisori", /^tv$|^televisor/i, 700],
+  ["tablet", "Tablet", /^tablet$|^tablet pc/i, 300],
+  ["smartwatch", "Smartwatch e fitness", /^smartwatch|^orologi (intelligenti|sportivi)|^tracker di attività|^activity tracker|^fitness tracker/i, 300],
+  ["cuffie", "Cuffie e auricolari", /^cuffie|^auricolari/i, 400],
+  ["portatili", "PC portatili", /^notebook|^computer portatil|^pc portatil|^laptop/i, 500],
+  ["monitor", "Monitor", /^monitor pc|^monitor$|^monitor da gioco/i, 300],
+  ["console", "Console", /^console$|^console di gioco|^console per videogiochi/i, 80],
   ["lavatrici", "Lavatrici", /^lavatric/i, 250],
   ["asciugatrici", "Asciugatrici", /^asciugatric/i, 120],
-  ["frigoriferi", "Frigoriferi", /frigorifer|^combinat/i, 300],
+  ["frigoriferi", "Frigoriferi", /^frigorifer/i, 300],
   ["lavastoviglie", "Lavastoviglie", /^lavastoviglie/i, 200],
-  ["aspirapolvere", "Aspirapolvere e scope", /aspirapolvere|scope elettriche/i, 250],
-  ["caffe", "Macchine da caffè", /macchin.*caff|caffettier/i, 200],
-  ["friggitrici", "Friggitrici ad aria", /friggitric/i, 120],
-  ["forni", "Forni a microonde", /microonde/i, 120],
-  ["stampanti-3d", "Stampanti 3D", /stampanti 3d/i, 80],
-  ["rasoi", "Rasoi e regolabarba", /rasoi|regolabarb|tagliacapelli/i, 150],
-  ["spazzolini", "Spazzolini elettrici", /spazzolin/i, 100],
-  ["capelli", "Asciugacapelli e piastre", /asciugacapell|piastr.*capell|arricciacapell|styler/i, 150],
-  ["fotocamere", "Fotocamere", /^fotocamere/i, 150],
-  ["altoparlanti", "Altoparlanti e soundbar", /soundbar|altoparlant/i, 200],
+  ["aspirapolvere", "Aspirapolvere e scope", /^aspirapolvere|^scope elettriche|^robot aspirapolvere/i, 250],
+  ["caffe", "Macchine da caffè", /^macchin.*caff|^caffettier/i, 200],
+  ["friggitrici", "Friggitrici", /^friggitric/i, 120],
+  ["forni", "Forni a microonde", /^forni a microonde|^microonde/i, 120],
+  ["stampanti-3d", "Stampanti 3D", /^stampanti 3d/i, 80],
+  ["rasoi", "Rasoi e regolabarba", /^rasoi|^rasoio|^regolabarb|^tagliacapelli/i, 150],
+  ["spazzolini", "Spazzolini elettrici", /^spazzolini elettrici/i, 100],
+  ["capelli", "Asciugacapelli e piastre", /^asciugacapell|^piastr|^arricciacapell|^styler|^spazzole per capelli/i, 150],
+  ["fotocamere", "Fotocamere", /^fotocamere digitali|^fotocamere mirrorless|^fotocamere reflex|^action camera/i, 150],
+  ["altoparlanti", "Casse e soundbar", /soundbar|^altoparlanti portatili|^docking station con altoparlanti|^smart speaker/i, 200],
 ];
+// mai accessori, ricambi o prodotti professionali
+const NO = /accessor|ricamb|parti |testin|montaggio|rack|POS|batterie|supporti|custodi|cover|cavi|caricabatt|filtri|sacchetti|cartucce|pellicol|adattator|borse|tastier/i;
 // Caratteristiche da mostrare nelle schede elenco, per categoria (nomi Icecat in italiano)
 const HL = {
   telefoni: [/diagonale schermo/i, /Capacità della RAM/i, /memoria interna/i, /Capacità della batteria/i],
@@ -104,7 +106,7 @@ async function leggiIndice() {
 async function nomiCategorie(per) {
   const f = path.join(__dirname, "categorie.json");
   const cache = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
-  const top = [...per.entries()].sort((a, b) => b[1].v - a[1].v).slice(0, 500);
+  const top = [...per.entries()].sort((a, b) => b[1].v - a[1].v).slice(0, 1400);
   let nuove = 0;
   for (const [cat, e] of top) {
     if (cache[cat]) continue;
@@ -144,6 +146,7 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
   const sel = new Map(MAP.map(m => [m[0], { k: m[0], n: m[1], max: m[3], rows: [] }]));
   for (const [cat, e] of per) {
     const nm = nomi[cat]; if (!nm) continue;
+    if (NO.test(nm)) continue;
     const m = MAP.find(x => x[2].test(nm)); if (!m) continue;
     log("categoria", cat, nm, "->", m[0], e.rows.length);
     sel.get(m[0]).rows.push(...e.rows);
