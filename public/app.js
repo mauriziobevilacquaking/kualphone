@@ -889,14 +889,14 @@ document.addEventListener("change",e=>{const t=e.target;if(!t.classList||!t.clas
 document.addEventListener("input",e=>{const t=e.target;if(!t||t.id!=="icq")return;CF.q=t.value;CF.lim=ICEPG;render(true);const q=document.getElementById("icq");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".icmore,.icreset");if(!b)return;e.preventDefault();if(b.classList.contains("icmore"))CF.lim+=ICEPG;else CF={k:CF.k,lim:ICEPG};render(true)});
 
-function iceCatsGet(){if(ICE.cats===undefined)iceGet("cats","/data/catalogo.json",d=>ICE.cats=d?d.cats||[]:false);return ICE.cats}
+function iceCatsGet(){if(ICE.cats===undefined)iceGet("cats","/data/catalogo.json?t="+Math.floor(Date.now()/60000),d=>{ICE.cats=d?d.cats||[]:false;ICE.v=d&&d.agg?String(Date.parse(d.agg)):""});return ICE.cats}
 function iceHome(){const C=iceCatsGet();
  const hd=top("categorie","Catalogo completo","Schede tecniche ufficiali dei produttori, divise per categoria.",`<div class="crumb"><a href="#categorie">Categorie</a> › <span>Catalogo</span></div>`);
  if(C===undefined)return hd+iceLoad();if(!C||!C.length)return hd+`<main class="g"><div class="wrap"><p class="empty">Il catalogo completo arriva a breve.</p></div></main>`;
  return hd+`<main class="g"><div class="wrap"><div class="catg">${C.map(c=>`<a class="cg" href="#ct-${c.k}"><span class="cgi icbg">${iceImg(c.img,c.n,66)}</span><b>${esc(c.n)}</b><span class="st">${c.cnt} modelli</span></a>`).join("")}</div><p class="note">${ICENOTE}</p></div></main>`}
 const ICENOTE="Caratteristiche e foto: schede ufficiali dei produttori fornite da Icecat. I prezzi compaiono solo quando un negozio partner li comunica.";
 function iceList(arg){const m=arg.split("--"),k=m[0],pg=Math.max(1,+m[1]||1);const C=iceCatsGet(),c=C&&C.find(x=>x.k===k);
- if(ICE.list[k]===undefined)iceGet("l"+k,"/data/cat/"+k+".json",d=>ICE.list[k]=d);
+ if(ICE.list[k]===undefined&&C!==undefined)iceGet("l"+k,"/data/cat/"+k+".json?v="+(ICE.v||""),d=>ICE.list[k]=d);
  const nm=c?c.n:"Catalogo",L=ICE.list[k];
  const hd=top("categorie",nm+(pg>1?` – pagina ${pg}`:""),L?`${L.length} modelli con scheda tecnica ufficiale, dai più cercati.`:"",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a> › <span>${esc(nm)}</span></div>`);
  if(L===undefined||C===undefined)return hd+iceLoad();if(!L)return hd+iceErr();
@@ -910,7 +910,7 @@ function iceList(arg){const m=arg.split("--"),k=m[0],pg=Math.max(1,+m[1]||1);con
  const nav=np>1?`<nav class="icpg">${pg>1?`<a class="chip" href="#ct-${k}${pg>2?"--"+(pg-1):""}">‹ Precedente</a>`:""}<span class="st">Pagina ${pg} di ${np}</span>${pg<np?`<a class="chip" href="#ct-${k}--${pg+1}">Successiva ›</a>`:""}</nav>`:"";
  return hd+`<main class="g"><div class="wrap">${bar}${act&&!FL.length?`<p class="empty">Nessun modello con questi filtri.</p>`:""}<div class="iclist">${P.map(t=>`<a class="iccard" href="#sc-${t.id}"><span class="icbg">${iceImg(t.img,t.n,96)}</span><span><b>${esc(t.n)}</b><span class="st">${esc(t.b)}${t.y?" · "+t.y:""}</span><span class="ichl">${(t.hl||[]).map(([a,b])=>`<span><small>${esc(a)}</small>${esc(b)}</span>`).join("")}</span></span></a>`).join("")}</div>${more}${act?"":nav}<p class="note">${ICENOTE}</p></div></main>`}
 const iceBucket=id=>{let h=5381;for(let i=0;i<id.length;i++)h=((h*33)^id.charCodeAt(i))>>>0;return h%512};
-function iceSheet(id){if(ICE.p[id]===undefined){const b=iceBucket(id);iceGet("b"+b,"/data/p/"+b+".json",d=>{if(d)Object.assign(ICE.p,d);if(!ICE.p[id])ICE.p[id]=false})}const t=ICE.p[id],C=iceCatsGet();
+function iceSheet(id){const C0=iceCatsGet();if(ICE.p[id]===undefined&&C0!==undefined){const b=iceBucket(id);iceGet("b"+b,"/data/p/"+b+".json?v="+(ICE.v||""),d=>{if(d)Object.assign(ICE.p,d);if(!ICE.p[id])ICE.p[id]=false})}const t=ICE.p[id],C=iceCatsGet();
  if(t===undefined)return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a></div>`)+iceLoad();
  if(!t)return top("categorie","Scheda non trovata","")+iceErr();
  const c=C&&C.find(x=>x.k===t.c),cn=c?c.n:"Catalogo";
