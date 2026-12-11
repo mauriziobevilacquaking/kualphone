@@ -1469,6 +1469,7 @@ function render(keep){
  else html=home();
  const qf=document.activeElement&&document.activeElement.id==="q";
  if(h.startsWith("p-")&&byId[h.slice(2)]){const id=h.slice(2);SEEN=[id,...SEEN.filter(x=>x!==id)].slice(0,12);try{localStorage.setItem("kp-seen",JSON.stringify(SEEN))}catch(x){}}
+ if(!ICE.first&&html.includes('class="kload')&&$("app").innerHTML.length>800&&!$("app").querySelector(".kload")){ICE.first=1;return}ICE.first=1;
  $("app").innerHTML=html;fab();drawSheet();tick();bindHist();updRate();updBud();if($("tv3d"))init3d(!keep);
  {const co=document.querySelector(".cat.on");if(co)co.parentElement.scrollLeft=co.offsetLeft-co.parentElement.clientWidth/2+co.clientWidth/2}
  document.querySelectorAll(".kqnum[data-v]").forEach(el=>{const v=+el.dataset.v,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=f1(v*e);if(k<1)requestAnimationFrame(st)};el.textContent="0,0";setTimeout(()=>requestAnimationFrame(st),250)});

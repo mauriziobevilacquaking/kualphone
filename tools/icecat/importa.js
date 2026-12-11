@@ -360,11 +360,12 @@ function scheda(d, k) {
   const pick = (HL[k] || []).map(re => all.find(x => re.test(x[0]))).filter(Boolean);
   for (const x of all) { if (pick.length >= 4) break; if (!pick.includes(x) && x[1].length < 28) pick.push(x) }
   const img = d.Image && (d.Image.Pic500x500 || d.Image.HighPic || d.Image.LowPic) || "";
+  const thumb = d.Image && (d.Image.LowPic || d.Image.ThumbPic || d.Image.Pic500x500) || img;
   const imgs = (d.Gallery || []).map(x => x.Pic500x500 || x.Pic || "").filter(Boolean).filter((u, i, a) => a.indexOf(u) === i).slice(0, 6);
   const bp = ((gi.BulletPoints && gi.BulletPoints.Values) || (gi.GeneratedBulletPoints && gi.GeneratedBulletPoints.Values) || []).map(String).filter(x => x.length < 200).slice(0, 8);
   const yr = (gi.ReleaseDate || "").match(/(\d{4})/);
   return {
-    n: String(title).replace(/\s+/g, " ").trim(), b: gi.Brand || "", c: k, ic: gi.IcecatId,
+    n: String(title).replace(/\s+/g, " ").trim(), b: gi.Brand || "", c: k, ic: gi.IcecatId, th: thumb,
     code: gi.BrandPartCode || "", gtin: (gi.GTIN || []).slice(0, 8), y: yr ? +yr[1] : null,
     img, imgs: imgs.length ? imgs : img ? [img] : [], bp, hl: pick.slice(0, 4), sp: groups, f: campi(d, k),
   };
@@ -416,7 +417,7 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
   for (const s of sel.values()) {
     const L = out.filter(p => p.c === s.k).sort((a, b) => (order.get(String(a.ic)) ?? 1e9) - (order.get(String(b.ic)) ?? 1e9));
     if (!L.length) continue;
-    fs.writeFileSync(path.join(PUB, "data/cat", s.k + ".json"), JSON.stringify(L.map(p => ({ id: p.id, n: p.n, b: p.b, img: p.img, hl: p.hl, y: p.y, f: p.f }))));
+    fs.writeFileSync(path.join(PUB, "data/cat", s.k + ".json"), JSON.stringify(L.map(p => ({ id: p.id, n: p.n, b: p.b, img: p.th || p.img, hl: p.hl, y: p.y, f: p.f }))));
     const fil = filUI(s.k).filter(F => L.filter(p => p.f && p.f[F.k] !== undefined).length >= Math.max(3, L.length * 0.15));
     cats.push({ k: s.k, n: s.n, cnt: L.length, img: L[0].img, fil });
   }
