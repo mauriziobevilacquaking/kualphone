@@ -119,10 +119,37 @@ async function nomiCategorie(per) {
   return cache;
 }
 
+// Campi per i filtri delle pagine elenco: [chiave, regex sul nome Icecat, tipo]
+const FIL = {
+  telefoni: [["ram", /^Capacità della RAM$/i, "num"], ["mem", /^Capacità memoria interna$/i, "num"], ["bat", /^Capacità della batteria$/i, "num"], ["sc", /diagonale schermo/i, "inch"], ["g5", /5G/i, "has"], ["nfc", /NFC/i, "bool"], ["os", /^Sistema operativo incluso$/i, "os"], ["hz", /Tempo massimo di refresh/i, "num"], ["mp", /^Risoluzione fotocamera posteriore \(numerico\)$/i, "num"]],
+  tablet: [["ram", /^Capacità della RAM$/i, "num"], ["mem", /^Capacità memoria interna$|Capacità di archiviazione/i, "num"], ["sc", /diagonale/i, "inch"], ["os", /^Sistema operativo incluso$/i, "os"]],
+  tv: [["sc", /diagonale/i, "inch"], ["res", /^Risoluzione del display$/i, "res"], ["hz", /refresh|Frequenza di aggiornamento/i, "num"], ["os", /^Sistema operativo|Piattaforma Smart TV/i, "txt"]],
+  portatili: [["ram", /^RAM interna$|^Capacità della RAM$/i, "num"], ["mem", /Capacità totale di archiviazione|^Capacità totale SSD/i, "num"], ["sc", /diagonale/i, "inch"], ["os", /^Sistema operativo incluso$/i, "os"]],
+  monitor: [["sc", /diagonale/i, "inch"], ["res", /^Risoluzione del display$/i, "res"], ["hz", /refresh|Frequenza/i, "num"]],
+};
+function campi(d, k) {
+  const F = FIL[k]; if (!F) return {};
+  const all = (d.FeaturesGroups || []).flatMap(g => (g.Features || []).map(f => [f.Feature && f.Feature.Name && f.Feature.Name.Value || "", String(f.Value || ""), String(f.PresentationValue || "")]));
+  const o = {};
+  for (const [key, re, t] of F) {
+    const x = all.find(a => re.test(a[0]) && a[1]); if (!x) continue;
+    const [, v, pv] = x;
+    if (t === "num") { const n = parseFloat(v.replace(",", ".")); if (n > 0) o[key] = n }
+    else if (t === "inch") { const m = pv.match(/\(([\d.,]+)"\)/) || pv.match(/([\d.,]+)"/); if (m) o[key] = +m[1].replace(",", ".") }
+    else if (t === "has") o[key] = 1;
+    else if (t === "bool") { if (/^(Y|Sì|Si|Yes)$/i.test(v)) o[key] = 1 }
+    else if (t === "os") o[key] = /ios|ipados/i.test(v) ? "iOS" : /android/i.test(v) ? "Android" : /windows/i.test(v) ? "Windows" : /chrome/i.test(v) ? "ChromeOS" : /mac/i.test(v) ? "macOS" : "Altro";
+    else if (t === "res") { const m = v.match(/(\d{3,4})\s*x\s*(\d{3,4})/); if (m) { const w = +m[1]; o[key] = w >= 7000 ? "8K" : w >= 3800 ? "4K" : w >= 2500 ? "QHD" : w >= 1900 ? "Full HD" : "HD" } }
+    else if (t === "txt") o[key] = v.slice(0, 30);
+  }
+  return o;
+}
 // 3) scheda compatta di un prodotto
 function scheda(d, k) {
   const gi = d.GeneralInfo || {};
-  const title = (gi.TitleInfo && gi.TitleInfo.BrandLocalTitle && gi.TitleInfo.BrandLocalTitle.Value) || gi.Title || [gi.Brand, gi.ProductName].filter(Boolean).join(" ");
+  const loc = gi.ProductNameInfo && gi.ProductNameInfo.ProductLocalName && gi.ProductNameInfo.ProductLocalName.Value;
+  const corto = n => n && n.length <= 60 && !/\d+[,.]?\d*\s*cm \(/.test(n) ? n : "";
+  const title = corto(gi.TitleInfo && gi.TitleInfo.BrandLocalTitle && gi.TitleInfo.BrandLocalTitle.Value) || corto(loc && (loc.toLowerCase().startsWith(String(gi.Brand).toLowerCase()) ? loc : gi.Brand + " " + loc)) || corto(gi.ProductName && gi.Brand + " " + gi.ProductName) || gi.Title || "";
   const groups = (d.FeaturesGroups || []).map(g => [g.FeatureGroup && g.FeatureGroup.Name && g.FeatureGroup.Name.Value || "", (g.Features || []).map(f => [f.Feature && f.Feature.Name && f.Feature.Name.Value || "", String(f.PresentationValue || "").replace(/^Y$/, "Sì").replace(/^N$/, "No")]).filter(x => x[0] && x[1])]).filter(g => g[0] && g[1].length);
   const all = groups.flatMap(g => g[1]);
   const pick = (HL[k] || []).map(re => all.find(x => re.test(x[0]))).filter(Boolean);
@@ -134,7 +161,7 @@ function scheda(d, k) {
   return {
     n: String(title).replace(/\s+/g, " ").trim(), b: gi.Brand || "", c: k, ic: gi.IcecatId,
     code: gi.BrandPartCode || "", gtin: (gi.GTIN || []).slice(0, 8), y: yr ? +yr[1] : null,
-    img, imgs: imgs.length ? imgs : img ? [img] : [], bp, hl: pick.slice(0, 4), sp: groups,
+    img, imgs: imgs.length ? imgs : img ? [img] : [], bp, hl: pick.slice(0, 4), sp: groups, f: campi(d, k),
   };
 }
 
@@ -181,7 +208,7 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
   for (const s of sel.values()) {
     const L = out.filter(p => p.c === s.k).sort((a, b) => (order.get(String(a.ic)) ?? 1e9) - (order.get(String(b.ic)) ?? 1e9));
     if (!L.length) continue;
-    fs.writeFileSync(path.join(PUB, "data/cat", s.k + ".json"), JSON.stringify(L.map(p => ({ id: p.id, n: p.n, b: p.b, img: p.img, hl: p.hl, y: p.y }))));
+    fs.writeFileSync(path.join(PUB, "data/cat", s.k + ".json"), JSON.stringify(L.map(p => ({ id: p.id, n: p.n, b: p.b, img: p.img, hl: p.hl, y: p.y, f: p.f }))));
     cats.push({ k: s.k, n: s.n, cnt: L.length, img: L[0].img });
   }
   for (const p of out) fs.writeFileSync(path.join(PUB, "data/p", p.id + ".json"), JSON.stringify(p));
