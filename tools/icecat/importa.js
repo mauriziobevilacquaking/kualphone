@@ -71,6 +71,8 @@ async function live(id) {
   }
   return null;
 }
+// stesso calcolo nel sito (iceBucket): in quale dei 512 file sta una scheda
+const bucket = id => { let h = 5381; for (let i = 0; i < id.length; i++) h = ((h * 33) ^ id.charCodeAt(i)) >>> 0; return h % 512 };
 const slug = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/["'’()+]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 
 // 1) indice dei prodotti in commercio (file grande: lo leggo riga per riga)
@@ -123,6 +125,8 @@ async function nomiCategorie(per) {
 const R = (l, a, b) => [l, a, b];
 const FIL = {
   telefoni: [
+    { k: "tipo", l: "Tipo", re: /^$/, t: "none", u: "e" },
+    { k: "sos", l: "Tasto SOS", re: /SOS|chiamata (di )?emergenza/i, t: "bool", u: "x" },
     { k: "os", l: "Sistema", re: /^Piattaforma$|^Sistema operativo incluso$/, t: "os", u: "e" },
     { k: "ram", l: "RAM", re: /^Capacità della RAM$/, t: "num", u: "m", o: [4, 6, 8, 12, 16], un: " GB", s: 1 },
     { k: "mem", l: "Memoria", re: /^Capacità memoria interna$/, t: "num", u: "m", o: [64, 128, 256, 512, 1024], un: " GB", s: 1 },
@@ -383,24 +387,24 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
     if (NO.test(nm)) continue;
     const m = MAP.find(x => x[2].test(nm)); if (!m) continue;
     log("categoria", cat, nm, "->", m[0], e.rows.length);
-    sel.get(m[0]).rows.push(...e.rows);
+    sel.get(m[0]).rows.push(...e.rows.map(r => r.concat([nm]))); 
   }
   // un solo modello per nome (le varianti di colore/memoria hanno lo stesso modello), i più visti prima
   const jobs = [];
   for (const s of sel.values()) {
     s.rows.sort((a, b) => b[0] - a[0]);
     const seen = new Set();
-    for (const r of s.rows) { const yy = (String(r[4] || "").match(/(19|20)\d{2}/) || [])[0]; if (MINY[s.k] && yy && +yy < MINY[s.k]) continue; const key = slug(r[2] + " " + (r[3] || r[1])).replace(/-(\d+gb|\d+tb|nero|bianco|blu|black|white|blue|grey|gray|silver|grigio|argento|verde|green|rosa|pink|viola|purple|gold|oro)$/g, ""); if (seen.has(key)) continue; seen.add(key); jobs.push([s.k, r[1]]); if (seen.size >= s.max) break }
+    for (const r of s.rows) { const yy = (String(r[4] || "").match(/(19|20)\d{2}/) || [])[0]; const semplice = /cellulari|telefonini/i.test(r[5] || ""); if (MINY[s.k] && !semplice && yy && +yy < MINY[s.k]) continue; const key = slug(r[2] + " " + (r[3] || r[1])).replace(/-(\d+gb|\d+tb|nero|bianco|blu|black|white|blue|grey|gray|silver|grigio|argento|verde|green|rosa|pink|viola|purple|gold|oro)$/g, ""); if (seen.has(key)) continue; seen.add(key); jobs.push([s.k, r[1], r[5] || ""]); if (seen.size >= s.max) break }
   }
   jobs.length = Math.min(jobs.length, MAXTOT);
   log("schede da scaricare", jobs.length);
   // scarico le schede
   const out = [], ids = new Set();
   let fatti = 0;
-  await pool(jobs, 6, async ([k, id]) => {
+  await pool(jobs, 6, async ([k, id, cn]) => {
     const d = await live(id); fatti++; if (fatti % 250 === 0) log("schede", fatti, "/", jobs.length);
     if (!d || !d.GeneralInfo) return;
-    const p = scheda(d, k); if (!p.n || !p.img || p.sp.length < 2) return; if (MINY[k] && p.y && p.y < MINY[k]) return;
+    const p = scheda(d, k); if (!p.n || !p.img || p.sp.length < 2) return; const semplice = /cellulari|telefonini/i.test(cn); if (MINY[k] && !semplice && p.y && p.y < MINY[k]) return; if (k === "telefoni") p.f.tipo = semplice ? "Telefono semplice" : "Smartphone";
     out.push(p);
   });
   // doppioni (stesso nome nella stessa categoria): tengo il più cercato
@@ -421,7 +425,8 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
     const fil = filUI(s.k).filter(F => L.filter(p => p.f && p.f[F.k] !== undefined).length >= Math.max(3, L.length * 0.15));
     cats.push({ k: s.k, n: s.n, cnt: L.length, img: L[0].img, fil });
   }
-  for (const p of out) fs.writeFileSync(path.join(PUB, "data/p", p.id + ".json"), JSON.stringify(p));
+  const B = {}; for (const p of out) { const b = bucket(p.id); (B[b] = B[b] || {})[p.id] = p }
+  for (const [b, o] of Object.entries(B)) fs.writeFileSync(path.join(PUB, "data/p", b + ".json"), JSON.stringify(o));
   fs.writeFileSync(path.join(PUB, "data/catalogo.json"), JSON.stringify({ agg: new Date().toISOString(), cats }));
   log("FATTO:", out.length, "schede in", cats.length, "categorie:", cats.map(c => c.k + " " + c.cnt).join(", "));
 })().catch(e => { console.error("ERRORE:", e.message); process.exit(1) });

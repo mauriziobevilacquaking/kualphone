@@ -1430,7 +1430,8 @@ function iceList(arg){const m=arg.split("--"),k=m[0],pg=Math.max(1,+m[1]||1);con
  const more=act&&FL.length>CF.lim?`<p style="text-align:center"><button class="btn ghost icmore" type="button">Mostra altri ${Math.min(ICEPG,FL.length-CF.lim)}</button></p>`:"";
  const nav=np>1?`<nav class="icpg">${pg>1?`<a class="chip" href="#ct-${k}${pg>2?"--"+(pg-1):""}">‹ Precedente</a>`:""}<span class="st">Pagina ${pg} di ${np}</span>${pg<np?`<a class="chip" href="#ct-${k}--${pg+1}">Successiva ›</a>`:""}</nav>`:"";
  return hd+`<main class="g"><div class="wrap">${bar}${act&&!FL.length?`<p class="empty">Nessun modello con questi filtri.</p>`:""}<div class="iclist">${P.map(t=>`<a class="iccard" href="#sc-${t.id}"><span class="icbg">${iceImg(t.img,t.n,96)}</span><span><b>${esc(t.n)}</b><span class="st">${esc(t.b)}${t.y?" · "+t.y:""}</span><span class="ichl">${(t.hl||[]).map(([a,b])=>`<span><small>${esc(a)}</small>${esc(b)}</span>`).join("")}</span></span></a>`).join("")}</div>${more}${act?"":nav}<p class="note">${ICENOTE}</p></div></main>`}
-function iceSheet(id){if(ICE.p[id]===undefined)iceGet("p"+id,"/data/p/"+id+".json",d=>ICE.p[id]=d);const t=ICE.p[id],C=iceCatsGet();
+const iceBucket=id=>{let h=5381;for(let i=0;i<id.length;i++)h=((h*33)^id.charCodeAt(i))>>>0;return h%512};
+function iceSheet(id){if(ICE.p[id]===undefined){const b=iceBucket(id);iceGet("b"+b,"/data/p/"+b+".json",d=>{if(d)Object.assign(ICE.p,d);if(!ICE.p[id])ICE.p[id]=false})}const t=ICE.p[id],C=iceCatsGet();
  if(t===undefined)return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a></div>`)+iceLoad();
  if(!t)return top("categorie","Scheda non trovata","")+iceErr();
  const c=C&&C.find(x=>x.k===t.c),cn=c?c.n:"Catalogo";
