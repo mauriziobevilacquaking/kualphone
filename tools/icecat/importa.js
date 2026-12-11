@@ -107,11 +107,12 @@ async function nomiCategorie(per) {
   const f = path.join(__dirname, "categorie.json");
   const cache = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
   const top = [...per.entries()].sort((a, b) => b[1].v - a[1].v).slice(0, 1400);
+  Object.assign(cache, { "1893": cache["1893"] || "Smartphones" });
   let nuove = 0;
   for (const [cat, e] of top) {
     if (cache[cat]) continue;
     e.rows.sort((a, b) => b[0] - a[0]);
-    for (const r of e.rows.slice(0, 3)) { const d = await live(r[1]); const nm = d && d.GeneralInfo && d.GeneralInfo.Category && d.GeneralInfo.Category.Name && d.GeneralInfo.Category.Name.Value; if (nm) { cache[cat] = nm; nuove++; break } }
+    for (const r of e.rows.slice(0, 20)) { const d = await live(r[1]); const nm = d && d.GeneralInfo && d.GeneralInfo.Category && d.GeneralInfo.Category.Name && d.GeneralInfo.Category.Name.Value; if (nm) { cache[cat] = nm; nuove++; break } }
   }
   fs.writeFileSync(f, JSON.stringify(cache, null, 1));
   log("nomi categorie: nuove", nuove, "totali", Object.keys(cache).length);
