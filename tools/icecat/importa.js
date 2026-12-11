@@ -39,7 +39,7 @@ const MAP = [
   ["altoparlanti", "Casse e soundbar", /soundbar|^altoparlanti portatili|^docking station con altoparlanti|^smart speaker/i, 200],
 ];
 // mai accessori, ricambi o prodotti professionali
-const NO = /accessor|ricamb|parti |testin|montaggio|rack|POS|batterie|supporti|custodi|cover|cavi|caricabatt|filtri|sacchetti|cartucce|pellicol|adattator|borse|tastier/i;
+const NO = /accessor|ricamb|parti |testin|montaggio|rack|POS|batterie|supporti|custodi|cover|cavi|caricabatt|filtri|sacchetti|cartucce|pellicol|adattator|borse|tastier|berretti|protezione dell/i;
 // Caratteristiche da mostrare nelle schede elenco, per categoria (nomi Icecat in italiano)
 const HL = {
   telefoni: [/diagonale schermo/i, /Capacità della RAM/i, /memoria interna/i, /Capacità della batteria/i],
@@ -107,7 +107,7 @@ async function nomiCategorie(per) {
   const f = path.join(__dirname, "categorie.json");
   const cache = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
   const top = [...per.entries()].sort((a, b) => b[1].v - a[1].v).slice(0, 1400);
-  Object.assign(cache, { "1893": cache["1893"] || "Smartphones" });
+  Object.assign(cache, { "1893": cache["1893"] || "Smartphones", "1637": cache["1637"] || "Cuffie e auricolari" });
   let nuove = 0;
   for (const [cat, e] of top) {
     if (cache[cat]) continue;
