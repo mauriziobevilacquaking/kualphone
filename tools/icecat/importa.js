@@ -138,18 +138,27 @@ function campi(d, k) {
     else if (t === "inch") { const m = pv.match(/\(([\d.,]+)"\)/) || pv.match(/([\d.,]+)"/); if (m) o[key] = +m[1].replace(",", ".") }
     else if (t === "has") o[key] = 1;
     else if (t === "bool") { if (/^(Y|Sì|Si|Yes)$/i.test(v)) o[key] = 1 }
-    else if (t === "os") o[key] = /ios|ipados/i.test(v) ? "iOS" : /android/i.test(v) ? "Android" : /windows/i.test(v) ? "Windows" : /chrome/i.test(v) ? "ChromeOS" : /mac/i.test(v) ? "macOS" : "Altro";
+    else if (t === "os") o[key] = /ios|ipados/i.test(v) ? "iOS" : /android|color ?os|funtouch|origin ?os|miui|hyperos|one ?ui|oxygen|magic ?os|realme ui|hios|xos|my ?ux/i.test(v) ? "Android" : /windows/i.test(v) ? "Windows" : /chrome/i.test(v) ? "ChromeOS" : /mac/i.test(v) ? "macOS" : "Altro";
     else if (t === "res") { const m = v.match(/(\d{3,4})\s*x\s*(\d{3,4})/); if (m) { const w = +m[1]; o[key] = w >= 7000 ? "8K" : w >= 3800 ? "4K" : w >= 2500 ? "QHD" : w >= 1900 ? "Full HD" : "HD" } }
     else if (t === "txt") o[key] = v.slice(0, 30);
   }
   return o;
 }
+// nome leggibile: "Samsung Galaxy S22", non "Samsung SM-S901B" o il titolo lungo da negozio
+function nome(gi) {
+  const B = String(gi.Brand || ""), clean = t => String(t || "").replace(/\s+/g, " ").trim();
+  const code = t => { const r = clean(t).replace(new RegExp("^" + B.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*", "i"), ""); return !r || /^[A-Z0-9][A-Z0-9\-\/.]{3,}$/.test(r) && /\d/.test(r) };
+  const cut = t => { t = clean(t).split(/\s\d+[,.]?\d*\s*cm\s*\(/)[0]; if (t.length > 45) t = t.split(",")[0]; t = t.replace(/\s+(Smartphone|Tablet|Smartwatch)$/i, "").replace(/\s[A-Z]{1,4}-[A-Z0-9][A-Z0-9\/-]{2,}$/, ""); return t.length > 70 ? t.slice(0, 70).replace(/\s\S*$/, "") : t };
+  const withB = t => (t && !t.toLowerCase().startsWith(B.toLowerCase()) ? B + " " + t : t);
+  const blt = gi.TitleInfo && gi.TitleInfo.BrandLocalTitle && gi.TitleInfo.BrandLocalTitle.Value;
+  const loc = gi.ProductNameInfo && gi.ProductNameInfo.ProductLocalName && gi.ProductNameInfo.ProductLocalName.Value;
+  for (const c of [blt, withB(loc), gi.Title && withB(cut(gi.Title)), withB(gi.ProductName)]) { if (c && !code(c) && clean(c).length <= 70) return cut(c) }
+  return cut(gi.Title || withB(gi.ProductName) || "");
+}
 // 3) scheda compatta di un prodotto
 function scheda(d, k) {
   const gi = d.GeneralInfo || {};
-  const loc = gi.ProductNameInfo && gi.ProductNameInfo.ProductLocalName && gi.ProductNameInfo.ProductLocalName.Value;
-  const corto = n => n && n.length <= 60 && !/\d+[,.]?\d*\s*cm \(/.test(n) ? n : "";
-  const title = corto(gi.TitleInfo && gi.TitleInfo.BrandLocalTitle && gi.TitleInfo.BrandLocalTitle.Value) || corto(loc && (loc.toLowerCase().startsWith(String(gi.Brand).toLowerCase()) ? loc : gi.Brand + " " + loc)) || corto(gi.ProductName && gi.Brand + " " + gi.ProductName) || gi.Title || "";
+  const title = nome(gi);
   const groups = (d.FeaturesGroups || []).map(g => [g.FeatureGroup && g.FeatureGroup.Name && g.FeatureGroup.Name.Value || "", (g.Features || []).map(f => [f.Feature && f.Feature.Name && f.Feature.Name.Value || "", String(f.PresentationValue || "").replace(/^Y$/, "Sì").replace(/^N$/, "No")]).filter(x => x[0] && x[1])]).filter(g => g[0] && g[1].length);
   const all = groups.flatMap(g => g[1]);
   const pick = (HL[k] || []).map(re => all.find(x => re.test(x[0]))).filter(Boolean);
@@ -197,6 +206,9 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
     const p = scheda(d, k); if (!p.n || !p.img || p.sp.length < 2) return;
     out.push(p);
   });
+  // doppioni (stesso nome nella stessa categoria): tengo il più cercato
+  { const ord = new Map(jobs.map(([k, id], i) => [String(id), i])); out.sort((a, b) => (ord.get(String(a.ic)) ?? 1e9) - (ord.get(String(b.ic)) ?? 1e9)); const vis = new Set();
+    const keep = []; for (const p of out) { const key = p.c + "|" + p.n.toLowerCase(); if (vis.has(key)) continue; vis.add(key); keep.push(p) } out.length = 0; out.push(...keep) }
   // id leggibili e unici (nome, poi codice se serve)
   out.sort((a, b) => (a.c + a.n).localeCompare(b.c + b.n));
   for (const p of out) { let id = slug(p.n) || "prodotto-" + p.ic; if (ids.has(id)) id = slug(p.n + " " + p.code); if (ids.has(id)) id += "-" + p.ic; ids.add(id); p.id = id }
