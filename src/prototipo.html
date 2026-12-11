@@ -544,6 +544,11 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 .ifsort{display:flex;align-items:center;gap:10px;margin:0 0 12px}.ifsort small{color:var(--soft);font-weight:700}.ifsort select{font:600 15px 'Plus Jakarta Sans',sans-serif;padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;min-height:42px}
 input[type=range]:not(.irl):not(.irh){-webkit-appearance:none;appearance:none;background:transparent;height:34px}input[type=range]:not(.irl):not(.irh)::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,#19c3b3,#3ddc84 var(--p,50%),#dfe5ec var(--p,50%))}input[type=range]:not(.irl):not(.irh)::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid #1f2a37;box-shadow:0 2px 8px #0003;margin-top:-10px;cursor:grab}
 input[type=range]:not(.irl):not(.irh)::-moz-range-track{height:8px;border-radius:99px;background:#dfe5ec}input[type=range]:not(.irl):not(.irh)::-moz-range-progress{height:8px;border-radius:99px;background:linear-gradient(90deg,#19c3b3,#3ddc84)}input[type=range]:not(.irl):not(.irh)::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #1f2a37}
+.iccard{position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--a,#7b4dff) 13%,var(--card)) 0%,color-mix(in srgb,var(--b,#ff4d8d) 7%,var(--card)) 55%,var(--card) 100%);border-color:color-mix(in srgb,var(--a,#7b4dff) 18%,var(--line));grid-template-columns:84px minmax(0,1fr);padding:10px 12px;gap:12px;transition:transform .15s,box-shadow .15s}.iccard:hover{transform:translateY(-2px);box-shadow:0 8px 24px color-mix(in srgb,var(--a,#7b4dff) 18%,transparent)}
+.iccard .icbg{width:84px;height:84px;background:#fff;box-shadow:0 2px 10px #0000000f}.iccard b{font-size:16px}.iccard .st{font-size:13px}
+.ichl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;margin-top:8px;font-size:14px;font-weight:700}.ichl span{display:flex;flex-direction:column;line-height:1.2}.ichl small{color:var(--soft);font-size:11.5px;font-weight:600;text-transform:none}
+.iclist{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.icpr{display:block;margin-top:2px;font-weight:800;font-size:15px;color:#0f9f6e}
 </style>
 
 <div id="app"></div>
@@ -1086,8 +1091,8 @@ function budW(){const bins=[];for(let x=150;x<2000;x+=x<800?50:100)bins.push([x,
  return `<div class="bud"><button class="budcta" data-budgo><span><b id="budv"></b><small id="budn"></small></span><i>›</i></button>
  <div class="hist2"><div class="bins">${bins.map(([x,n])=>`<i data-lo="${x}" style="height:${14+n/mx*86}%"></i>`).join("")}</div><input type="range" id="budr" min="150" max="2000" step="10" value="${BUD}" aria-label="Quanto vuoi spendere"></div>
  <div class="budl"><span>150 €</span><span>2.000 € e oltre</span></div></div>`}
-function updBud(){const r=$("budr");if(!r)return;const L=P.filter(p=>p.pr<=BUD),b=L.slice().sort((x,y)=>y.score-x.score)[0];
- $("budv").textContent=`Fino a ${BUD} €`;$("budn").textContent=`Vedi i ${L.length} telefoni`;
+function updBud(){const r=$("budr");if(!r)return;const L=P.filter(p=>p.pr<=BUD),b=L.slice().sort((x,y)=>y.score-x.score)[0];const CL=ICE.list.telefoni,cx=CL&&CL.np?CL.filter(t=>t.f&&t.f.pr<=BUD).length:0;
+ $("budv").textContent=`Fino a ${BUD} €`;$("budn").textContent=`Vedi i ${(L.length+cx).toLocaleString("it-IT")} telefoni`;
  document.querySelectorAll(".bins i").forEach(i=>i.classList.toggle("in",+i.dataset.lo<BUD));
  const bb=$("budb");if(b){bb.href="#p-"+b.id;bb.innerHTML=`${ph(b,40)}<span><small>Il migliore fino a ${BUD} €</small><b>${esc(b.n)}</b><em>KQ ${f1(b.score)} · ${b.pr} €</em></span><i>›</i>`}else{bb.removeAttribute("href");bb.innerHTML="<span><b>Nessun telefono a questa cifra</b></span>"}}
 
@@ -1392,10 +1397,20 @@ const ICE={cats:undefined,list:{},p:{},busy:{}};
 function iceGet(key,url,set){if(ICE.busy[key])return;ICE.busy[key]=1;fetch(url).then(r=>r.ok?r.json():false).catch(()=>false).then(d=>{set(d||false);ICE.busy[key]=0;render(true)})}
 const iceLoad=()=>`<main class="g"><div class="wrap"><p class="kload st" style="padding:24px 0">Caricamento della scheda in corso…</p></div></main>`;
 const iceErr=()=>`<main class="g"><div class="wrap"><p class="empty">Questa pagina non è disponibile. <a href="#catalogo">Torna al catalogo</a></p></div></main>`;
-const iceImg=(u,n,z)=>u?`<img class="icimg" src="${esc(u)}" alt="${esc(n)}" width="${z}" height="${z}" loading="lazy" referrerpolicy="no-referrer">`:"";
+const iceImg=(u,n,z)=>(u&&u[0]==="~"&&(u="https://images.icecat.biz/img/"+u.slice(1)),u)?`<img class="icimg" src="${esc(u)}" alt="${esc(n)}" width="${z}" height="${z}" loading="lazy" referrerpolicy="no-referrer">`:"";
 const ICEPG=48;
+// prezzi veri dei negozi (public/data/prezzi.js, chiave "scheda:<id>"): il più basso, spedizione inclusa
+const icePr=id=>{const e=window.KP_PREZZI&&KP_PREZZI.p&&KP_PREZZI.p["scheda:"+id];if(!e||!e.o||!e.o.length)return null;return e};
+function icePrezzi(L){let n=0;for(const t of L){const e=icePr(t.id);if(e){(t.f=t.f||{}).pr=Math.round(Math.min(...e.o.map(o=>o.v+(o.sp||0))));n++}}L.np=n;return L}
+
+const ICSH=[[/diagonale/i,"Schermo"],[/capacità della ram|^ram|memoria interna$|^memoria interna/i,null],[/capacità memoria interna|archiviazione/i,"Memoria"],[/capacità della batteria/i,"Batteria"],[/^capacità della ram|^ram|^memoria interna$/i,"RAM"],[/modello del processore|famiglia processore/i,"CPU"],[/risoluzione del display|tipologia hd/i,"Risoluzione"],[/tempo massimo di refresh|frequenza di aggiornamento/i,"Hz"],[/capacità cestello|capacità di carico/i,"Carico"],[/centrifuga/i,"Centrifuga"],[/capacità netta totale/i,"Capacità"],[/numero di coperti/i,"Coperti"],[/potenza/i,"Potenza"],[/peso/i,"Peso"],[/tipo di pannello|tecnologia display/i,"Display"],[/sistema operativo|piattaforma/i,"Sistema"]];
+function icShort(a,b){let l=null;for(const [re,n] of ICSH)if(re.test(a)&&n){l=n;break}
+ if(/^Memoria Interna$/i.test(a))l="RAM";if(!l)l=a.replace(/^(Capacità|Dimensioni|Tipo di|Numero di)\s+/i,"").split(" ").slice(0,2).join(" ");l=l.charAt(0).toUpperCase()+l.slice(1);
+ let v=String(b);const m=v.match(/\(([\d.,]+")\)/);if(m)v=m[1].replace(".",",");v=v.replace(/ Pixel$/,"").replace(/\s*\(punti per pollice\)/,"");return [l,v.length>18?v.slice(0,17)+"…":v]}
+const icCol=b=>GPAL[hashN(b,1)%GPAL.length];
+
 // Filtri del catalogo: arrivano da /data/catalogo.json (tipi: e scelta, m almeno, M al massimo, r fasce, x sì, g parole)
-const icfDefs=k=>{const C=ICE.cats,c=C&&C.find(x=>x.k===k);return c&&c.fil||[]};
+const icfDefs=k=>{const C=ICE.cats,c=C&&C.find(x=>x.k===k),d=c&&c.fil||[],L=ICE.list[k];return L&&L.np>=3?[{k:"pr",l:"Prezzo",u:"M",un:" €",s:1},...d]:d};
 const icfNum=v=>String(v).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");
 const icfLab=(F,v)=>F.u==="m"?"almeno "+(F.un===" GB"&&v>=1000?v/1000+" TB":icfNum(v)+(F.un||"")):F.u==="M"?"fino a "+(F.un===" g"&&v>=1000?icfNum(v/1000)+" kg":icfNum(v)+(F.un||"")):String(v);
 let CF={k:"",lim:48};
@@ -1429,7 +1444,7 @@ function icfBar(k,L,N){const open=ICE.open||(ICE.open=new Set());
  return `<details class="icfd"${actK.length||innerWidth>900?" open":""}><summary><span class="ift">Filtri</span>${actK.length?`<span class="icna">${actK.length} attivi</span>`:""}</summary><div class="ifw">${h}<div class="ifbar">${actK.length?'<button type="button" class="linkb icreset">Azzera</button>':"<span></span>"}<button type="button" class="ifgo">Vedi i ${N.toLocaleString("it-IT")} risultati</button></div></div></details>
  <label class="ifsort"><small>Ordina</small><select class="icf" data-cf="so">${sorts.map(([v,l])=>`<option value="${v}"${String(CF.so||"")===v?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`}
 
-function iceHomeBan(){const C=iceCatsGet(),c=C&&C.find(x=>x.k==="telefoni");return c?`<a class="cg icall" href="#ct-telefoni"><b>Tutti i ${c.cnt.toLocaleString("it-IT")} telefoni</b><span class="st">Con tutti i filtri: marca, RAM, memoria, batteria, schermo, fotocamera, 5G, NFC, eSIM e altro ›</span></a>`:""}
+function iceHomeBan(){const C=iceCatsGet(),c=C&&C.find(x=>x.k==="telefoni");if(c&&ICE.list.telefoni===undefined&&window.KP_PREZZI&&KP_PREZZI.p&&Object.keys(KP_PREZZI.p).some(x=>x.startsWith("scheda:")))iceGet("ltelefoni","/data/cat/telefoni.json?v="+(ICE.v||""),d=>{ICE.list.telefoni=d&&icePrezzi(d)});return c?`<a class="cg icall" href="#ct-telefoni"><b>Tutti i ${c.cnt.toLocaleString("it-IT")} telefoni</b><span class="st">Con tutti i filtri: marca, RAM, memoria, batteria, schermo, fotocamera, 5G, NFC, eSIM e altro ›</span></a>`:""}
 // filtri del catalogo: scelte, cursori, − +, sezioni aperte, "Vedi i risultati"
 const icfSet=(k,v)=>{if(v===""||v===undefined)delete CF[k];else CF[k]=v;CF.lim=ICEPG;render(true)};
 document.addEventListener("change",e=>{const t=e.target;if(!t.classList)return;
@@ -1460,7 +1475,7 @@ function iceHome(){const C=iceCatsGet();
  return hd+`<main class="g"><div class="wrap"><div class="catg">${C.map(c=>`<a class="cg" href="#ct-${c.k}"><span class="cgi icbg">${iceImg(c.img,c.n,66)}</span><b>${esc(c.n)}</b><span class="st">${c.cnt} modelli</span></a>`).join("")}</div><p class="note">${ICENOTE}</p></div></main>`}
 const ICENOTE="Caratteristiche e foto: schede ufficiali dei produttori fornite da Icecat. I prezzi compaiono solo quando un negozio partner li comunica.";
 function iceList(arg){const m=arg.split("--"),k=m[0],pg=Math.max(1,+m[1]||1);const C=iceCatsGet(),c=C&&C.find(x=>x.k===k);
- if(ICE.list[k]===undefined&&C!==undefined)iceGet("l"+k,"/data/cat/"+k+".json?v="+(ICE.v||""),d=>ICE.list[k]=d);
+ if(ICE.list[k]===undefined&&C!==undefined)iceGet("l"+k,"/data/cat/"+k+".json?v="+(ICE.v||""),d=>{ICE.list[k]=d&&icePrezzi(d)});
  const nm=c?c.n:"Catalogo",L=ICE.list[k];
  const hd=top("categorie",nm+(pg>1?` – pagina ${pg}`:""),L?`${L.length} modelli con scheda tecnica ufficiale, dai più cercati.`:"",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a> › <span>${esc(nm)}</span></div>`);
  if(L===undefined||C===undefined)return hd+iceLoad();if(!L)return hd+iceErr();
@@ -1472,7 +1487,7 @@ function iceList(arg){const m=arg.split("--"),k=m[0],pg=Math.max(1,+m[1]||1);con
  const bar=icfBar(k,L,FL.length)+(act?`<p class="st icres"><b>${FL.length.toLocaleString("it-IT")}</b> modelli trovati · <button class="linkb icreset" type="button">Azzera filtri</button></p>`:"");
  const more=act&&FL.length>CF.lim?`<p style="text-align:center"><button class="btn ghost icmore" type="button">Mostra altri ${Math.min(ICEPG,FL.length-CF.lim)}</button></p>`:"";
  const nav=np>1?`<nav class="icpg">${pg>1?`<a class="chip" href="#ct-${k}${pg>2?"--"+(pg-1):""}">‹ Precedente</a>`:""}<span class="st">Pagina ${pg} di ${np}</span>${pg<np?`<a class="chip" href="#ct-${k}--${pg+1}">Successiva ›</a>`:""}</nav>`:"";
- return hd+`<main class="g"><div class="wrap">${bar}${act&&!FL.length?`<p class="empty">Nessun modello con questi filtri.</p>`:""}<div class="iclist">${P.map(t=>`<a class="iccard" href="#sc-${t.id}"><span class="icbg">${iceImg(t.img,t.n,96)}</span><span><b>${esc(t.n)}</b><span class="st">${esc(t.b)}${t.y?" · "+t.y:""}</span><span class="ichl">${(t.hl||[]).map(([a,b])=>`<span><small>${esc(a)}</small>${esc(b)}</span>`).join("")}</span></span></a>`).join("")}</div>${more}${act?"":nav}<p class="note">${ICENOTE}</p></div></main>`}
+ return hd+`<main class="g"><div class="wrap">${bar}${act&&!FL.length?`<p class="empty">Nessun modello con questi filtri.</p>`:""}<div class="iclist">${P.map(t=>`<a class="iccard" href="#sc-${t.id}" style="--a:${icCol(t.b)[0]};--b:${icCol(t.b)[1]}"><span class="icbg">${iceImg(t.img,t.n,96)}</span><span><b>${esc(t.n)}</b><span class="st">${esc(t.b)}${t.y?" · "+t.y:""}</span>${t.f&&t.f.pr?`<span class="icpr">da ${t.f.pr.toLocaleString("it-IT")} €</span>`:""}<span class="ichl">${(t.hl||[]).map(x=>icShort(x[0],x[1])).map(([a,b])=>`<span><small>${esc(a)}</small>${esc(b)}</span>`).join("")}</span></span></a>`).join("")}</div>${more}${act?"":nav}<p class="note">${ICENOTE}</p></div></main>`}
 const iceBucket=id=>{let h=5381;for(let i=0;i<id.length;i++)h=((h*33)^id.charCodeAt(i))>>>0;return h%512};
 function iceSheet(id){const C0=iceCatsGet();if(ICE.p[id]===undefined&&C0!==undefined){const b=iceBucket(id);iceGet("b"+b,"/data/p/"+b+".json?v="+(ICE.v||""),d=>{if(d)Object.assign(ICE.p,d);if(!ICE.p[id])ICE.p[id]=false})}const t=ICE.p[id],C=iceCatsGet();
  if(t===undefined)return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a></div>`)+iceLoad();
@@ -1480,7 +1495,7 @@ function iceSheet(id){const C0=iceCatsGet();if(ICE.p[id]===undefined&&C0!==undef
  const c=C&&C.find(x=>x.k===t.c),cn=c?c.n:"Catalogo";
  const gal=(t.imgs||[]).length>1?`<div class="icgal">${t.imgs.map(u=>iceImg(u,t.n,84)).join("")}</div>`:"";
  return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a> › <a href="#ct-${t.c}">${esc(cn)}</a><button class="hbtn cr2" data-share="">Condividi</button></div><div class="phero"><span class="icbg ichero">${iceImg(t.img,t.n,150)}</span><div><div class="pills" style="margin:0 0 8px"><span>${esc(t.b)}</span>${t.y?`<span>${t.y}</span>`:""}</div><h1 style="margin:0">${esc(t.n)}</h1><p>Scheda tecnica ufficiale${t.code?" · codice "+esc(t.code):""}</p></div></div>`)+
- `<main class="g"><div class="wrap"><div class="two"><div class="box" id="prezzi"><h2 style="margin-top:0">Prezzi</h2><p class="st" style="margin:-4px 0 12px">Stiamo collegando i negozi partner: appena uno ci comunica il prezzo di questo modello lo vedi qui, aggiornato.</p><a class="btn" ${AZ(t.n)}>Cerca su Amazon</a><p class="trust"><span aria-hidden="true">🛡️</span> Solo negozi partner ufficiali e verificati · <a href="#info-negozi">come li scegliamo</a></p></div>
+ `<main class="g"><div class="wrap"><div class="two"><div class="box" id="prezzi"><h2 style="margin-top:0">Prezzi</h2>${(e=>e?`<p class="st" style="margin:-6px 0 4px">Aggiornati ${new Date(KP_PREZZI.agg).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · consegna inclusa</p>`+e.o.slice().sort((x,y)=>(x.v+(x.sp||0))-(y.v+(y.sp||0))).map((o,i)=>`<div class="offer${i?"":" cheap"}"><span>${i?"":'<span class="cheapl">Il più economico</span><br>'}<b>${esc(o.s)}</b></span><span class="v">${(o.v+(o.sp||0)).toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2})} €</span><a class="btn${i?" ghost":""}" href="${esc(o.u)}" target="_blank" rel="noopener sponsored nofollow" style="padding:9px 14px">Vai</a></div>`).join(""):`<p class="st" style="margin:-4px 0 12px">Stiamo collegando i negozi partner: appena uno ci comunica il prezzo di questo modello lo vedi qui, aggiornato.</p>`)(icePr(t.id))}<a class="btn${icePr(t.id)?" ghost":""}" ${AZ(t.n)} style="margin-top:10px">Cerca su Amazon</a><p class="trust"><span aria-hidden="true">🛡️</span> Solo negozi partner ufficiali e verificati · <a href="#info-negozi">come li scegliamo</a></p></div>
  <div class="box"><h2 style="margin-top:0">In breve</h2>${t.bp&&t.bp.length?`<ul class="icbp">${t.bp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="ichl big">${(t.hl||[]).map(([a,b])=>`<span><small>${esc(a)}</small>${esc(b)}</span>`).join("")}</div>`}</div></div>
  ${gal?`<div class="box">${gal}</div>`:""}<div class="box"><h2 style="margin-top:0">Caratteristiche</h2>${t.sp.map(([g,F])=>`<details class="icsp"${t.sp.length<4?" open":""}><summary>${esc(g)}</summary><table>${F.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table></details>`).join("")}</div>
  <p class="note">${ICENOTE}${t.gtin&&t.gtin.length?" Codice a barre (EAN): "+esc(t.gtin[0])+".":""}</p></div></main>`}
@@ -1555,7 +1570,7 @@ document.addEventListener("click",e=>{const ca=e.target.closest("a[data-cp]");if
  if(d.hrestart!==undefined){HT={k:"",step:0,a:{}};render();return}
  if(d.tv3){const b=$("tv3d");b.dataset.in=d.tv3;document.querySelectorAll("[data-tv3]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tv3===d.tv3));init3d(false);return}
  if(d.ar!==undefined){const a=$("arinfo");a.hidden=!a.hidden;return}
- if(d.budgo!==undefined){F.max=Math.min(2000,BUD);render(true);const z=$("tutti");if(z)z.scrollIntoView({behavior:"smooth"});return}
+ if(d.budgo!==undefined){const CL=ICE.list.telefoni;if(CL&&CL.np){CF={k:"telefoni",lim:ICEPG,pr:"0~"+BUD};go("ct-telefoni");return}F.max=Math.min(2000,BUD);render(true);const z=$("tutti");if(z)z.scrollIntoView({behavior:"smooth"});return}
  if(d.car){const c=$("car");c.scrollBy({left:+d.car*c.clientWidth*.8,behavior:"smooth"});return}
  if(d.want){if(WANT.has(d.want))WANT.delete(d.want);else{WANT.add(d.want);FAV.add(d.want);toast("Aggiunto a Lo voglio e ai preferiti")}render(true);return}
  if(d.have){HAVE.has(d.have)?HAVE.delete(d.have):HAVE.add(d.have);render(true);return}

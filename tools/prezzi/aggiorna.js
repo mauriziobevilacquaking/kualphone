@@ -9,7 +9,18 @@
 const fs = require("fs"), path = require("path"), zlib = require("zlib"), crypto = require("crypto"), readline = require("readline");
 const { Readable } = require("stream");
 const ROOT = path.join(__dirname, "..", "..");
-const CAT = JSON.parse(fs.readFileSync(path.join(__dirname, "catalogo.json"), "utf8"));
+const CAT0 = JSON.parse(fs.readFileSync(path.join(__dirname, "catalogo.json"), "utf8"));
+// + tutti i prodotti del catalogo Icecat (chiave "scheda:<id>"), con i codici a barre (EAN) per l'abbinamento esatto
+const GTIN = new Map();
+const CAT = (() => {
+  const out = [...CAT0], dir = path.join(ROOT, "public", "data");
+  try {
+    const cats = JSON.parse(fs.readFileSync(path.join(dir, "catalogo.json"), "utf8")).cats || [];
+    for (const c of cats) for (const t of JSON.parse(fs.readFileSync(path.join(dir, "cat", c.k + ".json"), "utf8"))) out.push({ k: "scheda:" + t.id, n: t.n, b: t.b, c: c.k, ice: 1 });
+    for (const f of fs.readdirSync(path.join(dir, "p"))) for (const [id, p] of Object.entries(JSON.parse(fs.readFileSync(path.join(dir, "p", f), "utf8")))) for (const g of p.gtin || []) GTIN.set(String(g).replace(/^0+/, ""), "scheda:" + id);
+  } catch (e) { console.log("catalogo Icecat non letto:", e.message); }
+  return out;
+})();
 const STO_F = path.join(__dirname, "storico.json");
 const OUT_F = path.join(ROOT, "public", "data", "prezzi.js");
 const env = process.env;
@@ -33,7 +44,8 @@ function match(title, price) {
   for (const p of PROD) {
     if (!p.t.every(w => set.has(w))) continue;
     if (lt.some(w => MOD.has(w) && !p.mods.has(w))) continue;          // "16 Pro" non è il "16"
-    if (price < p.pr * 0.45 || price > p.pr * 1.8) continue;            // scarta accessori e prezzi assurdi
+    if (p.pr && (price < p.pr * 0.45 || price > p.pr * 1.8)) continue;  // scarta accessori e prezzi assurdi
+    if (p.ice && p.t.length < 2) continue;                              // nomi troppo corti: solo con il codice a barre
     if (!best || p.t.length > best.t.length) best = p;                  // il nome più specifico vince
   }
   return best;
@@ -145,7 +157,9 @@ async function awin() {
       const sp = num((o.shipping || "").split(":").pop()) || num(o.delivery_cost) || 0;
       const link = o.aw_deep_link || o.link;
       if (f.telco) { SIM.push({ op: shopName(shop), n: title, v, u: link, img: o.image_link || o.aw_image_url || "", d: String(o.description || "").slice(0, 220) }); continue; }
-      const p = match(title, v);
+      const ean = String(o.gtin || o.ean || o.product_gtin || "").replace(/^0+/, "");
+      const pk = ean && GTIN.get(ean);
+      const p = pk ? PROD.find(x => x.k === pk) : match(title, v);
       if (!p) continue;
       add(p, { s: shopName(shop), v, sp, u: link, it: true }); n++;
     }
