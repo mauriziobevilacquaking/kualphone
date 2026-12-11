@@ -348,7 +348,7 @@ const filUI = k => (FIL[k] || []).map(F => ({ k: F.k, l: F.l, u: F.u, o: F.o, un
 function nome(gi) {
   const B = String(gi.Brand || ""), clean = t => String(t || "").replace(/\s+/g, " ").trim();
   const code = t => { const r = clean(t).replace(new RegExp("^" + B.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*", "i"), ""); return !r || /^[A-Z0-9][A-Z0-9\-\/.]{3,}$/.test(r) && /\d/.test(r) };
-  const cut = t => { t = clean(t).split(/\s\d+[,.]?\d*\s*cm\s*\(/)[0]; if (t.length > 45) t = t.split(",")[0]; t = t.replace(/\s+(Smartphone|Tablet|Smartwatch)$/i, "").replace(/\s[A-Z]{1,4}-[A-Z0-9][A-Z0-9\/-]{2,}$/, ""); return t.length > 70 ? t.slice(0, 70).replace(/\s\S*$/, "") : t };
+  const cut = t => { t = clean(t).split(/\s\d+[,.]?\d*\s*cm\s*\(/)[0].split(/\s+(?:Display|Schermo|Smartphone,|Dual SIM|\d+[,.]?\d*\s*(?:''|"|pollici))/i)[0]; if (t.length > 45) t = t.split(",")[0]; t = t.replace(/\s+(Smartphone|Tablet|Smartwatch)$/i, "").replace(/\s[A-Z]{1,4}-[A-Z0-9][A-Z0-9\/-]{2,}$/, ""); return t.length > 70 ? t.slice(0, 70).replace(/\s\S*$/, "") : t };
   const withB = t => (t && !t.toLowerCase().startsWith(B.toLowerCase()) ? B + " " + t : t);
   const blt = gi.TitleInfo && gi.TitleInfo.BrandLocalTitle && gi.TitleInfo.BrandLocalTitle.Value;
   const loc = gi.ProductNameInfo && gi.ProductNameInfo.ProductLocalName && gi.ProductNameInfo.ProductLocalName.Value;
