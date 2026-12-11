@@ -10,33 +10,33 @@
 const https = require("https"), zlib = require("zlib"), fs = require("fs"), path = require("path"), readline = require("readline");
 const ROOT = path.join(__dirname, "..", ".."), PUB = path.join(ROOT, "public");
 const USER = process.env.ICECAT_USER || "kualphone", PASS = process.env.ICECAT_PASSWORD || "";
-const LANG = "IT", MAXTOT = +(process.env.ICECAT_MAX || 6000);
+const LANG = "IT", MAXTOT = +(process.env.ICECAT_MAX || 9000);
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // Categorie del sito: nome italiano della categoria Icecat (regex) -> categoria KualPhone, con quanti prodotti tenere.
 const MAP = [
-  ["telefoni", "Smartphone", /^smartphone|^cellulari$|^telefoni cellulari/i, 1500],
-  ["tv", "Televisori", /^tv$|^televisor/i, 700],
-  ["tablet", "Tablet", /^tablet$|^tablet pc/i, 300],
-  ["smartwatch", "Smartwatch e fitness", /^smartwatch|^orologi (intelligenti|sportivi)|^tracker di attività|^activity tracker|^fitness tracker/i, 300],
-  ["cuffie", "Cuffie e auricolari", /^cuffie|^auricolari/i, 400],
-  ["portatili", "PC portatili", /^notebook|^computer portatil|^pc portatil|^laptop/i, 500],
-  ["monitor", "Monitor", /^monitor pc|^monitor$|^monitor da gioco/i, 300],
-  ["console", "Console", /^console$|^console di gioco|^console per videogiochi/i, 80],
-  ["lavatrici", "Lavatrici", /^lavatric/i, 250],
-  ["asciugatrici", "Asciugatrici", /^asciugatric/i, 120],
-  ["frigoriferi", "Frigoriferi", /^frigorifer/i, 300],
-  ["lavastoviglie", "Lavastoviglie", /^lavastoviglie/i, 200],
-  ["aspirapolvere", "Aspirapolvere e scope", /^aspirapolvere|^scope elettriche|^robot aspirapolvere/i, 250],
-  ["caffe", "Macchine da caffè", /^macchin.*caff|^caffettier/i, 200],
-  ["friggitrici", "Friggitrici", /^friggitric/i, 120],
-  ["forni", "Forni a microonde", /^forni a microonde|^microonde/i, 120],
-  ["stampanti-3d", "Stampanti 3D", /^stampanti 3d/i, 80],
-  ["rasoi", "Rasoi e regolabarba", /^rasoi|^rasoio|^regolabarb|^tagliacapelli/i, 150],
-  ["spazzolini", "Spazzolini elettrici", /^spazzolini elettrici/i, 100],
-  ["capelli", "Asciugacapelli e piastre", /^asciugacapell|^piastr|^arricciacapell|^styler|^spazzole per capelli/i, 150],
-  ["fotocamere", "Fotocamere", /^fotocamere digitali|^fotocamere mirrorless|^fotocamere reflex|^action camera/i, 150],
-  ["altoparlanti", "Casse e soundbar", /soundbar|^altoparlanti portatili|^docking station con altoparlanti|^smart speaker/i, 200],
+  ["telefoni", "Smartphone", /^smartphone|^cellulari$|^telefoni cellulari/i, 2400],
+  ["tv", "Televisori", /^tv$|^televisor/i, 1120],
+  ["tablet", "Tablet", /^tablet$|^tablet pc/i, 480],
+  ["smartwatch", "Smartwatch e fitness", /^smartwatch|^orologi (intelligenti|sportivi)|^tracker di attività|^activity tracker|^fitness tracker/i, 480],
+  ["cuffie", "Cuffie e auricolari", /^cuffie|^auricolari/i, 640],
+  ["portatili", "PC portatili", /^notebook|^computer portatil|^pc portatil|^laptop/i, 800],
+  ["monitor", "Monitor", /^monitor pc|^monitor$|^monitor da gioco/i, 480],
+  ["console", "Console", /^console$|^console di gioco|^console per videogiochi/i, 128],
+  ["lavatrici", "Lavatrici", /^lavatric/i, 400],
+  ["asciugatrici", "Asciugatrici", /^asciugatric/i, 192],
+  ["frigoriferi", "Frigoriferi", /^frigorifer/i, 480],
+  ["lavastoviglie", "Lavastoviglie", /^lavastoviglie/i, 320],
+  ["aspirapolvere", "Aspirapolvere e scope", /^aspirapolvere|^scope elettriche|^robot aspirapolvere/i, 400],
+  ["caffe", "Macchine da caffè", /^macchin.*caff|^caffettier/i, 320],
+  ["friggitrici", "Friggitrici", /^friggitric/i, 192],
+  ["forni", "Forni a microonde", /^forni a microonde|^microonde/i, 192],
+  ["stampanti-3d", "Stampanti 3D", /^stampanti 3d/i, 128],
+  ["rasoi", "Rasoi e regolabarba", /^rasoi|^rasoio|^regolabarb|^tagliacapelli/i, 240],
+  ["spazzolini", "Spazzolini elettrici", /^spazzolini elettrici/i, 160],
+  ["capelli", "Asciugacapelli e piastre", /^asciugacapell|^piastr|^arricciacapell|^styler|^spazzole per capelli/i, 240],
+  ["fotocamere", "Fotocamere", /^fotocamere digitali|^fotocamere mirrorless|^fotocamere reflex|^action camera/i, 240],
+  ["altoparlanti", "Casse e soundbar", /soundbar|^altoparlanti portatili|^docking station con altoparlanti|^smart speaker/i, 320],
 ];
 // mai accessori, ricambi o prodotti professionali
 const NO = /accessor|ricamb|parti |testin|montaggio|rack|POS|batterie|supporti|custodi|cover|cavi|caricabatt|filtri|sacchetti|cartucce|pellicol|adattator|borse|tastier|berretti|protezione dell/i;
