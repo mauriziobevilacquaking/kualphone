@@ -663,7 +663,7 @@ function card(p){const pr=F.ita?p.ita:p.pr,o=F.ita?p.offers.find(x=>x.it):p.offe
 function home(){
  const shown=filtered(),best=P.slice().sort((a,b)=>b.val-a.val).slice(0,10),nOff=P.reduce((t,p)=>t+p.offers.length,0);
  return top("home","Quanto vuoi spendere per il tuo prossimo telefono?",`Sposta il cursore: ti mostriamo subito il migliore.`,budW())+
- `<main class="g"><div class="wrap"><a class="budb budm" id="budb" href="#home"></a>
+ `<main class="g"><div class="wrap"><a class="budb budm" id="budb" href="#home"></a>${iceHomeBan()}
  <section><h2>Categorie</h2><div class="catstrip">${CATLIST.map(c=>`<a class="cs" href="${c.h}"><span class="csi" style="background:${c.bg}">${c.big()}</span><span>${c.n}</span></a>`).join("")}<a class="cs" href="#categorie"><span class="csi" style="background:var(--panel);font-size:22px;font-weight:800">›</span><span>Tutte</span></a></div></section>
  <div class="cols"><section><h2>Top 10 · <em>qualità-prezzo</em></h2><ol class="top">${best.map((p,i)=>`<li><a href="#p-${p.id}"><span class="rk">${i+1}</span>${ph(p,46)}<span class="tn">${esc(p.n)}<span>KQ€ ${f1(p.val)}</span></span><span class="tp">${p.pr} €</span></a></li>`).join("")}</ol></section>
  <section><h2>Non sai cosa scegliere?</h2><div class="tiles">
@@ -854,6 +854,37 @@ const iceLoad=()=>`<main class="g"><div class="wrap"><p class="kload st" style="
 const iceErr=()=>`<main class="g"><div class="wrap"><p class="empty">Questa pagina non è disponibile. <a href="#catalogo">Torna al catalogo</a></p></div></main>`;
 const iceImg=(u,n,z)=>u?`<img class="icimg" src="${esc(u)}" alt="${esc(n)}" width="${z}" height="${z}" loading="lazy" referrerpolicy="no-referrer">`:"";
 const ICEPG=48;
+// Filtri del catalogo: tipi "b" marca, "e" valori presenti, "m" almeno, "r" fasce, "x" sì/no, "y" anno minimo
+const ICF={
+ telefoni:[["os","Sistema","e"],["ram","RAM","m",[4,6,8,12,16]," GB"],["mem","Memoria","m",[64,128,256,512,1024]," GB"],["bat","Batteria","m",[4000,4500,5000,5500,6000]," mAh"],["sc","Schermo","r",[["fino a 6,1\"",0,6.15],["6,2\" – 6,6\"",6.15,6.65],["6,7\" e oltre",6.65,99]]],["hz","Schermo fluido","m",[90,120,144]," Hz"],["g5","5G","x"],["nfc","NFC","x"]],
+ tablet:[["os","Sistema","e"],["ram","RAM","m",[4,6,8,12]," GB"],["mem","Memoria","m",[64,128,256,512]," GB"],["sc","Schermo","r",[["fino a 9\"",0,9.05],["9\" – 11,5\"",9.05,11.55],["oltre 11,5\"",11.55,99]]]],
+ tv:[["sc","Pollici","r",[["fino a 32\"",0,33],["40\" – 50\"",33,51],["55\" – 65\"",51,66],["70\" e oltre",66,200]]],["res","Risoluzione","e"],["hz","Hz","m",[100,120,144]," Hz"]],
+ portatili:[["os","Sistema","e"],["ram","RAM","m",[8,16,32]," GB"],["mem","Archiviazione","m",[256,512,1000]," GB"],["sc","Schermo","r",[["fino a 14\"",0,14.1],["15\" – 16\"",14.1,16.5],["17\" e oltre",16.5,99]]]],
+ monitor:[["sc","Pollici","r",[["fino a 24\"",0,24.6],["27\"",24.6,28.5],["32\" e oltre",28.5,99]]],["res","Risoluzione","e"],["hz","Hz","m",[100,144,165,240]," Hz"]]};
+let CF={k:"",lim:48};
+function icfPass(t,k){const f=t.f||{};if(CF.b&&t.b!==CF.b)return false;if(CF.y&&!(t.y>=+CF.y))return false;
+ if(CF.q){const n=(t.n+" "+t.b).toLowerCase();if(!CF.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>n.includes(w)))return false}
+ for(const [key,,ty,opt] of (ICF[k]||[])){const v=CF[key];if(v===undefined||v==="")continue;const x=f[key];
+  if(ty==="e"&&x!==v)return false;if(ty==="m"&&!(x>=+v))return false;if(ty==="x"&&!x)return false;if(ty==="r"){const r=opt[+v];if(!(x>=r[1]&&x<r[2]))return false}}
+ return true}
+function icfBar(k,L){const sel=(key,lab,opts)=>`<label class="icsel"><small>${lab}</small><select class="icf" data-f="${key}"><option value="">Tutti</option>${opts.map(([v,l])=>`<option value="${esc(v)}"${String(CF[key]??"")===String(v)?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
+ const cnt={};L.forEach(t=>cnt[t.b]=(cnt[t.b]||0)+1);const brands=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+ const yrs=[...new Set(L.map(t=>t.y).filter(Boolean))].sort((a,b)=>b-a).slice(0,5);
+ let h=`<label class="icsel icsrch"><small>Cerca</small><input class="icf" id="icq" data-f="q" type="search" placeholder="Modello o marca" value="${esc(CF.q||"")}" autocomplete="off"></label>`+sel("b","Marca",brands.map(b=>[b,`${b} (${cnt[b]})`]));
+ for(const [key,lab,ty,opt,u] of (ICF[k]||[])){
+  if(ty==="e"){const vs=[...new Set(L.map(t=>t.f&&t.f[key]).filter(Boolean))].sort();if(vs.length>1)h+=sel(key,lab,vs.map(v=>[v,v]))}
+  else if(ty==="m"){if(L.some(t=>t.f&&t.f[key]))h+=sel(key,lab,opt.map(v=>[v,"almeno "+(u===" GB"&&v>=1000?v/1000+" TB":String(v).replace(/\B(?=(\d{3})+(?!\d))/g,".")+u)]))}
+  else if(ty==="r"){if(L.some(t=>t.f&&t.f[key]))h+=sel(key,lab,opt.map((r,i)=>[i,r[0]]))}
+  else if(ty==="x"){if(L.some(t=>t.f&&t.f[key]))h+=sel(key,lab,[["1","Sì"]])}}
+ if(yrs.length>1)h+=sel("y","Uscito dal",yrs.map(y=>[y,"dal "+y]));
+ h+=sel("so","Ordina",[["new","Più recenti"],...(L.some(t=>t.f&&t.f.bat)?[["bat","Batteria più grande"]]:[]),...(L.some(t=>t.f&&t.f.ram)?[["ram","Più RAM"]]:[]),...(L.some(t=>t.f&&t.f.sc)?[["sc","Schermo più grande"]]:[])]).replace('<option value="">Tutti</option>','<option value="">Più cercati</option>');
+ const na=Object.keys(CF).filter(x=>x!=="k"&&x!=="lim"&&CF[x]!==""&&CF[x]!==undefined).length;
+ return `<details class="icfd"${na||innerWidth>900?" open":""}><summary>Filtri e ordinamento${na?` <span class="icna">${na} attivi</span>`:""}</summary><div class="icfb">${h}</div></details>`}
+function iceHomeBan(){const C=iceCatsGet(),c=C&&C.find(x=>x.k==="telefoni");return c?`<a class="cg icall" href="#ct-telefoni"><b>Tutti i ${c.cnt.toLocaleString("it-IT")} telefoni</b><span class="st">Catalogo completo con filtri: marca, RAM, memoria, batteria, schermo, 5G ›</span></a>`:""}
+document.addEventListener("change",e=>{const t=e.target;if(!t.classList||!t.classList.contains("icf")||t.id==="icq")return;CF[t.dataset.f]=t.value;CF.lim=ICEPG;render(true)});
+document.addEventListener("input",e=>{const t=e.target;if(!t||t.id!=="icq")return;CF.q=t.value;CF.lim=ICEPG;render(true);const q=document.getElementById("icq");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".icmore,.icreset");if(!b)return;e.preventDefault();if(b.classList.contains("icmore"))CF.lim+=ICEPG;else CF={k:CF.k,lim:ICEPG};render(true)});
+
 function iceCatsGet(){if(ICE.cats===undefined)iceGet("cats","/data/catalogo.json",d=>ICE.cats=d?d.cats||[]:false);return ICE.cats}
 function iceHome(){const C=iceCatsGet();
  const hd=top("categorie","Catalogo completo","Schede tecniche ufficiali dei produttori, divise per categoria.",`<div class="crumb"><a href="#categorie">Categorie</a> › <span>Catalogo</span></div>`);
@@ -865,9 +896,15 @@ function iceList(arg){const m=arg.split("--"),k=m[0],pg=Math.max(1,+m[1]||1);con
  const nm=c?c.n:"Catalogo",L=ICE.list[k];
  const hd=top("categorie",nm+(pg>1?` – pagina ${pg}`:""),L?`${L.length} modelli con scheda tecnica ufficiale, dai più cercati.`:"",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a> › <span>${esc(nm)}</span></div>`);
  if(L===undefined||C===undefined)return hd+iceLoad();if(!L)return hd+iceErr();
- const np=Math.ceil(L.length/ICEPG),P=L.slice((pg-1)*ICEPG,pg*ICEPG);if(!P.length)return hd+iceErr();
+ if(CF.k!==k)CF={k,lim:ICEPG};
+ const act=Object.keys(CF).some(x=>x!=="k"&&x!=="lim"&&CF[x]!==""&&CF[x]!==undefined);
+ let FL=act?L.filter(t=>icfPass(t,k)):L;
+ if(CF.so){const so=CF.so;FL=FL.slice().sort((a,b)=>so==="new"?(b.y||0)-(a.y||0):((b.f&&b.f[so])||0)-((a.f&&a.f[so])||0))}
+ const np=act?1:Math.ceil(L.length/ICEPG),P=act?FL.slice(0,CF.lim):L.slice((pg-1)*ICEPG,pg*ICEPG);if(!act&&!P.length)return hd+iceErr();
+ const bar=icfBar(k,L)+(act?`<p class="st icres"><b>${FL.length.toLocaleString("it-IT")}</b> modelli trovati · <button class="linkb icreset" type="button">Azzera filtri</button></p>`:"");
+ const more=act&&FL.length>CF.lim?`<p style="text-align:center"><button class="btn ghost icmore" type="button">Mostra altri ${Math.min(ICEPG,FL.length-CF.lim)}</button></p>`:"";
  const nav=np>1?`<nav class="icpg">${pg>1?`<a class="chip" href="#ct-${k}${pg>2?"--"+(pg-1):""}">‹ Precedente</a>`:""}<span class="st">Pagina ${pg} di ${np}</span>${pg<np?`<a class="chip" href="#ct-${k}--${pg+1}">Successiva ›</a>`:""}</nav>`:"";
- return hd+`<main class="g"><div class="wrap"><div class="iclist">${P.map(t=>`<a class="iccard" href="#sc-${t.id}"><span class="icbg">${iceImg(t.img,t.n,96)}</span><span><b>${esc(t.n)}</b><span class="st">${esc(t.b)}${t.y?" · "+t.y:""}</span><span class="ichl">${(t.hl||[]).map(([a,b])=>`<span><small>${esc(a)}</small>${esc(b)}</span>`).join("")}</span></span></a>`).join("")}</div>${nav}<p class="note">${ICENOTE}</p></div></main>`}
+ return hd+`<main class="g"><div class="wrap">${bar}${act&&!FL.length?`<p class="empty">Nessun modello con questi filtri.</p>`:""}<div class="iclist">${P.map(t=>`<a class="iccard" href="#sc-${t.id}"><span class="icbg">${iceImg(t.img,t.n,96)}</span><span><b>${esc(t.n)}</b><span class="st">${esc(t.b)}${t.y?" · "+t.y:""}</span><span class="ichl">${(t.hl||[]).map(([a,b])=>`<span><small>${esc(a)}</small>${esc(b)}</span>`).join("")}</span></span></a>`).join("")}</div>${more}${act?"":nav}<p class="note">${ICENOTE}</p></div></main>`}
 function iceSheet(id){if(ICE.p[id]===undefined)iceGet("p"+id,"/data/p/"+id+".json",d=>ICE.p[id]=d);const t=ICE.p[id],C=iceCatsGet();
  if(t===undefined)return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a></div>`)+iceLoad();
  if(!t)return top("categorie","Scheda non trovata","")+iceErr();

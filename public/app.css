@@ -521,6 +521,10 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 .ichl.big{font-size:15px;gap:10px 18px}.icbp{margin:0;padding-left:18px;line-height:1.5}.icgal{display:flex;gap:8px;overflow-x:auto}.icgal .icimg{background:#fff;border-radius:12px;flex:none}
 .icsp{border-bottom:1px solid var(--line);padding:10px 0}.icsp summary{font-weight:800;cursor:pointer}.icsp table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.icsp th{text-align:left;font-weight:600;color:var(--soft);padding:6px 10px 6px 0;width:48%;vertical-align:top}.icsp td{padding:6px 0;overflow-wrap:anywhere}
 .icpg{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0;flex-wrap:wrap}.icall{margin-bottom:12px;background:linear-gradient(135deg,#efe9ff,#e6f7f0)}
+.icfb{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin:0 0 14px}.icsel{display:flex;flex-direction:column;gap:3px;min-width:0}.icsel small{color:var(--soft);font-size:12px;font-weight:600}
+.icsel select,.icsel input{width:100%;min-width:0;font:600 15px 'Plus Jakarta Sans',sans-serif;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;min-height:44px}.icsrch{grid-column:1/-1}
+.icres{margin:-4px 0 12px}.linkb{background:none;border:0;color:var(--prid);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
+.icfd{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;margin:0 0 14px}.icfd summary{font-weight:800;cursor:pointer;min-height:28px}.icfd[open] summary{margin-bottom:10px}.icfd .icfb{margin:0}.icna{background:var(--prid);color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;margin-left:6px}
 
 /* aggiunte del sito vero */
 .demo{background:#fff4d6;color:#5a4300;font-size:13px;text-align:center;padding:6px max(5vw,16px)}
