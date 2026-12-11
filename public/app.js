@@ -1,5 +1,5 @@
 // Rotte con indirizzi veri (buoni per Google) al posto di #rotte.
-const PRE={p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"aiuto",top:"migliori-sotto",vai:"vai",info:"info"};
+const PRE={sc:"scheda",ct:"catalogo",p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"aiuto",top:"migliori-sotto",vai:"vai",info:"info"};
 const PREK=Object.fromEntries(Object.entries(PRE).map(([k,v])=>[v,k]));
 function toPath(r){if(!r||r==="home")return"/";const m=r.match(/^([a-z]+)-(.+)$/);return m&&PRE[m[1]]?`/${PRE[m[1]]}/${m[2]}/`:`/${r}/`}
 function toRoute(p){p=decodeURIComponent(p).replace(/^\/+|\/+$/g,"");if(!p||p==="index.html")return"home";const i=p.indexOf("/");if(i<0)return p;const a=p.slice(0,i),b=p.slice(i+1);return PREK[a]?PREK[a]+"-"+b:p}
@@ -428,7 +428,7 @@ monitor:'<rect x="8" y="16" width="84" height="52" rx="4" fill="#15151c"/><rect 
 function gIll(k,t,W){const c=GPAL[hashN(t.b,1)%GPAL.length],i=++gid;return `<svg viewBox="0 0 100 100" width="${W}" height="${W}" aria-hidden="true" style="flex:none"><defs><linearGradient id="G${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>${GSH[k].replace(/url\(#G\)/g,`url(#G${i})`)}</svg>`}
 const CATLIST=[{n:"Telefoni",h:"#home",cnt:P.length,min:Math.min(...P.map(p=>p.pr)),big:()=>ph(byId["redmi-note-15-5g"],62),bg:"#efe9ff"},{n:"TV",h:"#tv",cnt:TV.length,min:Math.min(...TV.map(t=>t.pr)),big:()=>tvIll(TV[1],84),bg:"#e6efff"},
  ...Object.values(GC).map((c,i)=>({n:c.n,h:"#c-"+c.k,cnt:c.items.length,min:Math.min(...c.items.map(t=>t.pr)),big:()=>gIll(c.k,c.items[0],66),bg:["#fff0e8","#e6f7f0","#fde9f1","#eef2f6","#f3ecff","#e6f6fb","#fff6dc"][i%7]}))];
-function catPage(){return top("categorie","Categorie","Tutto quello che confrontiamo, con il KQ e i prezzi di oggi.")+`<main class="g"><div class="wrap"><div class="catg">${CATLIST.map(c=>`<a class="cg" href="${c.h}"><span class="cgi" style="background:${c.bg}">${c.big()}</span><b>${c.n}</b><span class="st">${c.cnt} modelli · da ${c.min} €</span></a>`).join("")}</div><h2>Aiutami a scegliere</h2><p class="st" style="margin-top:-6px">Per chi non è esperto: poche domande semplici, a caratteri grandi.</p><div class="chips">${[["#guida","Telefono"],["#aiuto-tv","TV"],["#aiuto-laptop","PC portatile"],...Object.values(GC).filter(c=>c.k!=="laptop").map(c=>["#aiuto-"+c.k,c.n])].map(([hh,l])=>`<a class="chip" href="${hh}" style="text-decoration:none">${l}</a>`).join("")}</div><p class="note">Prezzi e voti KualPhone indicativi.</p></div></main>`}
+function catPage(){return top("categorie","Categorie","Tutto quello che confrontiamo, con il KQ e i prezzi di oggi.")+`<main class="g"><div class="wrap"><a class="cg icall" href="#catalogo"><b>Catalogo completo</b><span class="st">Migliaia di modelli con scheda tecnica ufficiale ›</span></a><div class="catg">${CATLIST.map(c=>`<a class="cg" href="${c.h}"><span class="cgi" style="background:${c.bg}">${c.big()}</span><b>${c.n}</b><span class="st">${c.cnt} modelli · da ${c.min} €</span></a>`).join("")}</div><h2>Aiutami a scegliere</h2><p class="st" style="margin-top:-6px">Per chi non è esperto: poche domande semplici, a caratteri grandi.</p><div class="chips">${[["#guida","Telefono"],["#aiuto-tv","TV"],["#aiuto-laptop","PC portatile"],...Object.values(GC).filter(c=>c.k!=="laptop").map(c=>["#aiuto-"+c.k,c.n])].map(([hh,l])=>`<a class="chip" href="${hh}" style="text-decoration:none">${l}</a>`).join("")}</div><p class="note">Prezzi e voti KualPhone indicativi.</p></div></main>`}
 function gList(c){const L=applyFX(c.k,c.items);
  return top("categorie",c.n,`${c.items.length} modelli a confronto, dal migliore.`,`<div class="crumb"><a href="#categorie">Categorie</a> › <span>${c.n}</span></div>`)+`<main class="g"><div class="wrap">${helpB(c.k)}<div class="list">${L.length?"":`<p class="empty">Nessun risultato con questi filtri.</p>`}${L.map(t=>`<article class="pc" style="--a:${(GPAL[hashN(t.b,1)%GPAL.length])[0]};--b:${(GPAL[hashN(t.b,1)%GPAL.length])[1]}"><div class="pch">${gIll(c.k,t,78)}<div><a class="nm" href="#c-${c.k}--${t.id}">${esc(t.n)}</a><div class="st">${esc(t.b)}</div></div>${cxBtn(c.k,t)}</div><div class="pcb"><div class="spec"><div class="kqm">${ring(t.score)}<small>KQ</small></div><div class="mini wrapv">${Object.entries(t.sp).slice(0,4).map(([k,v])=>`<span><small>${k}</small>${esc(v)}</span>`).join("")}</div></div><div class="pbox"><div class="st">${nNeg(t)}</div><a class="ppill" href="#c-${c.k}--${t.id}">${t.pr} €</a><div class="st">${suS(t)}</div></div></div></article>`).join("")}</div><p class="note">Prezzi e voti KualPhone indicativi.</p></div></main>`}
 function gPage(c,t){const an=!ANIM.has(t.id);ANIM.add(t.id);
@@ -847,6 +847,37 @@ function bindHist(){const hs=$("hist");if(!hs)return;const p=byId[hs.dataset.id]
 const fmt=ms=>{if(ms<=0)return"Terminata";const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return "finisce tra "+(h?h+"h ":"")+m+"m "+String(x).padStart(2,"0")+"s"};
 function tick(){document.querySelectorAll(".cd").forEach(el=>{const ms=+el.dataset.end-Date.now();el.textContent=fmt(ms);el.classList.toggle("hot",ms<3600000)})}
 const ticker=setInterval(tick,1000);
+// ===== Catalogo completo: schede ufficiali dei produttori (Icecat). Prezzi solo quando arrivano dai negozi. =====
+const ICE={cats:undefined,list:{},p:{},busy:{}};
+function iceGet(key,url,set){if(ICE.busy[key])return;ICE.busy[key]=1;fetch(url).then(r=>r.ok?r.json():false).catch(()=>false).then(d=>{set(d||false);ICE.busy[key]=0;render(true)})}
+const iceLoad=()=>`<main class="g"><div class="wrap"><p class="kload st" style="padding:24px 0">Caricamento della scheda in corso…</p></div></main>`;
+const iceErr=()=>`<main class="g"><div class="wrap"><p class="empty">Questa pagina non è disponibile. <a href="#catalogo">Torna al catalogo</a></p></div></main>`;
+const iceImg=(u,n,z)=>u?`<img class="icimg" src="${esc(u)}" alt="${esc(n)}" width="${z}" height="${z}" loading="lazy" referrerpolicy="no-referrer">`:"";
+const ICEPG=48;
+function iceCatsGet(){if(ICE.cats===undefined)iceGet("cats","/data/catalogo.json",d=>ICE.cats=d?d.cats||[]:false);return ICE.cats}
+function iceHome(){const C=iceCatsGet();
+ const hd=top("categorie","Catalogo completo","Schede tecniche ufficiali dei produttori, divise per categoria.",`<div class="crumb"><a href="#categorie">Categorie</a> › <span>Catalogo</span></div>`);
+ if(C===undefined)return hd+iceLoad();if(!C||!C.length)return hd+`<main class="g"><div class="wrap"><p class="empty">Il catalogo completo arriva a breve.</p></div></main>`;
+ return hd+`<main class="g"><div class="wrap"><div class="catg">${C.map(c=>`<a class="cg" href="#ct-${c.k}"><span class="cgi icbg">${iceImg(c.img,c.n,66)}</span><b>${esc(c.n)}</b><span class="st">${c.cnt} modelli</span></a>`).join("")}</div><p class="note">${ICENOTE}</p></div></main>`}
+const ICENOTE="Caratteristiche e foto: schede ufficiali dei produttori fornite da Icecat. I prezzi compaiono solo quando un negozio partner li comunica.";
+function iceList(arg){const m=arg.split("--"),k=m[0],pg=Math.max(1,+m[1]||1);const C=iceCatsGet(),c=C&&C.find(x=>x.k===k);
+ if(ICE.list[k]===undefined)iceGet("l"+k,"/data/cat/"+k+".json",d=>ICE.list[k]=d);
+ const nm=c?c.n:"Catalogo",L=ICE.list[k];
+ const hd=top("categorie",nm+(pg>1?` – pagina ${pg}`:""),L?`${L.length} modelli con scheda tecnica ufficiale, dai più cercati.`:"",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a> › <span>${esc(nm)}</span></div>`);
+ if(L===undefined||C===undefined)return hd+iceLoad();if(!L)return hd+iceErr();
+ const np=Math.ceil(L.length/ICEPG),P=L.slice((pg-1)*ICEPG,pg*ICEPG);if(!P.length)return hd+iceErr();
+ const nav=np>1?`<nav class="icpg">${pg>1?`<a class="chip" href="#ct-${k}${pg>2?"--"+(pg-1):""}">‹ Precedente</a>`:""}<span class="st">Pagina ${pg} di ${np}</span>${pg<np?`<a class="chip" href="#ct-${k}--${pg+1}">Successiva ›</a>`:""}</nav>`:"";
+ return hd+`<main class="g"><div class="wrap"><div class="iclist">${P.map(t=>`<a class="iccard" href="#sc-${t.id}"><span class="icbg">${iceImg(t.img,t.n,96)}</span><span><b>${esc(t.n)}</b><span class="st">${esc(t.b)}${t.y?" · "+t.y:""}</span><span class="ichl">${(t.hl||[]).map(([a,b])=>`<span><small>${esc(a)}</small>${esc(b)}</span>`).join("")}</span></span></a>`).join("")}</div>${nav}<p class="note">${ICENOTE}</p></div></main>`}
+function iceSheet(id){if(ICE.p[id]===undefined)iceGet("p"+id,"/data/p/"+id+".json",d=>ICE.p[id]=d);const t=ICE.p[id],C=iceCatsGet();
+ if(t===undefined)return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a></div>`)+iceLoad();
+ if(!t)return top("categorie","Scheda non trovata","")+iceErr();
+ const c=C&&C.find(x=>x.k===t.c),cn=c?c.n:"Catalogo";
+ const gal=(t.imgs||[]).length>1?`<div class="icgal">${t.imgs.map(u=>iceImg(u,t.n,84)).join("")}</div>`:"";
+ return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a> › <a href="#ct-${t.c}">${esc(cn)}</a><button class="hbtn cr2" data-share="">Condividi</button></div><div class="phero"><span class="icbg ichero">${iceImg(t.img,t.n,150)}</span><div><div class="pills" style="margin:0 0 8px"><span>${esc(t.b)}</span>${t.y?`<span>${t.y}</span>`:""}</div><h1 style="margin:0">${esc(t.n)}</h1><p>Scheda tecnica ufficiale${t.code?" · codice "+esc(t.code):""}</p></div></div>`)+
+ `<main class="g"><div class="wrap"><div class="two"><div class="box" id="prezzi"><h2 style="margin-top:0">Prezzi</h2><p class="st" style="margin:-4px 0 12px">Stiamo collegando i negozi partner: appena uno ci comunica il prezzo di questo modello lo vedi qui, aggiornato.</p><a class="btn" ${AZ(t.n)}>Cerca su Amazon</a></div>
+ <div class="box"><h2 style="margin-top:0">In breve</h2>${t.bp&&t.bp.length?`<ul class="icbp">${t.bp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="ichl big">${(t.hl||[]).map(([a,b])=>`<span><small>${esc(a)}</small>${esc(b)}</span>`).join("")}</div>`}</div></div>
+ ${gal?`<div class="box">${gal}</div>`:""}<div class="box"><h2 style="margin-top:0">Caratteristiche</h2>${t.sp.map(([g,F])=>`<details class="icsp"${t.sp.length<4?" open":""}><summary>${esc(g)}</summary><table>${F.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table></details>`).join("")}</div>
+ <p class="note">${ICENOTE}${t.gtin&&t.gtin.length?" Codice a barre (EAN): "+esc(t.gtin[0])+".":""}</p></div></main>`}
 function render(keep){
  const h=R()||"home",y=scrollY;let html;
  if(h.startsWith("p-")&&byId[h.slice(2)])html=sheet(byId[h.slice(2)]);
@@ -862,6 +893,9 @@ function render(keep){
  else if(h==="categorie")html=catPage();
  else if(h.startsWith("cx-")){const m=h.slice(3).split("--");html=(m[0]==="tv"||GC[m[0]])?cxPage(m[0],m.slice(1)):home()}
  else if(h.startsWith("aiuto-")&&(h.slice(6)==="tv"||GC[h.slice(6)]))html=hPage(h.slice(6));
+ else if(h==="catalogo")html=iceHome();
+ else if(h.startsWith("ct-"))html=iceList(h.slice(3));
+ else if(h.startsWith("sc-"))html=iceSheet(h.slice(3));
  else if(h.startsWith("c-")){const m=h.slice(2).split("--"),c=GC[m[0]],t=c&&m[1]&&c.items.find(x=>x.id===m[1]);html=c?(t?gPage(c,t):gList(c)):home()}
  
  else if(/^top-\d+$/.test(h))html=topPage(+h.slice(4));
