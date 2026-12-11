@@ -1440,7 +1440,7 @@ function icfBar(k,L,N){const open=ICE.open||(ICE.open=new Set());
   else if(F.u==="x")h+=sec(F.k,F.l,chips(F.k,[["1","Sì"]],false),on?"Sì":"");
   else{const vals=[...new Set(has.map(t=>+t.f[F.k]).filter(v=>v>0))].sort((a,b)=>a-b);if(vals.length>1){const [lo,hi]=on?String(CF[F.k]).split("~").map(Number):[];h+=sec(F.k,F.l,slider(F,vals),on?icfFmt(F,lo)+" – "+icfFmt(F,hi):"")}}}
  const yrs=[...new Set(L.map(t=>t.y).filter(Boolean))].sort((a,b)=>b-a).slice(0,6);if(yrs.length>1)h+=sec("y","Anno di uscita",chips("y",yrs.map(y=>[y,"dal "+y]),false),CF.y?"dal "+CF.y:"");
- const sorts=[["","Più cercati"],["new","Più recenti"],...icfDefs(k).filter(F=>F.s&&L.some(t=>t.f&&t.f[F.k]!==undefined)).map(F=>[F.k,F.l+": dal più alto"])];
+ const sorts=[["","Più cercati"],["new","Più recenti"],...icfDefs(k).filter(F=>F.s&&L.some(t=>t.f&&t.f[F.k]!==undefined)).map(F=>F.k==="pr"?["pr","Prezzo: dal più basso"]:[F.k,F.l+": dal più alto"])];
  return `<details class="icfd"${actK.length||innerWidth>900?" open":""}><summary><span class="ift">Filtri</span>${actK.length?`<span class="icna">${actK.length} attivi</span>`:""}</summary><div class="ifw">${h}<div class="ifbar">${actK.length?'<button type="button" class="linkb icreset">Azzera</button>':"<span></span>"}<button type="button" class="ifgo">Vedi i ${N.toLocaleString("it-IT")} risultati</button></div></div></details>
  <label class="ifsort"><small>Ordina</small><select class="icf" data-cf="so">${sorts.map(([v,l])=>`<option value="${v}"${String(CF.so||"")===v?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`}
 
@@ -1482,7 +1482,7 @@ function iceList(arg){const m=arg.split("--"),k=m[0],pg=Math.max(1,+m[1]||1);con
  if(CF.k!==k)CF={k,lim:ICEPG};
  const act=Object.keys(CF).some(x=>x!=="k"&&x!=="lim"&&CF[x]!==""&&CF[x]!==undefined);
  let FL=act?L.filter(t=>icfPass(t,k)):L;
- if(CF.so){const so=CF.so;FL=FL.slice().sort((a,b)=>so==="new"?(b.y||0)-(a.y||0):((b.f&&+b.f[so])||0)-((a.f&&+a.f[so])||0))}
+ if(CF.so){const so=CF.so;FL=FL.slice().sort((a,b)=>so==="new"?(b.y||0)-(a.y||0):so==="pr"?((a.f&&+a.f.pr)||1e9)-((b.f&&+b.f.pr)||1e9):((b.f&&+b.f[so])||0)-((a.f&&+a.f[so])||0))}
  const np=act?1:Math.ceil(L.length/ICEPG),P=act?FL.slice(0,CF.lim):L.slice((pg-1)*ICEPG,pg*ICEPG);if(!act&&!P.length)return hd+iceErr();
  const bar=icfBar(k,L,FL.length)+(act?`<p class="st icres"><b>${FL.length.toLocaleString("it-IT")}</b> modelli trovati · <button class="linkb icreset" type="button">Azzera filtri</button></p>`:"");
  const more=act&&FL.length>CF.lim?`<p style="text-align:center"><button class="btn ghost icmore" type="button">Mostra altri ${Math.min(ICEPG,FL.length-CF.lim)}</button></p>`:"";
