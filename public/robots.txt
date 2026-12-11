@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /vai/
+Disallow: /api/
 
 User-agent: GPTBot
 Disallow: /

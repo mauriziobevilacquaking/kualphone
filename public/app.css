@@ -525,6 +525,7 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 .icsel select,.icsel input{width:100%;min-width:0;font:600 15px 'Plus Jakarta Sans',sans-serif;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;min-height:44px}.icsrch{grid-column:1/-1}
 .icres{margin:-4px 0 12px}.linkb{background:none;border:0;color:var(--prid);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
 .icfd{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;margin:0 0 14px}.icfd summary{font-weight:800;cursor:pointer;min-height:28px}.icfd[open] summary{margin-bottom:10px}.icfd .icfb{margin:0}.icna{background:var(--prid);color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;margin-left:6px}
+.trust{font-size:14px;color:var(--soft);margin:12px 0 0;line-height:1.45}.trust a{font-weight:700}
 
 /* aggiunte del sito vero */
 .demo{background:#fff4d6;color:#5a4300;font-size:13px;text-align:center;padding:6px max(5vw,16px)}
