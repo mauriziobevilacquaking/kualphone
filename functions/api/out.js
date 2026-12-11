@@ -15,3 +15,10 @@ export async function onRequestPost({ request, env }) {
   }
   return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
 }
+// Compatibilità con le pagine pubblicate prima del passaggio ai link diretti: porta al negozio (solo domini dei partner).
+const OK = /(^|\.)(amazon\.it|amazon\.com|amzn\.to|awin1\.com|ebay\.it|ebay\.com|aliexpress\.com|lycamobile\.it|lebara\.it|vodafone\.it)$/i;
+export async function onRequestGet({ request }) {
+  let u; try { u = new URL(new URL(request.url).searchParams.get("u") || ""); } catch { return Response.redirect(new URL("/", request.url).toString(), 302); }
+  if (u.protocol !== "https:" || !OK.test(u.hostname)) return Response.redirect(new URL("/", request.url).toString(), 302);
+  return new Response(null, { status: 302, headers: { location: u.toString(), "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+}
