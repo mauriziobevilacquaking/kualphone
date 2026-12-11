@@ -1,17 +1,17 @@
-// Uscita verso i negozi: registra il clic (per controllare le commissioni) e porta al negozio.
-// Ogni clic riceve un codice (clickref) che le reti di affiliazione riportano nei report delle vendite:
-// così ogni vendita si può abbinare al clic che l'ha generata.
-const OK = /(^|\.)(amazon\.it|amazon\.com|amzn\.to|awin1\.com|ebay\.it|ebay\.com|aliexpress\.com|lycamobile\.it|lebara\.it|vodafone\.it|kelkoogroup\.net)$/i;
-export async function onRequestGet({ request, env }) {
-  const q = new URL(request.url).searchParams;
-  let u; try { u = new URL(q.get("u") || ""); } catch { return new Response("Link non valido", { status: 400 }); }
-  if (u.protocol !== "https:" || !OK.test(u.hostname)) return new Response("Link non valido", { status: 400 });
-  const id = crypto.randomUUID().replace(/-/g, "").slice(0, 14);
-  if (/awin1\.com$/i.test(u.hostname)) u.searchParams.set("clickref", id);
-  else if (/ebay\./i.test(u.hostname) && u.searchParams.has("campid")) u.searchParams.set("customid", id);
-  try {
-    await env.DB.prepare("INSERT INTO clic (id, quando, negozio, pagina, destinazione) VALUES (?, ?, ?, ?, ?)")
-      .bind(id, new Date().toISOString(), u.hostname.replace(/^www\./, ""), (q.get("p") || "").slice(0, 150), u.toString().slice(0, 500)).run();
-  } catch (e) { /* il registro non deve mai bloccare l'acquisto */ }
-  return new Response(null, { status: 302, headers: { location: u.toString(), "cache-control": "no-store", "x-robots-tag": "noindex, nofollow", "referrer-policy": "no-referrer-when-downgrade" } });
+// Registro dei clic verso i negozi (per controllare le commissioni).
+// Il link porta SEMPRE direttamente al negozio: qui arriva solo una notifica in parallelo (navigator.sendBeacon),
+// così non "mascheriamo" mai i link di affiliazione (regole Amazon, Awin, eBay, Kelkoo).
+// Il codice del clic (id) è lo stesso che il sito aggiunge al link Awin (clickref) o eBay (customid):
+// così ogni vendita nei report delle reti si abbina al clic che l'ha generata.
+export async function onRequestPost({ request, env }) {
+  let b; try { b = JSON.parse(await request.text()); } catch { return new Response(null, { status: 204 }); }
+  const id = String(b.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 20);
+  let host = ""; try { host = new URL(String(b.u || "")).hostname.replace(/^www\./, ""); } catch {}
+  if (id && host) {
+    try {
+      await env.DB.prepare("INSERT OR IGNORE INTO clic (id, quando, negozio, pagina, destinazione) VALUES (?, ?, ?, ?, ?)")
+        .bind(id, new Date().toISOString(), host.slice(0, 60), String(b.p || "").slice(0, 150), String(b.u || "").slice(0, 500)).run();
+    } catch (e) {}
+  }
+  return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
 }
