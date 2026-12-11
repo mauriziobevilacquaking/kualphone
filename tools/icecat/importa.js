@@ -10,12 +10,12 @@
 const https = require("https"), zlib = require("zlib"), fs = require("fs"), path = require("path"), readline = require("readline");
 const ROOT = path.join(__dirname, "..", ".."), PUB = path.join(ROOT, "public");
 const USER = process.env.ICECAT_USER || "kualphone", PASS = process.env.ICECAT_PASSWORD || "";
-const LANG = "IT", MAXTOT = +(process.env.ICECAT_MAX || 9000);
+const LANG = "IT", MAXTOT = +(process.env.ICECAT_MAX || 13000);
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // Categorie del sito: nome italiano della categoria Icecat (regex) -> categoria KualPhone, con quanti prodotti tenere.
 const MAP = [
-  ["telefoni", "Smartphone", /^smartphone|^cellulari$|^telefoni cellulari/i, 2400],
+  ["telefoni", "Smartphone", /^smartphone|^cellulari$|^telefoni cellulari/i, 6000],
   ["tv", "Televisori", /^tv$|^televisor/i, 1120],
   ["tablet", "Tablet", /^tablet$|^tablet pc/i, 480],
   ["smartwatch", "Smartwatch e fitness", /^smartwatch|^orologi (intelligenti|sportivi)|^tracker di attività|^activity tracker|^fitness tracker/i, 480],

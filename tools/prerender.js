@@ -50,6 +50,8 @@ const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdir
   pages.push({u,...r});
   for(const l of r.links)if(!seen.has(l)&&!queue.includes(l)&&!l.startsWith("/vai/")&&l.endsWith("/"))queue.push(l)}
  await b.close();srv.close();
+ // tolgo le pagine dei prodotti che non esistono più (altrimenti restano per sempre e superano il limite di 20.000 file)
+ for(const d of ["scheda","catalogo"])fs.rmSync(path.join(PUB,d),{recursive:true,force:true});
  for(const x of pages)write(x.u,shell({title:x.title,desc:x.desc,canon:x.u,noindex:CFG.demo||x.u==="/profilo/",app:x.app,fab:x.fab}));
  const today=new Date().toISOString().slice(0,10);
  fs.writeFileSync(path.join(PUB,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(x=>x.u!=="/profilo/").map(x=>`<url><loc>${CFG.site}${x.u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
