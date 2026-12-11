@@ -1,5 +1,5 @@
 // Rotte con indirizzi veri (buoni per Google) al posto di #rotte.
-const PRE={p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"aiuto",top:"migliori-sotto",vai:"vai",info:"info"};
+const PRE={sc:"scheda",ct:"catalogo",p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"aiuto",top:"migliori-sotto",vai:"vai",info:"info"};
 const PREK=Object.fromEntries(Object.entries(PRE).map(([k,v])=>[v,k]));
 function toPath(r){if(!r||r==="home")return"/";const m=r.match(/^([a-z]+)-(.+)$/);return m&&PRE[m[1]]?`/${PRE[m[1]]}/${m[2]}/`:`/${r}/`}
 function toRoute(p){p=decodeURIComponent(p).replace(/^\/+|\/+$/g,"");if(!p||p==="index.html")return"home";const i=p.indexOf("/");if(i<0)return p;const a=p.slice(0,i),b=p.slice(i+1);return PREK[a]?PREK[a]+"-"+b:p}

@@ -5,10 +5,12 @@ const srv=http.createServer((q,s)=>{let u=decodeURIComponent(q.url.split("?")[0]
  if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,"index.html");if(!fs.existsSync(f))f=path.join(PUB,"index.html");
  s.writeHead(200,{"content-type":{".js":"text/javascript",".css":"text/css",".jpg":"image/jpeg",".webp":"image/webp",".xml":"application/xml"}[path.extname(f)]||"text/html"});fs.createReadStream(f).pipe(s)}).listen(8788);
 (async()=>{const b=await chromium.launch(),bad=[];
- const urls=fs.readFileSync(path.join(PUB,"sitemap.xml"),"utf8").match(/<loc>[^<]+/g).map(x=>x.replace(/<loc>https?:\/\/[^/]+/,""));
+ let urls=fs.readFileSync(path.join(PUB,"sitemap.xml"),"utf8").match(/<loc>[^<]+/g).map(x=>x.replace(/<loc>https?:\/\/[^/]+/,""));
+ // schede del catalogo: ne provo un campione (sono migliaia)
+ {const sc=urls.filter(u=>u.startsWith("/scheda/")||/^\/catalogo\/.+--/.test(u)),st=Math.max(1,Math.floor(sc.length/150));urls=urls.filter(u=>!sc.includes(u)).concat(sc.filter((u,i)=>i%st===0))}
  for(const w of [390,1280]){const ctx=await b.newContext({viewport:{width:w,height:860}});await ctx.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());const p=await ctx.newPage();
   const errs=[];p.on("pageerror",e=>errs.push(e.message));
-  for(const u of urls){await p.goto("http://localhost:8788"+u);await p.waitForTimeout(30);
+  for(const u of urls){await p.goto("http://localhost:8788"+u);await p.waitForTimeout(30);try{await p.waitForFunction(()=>!document.querySelector("#app .kload"),null,{timeout:4000})}catch(e){}
    const r=await p.evaluate(()=>{const t=document.body.innerText,o=[];if(/undefined|NaN|\[object/.test(t))o.push("testo rotto");
     if(document.documentElement.scrollWidth>innerWidth+1)o.push("esce dallo schermo");if(document.getElementById("app").innerText.trim().length<20)o.push("vuota");
     if(document.querySelector('a[href^="#"]:not([href="#"])'))o.push("link # rimasti");return o});

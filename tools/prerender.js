@@ -36,12 +36,13 @@ const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdir
  const seen=new Set(),queue=["/"],pages=[];
  while(queue.length){const u=queue.shift();if(seen.has(u))continue;seen.add(u);
   await p.evaluate(u=>go(toRoute(u)),u);await p.waitForTimeout(40);
+  try{await p.waitForFunction(()=>!document.querySelector("#app .kload"),null,{timeout:5000})}catch(e){console.log("ancora in caricamento:",u)}
   const r=await p.evaluate(u=>{const h1=document.querySelector("#app h1"),n=h1?h1.textContent.trim():"";
    const hp=h1&&h1.nextElementSibling&&h1.nextElementSibling.tagName==="P"?h1.nextElementSibling.textContent.trim():"";
    const ps=[...document.querySelectorAll("main p")].map(x=>x.textContent.trim()).filter(t=>t.length>40);
    let d=u==="/"?"Confronta i prezzi dei telefoni nei negozi italiani, scopri il punteggio KQ e trova lo smartphone giusto per te in 1 minuto.":
     /^\/(telefono\/|tv\/.|categoria\/[a-z]+--)/.test(u)?`${n}: prezzi a confronto nei negozi italiani, punteggio KQ, caratteristiche, pro e contro e quanto vale nel tempo.`:
-    /^\/confronto\//.test(u)?`${n}: confronto completo di prezzi, punteggio KQ, prestazioni, batteria e fotocamera. Scopri quale conviene.`:(hp||ps[0]||n);
+    /^\/scheda\//.test(u)?`${n}: scheda tecnica completa con caratteristiche e foto ufficiali. Confronta e scegli su KualPhone.`:/^\/confronto\//.test(u)?`${n}: confronto completo di prezzi, punteggio KQ, prestazioni, batteria e fotocamera. Scopri quale conviene.`:(hp||ps[0]||n);
    d=d.replace(/\s+/g," ");if(d.length>158)d=d.slice(0,155).replace(/\s\S*$/,"")+"…";
    return {title:document.title,desc:d,
     app:document.getElementById("app").innerHTML,fab:document.getElementById("fab").innerHTML,
