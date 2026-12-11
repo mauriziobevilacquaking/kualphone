@@ -54,6 +54,6 @@ const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdir
  const today=new Date().toISOString().slice(0,10);
  fs.writeFileSync(path.join(PUB,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(x=>x.u!=="/profilo/").map(x=>`<url><loc>${CFG.site}${x.u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
  const AIB=["GPTBot","ChatGPT-User","CCBot","ClaudeBot","anthropic-ai","Google-Extended","PerplexityBot","Bytespider","Amazonbot","Applebot-Extended","meta-externalagent","Diffbot","Omgilibot","ImagesiftBot"];
- fs.writeFileSync(path.join(PUB,"robots.txt"),`User-agent: *\nDisallow: /vai/\n\n${AIB.map(b=>`User-agent: ${b}\nDisallow: /`).join("\n\n")}\n\nSitemap: ${CFG.site}/sitemap.xml\n`);
+ fs.writeFileSync(path.join(PUB,"robots.txt"),`User-agent: *\nDisallow: /vai/\nDisallow: /api/\n\n${AIB.map(b=>`User-agent: ${b}\nDisallow: /`).join("\n\n")}\n\nSitemap: ${CFG.site}/sitemap.xml\n`);
  console.log("pagine:",pages.length,"errori JS:",errs.length?errs.slice(0,5):"nessuno");
 })();

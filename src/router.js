@@ -14,3 +14,7 @@ function fixLinks(){for(const a of document.querySelectorAll('a[href^="#"]')){co
  const h1=document.querySelector("#app h1");const t=(h1?h1.textContent.trim():"")||"Scegli il telefono giusto";const nt=(R()==="home"?"KualPhone – Confronta prezzi e scegli il telefono giusto":t+" – KualPhone");if(document.title!==nt)document.title=nt}
 new MutationObserver(fixLinks).observe(document.documentElement,{childList:true,subtree:true});
 addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target)return;const h=a.getAttribute("href");if(!h.startsWith("/")||h.startsWith("//")||/\.(xml|txt|jpg|webp|png)$/.test(h))return;e.preventDefault();if(toRoute(h)!==R()||location.hash)go(toRoute(h))});
+// clic verso i negozi: passano da /api/out (registro dei clic + codice per abbinare le vendite). L'indirizzo nella pagina resta quello del negozio.
+function viaOut(e){const a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a)return;const h=a.getAttribute("href")||"";if(!/^https:\/\//.test(h))return;
+ a.setAttribute("href","/api/out?u="+encodeURIComponent(h)+"&p="+encodeURIComponent(location.pathname));setTimeout(()=>a.setAttribute("href",h),500)}
+addEventListener("click",viaOut,true);addEventListener("auxclick",viaOut,true);
