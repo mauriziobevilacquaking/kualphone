@@ -36,12 +36,17 @@ const PROD = CAT.map(p => {
   if (p.b && !t.includes(norm(p.b)) && !/^(apple|google)$/i.test(p.b)) t.unshift(norm(p.b).split(" ")[0]);
   return { ...p, t, mods: new Set(t.filter(w => MOD.has(w))) };
 });
+// negozi che vendono solo accessori/ricambi: mai abbinati ai prodotti (es. GSMnet = cover, pellicole, ricambi)
+const ACC_SHOP = /gsmnet|mobiparts|cover|custodi|ricamb|accessor/i;
+// prezzo minimo credibile per categoria (sotto è quasi sempre un accessorio)
+const MINP = { telefoni: 45, telefono: 45, tv: 90, tablet: 60, portatili: 180, laptop: 180, monitor: 70, lavatrici: 180, asciugatrici: 200, frigoriferi: 150, lavastoviglie: 180, smartwatch: 20, watch: 20, cuffie: 12, buds: 12, console: 120, aspirapolvere: 40, caffe: 30, friggitrici: 30, forni: 50, rasoi: 15, spazzolini: 15, fotocamere: 90, altoparlanti: 15 };
 function match(title, price) {
   const lt = toks(title);
   if (!lt.length || NO.test(" " + norm(title) + " ")) return null;
   const set = new Set(lt);
   let best = null;
   for (const p of PROD) {
+    if (price < (MINP[p.c] || 15)) continue;
     if (!p.t.every(w => set.has(w))) continue;
     if (lt.some(w => MOD.has(w) && !p.mods.has(w))) continue;          // "16 Pro" non è il "16"
     if (p.pr && (price < p.pr * 0.45 || price > p.pr * 1.8)) continue;  // scarta accessori e prezzi assurdi
@@ -156,6 +161,7 @@ async function awin() {
       const v = num(o.sale_price) || num(o.price) || num(o.search_price);
       const sp = num((o.shipping || "").split(":").pop()) || num(o.delivery_cost) || 0;
       const link = o.aw_deep_link || o.link;
+      if (!f.telco && ACC_SHOP.test(shop + " " + f.nome)) continue;
       if (f.telco) { SIM.push({ op: shopName(shop), n: title, v, u: link, img: o.image_link || o.aw_image_url || "", d: String(o.description || "").slice(0, 220) }); continue; }
       const ean = String(o.gtin || o.ean || o.product_gtin || "").replace(/^0+/, "");
       const pk = ean && GTIN.get(ean);
