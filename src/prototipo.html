@@ -1110,7 +1110,8 @@ function budW(){const bins=[];for(let x=150;x<2000;x+=x<800?50:100)bins.push([x,
  <div class="hist2"><div class="bins">${bins.map(([x,n])=>`<i data-lo="${x}" style="height:${14+n/mx*86}%"></i>`).join("")}</div><input type="range" id="budr" min="150" max="2000" step="10" value="${BUD}" aria-label="Quanto vuoi spendere"></div>
  <div class="budl"><span>150 €</span><span>2.000 € e oltre</span></div></div>`}
 function updBud(){const r=$("budr");if(!r)return;const L=P.filter(p=>p.pr<=BUD),b=L.slice().sort((x,y)=>y.score-x.score)[0];const CL=ICE.list.telefoni,cx=CL&&CL.np>=CL.length*.3?CL.filter(t=>t.f&&t.f.pr<=BUD).length:0;
- $("budv").textContent=`Fino a ${BUD} €`;$("budn").textContent=`Vedi i ${(L.length+cx).toLocaleString("it-IT")} telefoni`;
+ const CC=iceCatsGet(),cc=CC&&CC.find(x=>x.k==="telefoni"),pri=CL&&CL.np>=CL.length*.3;
+ $("budv").textContent=`Fino a ${BUD} €`;$("budn").textContent=pri?`Vedi i ${(L.length+cx).toLocaleString("it-IT")} telefoni`:L.length?`Vedi i ${L.length} telefoni consigliati`:cc?`Nessun consigliato: vedi tutti i ${cc.cnt.toLocaleString("it-IT")} telefoni`:"Nessun telefono a questa cifra";
  document.querySelectorAll(".bins i").forEach(i=>i.classList.toggle("in",+i.dataset.lo<BUD));
  const bb=$("budb");if(b){bb.href="#p-"+b.id;bb.innerHTML=`${ph(b,40)}<span><small>Il migliore fino a ${BUD} €</small><b>${esc(b.n)}</b><em>KQ ${f1(b.score)} · ${b.pr} €</em></span><i>›</i>`}else{bb.removeAttribute("href");bb.innerHTML="<span><b>Nessun telefono a questa cifra</b></span>"}}
 
@@ -1605,7 +1606,7 @@ document.addEventListener("click",e=>{const ca=e.target.closest("a[data-cp]");if
  if(d.hrestart!==undefined){HT={k:"",step:0,a:{}};render();return}
  if(d.tv3){const b=$("tv3d");b.dataset.in=d.tv3;document.querySelectorAll("[data-tv3]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tv3===d.tv3));init3d(false);return}
  if(d.ar!==undefined){const a=$("arinfo");a.hidden=!a.hidden;return}
- if(d.budgo!==undefined){const CL=ICE.list.telefoni;if(CL&&CL.np>=CL.length*.3){CF={k:"telefoni",lim:ICEPG,pr:"0~"+BUD};go("ct-telefoni");return}F.max=Math.min(2000,BUD);render(true);const z=$("tutti");if(z)z.scrollIntoView({behavior:"smooth"});return}
+ if(d.budgo!==undefined){const CL=ICE.list.telefoni;if(CL&&CL.np>=CL.length*.3){CF={k:"telefoni",lim:ICEPG,pr:"0~"+BUD};go("ct-telefoni");return}if(!P.some(p=>p.pr<=BUD)&&iceCatsGet()){CF={k:"telefoni",lim:ICEPG};go("ct-telefoni");return}F.max=Math.min(2000,BUD);render(true);const z=$("tutti");if(z)z.scrollIntoView({behavior:"smooth"});return}
  if(d.car){const c=$("car");c.scrollBy({left:+d.car*c.clientWidth*.8,behavior:"smooth"});return}
  if(d.want){if(WANT.has(d.want))WANT.delete(d.want);else{WANT.add(d.want);FAV.add(d.want);toast("Aggiunto a Lo voglio e ai preferiti")}render(true);return}
  if(d.have){HAVE.has(d.have)?HAVE.delete(d.have):HAVE.add(d.have);render(true);return}
