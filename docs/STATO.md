@@ -11,6 +11,7 @@ Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in itali
 ## 13/12 sera – Prezzi e affiliazioni Europa
 - Corretto il pulsante budget in home (contava solo i 25 consigliati, ora lo dice e a 0 porta al catalogo). Sul ramo `inglese`, non ancora su `main`.
 - Prezzi a 0 NON per un errore: `Prezzi veri` gira bene ogni 3 ore, ma mancano chiavi eBay/AliExpress/Kelkoo e negozi di telefoni su Awin. Dettagli in `docs/affiliazioni-europa.md` (tabella per Paese, link ai programmi).
+- **Awin, stato letto il 13/12 sera (dentro l'account):** 29 richieste IN ATTESA, tutte Italia: Acer, Yeppon, Electrolux (+Shop Electrolux), Dyson, alternate, Xiaomi, Sony, Phoneclick, **MediaWorld**, Saily, reBuy, WINDTRE Mobile, Wind Tre, Ho.Mobile, Very Mobile, Sky Wifi, Sky, Nespresso, Honor, **Samsung**, Oppo, Wirkaufens, Asgoodasnew, **Unieuro**, Teknozone, **PcComponentes IT**, LG, Back Market. Non risulta in attesa Euronics IT (da controllare se rifiutato o mai richiesto). Elenco rifiutati non ancora letto. Guadagni 0 €, 2 click a dicembre. Inviti: Simbye, DoctorQuality.
 - Catalogo: `tools/icecat/importa.js` tiene solo i prodotti del mercato IT (riga con `country_market`) e usa `Language=it`: per avere più telefoni si può togliere il filtro, dopo aver controllato la licenza Icecat.
 
 ## Il sito
