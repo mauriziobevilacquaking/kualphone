@@ -30,7 +30,7 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Agire sul PC di Maurizio solo quando lo chiede lui. Password, IBAN, codici e accettazione di termini restano a lui.
 
 ## Da fare (in ordine)
-1. **Chiavi AliExpress** (App Key, App Secret, Tracking ID) → secret su GitHub → primi prezzi veri.
+1. **Chiavi AliExpress** (App Key, App Secret, Tracking ID) → secret su GitHub → primi prezzi veri. 13/12: profilo Open Platform (openservice.aliexpress.com) **approvato** (email delle 08:19). Bloccati all'accesso: l'email bevilacquaking@gmail.com non risulta come account; il recupero password ha un controllo a slitta che si blocca nel browser dell'app Claude. Da provare: entrare con "Quick access with" AliExpress dal Chrome normale, poi creare l'app Affiliates "KualPhone".
 2. **Sollecitare eBay**.
 3. **Candidarsi a tutti i negozi di elettronica italiani su Awin** (MediaWorld, Unieuro, Euronics, Trony, ePRICE, Comet, Expert, Monclick…), prima quelli ad approvazione automatica.
 4. **Iscrizione al VIES** della partita IVA (commercialista): serve per Kelkoo e per le fatture verso società estere. Chiedere anche se il codice ATECO copre le affiliazioni.
