@@ -22,3 +22,21 @@
 
 ## Non toccare senza chiedere
 `config.json`, `tools/prezzi`, chiavi, Secrets, orari dei workflow.
+
+## Cosa ho trovato leggendo il codice (13/12, sera)
+- Circa 900 frasi da tradurre (testi, pagine legali, guide, etichette). Si fa con un dizionario applicato alla costruzione, senza toccare l'italiano.
+- **Non basta tradurre: molte parti sono solo per l'Italia** e per il Regno Unito vanno rifatte o tolte:
+  - Offerte SIM (Iliad, WindTre, TIM, Vodafone, ho., Very Mobile, portabilità, chiamate all'estero).
+  - "Funziona in Italia?" (bande 4G/5G, 800 MHz, n78).
+  - "Spedizione dall'Italia", consegna, link Amazon `.it` con ricerche in italiano, tag `kualphone-21`.
+  - Pagine legali (privacy, cookie, termini, "Chi siamo") scritte per la legge italiana: per il Regno Unito servono testi nuovi (UK GDPR).
+  - Schede prodotto Icecat in italiano: serve una nuova importazione con `Language=en` (cartella dati separata, circa 7.500 file in più → progetto Cloudflare a parte).
+- Strumenti pronti: Python, Node e Chromium funzionano qui, quindi posso costruire e provare tutto.
+
+## Ordine proposto
+1. Script di costruzione e dizionario (nessun cambiamento all'italiano).
+2. Tradurre interfaccia e guide.
+3. Togliere o sostituire le parti solo-Italia (SIM, bande, spedizione, legali).
+4. Importazione Icecat inglese.
+5. Negozi UK verificati.
+6. Prove su tutte le pagine e link.
