@@ -1,6 +1,6 @@
 // Controllo automatico: apre ogni pagina da zero (come Google e i visitatori), poi prova i clic e il tasto indietro.
 const http=require("http"),fs=require("fs"),path=require("path"),{chromium}=require("playwright");
-const PUB=path.join(__dirname,"..","public");
+const PUB=process.env.KP_OUT||path.join(__dirname,"..","public");
 const srv=http.createServer((q,s)=>{let u=decodeURIComponent(q.url.split("?")[0]);let f=path.join(PUB,u);
  if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,"index.html");if(!fs.existsSync(f))f=path.join(PUB,"index.html");
  s.writeHead(200,{"content-type":{".js":"text/javascript",".css":"text/css",".jpg":"image/jpeg",".webp":"image/webp",".xml":"application/xml"}[path.extname(f)]||"text/html"});fs.createReadStream(f).pipe(s)}).listen(8788);
@@ -21,7 +21,7 @@ const srv=http.createServer((q,s)=>{let u=decodeURIComponent(q.url.split("?")[0]
   await p.goBack();await p.waitForTimeout(80);if(await p.evaluate(()=>location.pathname)!=="/")bad.push("indietro non torna alla home");
   await p.goto("http://localhost:8788/telefono/oppo-reno-14-f/");await p.click("a.logo");await p.waitForTimeout(80);if(await p.evaluate(()=>location.pathname)!=="/")bad.push("il logo non porta alla home");
   // niente prezzi finti: nessuna sezione offerte/aste e nessun negozio non affiliato nelle pagine
-  for(const pg of ["/","/telefono/oppo-reno-14-f/","/tv/"]){await p.goto("http://localhost:8788"+pg);const t=await p.evaluate(()=>document.getElementById("app").innerHTML);if(/MediaWorld|Unieuro|Euronics|AliExpress|Offerte lampo|Aste eBay|KUAL\d/.test(t))bad.push(pg+" mostra negozi o offerte d'esempio")}
+  for(const pg of ["/","/telefono/oppo-reno-14-f/","/tv/"]){await p.goto("http://localhost:8788"+pg);const t=await p.evaluate(()=>document.getElementById("app").innerHTML);if(/MediaWorld|Unieuro|Euronics|AliExpress|Offerte lampo|Aste eBay|Flash deals|eBay auctions|KUAL\d/.test(t))bad.push(pg+" mostra negozi o offerte d'esempio")}
   await p.goto("http://localhost:8788/#tv");await p.waitForTimeout(80);if(await p.evaluate(()=>location.pathname)!=="/tv/")bad.push("vecchio link #tv non convertito");
   if(errs.length)bad.push(w+" errori JS: "+[...new Set(errs)].slice(0,3).join(" | "));await ctx.close()}
  console.log("pagine provate:",urls.length,"x 2 schermi");console.log(bad.length?bad.join("\n"):"NESSUN PROBLEMA");await b.close();srv.close()})();

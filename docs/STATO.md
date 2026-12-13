@@ -1,6 +1,12 @@
-# KualPhone – stato del progetto (12 dicembre 2026)
+# KualPhone – stato del progetto (13 dicembre 2026)
 
 Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in italiano, sintetiche ma dettagliate; lui non tocca il codice.
+
+## 13/12 – Versione inglese (ramo `inglese`, NON ancora pubblicata)
+- Scelto: mercato **Regno Unito**, con anche le offerte SIM UK. Piano e dettagli in `docs/PIANO-EN.md`.
+- Fatto: script `tools/lang/build-en.py` + dizionario `tools/lang/en.json` (circa 870 frasi) → `src-en/` e `public-en/`. `split.py`, `prerender.js`, `test.js` accettano `KP_SRC`, `KP_OUT`, `KP_LANG=en`; senza queste variabili l'italiano è identico a prima. Prova su 120 pagine: nessun errore.
+- Costruire l'inglese: `python3 tools/lang/build-en.py && cp -r public/data public-en/data && KP_SRC=$PWD/src-en KP_OUT=$PWD/public-en KP_LANG=en node tools/prerender.js && KP_OUT=$PWD/public-en node tools/test.js` (circa 10 minuti). `python3 tools/lang/build-en.py --solo-traduzione` e `node tools/lang/scan.js <indirizzi>` servono a cercare frasi rimaste in italiano.
+- **Ancora da fare**: schede prodotto Icecat in inglese (oggi i nomi delle caratteristiche sono in italiano); SIM del Regno Unito al posto di Iliad/WindTre/TIM; bande, spedizione e "Funziona nel Regno Unito?" da rifare per il UK; prezzi di esempio in € → £; link Amazon `.co.uk` e ricerche in inglese; testi legali UK da far rivedere; nuovo progetto Cloudflare Pages `kualphone-en` (cartella `public-en`, dominio `en.kualphone.com`) che deve creare Maurizio; negozi UK verificati.
 
 ## Il sito
 - **kualphone.com** su Cloudflare Pages, codice nel repo privato GitHub `mauriziobevilacquaking/kualphone`. È **aperto** dal 10/12 (`config.json` → `demo: false`, pagine indicizzate), senza prezzi o offerte d'esempio.

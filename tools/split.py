@@ -2,8 +2,9 @@
 # CSS, JS e immagini separati, rotte con indirizzi reali (/telefono/oppo-reno-14-f/).
 import re, base64, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-src = open(os.path.join(ROOT, 'src/prototipo.html'), encoding='utf8').read()
-out = os.path.join(ROOT, 'public'); os.makedirs(out + '/img', exist_ok=True)
+SRC = os.environ.get('KP_SRC') or os.path.join(ROOT, 'src')   # per la versione inglese: cartella con i testi tradotti
+src = open(os.path.join(SRC, 'prototipo.html'), encoding='utf8').read()
+out = os.environ.get('KP_OUT') or os.path.join(ROOT, 'public'); os.makedirs(out + '/img', exist_ok=True)
 
 def take_b64(s, marker, path):
     i = s.find(marker); j = s.find('"', i)
@@ -31,8 +32,8 @@ for a, b in rep:
     js = js.replace(a, b)
 if 'location.hash' in js: sys.exit('restano location.hash')
 
-shim = open(os.path.join(ROOT, 'src/router.js'), encoding='utf8').read()
+shim = open(os.path.join(SRC, 'router.js'), encoding='utf8').read()
 open(os.path.join(out, 'app.js'), 'w', encoding='utf8').write(shim + '\n' + js)
-open(os.path.join(out, 'app.css'), 'w', encoding='utf8').write(css + '\n' + open(os.path.join(ROOT, 'src/extra.css'), encoding='utf8').read())
-open(os.path.join(ROOT, 'src/body.html'), 'w', encoding='utf8').write(body)
+open(os.path.join(out, 'app.css'), 'w', encoding='utf8').write(css + '\n' + open(os.path.join(SRC, 'extra.css'), encoding='utf8').read())
+open(os.path.join(SRC, 'body.html'), 'w', encoding='utf8').write(body)
 print('ok', len(js), len(css))
