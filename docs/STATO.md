@@ -3,7 +3,7 @@
 Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in italiano, sintetiche ma dettagliate; lui non tocca il codice.
 
 ## Il sito
-- **kualphone.com** su Cloudflare Pages, codice nel repo privato GitHub `mauriziobevilacquaking/kualphone`. È ancora in **Anteprima** (`config.json` → `demo: true`, pagine `noindex`).
+- **kualphone.com** su Cloudflare Pages, codice nel repo privato GitHub `mauriziobevilacquaking/kualphone`. È **aperto** dal 10/12 (`config.json` → `demo: false`, pagine indicizzate), senza prezzi o offerte d'esempio.
 - **Catalogo Icecat** (Open Icecat gratuito, utente `kualphone`, password nel secret `ICECAT_PASSWORD`): circa 6.500 modelli in 20 categorie, 587 telefoni (smartphone dal 2020 + telefoni semplici per anziani). Workflow `Catalogo Icecat` ogni lunedì (`tools/icecat/importa.js`). Le schede stanno raggruppate in 512 file (`public/data/p/<n>.json`) per restare sotto il limite Cloudflare di 20.000 file (oggi circa 7.500).
 - **Filtri stile Kimovil** per ogni categoria: sezioni apribili, cursori doppi verdi con − e +, bottoni e "Vedi i N risultati". Prezzo fino a 2.000 € nella home.
 - **Prezzi**: workflow `Prezzi veri` ogni 3 ore (`tools/prezzi/aggiorna.js` → `public/data/prezzi.js`). Si abbinano ai prodotti del catalogo (chiave `scheda:<id>`) per codice a barre EAN o per nome. Compaiono in automatico "da X €", il filtro e l'ordinamento Prezzo e i negozi dal più economico.
@@ -39,5 +39,5 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 7. **TikTok** @kualphone (account separato, email info@kualphone.com) → passarlo a Business → collegarlo a Metricool.
 8. Più marchi: Apple e altri, con Icecat a pagamento o schede scritte a mano.
 9. Lingue: prima inglese e tedesco, un sottodominio per lingua (limite di file), con negozi e affiliazioni locali.
-10. Prima di togliere l'Anteprima (`demo: false`): prezzi veri su una buona parte del catalogo e tutte le affiliazioni pronte a pagare.
+10. ~~Togliere l'Anteprima~~ fatto il 10/12 (`demo: false`). Restano da avere prezzi veri su buona parte del catalogo.
 11. Sicurezza: cancellare il messaggio Telegram con la password di Awin e cambiare quella password.
