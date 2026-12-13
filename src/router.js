@@ -1,3 +1,5 @@
+// Font di Google caricato senza bloccare la pagina (parte come "print", qui diventa normale).
+{const l=document.getElementById("gf");if(l)l.media="all"}
 // Rotte con indirizzi veri (buoni per Google) al posto di #rotte.
 const PRE={sc:"scheda",ct:"catalogo",p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"aiuto",top:"migliori-sotto",vai:"vai",info:"info"};
 const PREK=Object.fromEntries(Object.entries(PRE).map(([k,v])=>[v,k]));
