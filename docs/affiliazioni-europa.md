@@ -23,7 +23,7 @@ Colonna "Stato" = stato delle NOSTRE richieste secondo STATO.md. "Da fare" = non
 | Lyca Mobile UK | Awin | – | SIM | Approvato |
 | Amazon.co.uk | Associates (OneLink) | – | | Da fare |
 | eBay UK | EPN | – | | In attesa |
-Da cercare ancora (non verificati): Argos, Very, Three, Vodafone UK, EE, Carphone-era retailers, Laptops Direct.
+Da cercare ancora (non verificati): Argos, Very, Three, Vodafone UK, EE, Laptops Direct.
 
 ## Germania (anche Austria e Svizzera)
 | Negozio | Rete | Link Awin | Note | Stato |
