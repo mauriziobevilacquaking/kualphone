@@ -8,6 +8,11 @@ Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in itali
 - Costruire l'inglese: `python3 tools/lang/build-en.py && cp -r public/data public-en/data && KP_SRC=$PWD/src-en KP_OUT=$PWD/public-en KP_LANG=en node tools/prerender.js && KP_OUT=$PWD/public-en node tools/test.js` (circa 10 minuti). `python3 tools/lang/build-en.py --solo-traduzione` e `node tools/lang/scan.js <indirizzi>` servono a cercare frasi rimaste in italiano.
 - **Ancora da fare**: schede prodotto Icecat in inglese (oggi i nomi delle caratteristiche sono in italiano); SIM del Regno Unito al posto di Iliad/WindTre/TIM; bande, spedizione e "Funziona nel Regno Unito?" da rifare per il UK; prezzi di esempio in € → £; link Amazon `.co.uk` e ricerche in inglese; testi legali UK da far rivedere; nuovo progetto Cloudflare Pages `kualphone-en` (cartella `public-en`, dominio `en.kualphone.com`) che deve creare Maurizio; negozi UK verificati.
 
+## 13/12 sera – Prezzi e affiliazioni Europa
+- Corretto il pulsante budget in home (contava solo i 25 consigliati, ora lo dice e a 0 porta al catalogo). Sul ramo `inglese`, non ancora su `main`.
+- Prezzi a 0 NON per un errore: `Prezzi veri` gira bene ogni 3 ore, ma mancano chiavi eBay/AliExpress/Kelkoo e negozi di telefoni su Awin. Dettagli in `docs/affiliazioni-europa.md` (tabella per Paese, link ai programmi).
+- Catalogo: `tools/icecat/importa.js` tiene solo i prodotti del mercato IT (riga con `country_market`) e usa `Language=it`: per avere più telefoni si può togliere il filtro, dopo aver controllato la licenza Icecat.
+
 ## Il sito
 - **kualphone.com** su Cloudflare Pages, codice nel repo privato GitHub `mauriziobevilacquaking/kualphone`. È **aperto** dal 10/12 (`config.json` → `demo: false`, pagine indicizzate), senza prezzi o offerte d'esempio.
 - **Catalogo Icecat** (Open Icecat gratuito, utente `kualphone`, password nel secret `ICECAT_PASSWORD`): circa 6.500 modelli in 20 categorie, 587 telefoni (smartphone dal 2020 + telefoni semplici per anziani). Workflow `Catalogo Icecat` ogni lunedì (`tools/icecat/importa.js`). Le schede stanno raggruppate in 512 file (`public/data/p/<n>.json`) per restare sotto il limite Cloudflare di 20.000 file (oggi circa 7.500).
