@@ -14,6 +14,12 @@ Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in itali
 - **Awin, stato letto il 13/12 sera (dentro l'account):** 29 richieste IN ATTESA, tutte Italia: Acer, Yeppon, Electrolux (+Shop Electrolux), Dyson, alternate, Xiaomi, Sony, Phoneclick, **MediaWorld**, Saily, reBuy, WINDTRE Mobile, Wind Tre, Ho.Mobile, Very Mobile, Sky Wifi, Sky, Nespresso, Honor, **Samsung**, Oppo, Wirkaufens, Asgoodasnew, **Unieuro**, Teknozone, **PcComponentes IT**, LG, Back Market. Non risulta in attesa Euronics IT (da controllare se rifiutato o mai richiesto). Elenco rifiutati non ancora letto. Guadagni 0 €, 2 click a dicembre. Inviti: Simbye, DoctorQuality.
 - Catalogo: `tools/icecat/importa.js` tiene solo i prodotti del mercato IT (riga con `country_market`) e usa `Language=it`: per avere più telefoni si può togliere il filtro, dopo aver controllato la licenza Icecat.
 
+## 13/12 sera – Confronto prezzi nelle schede (ramo `inglese`, non su `main`)
+- `lstRow`/`storeRows` in `src/prototipo.html`: ogni scheda mostra l'elenco dei negozi con pulsante "Cerca" (oggi solo Amazon ed eBay: `tools/test.js` vieta i negozi non affiliati). Il pulsante Amazon ha il tag `kualphone-21`.
+- Schede Icecat: con prezzi veri elenco di tutti i negozi, più economico in evidenza, "Risparmi fino a X €", spedizione per negozio e, sotto, "Cerca anche negli altri negozi". Senza prezzi: solo l'elenco di ricerca (nessun prezzo inventato).
+- Per avere più negozi con prezzi servono le approvazioni Awin (MediaWorld, Unieuro, PcComponentes, Samsung, Xiaomi, Oppo hanno il feed) o le chiavi AliExpress. Dopo l'approvazione: aggiungere il negozio a `STORES` e a `SURL`/`ATAG`, poi togliere il nome dalla regola del test.
+- AliExpress: Portals > Tools > API > "Apply Now" porta alla Open Platform (openservice.aliexpress.com), che chiede la creazione di un account: da fare a Maurizio.
+
 ## Il sito
 - **kualphone.com** su Cloudflare Pages, codice nel repo privato GitHub `mauriziobevilacquaking/kualphone`. È **aperto** dal 10/12 (`config.json` → `demo: false`, pagine indicizzate), senza prezzi o offerte d'esempio.
 - **Catalogo Icecat** (Open Icecat gratuito, utente `kualphone`, password nel secret `ICECAT_PASSWORD`): circa 6.500 modelli in 20 categorie, 587 telefoni (smartphone dal 2020 + telefoni semplici per anziani). Workflow `Catalogo Icecat` ogni lunedì (`tools/icecat/importa.js`). Le schede stanno raggruppate in 512 file (`public/data/p/<n>.json`) per restare sotto il limite Cloudflare di 20.000 file (oggi circa 7.500).
