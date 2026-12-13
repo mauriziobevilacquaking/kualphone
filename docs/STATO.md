@@ -29,10 +29,16 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - La Gmail collegata a Claude è quella di Keller Williams: le email di KualPhone si leggono solo da Chrome sul PC di Maurizio (account /u/1).
 - Agire sul PC di Maurizio solo quando lo chiede lui. Password, IBAN, codici e accettazione di termini restano a lui.
 
+## 13/12 – velocità
+- Font di Google caricato senza bloccare la pagina (`id="gf"` in `tools/prerender.js`, attivato da `src/router.js`).
+- Foto principale delle schede e prime foto degli elenchi con `fetchpriority="high"` (non più "lazy").
+- Provata la compressione di app.js con esbuild: guadagno solo 2%, non adottata.
+- Prossimo passo velocità (facoltativo): ospitare il font sul sito invece che su Google.
+
 ## Da fare (in ordine)
-1. **Chiavi AliExpress** (App Key, App Secret, Tracking ID) → secret su GitHub → primi prezzi veri.
-2. **Sollecitare eBay**.
-3. **Candidarsi a tutti i negozi di elettronica italiani su Awin** (MediaWorld, Unieuro, Euronics, Trony, ePRICE, Comet, Expert, Monclick…), prima quelli ad approvazione automatica.
+1. **Chiavi AliExpress** (App Key, App Secret, Tracking ID) → secret su GitHub → primi prezzi veri. 13/12: profilo Open Platform approvato, ma l'accesso è bloccato. Portals (account da cliente, entra con Google) → Tools → API → Apply Now porta all'autorizzazione di Open Platform, che offre solo "Seller login" (rifiuta gli account da cliente). Email Login: "nessun account". Prossimo tentativo: scrivere all'assistenza AliExpress (testo pronto in chat) oppure provare dal Chrome normale. Nel frattempo si va avanti con eBay e Awin. **Cambiare la password AliExpress** (è stata mostrata in una foto in chat).
+2. **eBay**: sollecito inviato il 13/12 dal modulo assistenza EPN (Other Issue, email bevilacquaking@gmail.com, Account ID 8412506). Il numero del caso arriva per email: aspettare la risposta.
+3. **Candidarsi a tutti i negozi di elettronica italiani su Awin** (MediaWorld, Unieuro, Euronics, Trony, ePRICE, Comet, Expert, Monclick…), prima quelli ad approvazione automatica. 13/12: MediaWorld IT e Unieuro IT sono già "In attesa" di approvazione. Euronics IT: programma chiuso (pagina 404). Trony, ePRICE, Comet, Expert e Monclick non risultano su Awin: cercarli su altri network. Login Awin: email + password + codice dall'app di autenticazione (lo inserisce Maurizio). Nel browser di Claude gli script sono disattivati sulle pagine Awin.
 4. **Iscrizione al VIES** della partita IVA (commercialista): serve per Kelkoo e per le fatture verso società estere. Chiedere anche se il codice ATECO copre le affiliazioni.
 5. **Kelkoo**: email per chiedere conferma scritta sulla clausola di esclusiva, poi iscrizione.
 6. **Lyca Mobile**: rispondere a Francesca Lusito da info@kualphone.com e mettere nel riquadro SIM le offerte (White 50 e Red 50 al 50% fino al 31/1/2027, 2 mesi gratis sul 5G Portin 599).
