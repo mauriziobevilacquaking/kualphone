@@ -96,17 +96,28 @@ async function ebay() {
 // ---------- AliExpress (Affiliate API) ----------
 async function aliexpress() {
   if (!env.ALI_APP_KEY || !env.ALI_APP_SECRET || !env.ALI_TRACKING_ID) return log("AliExpress: chiavi mancanti, salto");
-  let n = 0;
-  for (const p of PROD) {
+  let n = 0, err = 0;
+  // solo prodotti del catalogo base e telefoni Icecat (tutto il catalogo richiederebbe troppo tempo)
+  const LISTA = PROD.filter(p => !p.ice || /^telefon/.test(p.c));
+  log("AliExpress: prodotti da cercare", LISTA.length);
+  for (const p of LISTA) {
     const prm = { method: "aliexpress.affiliate.product.query", app_key: env.ALI_APP_KEY, timestamp: String(Date.now()), sign_method: "sha256",
       keywords: p.n, target_currency: "EUR", target_language: "IT", ship_to_country: "IT", tracking_id: env.ALI_TRACKING_ID,
-      page_size: "40", sort: "SALE_PRICE_ASC", min_sale_price: String(Math.round(p.pr * 0.45)), max_sale_price: String(Math.round(p.pr * 1.8)) };
+      page_size: "40", sort: "SALE_PRICE_ASC" };
+    // AliExpress vuole i prezzi in centesimi; senza prezzo di listino usa solo il minimo della categoria
+    if (p.pr) { prm.min_sale_price = String(Math.round(p.pr * 0.45 * 100)); prm.max_sale_price = String(Math.round(p.pr * 1.8 * 100)); }
+    else prm.min_sale_price = String((MINP[p.c] || 15) * 100);
     const base = Object.keys(prm).sort().map(k => k + prm[k]).join("");
     prm.sign = crypto.createHmac("sha256", env.ALI_APP_SECRET).update(base).digest("hex").toUpperCase();
     const r = await fetch("https://api-sg.aliexpress.com/sync", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" }, body: new URLSearchParams(prm) });
     if (!r.ok) { log("AliExpress:", p.n, r.status); continue; }
     const j = await r.json();
-    if (j.error_response) { log("AliExpress: errore", JSON.stringify(j.error_response).slice(0, 200)); return; }
+    if (j.error_response) {
+      const e = j.error_response;
+      log("AliExpress: errore", p.n, JSON.stringify(e).slice(0, 200));
+      if (/sign|appkey|app_key|auth|permission/i.test(String(e.code) + String(e.msg)) || ++err >= 20) return log("AliExpress: troppi errori, stop");
+      continue;
+    }
     const list = j.aliexpress_affiliate_product_query_response?.resp_result?.result?.products?.product || [];
     for (const it of list) {
       const v = +(it.target_sale_price || it.sale_price);
