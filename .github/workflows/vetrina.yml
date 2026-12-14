@@ -1,7 +1,10 @@
 name: Vetrina Telegram
 # Un prodotto con scheda e link Amazon sul canale Telegram, senza prezzi scritti.
-# Per ora SOLO a mano (Actions > Vetrina Telegram > Run workflow). L'orario automatico va deciso con Maurizio.
+# Due post al giorno (12:30 e 19:00 ora italiana d'inverno), uno per volta. Anche a mano da Actions.
 on:
+  schedule:
+    - cron: "30 11 * * *"
+    - cron: "0 18 * * *"
   workflow_dispatch:
     inputs:
       quanti:
