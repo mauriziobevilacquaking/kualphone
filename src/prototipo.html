@@ -1297,7 +1297,7 @@ function sheet(p){
  <div class="box"><h2 style="margin-top:0">Caratteristiche in breve</h2>${bento(p)}</div>
  <div class="two"><div class="box"><h2 style="margin-top:0">Rispetto al tuo telefono</h2>${mineBox(p)}</div><div class="box"><h2 style="margin-top:0">Quanto ti costa davvero</h2>${costBox(p)}</div></div>
  <div class="two"><section class="box" id="prezzi"><h2 style="margin-top:0">Prezzi</h2>${isL(p)?lstRow(p,p.n):`<p class="st" style="margin:-6px 0 0">Aggiornati oggi alle ${UPT} · ${va.r} GB · ${va.m} GB · spedizione inclusa</p>`}
- ${isL(p)?"":`<div class="seg"><button data-pt="new" aria-pressed="${PTAB==="new"}">Nuovo<small>da ${best.t} €</small></button><button data-pt="used" aria-pressed="${PTAB==="used"}">Usato e ricondizionato<small>da ${usedMin} €</small></button></div>
+ ${isL(p)?"":`<div class="seg"><button data-pt="new" aria-pressed="${PTAB==="new"}">Nuovo<small>da ${best.t} €</small></button><button data-pt="used" aria-pressed="${PTAB==="used"}">Usato e ricondizionato<small>${isFinite(usedMin)?"da "+usedMin+" €":"nessuna offerta"}</small></button></div>
  ${PTAB==="new"?newHtml:usedHtml}`}</section>
  ${histBox(p,"telefono:"+p.id)}</div>
  ${accPhone(p)}
