@@ -1,6 +1,19 @@
-# KualPhone – stato del progetto (14 dicembre 2026, ore 11)
+# KualPhone – stato del progetto (14 dicembre 2026, ore 14:30)
 
 Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in italiano, sintetiche ma dettagliate; lui non tocca il codice.
+
+## 14/12 pomeriggio – AliExpress attivo (chat delle 12:35)
+- **Account GitHub**: il repo è di `mauriziobevilacquaking`; la Gmail bevilacquaking@gmail.com è legata a un ALTRO account (`ZoroKingMaurizio`, senza accesso al repo). Sul PC Chrome ora è uscito da GitHub; Maurizio è dentro con l'account giusto **solo dal telefono**. Password di mauriziobevilacquaking: Maurizio non la trova (email dell'account sconosciuta, non è nelle due Gmail).
+- **Secret AliExpress messi** (da Maurizio, dal telefono): ALI_APP_KEY, ALI_TRACKING_ID, ALI_APP_SECRET. App AliExpress "KualPhone" ora **Online** (approvata). L'App Secret è stato scritto in chat: se serve più sicurezza, "Reset" su AliExpress e rimetterlo su GitHub.
+- **Correzioni a `tools/prezzi/aggiorna.js`** (con il suo permesso): prezzi min/max in **centesimi** (prima in euro → solo cover); niente stop al primo errore; riprova se "ApiCallLimit"; AliExpress **solo per i 144 prodotti con listino**, prezzo tra 70% e 130% del listino; esclusi usato/imitazioni/ricambi/obiettivi/schede madri, titoli "… per <prodotto>" e modelli diversi (es. "Ear (3)" ≠ "Ear"). Ogni offerta accettata è scritta nel registro con il titolo (`AliExpress: ok …`) per controllarla.
+- **Errore grave tolto**: per circa 30 minuti (12:47–13:05 UTC) erano online prezzi AliExpress sbagliati sui telefoni Icecat (es. "iPhone 17 Pro Max 48,99 €" = cover). Sostituiti dal giro successivo.
+- **Listino non più sovrascritto**: `KP_CAT` esportava il prezzo del negozio al posto del listino, così `tools/prezzi/catalogo.json` cambiava a ogni giro. Ora esporta `lp` (listino); `catalogo.json` rimesso com'era.
+- **Bug scheda**: con la sola offerta estera (AliExpress, "Global") la scheda telefono andava in errore e mostrava un altro telefono (Redmi Note 15 Pro → Note 15; Note 17 Pro → Honor Magic7 Lite; Galaxy A56 → Oppo Reno 15 FS). Corretto; ricontrollate tutte le 25 schede e 400 pagine senza errori.
+- `tools/test.js`: AliExpress tolto dall'elenco dei negozi vietati (ora affiliato).
+- Risultato: **9 offerte AliExpress controllate** (Redmi Note 15 Pro, Note 17 Pro, Galaxy A26, A56, DJI Osmo Pocket 3, Garmin 265, Redmi Buds 6 Active e Pro, Switch 2) + **Xiaomi IT approvato su Awin** (5 prodotti con prezzo). In tutto 14 prodotti con prezzi veri.
+- Pulsante rosso in home "sempre 25": giusto così finché non ci sono prezzi sul catalogo Icecat (conta i 25 consigliati; il più caro è 1.000 €).
+- **Telegram**: il canale è ancora vuoto; il workflow Vetrina non è mai partito (orario messo alle 12:27, GitHub ha saltato le 12:30). Primo tentativo atteso alle 19:00.
+- **Fermi in attesa di Maurizio**: Metricool (nessun social collegato al brand 8102838: link `https://app.metricool.com/brands/connections?blogId=8102838`), Awin (login sul PC), punti 5-6 della lista.
 
 ## 14/12 11:45 – Controlli (nuova chat)
 - Telegram: il canale ha solo "Channel created"; il workflow Vetrina non ha ancora girato (primo giro alle 12:30). Ricontrollare dopo.
@@ -58,7 +71,7 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 | Amazon (`kualphone-21`) | attivo, IBAN ING inserito | Prezzi automatici solo dopo 3 vendite. **3 vendite entro 180 giorni dal 9/12, o l'account viene chiuso.** Moduli fiscali USA e Canada incompleti (facoltativi). |
 | Awin (ID 3180851) | attivo, 2FA, dati fiscali e IBAN, soglia 20 € | Approvati: Lyca Mobile IT/UK/BE, Lebara NL, Vodafone IT, GSMnet (solo accessori). Rifiutati i negozi esteri. Mancano i negozi di elettronica italiani. Inviti da valutare: Simbye, DoctorQuality. |
 | eBay Partner Network | in attesa dall'8/12 | Da sollecitare. |
-| AliExpress | account approvato | **Mancano le chiavi API** (portals.aliexpress.com): è il passo più veloce per avere prezzi veri. |
+| AliExpress | **attivo dal 14/12** (app 565922 Online, 3 secret su GitHub) | Prezzi automatici ogni 3 ore sui 144 prodotti con listino, con filtri anti-accessori. |
 | Kelkoo | modulo compilato, NON inviato | Clausola 7.1 di esclusiva (nessun accordo diretto o indiretto con i negozi, anche 6 mesi dopo): chiedere conferma scritta prima di firmare. 1% al mese di commissione, fatture IVA verso la Francia. |
 | Icecat | attivo | Solo schede, nessun prezzo. Apple non c'è nella versione gratuita. |
 
@@ -69,7 +82,7 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Agire sul PC di Maurizio solo quando lo chiede lui. Password, IBAN, codici e accettazione di termini restano a lui.
 
 ## Da fare (in ordine)
-1. **Chiavi AliExpress** (App Key, App Secret, Tracking ID) → secret su GitHub → primi prezzi veri.
+1. ~~Chiavi AliExpress~~ fatto il 14/12.
 2. **Sollecitare eBay**.
 3. **Candidarsi a tutti i negozi di elettronica italiani su Awin** (MediaWorld, Unieuro, Euronics, Trony, ePRICE, Comet, Expert, Monclick…), prima quelli ad approvazione automatica.
 4. **Iscrizione al VIES** della partita IVA (commercialista): serve per Kelkoo e per le fatture verso società estere. Chiedere anche se il codice ATECO copre le affiliazioni.
