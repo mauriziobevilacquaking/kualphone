@@ -5,6 +5,10 @@ Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in itali
 ## 14/12 11:45 – Controlli (nuova chat)
 - Telegram: il canale ha solo "Channel created"; il workflow Vetrina non ha ancora girato (primo giro alle 12:30). Ricontrollare dopo.
 - Email lette alle 11:50 (Chrome, bevilacquaking@gmail.com): **Acer BE, NL, SE approvati** su Awin (5%). **Rifiutati oggi**: LG NL, Vodafone DE, Coolblue Recruitment, Fnac ES. **AliExpress Open Platform: profilo approvato il 13/12** → ora si può creare l'app e avere le chiavi API. eBay: pratica di assistenza n. 00461380 aperta il 13/12, ancora senza risposta. Invito Awin da IB-Elektroniks (CH).
+- **AliExpress, app creata (14/12 12:15)**: Open Platform → App Console → "KualPhone", tipo Affiliates API, **AppKey 565922**, richiesta "Apply Online" inviata (stato era "Test"). Tracking ID sul portale affiliati: `default`. **Manca solo che Maurizio metta 3 secret su GitHub** (ALI_APP_KEY=565922, ALI_TRACKING_ID=default, ALI_APP_SECRET dalla pagina dell'app): auto mode ha bloccato Claude dal farlo. Poi `Prezzi veri` li usa da solo (codice già pronto in `tools/prezzi/aggiorna.js`).
+- **Pagina "Per i negozi partner"** (`/info/partner/`, link nel piè di pagina): cosa offre il sito, regole (niente prezzi inventati, niente codici non autorizzati, niente pubblicità sul marchio, link `sponsored`), reti, Awin ID, contatti e P.IVA. Serve a far approvare MediaWorld, Unieuro ecc. su Awin. Pubblicata.
+- **Acer BE/NL/SE**: approvati ma vendono solo nei loro Paesi; sul sito italiano non si possono mostrare (spedizione non in Italia). Servono siti per lingua: decisione da prendere con Maurizio (prima UK, poi Belgio/Olanda?).
+- Prossimo post Telegram (prova senza inviare): iPhone 18 Pro Max con scheda e link Amazon, senza prezzo.
 - Metricool: brand 8102838 senza social collegati; il tool non può creare brand né collegare account.
 
 ## 14/12 – Lavoro del giorno (PUBBLICATO su `main` alle 11; il ramo `inglese` coincide con `main`)
