@@ -2,6 +2,11 @@
 
 Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in italiano, sintetiche ma dettagliate; lui non tocca il codice.
 
+## 14/12 11:45 – Controlli (nuova chat)
+- Telegram: il canale ha solo "Channel created"; il workflow Vetrina non ha ancora girato (primo giro alle 12:30). Ricontrollare dopo.
+- Chrome: l'estensione non era collegata, email KualPhone non lette.
+- Metricool: brand 8102838 senza social collegati; il tool non può creare brand né collegare account.
+
 ## 14/12 – Lavoro del giorno (PUBBLICATO su `main` alle 11; il ramo `inglese` coincide con `main`)
 - **Schede iPhone: fatte (34 modelli)**, controllate sulle pagine Apple di supporto (`support.apple.com/<numero>` o `/kb/SP<n>`): iPhone Duo, 18 Pro Max/Pro, 17e, 17 Pro Max/Pro, 17, Air, 16e, 16 Pro Max/Pro/Plus/16, 15 (4), 14 (4), SE 3, 13 (4), 12 (4), SE 2, 11 (3). Dati in `tools/icecat/manuali/iphone.json` (con pagina Apple di ogni modello nel gruppo "Fonte dei dati"). `tools/icecat/manuali.js` li rimette in `public/data` e viene chiamato alla fine di `importa.js`: l'importazione del lunedì non li cancella. RAM e mAh non ci sono perché Apple non li scrive (non inventati). Anno non scritto da Apple per 12 e 11: lasciato vuoto. Immagini: illustrazioni nostre in `public/img/iphone/*.svg`, mai foto Apple. Pulsante Amazon su ognuna, nessun prezzo. Per aggiungere un modello: riga in `iphone.json` + controllo sulla pagina Apple.
 - **Regali di Natale**: ogni pagina budget ha un blocco "Cerca su Amazon entro X €" (filtro prezzo di Amazon nel link, tag `kualphone-21`) e "Telefono da regalare" ha i link per budget. Tolti i prezzi "89 €" dalle schede regali (erano dati di esempio): ora c'è scritto "Prezzo di oggi: sul sito del negozio"; la fascia segue il listino. In `topPage` "prezzi di oggi" → "prezzi di listino".
