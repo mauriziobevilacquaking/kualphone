@@ -145,3 +145,11 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Nuovo workflow `sito.yml` (Costruisci sito): a ogni modifica a `src/**` ricostruisce e pubblica `public/` subito (senza aspettare "Prezzi veri", che ricostruisce solo se i prezzi cambiano). Non cambia gli orari degli altri.
 - Telegram Vetrina: ora manda la foto (Icecat o disegno SVG→PNG con sharp); se la foto fallisce, manda solo testo.
 - PROSSIMA VOLTA: completare il sito per vendere: prezzi collegati (Awin MediaWorld/Unieuro/Euronics/Trony/ePRICE, login di Maurizio), social perfetti (Metricool: rinomina brand, Instagram, post programmati), foto vere dei 25 consigliati, poi togliere demo:true (chiedere prima), Search Console, test sul telefono.
+
+## 14/12 notte – fonti di affiliazione (ricerca)
+- eBay Developers: email verificata, account in revisione (circa 1 giorno lavorativo). Poi servono le chiavi di produzione (App ID, Cert ID) nei secrets GitHub.
+- Awin, già approvati ("Promuovi"): Xiaomi IT, Vodafone IT (EPC 0,72), Lyca Mobile IT.
+- Awin "In attesa": Phoneclick, Teknozone, Asgoodasnew, Wirkaufens, reBuy, Sony, Pc Componentes, Back Market, Oppo, Samsung, Honor, LG, Wind Tre, Ho.Mobile, Very Mobile, Sky, Electrolux, Nespresso.
+- Awin da richiedere (lo fa Maurizio): TIM (9773), Whirlpool IT (EPC 0,51), Comet IT (EPC 0,07), Vodafone eSim IT, Vodafone Business IT.
+- Altre reti gratuite: Tradedoubler (Galaxus IT, Philips Hue IT, Vogel's IT), Tradetracker, Effiliation, Kwanko, Webgains, CJ, Rakuten. Non ancora richieste.
+- Trovaprezzi/Idealo/Kelkoo: non sono fonti di prezzi per noi.
