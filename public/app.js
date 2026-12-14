@@ -67,8 +67,8 @@ const isL=t=>!!(t.offers&&t.offers[0]&&t.offers[0].est);
 const suS=t=>isL(t)?(t.offers[0].est===1?"di listino":"indicativo"):"su "+t.offers[0].s;
 const nNeg=t=>isL(t)?"":t.offers.length+" negozi";
 // Solo negozi con affiliazione attiva (regola di tools/test.js). Aggiungere qui un negozio solo dopo l'approvazione e dopo averlo verificato.
-const STORES=[["Amazon","Nuovo e venduto da Amazon o da altri venditori"],["eBay","Nuovo e usato, tra negozi e privati"]];
-const storeRows=n=>`<p class="st" style="margin:-6px 0 8px">Apri il modello nei negozi e confronta: il prezzo di oggi lo vedi direttamente sul sito di ciascuno.</p>`+STORES.map(([s,d],i)=>`<div class="offer sto"><span class="sb" aria-hidden="true">${s[0]}</span><span><b>${s}</b><br><span class="st">${d}</span></span><a class="btn${i?" ghost":""}" ${ext(s,n)} style="padding:9px 14px">Cerca</a></div>`).join("");
+const STORES=[["Amazon","Il prezzo di oggi lo vedi sul sito"],["eBay","Il prezzo di oggi, anche usato"]];
+const storeRows=n=>`<p class="st" style="margin:-6px 0 8px">Non abbiamo ancora il prezzo verificato di questo modello. Aprilo nei negozi: lì vedi il prezzo di oggi.</p>`+STORES.map(([s,d],i)=>`<div class="offer sto"><span class="sb" aria-hidden="true">${s[0]}</span><span><b>${s}</b><br><span class="st">${d}</span></span><a class="btn${i?" ghost":""}" ${ext(s,n)} style="padding:9px 14px">Vedi prezzo</a></div>`).join("");
 const lstRow=(t,n)=>storeRows(n)+`<p class="st" style="margin:8px 0 0">${t.offers[0].est===1?`${t.pr} € è il prezzo di listino al lancio: di solito oggi costa meno.`:`${t.pr} € è un prezzo indicativo, non ancora verificato: quello vero lo vedi sul negozio.`}</p>`;
 function kpReal(t,key,phone){const r=KPR[key];if(!r||!r.o||!r.o.length)return;
  const o=r.o.map(x=>({s:x.s,v:Math.round(x.v),sp:x.sp||0,t:Math.round(x.v+(x.sp||0)),it:x.it!==false,zone:x.z||"it",cp:x.c||"",u:x.u})).sort((a,b)=>a.t-b.t);
@@ -853,7 +853,7 @@ function fab(){const h=R()||"home",n=filtered().length,k=catOf(h);
  const act=(F.brands.size?1:0)+(F.max<2000?1:0)+(F.w<230?1:0)+(F.ram?1:0)+(F.ita?1:0);
  const pp=h.startsWith("p-")&&byId[h.slice(2)];let out="";
  if(pp)out=`<button class="fpill" id="goP"><span>Prezzi<small>${isL(pp)?(pp.offers[0].est===1?"listino al lancio":"indicativo"):"in "+pp.offers.length+" negozi"}</small></span><span class="b pink">Da ${pp.pr+pp.vars[VSEL[pp.id]||0].d} €</span></button>`;
- else if(h==="home"){const cc=ICE.cats&&ICE.cats.find(x=>x.k==="telefoni");out=cc?`<a class="fpill" href="#ct-telefoni" style="text-decoration:none"><span>Filtra<small>tutti i ${cc.cnt.toLocaleString("it-IT")} telefoni</small></span><span class="b">Apri</span></a>`:`<button class="fpill" id="openF"><span>Filtra<small>${act?act+" filtri attivi · ":""}${n} telefoni</small></span><span class="b">Apri</span></button>`}
+ else if(h==="home"){const cc=ICE.cats&&ICE.cats.find(x=>x.k==="telefoni");out=cc?`<a class="fpill" href="#ct-telefoni" data-fopen style="text-decoration:none"><span>Filtra<small>tutti i ${cc.cnt.toLocaleString("it-IT")} telefoni</small></span><span class="b">Apri</span></a>`:`<button class="fpill" id="openF"><span>Filtra<small>${act?act+" filtri attivi · ":""}${n} telefoni</small></span><span class="b">Apri</span></button>`}
  else if(h==="tv"||(k&&k!=="phone"&&h==="c-"+k)){const f=fx(k),L=catItems(k),na=(f.brands.size?1:0)+(f.max<Math.max(...L.map(t=>t.pr))?1:0);out=`<button class="fpill" data-fxopen><span>Filtra<small>${na?na+" filtri attivi · ":""}${applyFX(k,L).length} ${catName(k).toLowerCase()}</small></span><span class="b">Apri</span></button>`}
  if(k==="phone"&&cmp.size&&!pp)out+=`<a class="fpill c" href="#cmp-${[...cmp].join("-vs-")}">Confronta ${cmp.size}</a><button class="fpill xx" data-cmpclr="phone" aria-label="Svuota confronto">×</button>`;
  else if(k&&k!=="phone"&&cxSet(k).size&&!h.startsWith("cx-"))out+=`<a class="fpill c" href="#cx-${k}--${[...cxSet(k)].join("--")}">Confronta ${cxSet(k).size}</a><button class="fpill xx" data-cmpclr="${k}" aria-label="Svuota confronto">×</button>`;
@@ -957,7 +957,8 @@ function icfPass(t,k){const f=t.f||{};if(CF.b&&!CF.b.split("|").includes(t.b))re
 const icfUnit=F=>F.un||(F.k==="sc"?'"':"");
 const icfFmt=(F,v)=>{const u=icfUnit(F);if(u===" GB"&&v>=1000)return icfNum(Math.round(v/100)/10)+" TB";if(u===" g"&&v>=1000)return icfNum(Math.round(v/100)/10)+" kg";return icfNum(v)+u};
 function icfHist(vals,all){const n=vals.length,B=Math.min(28,n),c=new Array(B).fill(0);for(const v of all){const i=vals.indexOf(v);if(i>=0)c[Math.min(B-1,Math.floor(i/n*B))]++}const m=Math.max(...c)||1;return c.map(x=>Math.max(6,Math.round(x/m*100)))}
-function icfBar(k,L,N){const actK=Object.keys(CF).filter(x=>!["k","lim","so","q"].includes(x)&&CF[x]!==""&&CF[x]!==undefined);
+function icfBar(k,L,N){if(ICE.openOnLoad){ICE.openOnLoad=0;ICE.sheet=1;document.documentElement.classList.add("nosc")}
+ const actK=Object.keys(CF).filter(x=>!["k","lim","so","q"].includes(x)&&CF[x]!==""&&CF[x]!==undefined);
  const dot=on=>on?'<i class="ifdot"></i>':"";
  const block=(key,title,body,on)=>`<section class="ifs-sec" data-k="${key}"><h3>${dot(on)}${icfIco(key)}${esc(title)}${on?`<em>${esc(on)}</em>`:""}</h3>${body}</section>`;
  const row=(key,title,body,on)=>{const o=ICE.open||(ICE.open=new Set());return `<details class="ifx" data-k="${key}"${o.has(key)||on?" open":""}><summary><span>${dot(on)}${icfIco(key)}${esc(title)}</span>${on?`<em>${esc(on)}</em>`:""}</summary><div class="ifb">${body}</div></details>`};
@@ -974,7 +975,7 @@ function icfBar(k,L,N){const actK=Object.keys(CF).filter(x=>!["k","lim","so","q"
  const cnt={};L.forEach(t=>cnt[t.b]=(cnt[t.b]||0)+1);const brands=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);if(cnt.Apple){brands.splice(brands.indexOf("Apple"),1);brands.splice(1,0,"Apple")}const sel=String(CF.b||"").split("|").filter(Boolean);
  const showB=ICE.allb?brands:[...new Set([...brands.slice(0,9),...sel])];
  body+=`<section class="ifs-sec"><h3>${icfIco("sc")}Cerca per nome</h3><div class="ifc">${["iPhone","Galaxy","Pixel","Redmi","Poco","Moto","Reno","Nothing"].map(x=>`<button type="button" class="ichip${String(CF.q||"").toLowerCase()===x.toLowerCase()?" on":""}" data-cfq="${x}">${x}</button>`).join("")}</div></section>`;
- body+=block("b","Marche",chips("b",showB.map(b=>[b,b,cnt[b]]))+(brands.length>9?`<button type="button" class="ifmore">${ICE.allb?"Vedere meno":"Vedere altro…"}</button>`:""),sel.length?sel.join(", "):"");
+ body+=block("b","Marche",chips("b",showB.map(b=>[b,b==="Apple"?"Apple · iPhone":b,cnt[b]]))+(brands.length>9?`<button type="button" class="ifmore">${ICE.allb?"Vedere meno":"Vedere altro…"}</button>`:""),sel.length?sel.join(", "):"");
  for(const F of D){if(F.k==="pr")continue;const has=L.filter(t=>t.f&&t.f[F.k]!==undefined);if(has.length<3)continue;const on=actK.includes(F.k);
   if(F.u==="e"){const c2={};has.forEach(t=>c2[t.f[F.k]]=(c2[t.f[F.k]]||0)+1);const vs=Object.keys(c2).sort((a,b)=>c2[b]-c2[a]).slice(0,16);if(vs.length>1)body+=row(F.k,F.l,chips(F.k,vs.map(v=>[v,v,c2[v]])),on?String(CF[F.k]).split("|").join(", "):"")}
   else if(F.u==="g")body+=row(F.k,F.l,chips(F.k,(F.o||[]).map(v=>[v,v])),on?String(CF[F.k]).split("|").join(", "):"");
@@ -990,7 +991,7 @@ function iceHomeBan(){const C=iceCatsGet(),c=C&&C.find(x=>x.k==="telefoni");if(c
 // filtri del catalogo (pannello a tutto schermo stile app)
 function icfRender(){const b=document.querySelector(".ifs-body");const y=b?b.scrollTop:0;render(true);requestAnimationFrame(()=>{const b2=document.querySelector(".ifs-body");if(b2)b2.scrollTop=y})}
 function icfSheet(on){ICE.sheet=on?1:0;document.documentElement.classList.toggle("nosc",!!on);icfRender();if(!on){const L=document.querySelector(".icres")||document.querySelector(".iclist");if(L)L.scrollIntoView({behavior:"smooth",block:"start"})}}
-addEventListener("hashchange",()=>{if(ICE.sheet){ICE.sheet=0;document.documentElement.classList.remove("nosc")}});
+addEventListener("hashchange",()=>{if(ICE.sheet&&!(ICE.opT&&Date.now()-ICE.opT<1500)){ICE.sheet=0;document.documentElement.classList.remove("nosc")}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&ICE.sheet)icfSheet(false)});
 const icfSet=(k,v)=>{if(v===""||v===undefined)delete CF[k];else CF[k]=v;CF.lim=ICEPG;icfRender()};
 document.addEventListener("change",e=>{const t=e.target;if(!t.classList)return;
@@ -1125,7 +1126,7 @@ function spOpen(v){if(SPQ.open)return;SPQ.open=1;SPQ.q=v||"";const d=document.cr
  document.body.appendChild(d);document.documentElement.classList.add("nosc");spLoad();spDraw();setTimeout(()=>{const i=document.getElementById("spq");if(i)i.focus()},30)}
 function spClose(){const d=document.getElementById("spop");if(d)d.remove();SPQ.open=0;if(!ICE.sheet)document.documentElement.classList.remove("nosc")}
 document.addEventListener("focusin",e=>{if(e.target.id==="q"){e.target.blur();spOpen("")}});
-document.addEventListener("click",e=>{const cq=e.target.closest&&e.target.closest("[data-cfq]");if(cq){const v=cq.dataset.cfq;if(String(CF.q||"").toLowerCase()===v.toLowerCase())delete CF.q;else CF.q=v;CF.lim=ICEPG;icfRender();return}const t=e.target;if(t.closest&&t.closest("label.search")&&!SPQ.open){spOpen("");return}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-fopen]")){ICE.openOnLoad=1;ICE.opT=Date.now()}const cq=e.target.closest&&e.target.closest("[data-cfq]");if(cq){const v=cq.dataset.cfq;if(String(CF.q||"").toLowerCase()===v.toLowerCase())delete CF.q;else CF.q=v;CF.lim=ICEPG;icfRender();return}const t=e.target;if(t.closest&&t.closest("label.search")&&!SPQ.open){spOpen("");return}
  if(!SPQ.open)return;
  if(t.closest("[data-spx]")||t.id==="spop"){spClose();return}
  const c=t.closest("[data-spq]");if(c){SPQ.q=c.dataset.spq;const i=document.getElementById("spq");i.value=SPQ.q;spDraw();i.focus();return}
