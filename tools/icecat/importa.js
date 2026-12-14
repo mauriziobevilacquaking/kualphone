@@ -428,5 +428,6 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
   const B = {}; for (const p of out) { const b = bucket(p.id); (B[b] = B[b] || {})[p.id] = p }
   for (const [b, o] of Object.entries(B)) fs.writeFileSync(path.join(PUB, "data/p", b + ".json"), JSON.stringify(o));
   fs.writeFileSync(path.join(PUB, "data/catalogo.json"), JSON.stringify({ agg: new Date().toISOString(), cats }));
+  try { const n = require("./manuali").applica(); log("schede a mano aggiunte:", n) } catch (e) { console.error("manuali:", e.message) }
   log("FATTO:", out.length, "schede in", cats.length, "categorie:", cats.map(c => c.k + " " + c.cnt).join(", "));
 })().catch(e => { console.error("ERRORE:", e.message); process.exit(1) });

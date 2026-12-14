@@ -1,0 +1,6865 @@
+[
+ {
+  "id": "apple-iphone-18-pro-max",
+  "n": "Apple iPhone 18 Pro Max",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-titanio.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2026,
+  "img": "/img/iphone/pro3-titanio.svg",
+  "imgs": [
+   "/img/iphone/pro3-titanio.svg"
+  ],
+  "bp": [
+   "Schermo 6,9\" OLED, 2868x1320",
+   "Chip A20 Pro",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 7, Bluetooth 6",
+   "Sblocco con Face ID",
+   "Memoria: 256 GB, 512 GB, 1 TB, 2 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,9\""
+   ],
+   [
+    "Chip",
+    "A20 Pro"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "256 GB, 512 GB, 1 TB, 2 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,9\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2868 x 1320 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 3000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A20 Pro"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 super core e 4 efficienti), GPU a 7 core, Neural Engine a 16 core (doppio)"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Fusion Principale 48 MP, 24 mm, apertura variabile ƒ/1.48–ƒ/4.0"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Fusion Ultra grandangolare 48 MP, 13 mm, ƒ/2.2, campo 120°"
+     ],
+     [
+      "Fotocamera posteriore 3",
+      "Fusion Teleobiettivo 48 MP, 100 mm (4x), ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "18 MP Center Stage, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 45 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 40 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe e Qi2 fino a 25 W"
+     ],
+     [
+      "Connettore",
+      "USB-C (USB 3, fino a 10 Gb/s)"
+     ],
+     [
+      "Ricarica rapida",
+      "50% in circa 15 minuti con alimentatore da 60 W"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Modem",
+      "Apple C2"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 7"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 6"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Argento, Ghiaccio, Bordeaux"
+     ],
+     [
+      "Capacità",
+      "256 GB, 512 GB, 1 TB, 2 TB"
+     ],
+     [
+      "Dimensioni",
+      "78 x 163,4 x 8,75 mm"
+     ],
+     [
+      "Peso",
+      "249 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2026"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/148591"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.9,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 249,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-18-pro",
+  "n": "Apple iPhone 18 Pro",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-titanio.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2026,
+  "img": "/img/iphone/pro3-titanio.svg",
+  "imgs": [
+   "/img/iphone/pro3-titanio.svg"
+  ],
+  "bp": [
+   "Schermo 6,3\" OLED, 2622x1206",
+   "Chip A20 Pro",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 7, Bluetooth 6",
+   "Sblocco con Face ID",
+   "Memoria: 256 GB, 512 GB, 1 TB, 2 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,3\""
+   ],
+   [
+    "Chip",
+    "A20 Pro"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "256 GB, 512 GB, 1 TB, 2 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,3\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2622 x 1206 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 3000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A20 Pro"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 super core e 4 efficienti), GPU a 7 core, Neural Engine a 16 core (doppio)"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Fusion Principale 48 MP, 24 mm, apertura variabile ƒ/1.48–ƒ/4.0"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Fusion Ultra grandangolare 48 MP, 13 mm, ƒ/2.2, campo 120°"
+     ],
+     [
+      "Fotocamera posteriore 3",
+      "Fusion Teleobiettivo 48 MP, 100 mm (4x), ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "18 MP Center Stage, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 36 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 33 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe e Qi2 fino a 25 W"
+     ],
+     [
+      "Connettore",
+      "USB-C (USB 3, fino a 10 Gb/s)"
+     ],
+     [
+      "Ricarica rapida",
+      "50% in circa 15 minuti con alimentatore da 60 W"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 7"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 6"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Argento, Ghiaccio, Bordeaux"
+     ],
+     [
+      "Capacità",
+      "256 GB, 512 GB, 1 TB, 2 TB"
+     ],
+     [
+      "Dimensioni",
+      "71,9 x 150 x 8,75 mm"
+     ],
+     [
+      "Peso",
+      "211 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2026"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/148590"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.3,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 211,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-duo",
+  "n": "Apple iPhone Duo",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/fold-blu.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2026,
+  "img": "/img/iphone/fold-blu.svg",
+  "imgs": [
+   "/img/iphone/fold-blu.svg"
+  ],
+  "bp": [
+   "Schermo 7,6\" OLED, 1878x2670 (interno), 1398x2034 (esterno)",
+   "Chip A20 Pro",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 7, Bluetooth 6",
+   "Sblocco con Touch ID",
+   "Memoria: 256 GB, 512 GB, 1 TB, 2 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "7,6\""
+   ],
+   [
+    "Chip",
+    "A20 Pro"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "256 GB, 512 GB, 1 TB, 2 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "7,6\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "1878 x 2670 (interno), 1398 x 2034 (esterno) pixel, 430 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 3000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A20 Pro"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 super core e 4 efficienti), GPU a 7 core, Neural Engine a 16 core (doppio)"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Fusion Principale 48 MP, 26 mm, ƒ/1.6, stabilizzazione ottica sensor-shift"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Fusion Ultra grandangolare 13 mm, ƒ/2.2, campo 120°"
+     ],
+     [
+      "Fotocamera anteriore",
+      "Esterna 12 MP Center Stage ƒ/2.2; interna sotto lo schermo ƒ/1.8"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 44 ore (schermo esterno); 31 ore (schermo interno)"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 37 ore (schermo esterno); 26 ore (schermo interno)"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe e Qi2 fino a 25 W"
+     ],
+     [
+      "Connettore",
+      "USB-C (USB 3, fino a 10 Gb/s)"
+     ],
+     [
+      "Ricarica rapida",
+      "50% in circa 20 minuti con alimentatore da 60 W"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 7"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 6"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive), niente SIM fisica"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Cielo notturno, Bianco stella"
+     ],
+     [
+      "Capacità",
+      "256 GB, 512 GB, 1 TB, 2 TB"
+     ],
+     [
+      "Dimensioni",
+      "Aperto 164,6 x 117,8 x 5,2 mm; chiuso 84,1 x 117,8 x 11,3 mm"
+     ],
+     [
+      "Peso",
+      "254 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Touch ID (sensore nel tasto laterale)"
+     ],
+     [
+      "Altro",
+      "Schermo interno pieghevole 7,6\" (430 ppi) e schermo esterno 5,4\" (460 ppi)"
+     ],
+     [
+      "Altro",
+      "Struttura pieghevole in titanio"
+     ],
+     [
+      "Anno di presentazione",
+      "2026"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/148588"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 7.6,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 254,
+   "form": "Pieghevole",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-17e",
+  "n": "Apple iPhone 17e",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/single-rosa.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2026,
+  "img": "/img/iphone/single-rosa.svg",
+  "imgs": [
+   "/img/iphone/single-rosa.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" OLED, 2532x1170",
+   "Chip A19",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 6, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A19"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2532 x 1170 pixel, 460 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "800 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A19"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 4 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Fusion Principale 48 MP, 26 mm, ƒ/1.6, stabilizzazione ottica (con zoom 2x 12 MP a 52 mm)"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 26 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 21 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe e Qi2 fino a 15 W"
+     ],
+     [
+      "Connettore",
+      "USB-C"
+     ],
+     [
+      "Ricarica rapida",
+      "50% in 30 minuti con alimentatore da 20 W"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Modem",
+      "Apple C1X"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Bianco, Rosa tenue"
+     ],
+     [
+      "Capacità",
+      "256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "71,5 x 146,7 x 7,8 mm"
+     ],
+     [
+      "Peso",
+      "169 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2026"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/126470"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 169,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-17-pro-max",
+  "n": "Apple iPhone 17 Pro Max",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-arancio.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2025,
+  "img": "/img/iphone/pro3-arancio.svg",
+  "imgs": [
+   "/img/iphone/pro3-arancio.svg"
+  ],
+  "bp": [
+   "Schermo 6,9\" OLED, 2868x1320",
+   "Chip A19 Pro",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 7, Bluetooth 6",
+   "Sblocco con Face ID",
+   "Memoria: 256 GB, 512 GB, 1 TB, 2 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,9\""
+   ],
+   [
+    "Chip",
+    "A19 Pro"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "256 GB, 512 GB, 1 TB, 2 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,9\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2868 x 1320 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 3000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A19 Pro"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 6 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Fusion Principale 48 MP, 24 mm, ƒ/1.78"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Fusion Ultra grandangolare 48 MP, 13 mm, ƒ/2.2, campo 120°"
+     ],
+     [
+      "Fotocamera posteriore 3",
+      "Fusion Teleobiettivo 48 MP, 100 mm (4x), ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "18 MP Center Stage, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 39 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 35 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe e Qi2 fino a 25 W"
+     ],
+     [
+      "Connettore",
+      "USB-C (USB 3, fino a 10 Gb/s)"
+     ],
+     [
+      "Ricarica rapida",
+      "50% in 20 minuti con alimentatore da 40 W"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 7"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 6"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Argento, Arancione cosmico, Blu intenso"
+     ],
+     [
+      "Capacità",
+      "256 GB, 512 GB, 1 TB, 2 TB"
+     ],
+     [
+      "Dimensioni",
+      "78 x 163,4 x 8,75 mm"
+     ],
+     [
+      "Peso",
+      "233 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2025"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/125091"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.9,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 233,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-17-pro",
+  "n": "Apple iPhone 17 Pro",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-arancio.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2025,
+  "img": "/img/iphone/pro3-arancio.svg",
+  "imgs": [
+   "/img/iphone/pro3-arancio.svg"
+  ],
+  "bp": [
+   "Schermo 6,3\" OLED, 2622x1206",
+   "Chip A19 Pro",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 7, Bluetooth 6",
+   "Sblocco con Face ID",
+   "Memoria: 256 GB, 512 GB, 1 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,3\""
+   ],
+   [
+    "Chip",
+    "A19 Pro"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "256 GB, 512 GB, 1 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,3\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2622 x 1206 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 3000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A19 Pro"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 6 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Fusion Principale 48 MP, 24 mm, ƒ/1.78"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Fusion Ultra grandangolare 48 MP, 13 mm, ƒ/2.2, campo 120°"
+     ],
+     [
+      "Fotocamera posteriore 3",
+      "Fusion Teleobiettivo 48 MP, 100 mm (4x), ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "18 MP Center Stage, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 33 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 30 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe e Qi2 fino a 25 W"
+     ],
+     [
+      "Connettore",
+      "USB-C (USB 3, fino a 10 Gb/s)"
+     ],
+     [
+      "Ricarica rapida",
+      "50% in 20 minuti con alimentatore da 40 W"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 7"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 6"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Argento, Arancione cosmico, Blu intenso"
+     ],
+     [
+      "Capacità",
+      "256 GB, 512 GB, 1 TB"
+     ],
+     [
+      "Dimensioni",
+      "71,9 x 150 x 8,75 mm"
+     ],
+     [
+      "Peso",
+      "206 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2025"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/125090"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.3,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 206,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-17",
+  "n": "Apple iPhone 17",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-blu.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2025,
+  "img": "/img/iphone/dual-blu.svg",
+  "imgs": [
+   "/img/iphone/dual-blu.svg"
+  ],
+  "bp": [
+   "Schermo 6,3\" OLED, 2622x1206",
+   "Chip A19",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 7, Bluetooth 6",
+   "Sblocco con Face ID",
+   "Memoria: 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,3\""
+   ],
+   [
+    "Chip",
+    "A19"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,3\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2622 x 1206 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 3000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A19"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Fusion Principale 48 MP, 26 mm, ƒ/1.6, stabilizzazione ottica sensor-shift"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Fusion Ultra grandangolare 48 MP, 13 mm, ƒ/2.2, campo 120°"
+     ],
+     [
+      "Fotocamera anteriore",
+      "18 MP Center Stage, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 30 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 27 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe e Qi2 fino a 25 W"
+     ],
+     [
+      "Connettore",
+      "USB-C (USB 2, fino a 480 Mb/s)"
+     ],
+     [
+      "Ricarica rapida",
+      "50% in 20 minuti con alimentatore da 40 W"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 7"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 6"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive), niente SIM fisica"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Bianco, Blu foschia, Salvia, Lavanda"
+     ],
+     [
+      "Capacità",
+      "256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "71,5 x 149,6 x 7,95 mm"
+     ],
+     [
+      "Peso",
+      "177 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2025"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/125089"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.3,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 177,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-air",
+  "n": "Apple iPhone Air",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/air-argento.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2025,
+  "img": "/img/iphone/air-argento.svg",
+  "imgs": [
+   "/img/iphone/air-argento.svg"
+  ],
+  "bp": [
+   "Schermo 6,5\" OLED, 2736x1260",
+   "Chip A19 Pro",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 7, Bluetooth 6",
+   "Sblocco con Face ID",
+   "Memoria: 256 GB, 512 GB, 1 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,5\""
+   ],
+   [
+    "Chip",
+    "A19 Pro"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "256 GB, 512 GB, 1 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,5\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2736 x 1260 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 3000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A19 Pro"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Fusion Principale 48 MP, 26 mm, ƒ/1.6, stabilizzazione ottica sensor-shift (con zoom 2x 12 MP a 52 mm)"
+     ],
+     [
+      "Fotocamera anteriore",
+      "18 MP Center Stage, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 27 ore (40 ore con batteria MagSafe iPhone Air)"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 22 ore (35 ore con batteria MagSafe iPhone Air)"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe e Qi2 fino a 20 W"
+     ],
+     [
+      "Connettore",
+      "USB-C"
+     ],
+     [
+      "Ricarica rapida",
+      "50% in 30 minuti con alimentatore da 20 W"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Modem",
+      "Apple C1X"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 7"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 6"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero siderale, Bianco nuvola, Oro chiaro, Azzurro cielo"
+     ],
+     [
+      "Capacità",
+      "256 GB, 512 GB, 1 TB"
+     ],
+     [
+      "Dimensioni",
+      "74,7 x 156,2 x 5,64 mm"
+     ],
+     [
+      "Peso",
+      "165 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2025"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/125092"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.5,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 165,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-16e",
+  "n": "Apple iPhone 16e",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/single-nero.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2025,
+  "img": "/img/iphone/single-nero.svg",
+  "imgs": [
+   "/img/iphone/single-nero.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" OLED, 2532x1170",
+   "Chip A18",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 6, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A18"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "128 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2532 x 1170 pixel, 460 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "800 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A18"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 4 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Fusion Principale 48 MP, 26 mm, ƒ/1.6 (con zoom 2x 12 MP a 52 mm)"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 26 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 21 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "Qi (caricabatterie venduto a parte)"
+     ],
+     [
+      "Connettore",
+      "USB-C"
+     ],
+     [
+      "Ricarica rapida",
+      "50% in 30 minuti con alimentatore da 20 W"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Modem",
+      "Apple C1"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Bianco"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "71,5 x 146,7 x 7,8 mm"
+     ],
+     [
+      "Peso",
+      "167 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Altro",
+      "Tasto Azione"
+     ],
+     [
+      "Anno di presentazione",
+      "2025"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/122208"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 167,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-16-pro-max",
+  "n": "Apple iPhone 16 Pro Max",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-titanio.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2024,
+  "img": "/img/iphone/pro3-titanio.svg",
+  "imgs": [
+   "/img/iphone/pro3-titanio.svg"
+  ],
+  "bp": [
+   "Schermo 6,9\" OLED, 2868x1320",
+   "Chip A18 Pro",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 7, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 256 GB, 512 GB, 1 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,9\""
+   ],
+   [
+    "Chip",
+    "A18 Pro"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "256 GB, 512 GB, 1 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,9\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2868 x 1320 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 2000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A18 Pro"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 6 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Fusion Principale 48 MP, 24 mm, ƒ/1.78"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 48 MP, 13 mm, ƒ/2.2, campo 120°"
+     ],
+     [
+      "Fotocamera posteriore 3",
+      "Teleobiettivo 5x 12 MP, 120 mm, ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 33 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 29 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 25 W, Qi2 fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "USB-C"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 7"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (la pagina Apple cita anche un vassoio SIM nei modelli venduti fuori dagli USA)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Titanio nero, Titanio bianco, Titanio naturale, Titanio deserto"
+     ],
+     [
+      "Capacità",
+      "256 GB, 512 GB, 1 TB"
+     ],
+     [
+      "Dimensioni",
+      "77,6 x 163 x 8,25 mm"
+     ],
+     [
+      "Peso",
+      "227 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Altro",
+      "Dynamic Island"
+     ],
+     [
+      "Altro",
+      "Tasto Azione e Controllo fotocamera"
+     ],
+     [
+      "Anno di presentazione",
+      "2024"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/121032"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.9,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 227,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-16-pro",
+  "n": "Apple iPhone 16 Pro",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-titanio.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2024,
+  "img": "/img/iphone/pro3-titanio.svg",
+  "imgs": [
+   "/img/iphone/pro3-titanio.svg"
+  ],
+  "bp": [
+   "Schermo 6,3\" OLED, 2622x1206",
+   "Chip A18 Pro",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 7, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB, 1 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,3\""
+   ],
+   [
+    "Chip",
+    "A18 Pro"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "128 GB, 256 GB, 512 GB, 1 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,3\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2622 x 1206 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 2000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A18 Pro"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 6 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Fusion Principale 48 MP, 24 mm, ƒ/1.78"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 48 MP, 13 mm, ƒ/2.2, campo 120°"
+     ],
+     [
+      "Fotocamera posteriore 3",
+      "Teleobiettivo 5x 12 MP, 120 mm, ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 27 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 22 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 25 W, Qi2 fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "USB-C"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 7"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (la pagina Apple cita anche un vassoio SIM nei modelli venduti fuori dagli USA)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Titanio nero, Titanio bianco, Titanio naturale, Titanio deserto"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB, 1 TB"
+     ],
+     [
+      "Dimensioni",
+      "71,5 x 149,6 x 8,25 mm"
+     ],
+     [
+      "Peso",
+      "199 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Altro",
+      "Dynamic Island"
+     ],
+     [
+      "Altro",
+      "Tasto Azione e Controllo fotocamera"
+     ],
+     [
+      "Anno di presentazione",
+      "2024"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/121031"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.3,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 199,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-16-plus",
+  "n": "Apple iPhone 16 Plus",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-verde.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2024,
+  "img": "/img/iphone/dual-verde.svg",
+  "imgs": [
+   "/img/iphone/dual-verde.svg"
+  ],
+  "bp": [
+   "Schermo 6,7\" OLED, 2796x1290",
+   "Chip A18",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 7, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,7\""
+   ],
+   [
+    "Chip",
+    "A18"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "128 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,7\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2796 x 1290 pixel, 460 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A18"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Fusion Principale 48 MP, 26 mm, ƒ/1.6, stabilizzazione ottica sensor-shift (con zoom 2x 12 MP a 52 mm)"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 12 MP, 13 mm, ƒ/2.2, campo 120°"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 27 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 24 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe e Qi2 fino a 25 W"
+     ],
+     [
+      "Connettore",
+      "USB-C"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 7"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Bianco, Rosa, Verde acqua, Oltremare"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "77,8 x 160,9 x 7,8 mm"
+     ],
+     [
+      "Peso",
+      "199 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Altro",
+      "Dynamic Island"
+     ],
+     [
+      "Altro",
+      "Tasto Azione e Controllo fotocamera"
+     ],
+     [
+      "Anno di presentazione",
+      "2024"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/121030"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.7,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 199,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-16",
+  "n": "Apple iPhone 16",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-verde.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2024,
+  "img": "/img/iphone/dual-verde.svg",
+  "imgs": [
+   "/img/iphone/dual-verde.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" OLED, 2556x1179",
+   "Chip A18",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 7, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A18"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "128 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2556 x 1179 pixel, 460 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A18"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Fusion Principale 48 MP, 26 mm, ƒ/1.6, stabilizzazione ottica sensor-shift (con zoom 2x 12 MP a 52 mm)"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 12 MP, 13 mm, ƒ/2.2, campo 120°"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 22 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 18 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe e Qi2 fino a 25 W"
+     ],
+     [
+      "Connettore",
+      "USB-C"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 7"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Bianco, Rosa, Verde acqua, Oltremare"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "71,6 x 147,6 x 7,8 mm"
+     ],
+     [
+      "Peso",
+      "170 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Altro",
+      "Dynamic Island"
+     ],
+     [
+      "Altro",
+      "Tasto Azione e Controllo fotocamera"
+     ],
+     [
+      "Anno di presentazione",
+      "2024"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/121029"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 170,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-15-pro-max",
+  "n": "Apple iPhone 15 Pro Max",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-titanio.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2023,
+  "img": "/img/iphone/pro3-titanio.svg",
+  "imgs": [
+   "/img/iphone/pro3-titanio.svg"
+  ],
+  "bp": [
+   "Schermo 6,7\" OLED, 2796x1290",
+   "Chip A17 Pro",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 6E, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 256 GB, 512 GB, 1 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,7\""
+   ],
+   [
+    "Chip",
+    "A17 Pro"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "256 GB, 512 GB, 1 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,7\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2796 x 1290 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 2000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A17 Pro"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 6 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Principale 48 MP, 24 mm, ƒ/1.78"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 12 MP, 13 mm, ƒ/2.2"
+     ],
+     [
+      "Fotocamera posteriore 3",
+      "Teleobiettivo 5x 12 MP, 120 mm, ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 29 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 25 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi2 fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "USB-C"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6E"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (la pagina Apple cita anche un vassoio SIM nei modelli venduti fuori dagli USA)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Titanio nero, Titanio bianco, Titanio blu, Titanio naturale"
+     ],
+     [
+      "Capacità",
+      "256 GB, 512 GB, 1 TB"
+     ],
+     [
+      "Dimensioni",
+      "76,7 x 159,9 x 8,25 mm"
+     ],
+     [
+      "Peso",
+      "221 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Altro",
+      "Dynamic Island"
+     ],
+     [
+      "Altro",
+      "Tasto Azione"
+     ],
+     [
+      "Anno di presentazione",
+      "2023"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP904"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.7,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 221,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-15-pro",
+  "n": "Apple iPhone 15 Pro",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-titanio.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2023,
+  "img": "/img/iphone/pro3-titanio.svg",
+  "imgs": [
+   "/img/iphone/pro3-titanio.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" OLED, 2556x1179",
+   "Chip A17 Pro",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 6E, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB, 1 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A17 Pro"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "128 GB, 256 GB, 512 GB, 1 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2556 x 1179 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A17 Pro"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 6 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Principale 48 MP, 24 mm, ƒ/1.78"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 12 MP, 13 mm, ƒ/2.2, campo 120°"
+     ],
+     [
+      "Fotocamera posteriore 3",
+      "Teleobiettivo 3x 12 MP, 77 mm, ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 23 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 20 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi2 fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "USB-C (USB 3, fino a 10 Gb/s)"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6E"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (la pagina Apple cita anche un vassoio SIM nei modelli venduti fuori dagli USA)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Titanio nero, Titanio bianco, Titanio blu, Titanio naturale"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB, 1 TB"
+     ],
+     [
+      "Dimensioni",
+      "70,6 x 146,6 x 8,25 mm"
+     ],
+     [
+      "Peso",
+      "187 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Altro",
+      "Dynamic Island"
+     ],
+     [
+      "Altro",
+      "Tasto Azione"
+     ],
+     [
+      "Anno di presentazione",
+      "2023"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP903"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 187,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-15-plus",
+  "n": "Apple iPhone 15 Plus",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-blu.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2023,
+  "img": "/img/iphone/dual-blu.svg",
+  "imgs": [
+   "/img/iphone/dual-blu.svg"
+  ],
+  "bp": [
+   "Schermo 6,7\" OLED, 2796x1290",
+   "Chip A16 Bionic",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 6, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,7\""
+   ],
+   [
+    "Chip",
+    "A16 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "128 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,7\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2796 x 1290 pixel, 460 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 2000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A16 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Principale 48 MP, 26 mm, ƒ/1.6, stabilizzazione ottica sensor-shift"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 12 MP, 13 mm, ƒ/2.4, campo 120°"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 26 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 20 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi2 fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "USB-C"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Blu, Verde, Giallo, Rosa"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "77,8 x 160,9 x 7,8 mm"
+     ],
+     [
+      "Peso",
+      "201 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Altro",
+      "Dynamic Island"
+     ],
+     [
+      "Anno di presentazione",
+      "2023"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP902"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.7,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 201,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-15",
+  "n": "Apple iPhone 15",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-blu.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2023,
+  "img": "/img/iphone/dual-blu.svg",
+  "imgs": [
+   "/img/iphone/dual-blu.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" OLED, 2556x1179",
+   "Chip A16 Bionic",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 6, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A16 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "128 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2556 x 1179 pixel, 460 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 2000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A16 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Principale 48 MP, 26 mm, ƒ/1.6, stabilizzazione ottica sensor-shift"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 12 MP, 13 mm, ƒ/2.4, campo 120°"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 20 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 16 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi2 fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "USB-C (USB 2, fino a 480 Mb/s)"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (due eSIM attive)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Blu, Verde, Giallo, Rosa"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "71,6 x 147,6 x 7,8 mm"
+     ],
+     [
+      "Peso",
+      "171 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Altro",
+      "Dynamic Island"
+     ],
+     [
+      "Anno di presentazione",
+      "2023"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP901"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 171,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-14-pro-max",
+  "n": "Apple iPhone 14 Pro Max",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-viola.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2022,
+  "img": "/img/iphone/pro3-viola.svg",
+  "imgs": [
+   "/img/iphone/pro3-viola.svg"
+  ],
+  "bp": [
+   "Schermo 6,7\" OLED, 2796x1290",
+   "Chip A16 Bionic",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 6, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB, 1 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,7\""
+   ],
+   [
+    "Chip",
+    "A16 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "128 GB, 256 GB, 512 GB, 1 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,7\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2796 x 1290 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 2000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A16 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Principale 48 MP, 24 mm, ƒ/1.78"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 12 MP, 13 mm, ƒ/2.2"
+     ],
+     [
+      "Fotocamera posteriore 3",
+      "Teleobiettivo 3x 12 MP, 77 mm, ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 29 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 25 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (come scritto da Apple)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero siderale, Argento, Oro, Viola intenso"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB, 1 TB"
+     ],
+     [
+      "Dimensioni",
+      "77,6 x 160,7 x 7,85 mm"
+     ],
+     [
+      "Peso",
+      "240 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Altro",
+      "Dynamic Island"
+     ],
+     [
+      "Anno di presentazione",
+      "2022"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP876"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.7,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 240,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-14-pro",
+  "n": "Apple iPhone 14 Pro",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-viola.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2022,
+  "img": "/img/iphone/pro3-viola.svg",
+  "imgs": [
+   "/img/iphone/pro3-viola.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" OLED, 2556x1179",
+   "Chip A16 Bionic",
+   "Fotocamera principale 48 MP",
+   "Wi-Fi 6, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB, 1 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A16 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "48 MP"
+   ],
+   [
+    "Memoria",
+    "128 GB, 256 GB, 512 GB, 1 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2556 x 1179 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1600 nit HDR, 2000 nit all'aperto"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A16 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Principale 48 MP, 24 mm, ƒ/1.78"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 12 MP, 13 mm, ƒ/2.2"
+     ],
+     [
+      "Fotocamera posteriore 3",
+      "Teleobiettivo 3x 12 MP, 77 mm, ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 23 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 20 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Doppia eSIM (la pagina Apple cita anche un vassoio SIM nei modelli venduti fuori dagli USA)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero siderale, Argento, Oro, Viola intenso"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB, 1 TB"
+     ],
+     [
+      "Dimensioni",
+      "71,5 x 147,5 x 7,85 mm"
+     ],
+     [
+      "Peso",
+      "206 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Altro",
+      "Dynamic Island"
+     ],
+     [
+      "Anno di presentazione",
+      "2022"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP875"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "OLED",
+   "mp": 48,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 206,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-14-plus",
+  "n": "Apple iPhone 14 Plus",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-viola.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2022,
+  "img": "/img/iphone/dual-viola.svg",
+  "imgs": [
+   "/img/iphone/dual-viola.svg"
+  ],
+  "bp": [
+   "Schermo 6,7\" OLED, 2778x1284",
+   "Chip A15 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,7\""
+   ],
+   [
+    "Chip",
+    "A15 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "128 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,7\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2778 x 1284 pixel, 458 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "800 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A15 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Principale 12 MP, 26 mm, ƒ/1.5, stabilizzazione ottica sensor-shift"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 12 MP, 13 mm, ƒ/2.4, campo 120°"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 26 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 20 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Solo eSIM (come scritto da Apple)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Mezzanotte, Viola, Galassia, (PRODUCT)RED, Blu, Giallo"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "78,1 x 160,8 x 7,8 mm"
+     ],
+     [
+      "Peso",
+      "203 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2022"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP874"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.7,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 203,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-14",
+  "n": "Apple iPhone 14",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-viola.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2022,
+  "img": "/img/iphone/dual-viola.svg",
+  "imgs": [
+   "/img/iphone/dual-viola.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" OLED, 2532x1170",
+   "Chip A15 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.3",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A15 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "128 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2532 x 1170 pixel, 460 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "800 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A15 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore 1",
+      "Principale 12 MP, 26 mm, ƒ/1.5"
+     ],
+     [
+      "Fotocamera posteriore 2",
+      "Ultra grandangolare 12 MP, 13 mm, ƒ/2.4, campo 120°"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/1.9"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 20 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 16 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.3"
+     ],
+     [
+      "SIM",
+      "Solo eSIM (come scritto da Apple)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Mezzanotte, Viola, Galassia, (PRODUCT)RED, Blu, Giallo"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "71,5 x 146,7 x 7,8 mm"
+     ],
+     [
+      "Peso",
+      "172 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2022"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP873"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 172,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-se-3-generazione",
+  "n": "Apple iPhone SE (3ª generazione)",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/home-rosso.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2022,
+  "img": "/img/iphone/home-rosso.svg",
+  "imgs": [
+   "/img/iphone/home-rosso.svg"
+  ],
+  "bp": [
+   "Schermo 4,7\" LCD, 1334x750",
+   "Chip A15 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Touch ID",
+   "Memoria: 64 GB, 128 GB, 256 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "4,7\""
+   ],
+   [
+    "Chip",
+    "A15 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "64 / 128 / 256 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "4,7\""
+     ],
+     [
+      "Tipo di schermo",
+      "LCD (LCD Retina)"
+     ],
+     [
+      "Risoluzione",
+      "1334 x 750 pixel, 326 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "625 nit tipici"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A15 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 4 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Principale 12 MP, ƒ/1.8 (zoom digitale fino a 5x)"
+     ],
+     [
+      "Fotocamera anteriore",
+      "7 MP, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 15 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 10 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "Qi (caricabatterie venduto a parte)"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "(PRODUCT)RED, Galassia, Mezzanotte"
+     ],
+     [
+      "Capacità",
+      "64 GB, 128 GB, 256 GB"
+     ],
+     [
+      "Dimensioni",
+      "67,3 x 138,4 x 7,3 mm"
+     ],
+     [
+      "Peso",
+      "144 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP67"
+     ],
+     [
+      "Sblocco",
+      "Touch ID (tasto Home)"
+     ],
+     [
+      "Anno di presentazione",
+      "2022"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP867"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 4.7,
+   "pan": "LCD",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP67",
+   "wch": 1,
+   "peso": 144,
+   "form": "Barra con tasto Home",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-se-2-generazione",
+  "n": "Apple iPhone SE (2ª generazione)",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/home-nero.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2020,
+  "img": "/img/iphone/home-nero.svg",
+  "imgs": [
+   "/img/iphone/home-nero.svg"
+  ],
+  "bp": [
+   "Schermo 4,7\" LCD, 1334x750",
+   "Chip A13 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Touch ID",
+   "Memoria: 64 GB, 128 GB, 256 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "4,7\""
+   ],
+   [
+    "Chip",
+    "A13 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "64 / 128 / 256 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "4,7\""
+     ],
+     [
+      "Tipo di schermo",
+      "LCD (LCD Retina)"
+     ],
+     [
+      "Risoluzione",
+      "1334 x 750 pixel, 326 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "625 nit tipici"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A13 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 4 core, Neural Engine a 8 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Principale 12 MP, ƒ/1.8, stabilizzazione ottica (zoom digitale fino a 5x)"
+     ],
+     [
+      "Fotocamera anteriore",
+      "7 MP, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 13 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 8 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "Qi (caricabatterie venduto a parte)"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "LTE (4G)"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Bianco, (PRODUCT)RED"
+     ],
+     [
+      "Capacità",
+      "64 GB, 128 GB, 256 GB"
+     ],
+     [
+      "Dimensioni",
+      "67,3 x 138,4 x 7,3 mm"
+     ],
+     [
+      "Peso",
+      "148 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP67"
+     ],
+     [
+      "Sblocco",
+      "Touch ID (tasto Home)"
+     ],
+     [
+      "Anno di presentazione",
+      "2020"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP820"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 4.7,
+   "pan": "LCD",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "4G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP67",
+   "wch": 1,
+   "peso": 148,
+   "form": "Barra con tasto Home",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-13-pro-max",
+  "n": "Apple iPhone 13 Pro Max",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-blu.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2021,
+  "img": "/img/iphone/pro3-blu.svg",
+  "imgs": [
+   "/img/iphone/pro3-blu.svg"
+  ],
+  "bp": [
+   "Schermo 6,7\" OLED, 2778x1284",
+   "Chip A15 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB, 1 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,7\""
+   ],
+   [
+    "Chip",
+    "A15 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "128 GB, 256 GB, 512 GB, 1 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,7\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2778 x 1284 pixel, 458 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A15 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Sistema Pro 12 MP: grandangolo ƒ/1.5, ultra grandangolare ƒ/1.8 (campo 120°), teleobiettivo ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 28 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 25 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Grafite, Oro, Argento, Blu Sierra, Verde alpino"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB, 1 TB"
+     ],
+     [
+      "Dimensioni",
+      "78,1 x 160,8 x 7,65 mm"
+     ],
+     [
+      "Peso",
+      "240 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2021"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP848"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.7,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 240,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-13-pro",
+  "n": "Apple iPhone 13 Pro",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-blu.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2021,
+  "img": "/img/iphone/pro3-blu.svg",
+  "imgs": [
+   "/img/iphone/pro3-blu.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" OLED, 2532x1170",
+   "Chip A15 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB, 1 TB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A15 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "128 GB, 256 GB, 512 GB, 1 TB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2532 x 1170 pixel, 460 ppi"
+     ],
+     [
+      "Frequenza di aggiornamento",
+      "fino a 120 Hz (ProMotion)"
+     ],
+     [
+      "Luminosità massima",
+      "1000 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A15 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 5 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Sistema Pro 12 MP: grandangolo ƒ/1.5, ultra grandangolare ƒ/1.8 (campo 120°), teleobiettivo ƒ/2.8"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 22 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 20 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Grafite, Oro, Argento, Blu Sierra, Verde alpino"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB, 1 TB"
+     ],
+     [
+      "Dimensioni",
+      "71,5 x 146,7 x 7,65 mm"
+     ],
+     [
+      "Peso",
+      "204 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2021"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP852"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 204,
+   "form": "Barra",
+   "tipo": "Smartphone",
+   "hz": 120
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-13",
+  "n": "Apple iPhone 13",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-rosa.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2021,
+  "img": "/img/iphone/dual-rosa.svg",
+  "imgs": [
+   "/img/iphone/dual-rosa.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" OLED, 2532x1170",
+   "Chip A15 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A15 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "128 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2532 x 1170 pixel, 460 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "800 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A15 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 4 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Doppia 12 MP: principale ƒ/1.6, ultra grandangolare ƒ/2.4 (campo 120°)"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 19 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 15 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "(PRODUCT)RED, Galassia, Mezzanotte, Blu, Rosa, Verde"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "71,5 x 146,7 x 7,65 mm"
+     ],
+     [
+      "Peso",
+      "174 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2021"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP851"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 174,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-13-mini",
+  "n": "Apple iPhone 13 mini",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-rosa.svg",
+  "code": "",
+  "gtin": [],
+  "y": 2021,
+  "img": "/img/iphone/dual-rosa.svg",
+  "imgs": [
+   "/img/iphone/dual-rosa.svg"
+  ],
+  "bp": [
+   "Schermo 5,4\" OLED, 2340x1080",
+   "Chip A15 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "5,4\""
+   ],
+   [
+    "Chip",
+    "A15 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "128 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "5,4\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2340 x 1080 pixel, 476 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "800 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A15 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 4 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Doppia 12 MP: principale ƒ/1.6, ultra grandangolare ƒ/2.4 (campo 120°)"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 17 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 13 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "(PRODUCT)RED, Galassia, Mezzanotte, Blu, Rosa, Verde"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "64,2 x 131,5 x 7,65 mm"
+     ],
+     [
+      "Peso",
+      "141 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ],
+     [
+      "Anno di presentazione",
+      "2021"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP847"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 5.4,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 141,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-12-pro-max",
+  "n": "Apple iPhone 12 Pro Max",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-blu.svg",
+  "code": "",
+  "gtin": [],
+  "y": null,
+  "img": "/img/iphone/pro3-blu.svg",
+  "imgs": [
+   "/img/iphone/pro3-blu.svg"
+  ],
+  "bp": [
+   "Schermo 6,7\" OLED, 2778x1284",
+   "Chip A14 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,7\""
+   ],
+   [
+    "Chip",
+    "A14 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "128 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,7\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2778 x 1284 pixel, 458 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "800 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A14 Bionic"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Sistema Pro 12 MP: ultra grandangolare ƒ/2.4 (campo 120°), grandangolo ƒ/1.6, teleobiettivo ƒ/2.2"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 20 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 12 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Argento, Grafite, Oro, Blu Pacifico"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "78,1 x 160,8 x 7,4 mm"
+     ],
+     [
+      "Peso",
+      "228 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP832"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.7,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 228,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-12-pro",
+  "n": "Apple iPhone 12 Pro",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-blu.svg",
+  "code": "",
+  "gtin": [],
+  "y": null,
+  "img": "/img/iphone/pro3-blu.svg",
+  "imgs": [
+   "/img/iphone/pro3-blu.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" OLED, 2532x1170",
+   "Chip A14 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Face ID",
+   "Memoria: 128 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A14 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "128 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2532 x 1170 pixel, 460 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "800 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A14 Bionic"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Sistema Pro 12 MP: ultra grandangolare ƒ/2.4 (campo 120°), grandangolo ƒ/1.6, teleobiettivo ƒ/2.0"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 17 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 11 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Argento, Grafite, Oro, Blu Pacifico"
+     ],
+     [
+      "Capacità",
+      "128 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "71,5 x 146,7 x 7,4 mm"
+     ],
+     [
+      "Peso",
+      "189 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP831"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 189,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-12",
+  "n": "Apple iPhone 12",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-verde.svg",
+  "code": "",
+  "gtin": [],
+  "y": null,
+  "img": "/img/iphone/dual-verde.svg",
+  "imgs": [
+   "/img/iphone/dual-verde.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" OLED, 2532x1170",
+   "Chip A14 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Face ID",
+   "Memoria: 64 GB, 128 GB, 256 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A14 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "64 / 128 / 256 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2532 x 1170 pixel, 460 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "625 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A14 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 4 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Doppia 12 MP: principale ƒ/1.6, ultra grandangolare ƒ/2.4 (campo 120°)"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 17 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 11 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Bianco, (PRODUCT)RED, Verde, Blu, Viola"
+     ],
+     [
+      "Capacità",
+      "64 GB, 128 GB, 256 GB"
+     ],
+     [
+      "Dimensioni",
+      "71,5 x 146,7 x 7,4 mm"
+     ],
+     [
+      "Peso",
+      "164 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP830"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 164,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-12-mini",
+  "n": "Apple iPhone 12 mini",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-verde.svg",
+  "code": "",
+  "gtin": [],
+  "y": null,
+  "img": "/img/iphone/dual-verde.svg",
+  "imgs": [
+   "/img/iphone/dual-verde.svg"
+  ],
+  "bp": [
+   "Schermo 5,4\" OLED, 2340x1080",
+   "Chip A14 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Face ID",
+   "Memoria: 64 GB, 128 GB, 256 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "5,4\""
+   ],
+   [
+    "Chip",
+    "A14 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "64 / 128 / 256 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "5,4\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2340 x 1080 pixel, 476 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "625 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A14 Bionic"
+     ],
+     [
+      "Dettagli",
+      "CPU a 6 core (2 prestazioni e 4 efficienti), GPU a 4 core, Neural Engine a 16 core"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Doppia 12 MP: grandangolo ƒ/1.6, ultra grandangolare ƒ/2.4 (campo 120°)"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 15 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 10 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "MagSafe fino a 15 W, Qi fino a 7,5 W"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "5G e LTE"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Bianco, (PRODUCT)RED, Verde, Blu, Viola"
+     ],
+     [
+      "Capacità",
+      "64 GB, 128 GB, 256 GB"
+     ],
+     [
+      "Dimensioni",
+      "64,2 x 131,5 x 7,4 mm"
+     ],
+     [
+      "Peso",
+      "135 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP829"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 5.4,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "5G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 135,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-11-pro-max",
+  "n": "Apple iPhone 11 Pro Max",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-verde.svg",
+  "code": "",
+  "gtin": [],
+  "y": null,
+  "img": "/img/iphone/pro3-verde.svg",
+  "imgs": [
+   "/img/iphone/pro3-verde.svg"
+  ],
+  "bp": [
+   "Schermo 6,5\" OLED, 2688x1242",
+   "Chip A13 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Face ID",
+   "Memoria: 64 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,5\""
+   ],
+   [
+    "Chip",
+    "A13 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "64 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,5\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2688 x 1242 pixel, 458 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "800 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A13 Bionic"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Tripla 12 MP: ultra grandangolare ƒ/2.4 (campo 120°), grandangolo ƒ/1.8, teleobiettivo ƒ/2.0"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 20 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 12 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "Qi (caricabatterie venduto a parte)"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "LTE (4G)"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Oro, Grigio siderale, Argento, Verde notte"
+     ],
+     [
+      "Capacità",
+      "64 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "77,8 x 158 x 8,1 mm"
+     ],
+     [
+      "Peso",
+      "226 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68 (4 metri, 30 minuti)"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP806"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.5,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "4G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 226,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-11-pro",
+  "n": "Apple iPhone 11 Pro",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/pro3-verde.svg",
+  "code": "",
+  "gtin": [],
+  "y": null,
+  "img": "/img/iphone/pro3-verde.svg",
+  "imgs": [
+   "/img/iphone/pro3-verde.svg"
+  ],
+  "bp": [
+   "Schermo 5,8\" OLED, 2436x1125",
+   "Chip A13 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Face ID",
+   "Memoria: 64 GB, 256 GB, 512 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "5,8\""
+   ],
+   [
+    "Chip",
+    "A13 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "64 / 256 / 512 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "5,8\""
+     ],
+     [
+      "Tipo di schermo",
+      "OLED a tutto schermo"
+     ],
+     [
+      "Risoluzione",
+      "2436 x 1125 pixel, 458 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "800 nit tipici, 1200 nit HDR"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A13 Bionic"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Tripla 12 MP: ultra grandangolare ƒ/2.4 (campo 120°), grandangolo ƒ/1.8, teleobiettivo ƒ/2.0"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 18 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 11 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "Qi (caricabatterie venduto a parte)"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "LTE (4G)"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Oro, Grigio siderale, Argento, Verde notte"
+     ],
+     [
+      "Capacità",
+      "64 GB, 256 GB, 512 GB"
+     ],
+     [
+      "Dimensioni",
+      "71,4 x 144 x 8,1 mm"
+     ],
+     [
+      "Peso",
+      "188 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68 (4 metri, 30 minuti)"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP805"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 5.8,
+   "pan": "OLED",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "4G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 188,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ },
+ {
+  "id": "apple-iphone-11",
+  "n": "Apple iPhone 11",
+  "b": "Apple",
+  "c": "telefoni",
+  "ic": null,
+  "th": "/img/iphone/dual-verde.svg",
+  "code": "",
+  "gtin": [],
+  "y": null,
+  "img": "/img/iphone/dual-verde.svg",
+  "imgs": [
+   "/img/iphone/dual-verde.svg"
+  ],
+  "bp": [
+   "Schermo 6,1\" LCD, 1792x828",
+   "Chip A13 Bionic",
+   "Fotocamera principale 12 MP",
+   "Wi-Fi 6, Bluetooth 5.0",
+   "Sblocco con Face ID",
+   "Memoria: 64 GB, 128 GB, 256 GB"
+  ],
+  "hl": [
+   [
+    "Schermo",
+    "6,1\""
+   ],
+   [
+    "Chip",
+    "A13 Bionic"
+   ],
+   [
+    "Fotocamera principale",
+    "12 MP"
+   ],
+   [
+    "Memoria",
+    "64 / 128 / 256 GB"
+   ]
+  ],
+  "sp": [
+   [
+    "Display",
+    [
+     [
+      "Dimensioni schermo",
+      "6,1\""
+     ],
+     [
+      "Tipo di schermo",
+      "LCD (LCD Retina)"
+     ],
+     [
+      "Risoluzione",
+      "1792 x 828 pixel, 326 ppi"
+     ],
+     [
+      "Luminosità massima",
+      "625 nit tipici"
+     ]
+    ]
+   ],
+   [
+    "Processore",
+    [
+     [
+      "Chip",
+      "A13 Bionic"
+     ]
+    ]
+   ],
+   [
+    "Fotocamera",
+    [
+     [
+      "Fotocamera posteriore",
+      "Doppia 12 MP: grandangolo ƒ/1.8, ultra grandangolare ƒ/2.4 (campo 120°)"
+     ],
+     [
+      "Fotocamera anteriore",
+      "12 MP TrueDepth, ƒ/2.2"
+     ]
+    ]
+   ],
+   [
+    "Batteria e ricarica",
+    [
+     [
+      "Riproduzione video",
+      "fino a 17 ore"
+     ],
+     [
+      "Riproduzione video in streaming",
+      "fino a 10 ore"
+     ],
+     [
+      "Ricarica wireless",
+      "Qi (caricabatterie venduto a parte)"
+     ],
+     [
+      "Connettore",
+      "Lightning"
+     ]
+    ]
+   ],
+   [
+    "Connettività",
+    [
+     [
+      "Rete mobile",
+      "LTE (4G)"
+     ],
+     [
+      "Wi-Fi",
+      "Wi-Fi 6"
+     ],
+     [
+      "Bluetooth",
+      "Bluetooth 5.0"
+     ],
+     [
+      "SIM",
+      "Doppia SIM (nano-SIM ed eSIM)"
+     ]
+    ]
+   ],
+   [
+    "Design e dimensioni",
+    [
+     [
+      "Colori",
+      "Nero, Verde, Giallo, Viola, (PRODUCT)RED, Bianco"
+     ],
+     [
+      "Capacità",
+      "64 GB, 128 GB, 256 GB"
+     ],
+     [
+      "Dimensioni",
+      "75,7 x 150,9 x 8,3 mm"
+     ],
+     [
+      "Peso",
+      "194 g"
+     ],
+     [
+      "Resistenza ad acqua e polvere",
+      "IP68 (2 metri, 30 minuti)"
+     ],
+     [
+      "Sblocco",
+      "Face ID"
+     ]
+    ]
+   ],
+   [
+    "Fonte dei dati",
+    [
+     [
+      "Pagina Apple",
+      "support.apple.com/kb/SP804"
+     ],
+     [
+      "Controllato il",
+      "14/12/2026"
+     ]
+    ]
+   ]
+  ],
+  "f": {
+   "os": "iOS",
+   "sc": 6.1,
+   "pan": "LCD",
+   "mp": 12,
+   "cpu": "Apple",
+   "rete": "4G",
+   "sim": "Doppia SIM",
+   "esim": 1,
+   "ip": "IP68",
+   "wch": 1,
+   "peso": 194,
+   "form": "Barra",
+   "tipo": "Smartphone"
+  },
+  "manuale": true
+ }
+]
