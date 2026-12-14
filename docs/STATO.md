@@ -2,6 +2,15 @@
 
 Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in italiano, sintetiche ma dettagliate; lui non tocca il codice.
 
+## 14/12 notte (22:00) – più dettagli nei filtri di TV e di tutte le categorie
+- Nuovo `tools/icecat/filtri-extra.js`: legge le caratteristiche già scaricate (`public/data/p/*.json`) e aggiunge filtri a `public/data/cat/<categoria>.json` e `catalogo.json`. Non chiama Icecat. Lo chiama `importa.js` dopo `manuali.js`, quindi l'importazione del lunedì non li perde. Per cambiare i filtri: modificare `DEFS` in quel file e lanciare `node tools/icecat/filtri-extra.js` (poi `python3 tools/split.py && node tools/prerender.js`).
+- **TV (+16)**: formati HDR (Dolby Vision, HDR10+, HDR10, HLG), suono (Atmos, DTS), classe energetica, consumo kWh, modalità gioco, Bluetooth, Alexa, Google Assistant, AirPlay, parabola DVB-S2, slot CI+, HDMI ARC, VESA, USB, altoparlanti, peso.
+- **Monitor (+9)**: luminosità, FreeSync, versione HDMI, uso (casa/ufficio/gaming), classe energetica, regolabile in altezza, VESA, DisplayPort, consumo.
+- **Telefoni** impronte, USB-C, fotocamera frontale, n. fotocamere · **Tablet** fotocamera, SIM, Wi-Fi, peso · **Portatili** tipo, scheda video, disco, Wi-Fi, tastierino, core, risoluzione · **Smartwatch** cardio, sonno, cassa, materiale, Wi-Fi, microfono · **Cuffie** microfono, USB, jack, comandi, driver · **Altoparlanti** BT, Wi-Fi, subwoofer, canali, Atmos/DTS, parete, ottico.
+- **Elettrodomestici**: lavatrici/asciugatrici/frigoriferi/lavastoviglie (consumi annui, acqua, rumore lavaggio, programmi, durata, classe centrifuga/asciugatura, autonomia senza corrente, mezzo carico, display, blocco bambini), forni (vapore, convezione, scongelamento), caffè (serbatoio, potenza, acqua calda), aspirapolvere (contenitore, potenza, rumore, HEPA, ricarica), friggitrici (temperatura, timer, finestra), rasoi, spazzolini, fotocamere (ISO, Wi-Fi, HDMI, schede), console (memoria, gioco incluso).
+- Un filtro compare solo se almeno il 15% dei modelli ha il dato (niente filtri vuoti). Le opzioni con 0 risultati restano grigie.
+- Nota: la pagina `#tv` ("Televisori a confronto", 25 TV scelti da noi) è separata dal catalogo e ha solo il filtro per pollici; non toccata.
+
 ## 14/12 notte – 4 richieste sul catalogo: FATTE (provate in locale, in attesa di build completa e push)
 1. **Prezzi**: nelle schede del catalogo senza prezzo ora c'è "Prezzo non ancora disponibile" + link "Cerca su Amazon · eBay" (tag `kualphone-21`). Nella scheda il testo dice lo stesso. Nessun prezzo inventato.
 2. **Filtri**: le opzioni che darebbero 0 risultati sono grigie e non cliccabili (marche, Sistema, Tipo, altre sezioni a bottoni, anno). Es. scelto Apple: Android e Telefono semplice grigi. Funzione `zero()` in `icfBar`; i cursori non cambiano.
