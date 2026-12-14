@@ -102,6 +102,15 @@ async function aliexpress() {
   const LISTA = PROD.filter(p => p.pr > 0);
   const ALI_NO = /ricondizionat|refurbish|usat[oa]|used|second hand|copia|replica|clone|versione cinese|china version|cn version|rom globale|global rom|demo|vetrina|solo scatola|box only|modello|dummy|giocattolo|toy/i;
   log("AliExpress: prodotti da cercare", LISTA.length);
+  const ALI_ACC = /obiettiv|lente|scheda madre|motherboard|ricambio|driver|adatt[oa] (per|a)|compatibil|sostituzion|alimentazione materiale|pellicola|protezione|custodia|borsa|ugello|estrusore|tastiera per|batteria per|caricatore per/i;
+  // il titolo deve parlare del prodotto, non di un accessorio "per" il prodotto, e non di un altro modello (es. "Ear (3)" al posto di "Ear")
+  const aliTitoloOk = (p, title) => {
+    const lt = toks(title), mod = p.t.filter(w => w !== norm(p.b || "").split(" ")[0]);
+    const i = lt.findIndex(w => mod.includes(w));
+    if (i < 0 || lt.slice(0, i).includes("per")) return false;
+    let j = i; while (j < lt.length && p.t.includes(lt[j])) j++;
+    return !/^\d{1,3}$/.test(lt[j] || "");
+  };
   for (const p of LISTA) {
     const prm = { method: "aliexpress.affiliate.product.query", app_key: env.ALI_APP_KEY, timestamp: String(Date.now()), sign_method: "sha256",
       keywords: p.n, target_currency: "EUR", target_language: "IT", ship_to_country: "IT", tracking_id: env.ALI_TRACKING_ID,
@@ -123,7 +132,8 @@ async function aliexpress() {
     for (const it of list) {
       const v = +(it.target_sale_price || it.sale_price);
       if (match(it.product_title, v) !== p) continue;
-      if (ALI_NO.test(it.product_title) || v < p.pr * 0.7 || v > p.pr * 1.3) continue;   // AliExpress: niente usato/imitazioni, prezzo vicino al listino
+      if (ALI_NO.test(it.product_title) || ALI_ACC.test(it.product_title) || v < p.pr * 0.7 || v > p.pr * 1.3) continue;   // AliExpress: niente usato/imitazioni/ricambi, prezzo vicino al listino
+      if (!aliTitoloOk(p, it.product_title)) continue;
       log("AliExpress: ok", p.n, "→", v, "€ |", String(it.product_title).slice(0, 120));
       const pc = it.promo_code_info || {};
       const c = pc.promo_code && (!pc.code_mini_spend || +String(pc.code_mini_spend).replace(/[^0-9.]/g, "") <= v) ? String(pc.promo_code) : "";
