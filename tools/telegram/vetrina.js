@@ -29,7 +29,27 @@ for (let i = 0; i < N; i++) { const c = pool[(sent.giro + i) % pool.length], p =
     const righe = p.hl.slice(0, 4).map(([a, b]) => `• ${esc(a)}: ${esc(b)}`).join("\n");
     const text = `${c.em} <b>${esc(p.n)}</b>\n${righe}\n\n👉 <a href="${cfg.site}/scheda/${p.id}/">Scheda completa su KualPhone</a>\n🛒 <a href="${az(p.n)}">Vedi su Amazon</a> (il prezzo di oggi lo trovi lì)\n\n<i>Link di affiliazione: come Partner Amazon, KualPhone guadagna dagli acquisti idonei, senza costi per te.</i>`;
     if (DRY) { console.log(text, "\n---"); continue }
-    const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
+    // foto del prodotto: Icecat (jpg) oppure il disegno locale (svg -> png con sharp); se manca, solo testo
+    let foto = null;
+    try {
+      if (p.img && p.img[0] === "~") foto = { url: "https://images.icecat.biz/img/" + p.img.slice(1) };
+      else if (p.img && /^https?:/.test(p.img)) foto = { url: p.img };
+      else if (p.img && p.img.endsWith(".svg")) {
+        const sharp = require("sharp");
+        const png = await sharp(path.join(ROOT, "public", p.img), { density: 300 }).resize(800, 800, { fit: "contain", background: "#ffffff" }).flatten({ background: "#ffffff" }).png().toBuffer();
+        foto = { buf: png };
+      }
+    } catch (e) { console.log("Vetrina: foto non pronta,", e.message) }
+    let r;
+    if (foto) {
+      if (foto.url) r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: CHAT, photo: foto.url, caption: text, parse_mode: "HTML" }) });
+      else { const fd = new FormData(); fd.append("chat_id", CHAT); fd.append("caption", text); fd.append("parse_mode", "HTML"); fd.append("photo", new Blob([foto.buf], { type: "image/png" }), "telefono.png");
+        r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, { method: "POST", body: fd }) }
+      const t = await r.clone().json();
+      if (!t.ok) { console.log("Vetrina: foto rifiutata (" + t.description + "), mando solo testo"); foto = null }
+    }
+    if (!foto) r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: CHAT, text, parse_mode: "HTML", link_preview_options: { is_disabled: true } }) });
     const j = await r.json();
     if (j.ok) { sent.visti.push(p.id); console.log("Vetrina: pubblicato", p.n) } else console.log("Vetrina: errore", j.description);

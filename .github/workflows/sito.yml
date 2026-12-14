@@ -1,0 +1,41 @@
+name: Costruisci sito
+# Quando cambia il codice del sito (cartella src o gli strumenti di costruzione) lo ricostruisce e lo pubblica subito.
+# Non cambia gli orari degli altri compiti: parte solo da una modifica al codice.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tools/split.py"
+      - "tools/prerender.js"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: prezzi
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ricostruisci le pagine
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+          python3 tools/split.py && node tools/prerender.js
+      - name: Pubblica
+        run: |
+          git config user.name "KualPhone bot"
+          git config user.email "info@kualphone.com"
+          git add -A public
+          git commit -m "Sito ricostruito dopo modifica al codice" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

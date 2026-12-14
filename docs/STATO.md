@@ -106,3 +106,6 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Da fare con il PC: rinomina brand Metricool, Instagram, Awin, Search Console.
 - Home: sezioni "Confronti comuni" (coppie dai nostri telefoni), "Migliori KQ" (per fascia di prezzo, punteggio nostro), "I più desiderati" (primi 5 del catalogo, ordine "più cercati" della fonte, non dati nostri). Tolto "25 risultati" dal titolo e il numero dal pulsante rosso.
 - Filtri: il pulsante Filtra in home apre subito il pannello filtri; Apple mostrato come "Apple · iPhone"; testi Amazon/eBay chiariti ("Vedi prezzo"). Il sito ora si pubblica subito: si committa anche public/ dopo split+prerender.
+- Nuovo workflow `sito.yml` (Costruisci sito): a ogni modifica a `src/**` ricostruisce e pubblica `public/` subito (senza aspettare "Prezzi veri", che ricostruisce solo se i prezzi cambiano). Non cambia gli orari degli altri.
+- Telegram Vetrina: ora manda la foto (Icecat o disegno SVG→PNG con sharp); se la foto fallisce, manda solo testo.
+- PROSSIMA VOLTA: completare il sito per vendere: prezzi collegati (Awin MediaWorld/Unieuro/Euronics/Trony/ePRICE, login di Maurizio), social perfetti (Metricool: rinomina brand, Instagram, post programmati), foto vere dei 25 consigliati, poi togliere demo:true (chiedere prima), Search Console, test sul telefono.
