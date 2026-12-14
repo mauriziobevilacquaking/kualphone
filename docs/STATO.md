@@ -104,3 +104,4 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Telegram: box invito in home, nelle schede e nel footer.
 - Loghi di Maurizio in `src/img/` (copiati in `public/img` da `split.py`): logo K rosa in testata, bollo qualità in footer e schede, cervello nel popup KQ. `logo.jpg` ora vive in `src/img/`.
 - Da fare con il PC: rinomina brand Metricool, Instagram, Awin, Search Console.
+- Home: sezioni "Confronti comuni" (coppie dai nostri telefoni), "Migliori KQ" (per fascia di prezzo, punteggio nostro), "I più desiderati" (primi 5 del catalogo, ordine "più cercati" della fonte, non dati nostri). Tolto "25 risultati" dal titolo e il numero dal pulsante rosso.

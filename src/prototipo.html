@@ -1251,16 +1251,28 @@ function card(p){const pr=F.ita?p.ita:p.pr,o=F.ita?p.offers.find(x=>x.it):p.offe
  <div class="pcb"><div class="spec"><div class="kqm">${ring(p.score)}<small>KQ</small></div><div><div class="mini"><span><small>Schermo</small>${String(p.s).replace(".",",")}"</span><span><small>Peso</small>${p.w} g</span><span><small>Batteria</small>${p.bat} mAh</span><span><small>Ricarica</small>${p.ch} W</span></div><div class="nets" style="margin-top:6px"><span>5G</span><span>NFC</span><span>${p.ip}</span></div></div></div>
  <div class="pbox">${!F.ita&&!o.it?`<div class="st">Versione italiana ${p.ita} €</div>`:`<div class="st">${nNeg(p)}</div>`}<a class="ppill" href="#p-${p.id}">${pr} €</a><div class="st">${o.est?(o.est===1?"prezzo di listino":"prezzo indicativo"):"su "+o.s+" · ore "+UPT}</div></div></div></article>`}
 
+function homeExtra(){
+ spLoad();
+ const used=new Set(),pairs=[],S=P.slice().sort((a,b)=>b.val-a.val);
+ for(const a of S){if(pairs.length>=5)break;if(used.has(a.id))continue;let c=P.filter(x=>x.id!==a.id&&!used.has(x.id)).sort((x,y)=>(x.b===a.b?0:1)-(y.b===a.b?0:1)||Math.abs(x.pr-a.pr)-Math.abs(y.pr-a.pr))[0];if(!c)continue;used.add(a.id);used.add(c.id);pairs.push([a,c])}
+ const side=x=>`<span class="cct"><b>${esc(x.n)}</b><small>${x.r} GB · ${x.m} GB</small><strong>${x.pr} €</strong></span>`;
+ const cc=pairs.map(([a,b])=>`<a class="ccr" href="#cmp-${a.id}-vs-${b.id}">${side(a)}<span class="ccv">${ph(a,52)}<i>vs</i>${ph(b,52)}</span>${side(b)}</a>`).join("");
+ const tiers=[["Fascia alta",x=>x.pr>=700],["Fascia media",x=>x.pr>=300&&x.pr<700],["Fascia bassa",x=>x.pr<300]];
+ const kq=tiers.map(([l,f])=>{const x=P.filter(f).sort((a,b)=>b.score-a.score)[0];return x?`<a class="kqr" href="#p-${x.id}"><small>${l}</small><span class="kqi">${ph(x,64)}</span><span class="kqn"><b>${esc(x.n)}</b><em>${x.pr} €</em></span><span class="kqk">${ring(x.score,44)}<small>KQ</small></span></a>`:""}).join("");
+ const L=ICE.list&&ICE.list.telefoni,w=L?L.filter(t=>t.img).slice(0,5):[];
+ const wl=w.map((t,i)=>{const e=icePr(t.id),pr=e?Math.round(Math.min(...e.o.map(o=>o.v+(o.sp||0)))):0;return `<a class="wsr" href="#sc-${t.id}"><b>${i+1}</b><span class="spi-w">${iceImg(t.img,t.n,48)}</span><span class="wsn">${esc(t.n)}</span>${pr?`<em>${pr} €</em>`:""}</a>`}).join("");
+ return `<section class="hx"><h2>Confronti comuni</h2><div class="hxl">${cc}</div></section><section class="hx"><h2>Migliori KQ</h2><div class="hxl">${kq}</div></section>${wl?`<section class="hx"><h2>I più desiderati</h2><div class="hxl">${wl}</div><a class="hxm" href="#ct-telefoni">Vedere lista completa ›</a></section>`:""}`}
 function home(){
  const shown=filtered(),best=P.slice().sort((a,b)=>b.val-a.val).slice(0,10),nOff=P.reduce((t,p)=>t+p.offers.length,0);
  return top("home","Quanto vuoi spendere per il tuo prossimo telefono?",`Sposta il cursore: ti mostriamo subito il migliore.`,budW())+
  `<main class="g"><div class="wrap"><a class="budb budm" id="budb" href="#home"></a>${iceHomeBan()}<a class="tgb" href="https://t.me/kualphoneofferte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path d="M5.400 11.800 17.600 7c.6-.2 1.100.1.900 1l-2.100 9.800c-.2.700-.6.900-1.200.5l-3.300-2.400-1.600 1.500c-.2.200-.3.300-.7.300l.2-3.400 6.200-5.600c.3-.2-.1-.4-.4-.2l-7.700 4.800-3.300-1c-.7-.2-.7-.7.200-1z" fill="#fff"/></svg><span><b>Offerte e telefoni scelti, su Telegram</b><small>Ogni giorno i telefoni migliori, con scheda e link al negozio. Gratis.</small></span><i>›</i></a><p class="trust"><span aria-hidden="true">🛡️</span> Solo negozi partner ufficiali e verificati: aziende registrate, condizioni di vendita chiare, recesso e garanzia di legge. <a href="#info-negozi">Come li scegliamo</a></p>
  <section><h2>Categorie</h2><div class="catstrip">${CATLIST.map(c=>`<a class="cs" href="${c.h}"><span class="csi" style="background:${c.bg}">${c.big()}</span><span>${c.n}</span></a>`).join("")}<a class="cs" href="#categorie"><span class="csi" style="background:var(--panel);font-size:22px;font-weight:800">›</span><span>Tutte</span></a></div></section>
+ ${homeExtra()}
  <div class="cols"><section><h2>Top 10 · <em>qualità-prezzo</em></h2><ol class="top">${best.map((p,i)=>`<li><a href="#p-${p.id}"><span class="rk">${i+1}</span>${ph(p,46)}<span class="tn">${esc(p.n)}<span>KQ€ ${f1(p.val)}</span></span><span class="tp">${p.pr} €</span></a></li>`).join("")}</ol></section>
  <section><h2>Non sai cosa scegliere?</h2><div class="tiles">
  <a class="tile" href="#guida" style="background:linear-gradient(135deg,#7b4dff,#ff4d8d)"><span class="tg"><span class="ill">${ILL.test}</span><i class="tgo">›</i></span><b>Test</b><span>Il telefono giusto per te in 6 domande</span><em class="tf">1 minuto · gratis</em></a>
  <a class="tile" href="#sim" style="background:linear-gradient(135deg,#12b886,#19a3c3)"><span class="tg"><span class="ill">${ILL.sim}</span><i class="tgo">›</i></span><b>Offerte SIM</b><span>Tariffe aggiornate ogni 3 ore, anche eSIM</span></a></div></section></div>
- <h2 id="tutti">Tutti i telefoni <span class="st" style="font-weight:600">${shown.length} risultati</span></h2>
+ <h2 id="tutti">Telefoni consigliati</h2>
  <div class="list">${shown.length?shown.map(card).join(""):`<p class="empty">Nessun telefono con questi filtri.</p>`}</div>
  <p class="note">I prezzi mostrati sono di listino al lancio o indicativi; il prezzo di oggi lo vedi sul negozio. Se compri dai nostri link riceviamo una commissione, senza costi in più per te.</p></div></main>`;
 }
@@ -1673,7 +1685,7 @@ function spItems(){if(SPQ.all)return SPQ.all;const out=[],seen=new Set();
  for(const p of P){seen.add(spKey(p.n,p.b));out.push({n:p.n,b:p.b,y:p.y,h:"#p-"+p.id,sc:p.score,pr:p.pr,p})}
  const L=ICE.list&&ICE.list.telefoni;if(L){for(const t of L){const k=spKey(t.n,t.b);if(seen.has(k))continue;seen.add(k);const e=icePr(t.id);out.push({n:t.n,b:t.b,y:t.y,h:"#sc-"+t.id,pr:e?Math.round(Math.min(...e.o.map(o=>o.v+(o.sp||0)))):0,img:t.img})}SPQ.all=out}
  return out}
-function spLoad(){if(ICE.list&&ICE.list.telefoni!==undefined||SPQ.ld)return;SPQ.ld=1;fetch("/data/cat/telefoni.json?v="+(ICE.v||"")).then(r=>r.ok?r.json():false).catch(()=>false).then(d=>{if(d){ICE.list.telefoni=icePrezzi(d);SPQ.all=null}SPQ.ld=0;if(SPQ.open)spDraw()})}
+function spLoad(){if(ICE.list&&ICE.list.telefoni!==undefined||SPQ.ld)return;SPQ.ld=1;fetch("/data/cat/telefoni.json?v="+(ICE.v||"")).then(r=>r.ok?r.json():false).catch(()=>false).then(d=>{if(d){ICE.list.telefoni=icePrezzi(d);SPQ.all=null}SPQ.ld=0;if(SPQ.open)spDraw();else render(true)})}
 function spRow(x){const t=x.p?`<span class="spi">${ph(x.p,52)}</span>`:`<span class="spi">${x.img?iceImg(x.img,x.n,52):""}</span>`;
  return `<a class="spr" href="${x.h}" data-spc><span class="spi-w">${t}</span><span class="spt"><b>${esc(x.n)}</b><small>${esc(x.b||"")}${x.y?" · "+x.y:""}</small></span>${x.sc?`<span class="spk"><i>${ring(x.sc,38)}</i><small>KQ</small></span>`:""}${x.pr?`<span class="spp"><small>Da</small>${x.pr} €</span>`:""}</a>`}
 function spDraw(){const b=document.getElementById("spbody");if(!b)return;const q=spNorm(SPQ.q).trim(),ws=q.split(/\s+/).filter(Boolean),all=spItems();
