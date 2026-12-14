@@ -13,6 +13,9 @@ Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in itali
 - Risultato: **9 offerte AliExpress controllate** (Redmi Note 15 Pro, Note 17 Pro, Galaxy A26, A56, DJI Osmo Pocket 3, Garmin 265, Redmi Buds 6 Active e Pro, Switch 2) + **Xiaomi IT approvato su Awin** (5 prodotti con prezzo). In tutto 14 prodotti con prezzi veri.
 - Pulsante rosso in home "sempre 25": giusto così finché non ci sono prezzi sul catalogo Icecat (conta i 25 consigliati; il più caro è 1.000 €).
 - **Telegram**: il canale è ancora vuoto; il workflow Vetrina non è mai partito (orario messo alle 12:27, GitHub ha saltato le 12:30). Primo tentativo atteso alle 19:00.
+- **Vetrina Telegram** (aggiornamento 16:30): ha pubblicato alle 14:08 (iPhone 18 Pro Max, dati verificati sulle pagine Apple); il passo "Salva" è fallito per una collisione di push → aggiunti 5 tentativi in `vetrina.yml` e creato `vetrina-inviati.json` con quel prodotto, così non si ripete. Prossimo post 19:00 (controllo automatico alle 19:20).
+- **Metricool** (aggiornamento 16:30): piano gratuito = 1 solo brand. L'unico brand si chiama "Il paradiso degli agenti immobiliari" e ora contiene la pagina Facebook KualPhone (collegata da Maurizio). Maurizio ha detto sì a rinominarlo "KualPhone" (Impostazioni del brand) ma Chrome sul PC non rispondeva: **da fare appena il PC è acceso**, poi collegare Instagram (login suo) e programmare i post. Niente è stato programmato.
+- Schede telefono: aggiunto riquadro "Telefoni scelti da noi, su Telegram" con link al canale.
 - **Fermi in attesa di Maurizio**: Metricool (nessun social collegato al brand 8102838: link `https://app.metricool.com/brands/connections?blogId=8102838`), Awin (login sul PC), punti 5-6 della lista.
 
 ## 14/12 11:45 – Controlli (nuova chat)
