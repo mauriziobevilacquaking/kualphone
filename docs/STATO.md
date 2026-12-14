@@ -2,6 +2,13 @@
 
 Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in italiano, sintetiche ma dettagliate; lui non tocca il codice.
 
+## DA FARE SUL SITO (richieste di Maurizio, 14/12 20:37 – non ancora fatte; lui ha detto di non lavorarci adesso)
+Viste dal suo telefono, pagina `/catalogo/` Smartphone con filtro iPhone:
+1. **Prezzi**: le schede del catalogo (es. iPhone 18 Pro Max) non mostrano nessun prezzo. Mostrare solo prezzi veri; dove non ci sono, dire chiaramente "prezzo non ancora disponibile" con link di ricerca Amazon/eBay. Mai prezzi inventati.
+2. **Filtro "Sistema" (Android / iOS)**: se è scelto iPhone (o Apple), il pulsante Android non ha senso. Le opzioni che darebbero 0 risultati vanno rese **grigie e non cliccabili**. Vale anche per le altre sezioni (marche, tipo).
+3. **Bug batteria**: muovendo il filtro Batteria i telefoni scompaiono (probabile: gli iPhone non hanno il dato batteria e vengono esclusi). I telefoni senza dato non devono sparire solo per questo; meglio mostrarli o dire "dato non disponibile".
+4. **Togliere dal pannello Filtri la sezione "Cerca per nome"** (i bottoni iPhone, Galaxy, Pixel, Redmi, Poco, Moto, Reno, Nothing). Resta la barra "Cerca un modello".
+
 ## 14/12 sera tardi (20:20-21:00) – controllo sito e prezzi
 - **Pinterest**: account aziendale aperto da Maurizio (info@kualphone.com), ma in Metricool il tasto "Collega un account Pinterest" non apre nulla nelle mie schede (forse popup bloccato). Da riprovare con Maurizio (consentire i popup di metricool.com). TikTok: Maurizio non vuole proseguire nell'app; registrazione sul web o rimandata.
 - **Prezzi**: sono già collegati a ogni prodotto in automatico (codice a barre o nome). Oggi solo 14 prodotti hanno prezzi veri: AliExpress 9 e Xiaomi 5. Mancano le fonti, non il collegamento: chiavi eBay (da Maurizio), MediaWorld e Unieuro (Awin in attesa), TIM (richiesta da fare). Nessun prezzo inventato. L'ultimo giro `Prezzi veri` delle 17:24 è fallito solo per collisione di push (innocuo).
