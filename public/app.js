@@ -72,7 +72,7 @@ const storeRows=n=>`<p class="st" style="margin:-6px 0 8px">Apri il modello nei 
 const lstRow=(t,n)=>storeRows(n)+`<p class="st" style="margin:8px 0 0">${t.offers[0].est===1?`${t.pr} € è il prezzo di listino al lancio: di solito oggi costa meno.`:`${t.pr} € è un prezzo indicativo, non ancora verificato: quello vero lo vedi sul negozio.`}</p>`;
 function kpReal(t,key,phone){const r=KPR[key];if(!r||!r.o||!r.o.length)return;
  const o=r.o.map(x=>({s:x.s,v:Math.round(x.v),sp:x.sp||0,t:Math.round(x.v+(x.sp||0)),it:x.it!==false,zone:x.z||"it",cp:x.c||"",u:x.u})).sort((a,b)=>a.t-b.t);
- t.offers=o;t.pr=o[0].t;t.real=true;if(!phone&&r.h&&r.h.length>1){t.hist=r.h.slice(-26);t.hist[t.hist.length-1]=t.pr}
+ t.lp=t.lp||t.pr;t.offers=o;t.pr=o[0].t;t.real=true;if(!phone&&r.h&&r.h.length>1){t.hist=r.h.slice(-26);t.hist[t.hist.length-1]=t.pr}
  if(phone){t.ita=(o.find(x=>x.it)||o[0]).t;t.vars=[{r:t.r,m:t.m,d:0,n:o.length}];t.used=[];
   t.hist=r.h&&r.h.length>1?r.h.slice(-26):Array(26).fill(t.pr);t.hist[t.hist.length-1]=t.pr;t.deal=Math.max(0,Math.round((t.hist[0]-t.pr)/t.hist[0]*100))}}
 const HMAP={};
@@ -421,7 +421,7 @@ Object.entries(GC).forEach(([k,c])=>{c.k=k;c.items=c.items.map(a=>{const t={n:a[
  t.offers=LST(t);return t});
  c.items.forEach(t=>kpReal(t,k+":"+t.id));
  const rs=c.items.map(t=>t.score/Math.sqrt(t.pr)),a=Math.min(...rs),b=Math.max(...rs);c.items.forEach((t,i)=>t.val=Math.round((4+6*(rs[i]-a)/((b-a)||1))*10)/10)});
-window.KP_CAT=()=>[...P.map(x=>({k:"telefono:"+x.id,n:x.n,b:x.b,c:"telefono",pr:x.pr})),...TV.map(x=>({k:"tv:"+x.id,n:x.n,b:x.b,c:"tv",pr:x.pr})),...Object.values(GC).flatMap(c=>c.items.map(x=>({k:c.k+":"+x.id,n:x.n,b:x.b,c:c.k,pr:x.pr})))];
+window.KP_CAT=()=>[...P.map(x=>({k:"telefono:"+x.id,n:x.n,b:x.b,c:"telefono",pr:x.lp||x.pr})),...TV.map(x=>({k:"tv:"+x.id,n:x.n,b:x.b,c:"tv",pr:x.lp||x.pr})),...Object.values(GC).flatMap(c=>c.items.map(x=>({k:c.k+":"+x.id,n:x.n,b:x.b,c:c.k,pr:x.lp||x.pr})))]; // pr = listino, mai il prezzo dei negozi
 const GPAL=[["#7b4dff","#ff4d8d"],["#1fb0d6","#5b5bff"],["#12b886","#19a3c3"],["#ff7a3d","#ff4d8d"],["#3f7bff","#7ee0b8"],["#b06dff","#5b8cff"]];
 const GSH={caffe:'<rect x="22" y="14" width="56" height="16" rx="6" fill="url(#G)"/><rect x="26" y="28" width="48" height="60" rx="8" fill="url(#G)"/><rect x="36" y="40" width="28" height="18" rx="3" fill="#1f1f2a"/><path d="M40 62h20v14a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#fff"/><path d="M45 34c0-3 3-3 3-6M52 34c0-3 3-3 3-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
 friggitrice:'<rect x="22" y="12" width="56" height="78" rx="18" fill="url(#G)"/><rect x="30" y="44" width="40" height="34" rx="8" fill="#1f1f2a" opacity=".85"/><rect x="40" y="58" width="20" height="5" rx="2.5" fill="#fff"/><circle cx="50" cy="28" r="7" fill="#fff" opacity=".9"/><circle cx="50" cy="28" r="2.5" fill="#1f1f2a"/>',
