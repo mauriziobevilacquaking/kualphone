@@ -119,9 +119,15 @@ async function aliexpress() {
     prm.min_sale_price = String(Math.round(p.pr * 0.7 * 100)); prm.max_sale_price = String(Math.round(p.pr * 1.3 * 100));
     const base = Object.keys(prm).sort().map(k => k + prm[k]).join("");
     prm.sign = crypto.createHmac("sha256", env.ALI_APP_SECRET).update(base).digest("hex").toUpperCase();
-    const r = await fetch("https://api-sg.aliexpress.com/sync", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" }, body: new URLSearchParams(prm) });
+    let r, j;
+    for (let k = 0; k < 3; k++) {   // "ApiCallLimit": aspetta e riprova
+      r = await fetch("https://api-sg.aliexpress.com/sync", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" }, body: new URLSearchParams(prm) });
+      if (!r.ok) break;
+      j = await r.json();
+      if (!(j.error_response && j.error_response.code === "ApiCallLimit")) break;
+      await new Promise(res => setTimeout(res, 2000));
+    }
     if (!r.ok) { log("AliExpress:", p.n, r.status); continue; }
-    const j = await r.json();
     if (j.error_response) {
       const e = j.error_response;
       log("AliExpress: errore", p.n, JSON.stringify(e).slice(0, 200));
