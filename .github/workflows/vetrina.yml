@@ -33,4 +33,8 @@ jobs:
           git config user.email "info@kualphone.com"
           git add tools/telegram/vetrina-inviati.json
           git commit -m "Vetrina Telegram: elenco aggiornato" || exit 0
-          git pull --rebase -X theirs && git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
