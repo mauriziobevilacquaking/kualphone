@@ -1,13 +1,13 @@
-# KualPhone – stato del progetto (14 dicembre 2026, ore 14:30)
+# KualPhone – stato del progetto (14 dicembre 2026, notte)
 
 Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in italiano, sintetiche ma dettagliate; lui non tocca il codice.
 
-## DA FARE SUL SITO (richieste di Maurizio, 14/12 20:37 – non ancora fatte; lui ha detto di non lavorarci adesso)
-Viste dal suo telefono, pagina `/catalogo/` Smartphone con filtro iPhone:
-1. **Prezzi**: le schede del catalogo (es. iPhone 18 Pro Max) non mostrano nessun prezzo. Mostrare solo prezzi veri; dove non ci sono, dire chiaramente "prezzo non ancora disponibile" con link di ricerca Amazon/eBay. Mai prezzi inventati.
-2. **Filtro "Sistema" (Android / iOS)**: se è scelto iPhone (o Apple), il pulsante Android non ha senso. Le opzioni che darebbero 0 risultati vanno rese **grigie e non cliccabili**. Vale anche per le altre sezioni (marche, tipo).
-3. **Bug batteria**: muovendo il filtro Batteria i telefoni scompaiono (probabile: gli iPhone non hanno il dato batteria e vengono esclusi). I telefoni senza dato non devono sparire solo per questo; meglio mostrarli o dire "dato non disponibile".
-4. **Togliere dal pannello Filtri la sezione "Cerca per nome"** (i bottoni iPhone, Galaxy, Pixel, Redmi, Poco, Moto, Reno, Nothing). Resta la barra "Cerca un modello".
+## 14/12 notte – 4 richieste sul catalogo: FATTE (provate in locale, in attesa di build completa e push)
+1. **Prezzi**: nelle schede del catalogo senza prezzo ora c'è "Prezzo non ancora disponibile" + link "Cerca su Amazon · eBay" (tag `kualphone-21`). Nella scheda il testo dice lo stesso. Nessun prezzo inventato.
+2. **Filtri**: le opzioni che darebbero 0 risultati sono grigie e non cliccabili (marche, Sistema, Tipo, altre sezioni a bottoni, anno). Es. scelto Apple: Android e Telefono semplice grigi. Funzione `zero()` in `icfBar`; i cursori non cambiano.
+3. **Batteria**: i modelli senza il dato non spariscono più (vale per tutti i cursori tranne Prezzo, che resta solo per i modelli con prezzo). Sotto il cursore c'è la nota "N modelli senza questo dato restano nell'elenco". Provato: Apple + Batteria = 34 iPhone.
+4. **"Cerca per nome"** tolta dal pannello Filtri; resta "Cerca un modello".
+- Codice: `src/prototipo.html` (`icfPass`, `icfBar`, lista `iceList`, stili `.ichip.off`, `.icpr.no`, `.icsl`).
 
 ## 14/12 sera tardi (20:20-21:00) – controllo sito e prezzi
 - **Pinterest**: account aziendale aperto da Maurizio (info@kualphone.com), ma in Metricool il tasto "Collega un account Pinterest" non apre nulla nelle mie schede (forse popup bloccato). Da riprovare con Maurizio (consentire i popup di metricool.com). TikTok: Maurizio non vuole proseguire nell'app; registrazione sul web o rimandata.
