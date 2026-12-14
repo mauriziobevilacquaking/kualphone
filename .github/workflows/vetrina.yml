@@ -1,0 +1,33 @@
+name: Vetrina Telegram
+# Un prodotto con scheda e link Amazon sul canale Telegram, senza prezzi scritti.
+# Per ora SOLO a mano (Actions > Vetrina Telegram > Run workflow). L'orario automatico va deciso con Maurizio.
+on:
+  workflow_dispatch:
+    inputs:
+      quanti:
+        description: "Quanti prodotti pubblicare"
+        default: "1"
+permissions:
+  contents: write
+concurrency: prezzi
+jobs:
+  vetrina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pubblica sul canale
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          VETRINA_N: ${{ inputs.quanti }}
+        run: node tools/telegram/vetrina.js
+      - name: Salva i prodotti già pubblicati
+        run: |
+          git config user.name "KualPhone bot"
+          git config user.email "info@kualphone.com"
+          git add tools/telegram/vetrina-inviati.json
+          git commit -m "Vetrina Telegram: elenco aggiornato" || exit 0
+          git pull --rebase -X theirs && git push

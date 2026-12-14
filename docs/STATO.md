@@ -1,6 +1,15 @@
-# KualPhone – stato del progetto (13 dicembre 2026)
+# KualPhone – stato del progetto (14 dicembre 2026)
 
 Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in italiano, sintetiche ma dettagliate; lui non tocca il codice.
+
+## 14/12 – Lavoro del giorno (ramo `inglese`, NON ancora su `main`)
+- **Schede iPhone: fatte (34 modelli)**, controllate sulle pagine Apple di supporto (`support.apple.com/<numero>` o `/kb/SP<n>`): iPhone Duo, 18 Pro Max/Pro, 17e, 17 Pro Max/Pro, 17, Air, 16e, 16 Pro Max/Pro/Plus/16, 15 (4), 14 (4), SE 3, 13 (4), 12 (4), SE 2, 11 (3). Dati in `tools/icecat/manuali/iphone.json` (con pagina Apple di ogni modello nel gruppo "Fonte dei dati"). `tools/icecat/manuali.js` li rimette in `public/data` e viene chiamato alla fine di `importa.js`: l'importazione del lunedì non li cancella. RAM e mAh non ci sono perché Apple non li scrive (non inventati). Anno non scritto da Apple per 12 e 11: lasciato vuoto. Immagini: illustrazioni nostre in `public/img/iphone/*.svg`, mai foto Apple. Pulsante Amazon su ognuna, nessun prezzo. Per aggiungere un modello: riga in `iphone.json` + controllo sulla pagina Apple.
+- **Regali di Natale**: ogni pagina budget ha un blocco "Cerca su Amazon entro X €" (filtro prezzo di Amazon nel link, tag `kualphone-21`) e "Telefono da regalare" ha i link per budget. **Da decidere con Maurizio:** le schede sotto i blocchi mostrano ancora prezzi tipo "89 €" presi dai dati di esempio del prototipo (non da un negozio): meglio toglierli.
+- **Confronto sugli elenchi**: pulsante "+ Confronta" su ogni scheda del catalogo (fino a 3), pillola in basso, pagina `/ic-cmp-<id>--<id>/` con caratteristiche affiancate e pulsante Amazon. Idea ripresa da Kimovil, nessun testo o grafica copiati. Limite: l'indirizzo del confronto funziona dal sito, non aperto direttamente da un link condiviso.
+- **Telegram "vetrina"**: `tools/telegram/vetrina.js` + workflow `Vetrina Telegram` (solo manuale). Un prodotto con scheda e link Amazon, SENZA prezzi, con la frase di affiliazione. Prova senza inviare: `DRY=1 node tools/telegram/vetrina.js`. **Orario automatico da decidere con Maurizio.**
+- **Non fatto oggi**: classifiche separate "più venduti / qualità-prezzo" (servono vendite e prezzi veri che non abbiamo), Pinterest e Reels/Shorts (servono i suoi account Metricool), traduzioni inglesi (SIM UK, bande, £, `.co.uk`, testi legali UK), Search Console (il file di verifica `googled6f…html` c'è già sul sito: resta da inviare `sitemap.xml` dal suo account).
+- Nota: `tools/prerender.js` non scrive più "foto ufficiali" nella descrizione delle schede.
+- Per costruire: `python3 tools/split.py && node tools/prerender.js && node tools/test.js` (circa 15 minuti). Dopo ogni modifica al solo codice (non ai dati) basta `python3 tools/split.py` per provare in fretta.
 
 ## 13/12 – Versione inglese (ramo `inglese`, NON ancora pubblicata)
 - Scelto: mercato **Regno Unito**, con anche le offerte SIM UK. Piano e dettagli in `docs/PIANO-EN.md`.

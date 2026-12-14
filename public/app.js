@@ -83,6 +83,7 @@ function histBox(t,k){HMAP[k]=t;const h=t.hist;let g;
  return `<div class="box"><h2 style="margin-top:0">Storico prezzi</h2>${g}<h2>Avvisami se scende</h2><form class="alert" id="al" data-k="${k}"><input id="alv" type="number" inputmode="numeric" value="${Math.round(t.pr*.9)}" aria-label="Prezzo"><button class="btn">Crea avviso</button></form><div id="alok"></div></div>`}
 // Accessori da abbinare: ricerche su Amazon con il nostro tag (si guadagna su tutto il carrello)
 const AZ=q=>`href="https://www.amazon.it/s?k=${encodeURIComponent(q)}&tag=kualphone-21" target="_blank" rel="noopener sponsored nofollow"`;
+const AZB=(q,hi,lo)=>`href="https://www.amazon.it/s?k=${encodeURIComponent(q)}&rh=${encodeURIComponent("p_36:"+(lo?lo*100:"")+"-"+hi*100)}&tag=kualphone-21" target="_blank" rel="noopener sponsored nofollow"`;
 const ACC={
  tv:t=>[["Soundbar","soundbar TV","Audio molto più pieno delle casse della TV"],["Staffa a muro",`staffa TV ${t.in} pollici VESA`,`Per ${t.in}", controlla l'attacco VESA`],["Cavo HDMI 2.1","cavo HDMI 2.1 8K","Per console e 4K a 120 Hz"],["Chiavetta streaming","chiavetta streaming 4K","Se vuoi app in più o più veloci"]],
  laptop:t=>[["Mouse senza fili","mouse wireless silenzioso",""],["Custodia",`custodia ${t.n}`,""],["Hub USB-C","hub USB-C HDMI",""]],
@@ -271,11 +272,13 @@ function topPage(max){const L=P.filter(p=>p.pr<=max).sort((a,b)=>b.score-a.score
 const GIFTS=[50,100,300];
 function giftChips(cur){return `<div class="chips" style="margin-bottom:14px">${GIFTS.map(m=>`<a class="chip" href="#regali-${m}" aria-pressed="${cur===m}" style="text-decoration:none">Sotto ${m} €</a>`).join("")}<a class="chip" href="#regalo-telefono" aria-pressed="${cur==="tel"}" style="text-decoration:none">Telefono da regalare</a></div>`}
 function giftCard(x,i,why){return `<article class="pc tpc" style="--a:${(CATC[x.k]||CATC.phone)[0]};--b:${(CATC[x.k]||CATC.phone)[1]}"><span class="tr">${i+1}</span>${x.ill(64)}<div><a class="nm" href="${x.h}">${esc(x.n)}</a><div class="st">${esc(CATN[x.k]||x.sub)} · KQ ${f1(x.sc)}${why?" · "+esc(why):""}</div><div class="pp"><b>${x.pr} €</b></div></div><a class="btn" href="${x.h}" style="padding:9px 14px">Vedi</a></article>`}
+const GBAND=[["Cuffie e auricolari","cuffie bluetooth",0],["Smart band e fitness","smart band",0],["Casse Bluetooth","cassa bluetooth",0],["Power bank","power bank",0],["Caricabatterie wireless","caricatore wireless",0],["Smartwatch","smartwatch",50],["Friggitrici ad aria","friggitrice ad aria",50],["Macchine da caffè","macchina da caffè",50],["Tablet","tablet",100],["Robot aspirapolvere","robot aspirapolvere",100],["Smartphone","smartphone",100],["Smart TV","smart tv",100]];
+function giftAz(max){const L=GBAND.filter(g=>g[2]<max);return `<section class="box" style="margin-bottom:14px"><h2 style="margin-top:0">Cerca su Amazon entro ${max} €</h2><p class="st">Si apre Amazon con il budget già impostato: il prezzo e la data di consegna li vedi lì, sempre aggiornati.</p><div class="chips">${L.map(g=>`<a class="chip" ${AZB(g[1],max)} style="text-decoration:none">${g[0]}</a>`).join("")}</div><p class="note" style="margin-top:10px">Natale è vicino: prima di ordinare controlla la data di consegna scritta da Amazon nella pagina del prodotto.</p></section>`}
 function giftPage(max){const sc=x=>x.k==="phone"?byId[x.id].score:x.k==="tv"?tvById[x.id].score:GC[x.k].items.find(t=>t.id===x.id).score;
  const L=ITEMS.filter(x=>x.pr<=max).map(x=>({...x,sc:sc(x)})).sort((a,b)=>b.sc-a.sc),per={},out=[];
  for(const x of L){if((per[x.k]||0)>=2)continue;per[x.k]=(per[x.k]||0)+1;out.push(x);if(out.length>=12)break}
  const kinds=[...new Set(out.map(x=>CATN[x.k]))];
- return top("home",`Regali tech sotto ${max} €`,`Idee regalo di Natale scelte per qualità e prezzo: ${kinds.slice(0,4).join(", ").toLowerCase()} e altro.`)+`<main class="g"><div class="wrap" style="max-width:860px">${giftChips(max)}
+ return top("home",`Regali tech sotto ${max} €`,`Idee regalo di Natale scelte per qualità e prezzo: ${kinds.slice(0,4).join(", ").toLowerCase()} e altro.`)+`<main class="g"><div class="wrap" style="max-width:860px">${giftChips(max)}${giftAz(max)}
  ${out.length?out.map((x,i)=>giftCard(x,i)).join(""):`<p class="empty">Nessun regalo sotto questa cifra.</p>`}
  <p class="note">Ordinati per punteggio KQ, massimo due per tipo di prodotto. Prima di comprare controlla sulla pagina del negozio la data di consegna prevista: per gli ordini sotto Natale fa la differenza.</p></div></main>`}
 function giftPhone(){const W=p=>({k:"phone",id:p.id,n:p.n,h:"#p-"+p.id,pr:p.pr,sc:p.score,ill:w=>ph(p,w)}),best=(f,s)=>P.filter(f).sort(s||((a,b)=>b.score-a.score))[0];
@@ -284,7 +287,7 @@ function giftPhone(){const W=p=>({k:"phone",id:p.id,n:p.n,h:"#p-"+p.id,pr:p.pr,s
   ["Per chi ama le foto","La fotocamera migliore sotto 600 €",best(p=>p.pr<=600,(a,b)=>b.cam-a.cam||b.score-a.score)],
   ["Il regalo che fa colpo","Il punteggio KQ più alto",best(()=>true)],
   ["Il più conveniente","Il miglior rapporto qualità-prezzo",best(()=>true,(a,b)=>b.score/Math.sqrt(b.pr)-a.score/Math.sqrt(a.pr))]].filter(g=>g[2]);
- return top("home","Telefono da regalare a Natale","Il telefono giusto per chi lo riceve, non per chi lo compra: cinque scelte rapide.")+`<main class="g"><div class="wrap" style="max-width:860px">${giftChips("tel")}
+ return top("home","Telefono da regalare a Natale","Il telefono giusto per chi lo riceve, non per chi lo compra: cinque scelte rapide.")+`<main class="g"><div class="wrap" style="max-width:860px">${giftChips("tel")}<section class="box" style="margin-bottom:14px"><h2 style="margin-top:0">Smartphone su Amazon per budget</h2><p class="st">Si apre Amazon con il budget già impostato.</p><div class="chips">${[150,250,400,600].map(m=>`<a class="chip" ${AZB("smartphone",m)} style="text-decoration:none">Fino a ${m} €</a>`).join("")}</div></section>
  ${G.map(([t,w,p],i)=>`<h2 style="margin:18px 0 8px">${t}</h2>${giftCard(W(p),i,w)}`).join("")}
  <p class="note">Non sai cosa preferisce? Fai il <a href="#guida">test da 1 minuto</a> pensando a chi riceverà il regalo.</p></div></main>`}
 const GC={
@@ -840,6 +843,7 @@ function fab(){const h=R()||"home",n=filtered().length,k=catOf(h);
  else if(h==="tv"||(k&&k!=="phone"&&h==="c-"+k)){const f=fx(k),L=catItems(k),na=(f.brands.size?1:0)+(f.max<Math.max(...L.map(t=>t.pr))?1:0);out=`<button class="fpill" data-fxopen><span>Filtra<small>${na?na+" filtri attivi · ":""}${applyFX(k,L).length} ${catName(k).toLowerCase()}</small></span><span class="b">Apri</span></button>`}
  if(k==="phone"&&cmp.size&&!pp)out+=`<a class="fpill c" href="#cmp-${[...cmp].join("-vs-")}">Confronta ${cmp.size}</a><button class="fpill xx" data-cmpclr="phone" aria-label="Svuota confronto">×</button>`;
  else if(k&&k!=="phone"&&cxSet(k).size&&!h.startsWith("cx-"))out+=`<a class="fpill c" href="#cx-${k}--${[...cxSet(k)].join("--")}">Confronta ${cxSet(k).size}</a><button class="fpill xx" data-cmpclr="${k}" aria-label="Svuota confronto">×</button>`;
+ if(ICMP.length&&!h.startsWith("ic-cmp-"))out+=(ICMP.length>1?`<a class="fpill c" href="#ic-cmp-${ICMP.join("--")}">Confronta ${ICMP.length}</a>`:`<span class="fpill c" style="opacity:.85">Scegli un altro modello</span>`)+`<button class="fpill xx" data-icclr aria-label="Svuota confronto">×</button>`;
  $("fab").innerHTML=out;
 }
 function drawSheet(){const s=$("sheet");s.hidden=!SHEET;if(!SHEET)return;if(SHEET!=="f"){s.innerHTML=({v:versHtml,m:moreHtml,l:listsHtml,s:scoreHtml,fx:fxHtml}[SHEET])();return}const brands=[...new Set(P.map(p=>p.b))];
@@ -869,6 +873,14 @@ const iceErr=()=>`<main class="g"><div class="wrap"><p class="empty">Questa pagi
 const iceImg=(u,n,z)=>(u&&u[0]==="~"&&(u="https://images.icecat.biz/img/"+u.slice(1)),u)?`<img class="icimg" src="${esc(u)}" alt="${esc(n)}" width="${z}" height="${z}" loading="lazy" referrerpolicy="no-referrer">`:"";
 const ICEPG=48;
 // prezzi veri dei negozi (public/data/prezzi.js, chiave "scheda:<id>"): il più basso, spedizione inclusa
+const ICMP=[];
+function iceCmp(arg){const ids=arg.split("--").filter(Boolean).slice(0,3);let wait=false;
+ for(const id of ids){if(ICE.p[id]===undefined){wait=true;const b=iceBucket(id);iceGet("b"+b,"/data/p/"+b+".json?v="+(ICE.v||""),d=>{if(d)Object.assign(ICE.p,d);if(!ICE.p[id])ICE.p[id]=false})}}
+ const hd=top("categorie","Confronto","Le caratteristiche una accanto all'altra.",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a> › <span>Confronto</span></div>`);
+ if(wait)return hd+iceLoad();const T=ids.map(id=>ICE.p[id]).filter(Boolean);if(T.length<2)return hd+`<main class="g"><div class="wrap"><p class="empty">Scegli almeno due modelli dall'elenco con il pulsante "+ Confronta". <a href="#catalogo">Torna al catalogo</a></p></div></main>`;
+ const C=iceCatsGet(),c=C&&C.find(x=>x.k===T[0].c),F=(c&&c.fil||[]).filter(x=>x.u!=="none"&&x.k!=="tipo"),fv=(f,v)=>v===undefined||v===""||v===null?"non indicato":v===1||v===true?"Sì":typeof v==="number"?v.toLocaleString("it-IT")+(f.k==="sc"?"\"":(f.un||"")):String(v);
+ const rows=F.map(f=>[f.l,T.map(t=>fv(f,t.f&&t.f[f.k]))]).filter(r=>r[1].some(x=>x!=="non indicato"));
+ return hd+`<main class="g"><div class="wrap"><div class="iccmp"><table><thead><tr><th></th>${T.map(t=>`<th><a href="#sc-${t.id}">${iceImg(t.img,t.n,64)}<b>${esc(t.n)}</b></a><a class="btn" ${AZ(t.n)} style="padding:8px 6px;margin-top:8px;font-size:12px;text-align:center">Vedi su Amazon</a></th>`).join("")}</tr></thead><tbody>${rows.map(([l,v])=>`<tr><th>${esc(l)}</th>${v.map(x=>`<td${x==="non indicato"?' class="st"':""}>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Dove un dato non è indicato dal produttore o dall'elenco, leggi la scheda completa. Il prezzo lo vedi sul sito del negozio.</p></div></main>`}
 const icePr=id=>{const e=window.KP_PREZZI&&KP_PREZZI.p&&KP_PREZZI.p["scheda:"+id];if(!e||!e.o||!e.o.length)return null;return e};
 function icePrezzi(L){let n=0;for(const t of L){const e=icePr(t.id);if(e){(t.f=t.f||{}).pr=Math.round(Math.min(...e.o.map(o=>o.v+(o.sp||0))));n++}}L.np=n;return L}
 
@@ -974,7 +986,7 @@ function iceList(arg){const m=arg.split("--"),k=m[0],pg=Math.max(1,+m[1]||1);con
  const bar=icfBar(k,L,FL.length)+(act?`<p class="st icres"><b>${FL.length.toLocaleString("it-IT")}</b> modelli trovati · <button class="linkb icreset" type="button">Azzera filtri</button></p>`:"");
  const more=act&&FL.length>CF.lim?`<p style="text-align:center"><button class="btn ghost icmore" type="button">Mostra altri ${Math.min(ICEPG,FL.length-CF.lim)}</button></p>`:"";
  const nav=np>1?`<nav class="icpg">${pg>1?`<a class="chip" href="#ct-${k}${pg>2?"--"+(pg-1):""}">‹ Precedente</a>`:""}<span class="st">Pagina ${pg} di ${np}</span>${pg<np?`<a class="chip" href="#ct-${k}--${pg+1}">Successiva ›</a>`:""}</nav>`:"";
- return hd+`<main class="g"><div class="wrap">${bar}${act&&!FL.length?`<p class="empty">Nessun modello con questi filtri.</p>`:""}<div class="iclist">${P.map(t=>`<a class="iccard" href="#sc-${t.id}" style="--a:${icCol(t.b)[0]};--b:${icCol(t.b)[1]}"><span class="icbg">${iceImg(t.img,t.n,96)}</span><span><b>${esc(t.n)}</b><span class="st">${esc(t.b)}${t.y?" · "+t.y:""}</span>${t.f&&t.f.pr?`<span class="icpr">da ${t.f.pr.toLocaleString("it-IT")} €</span>`:""}<span class="ichl">${(t.hl||[]).map(x=>icShort(x[0],x[1])).map(([a,b])=>`<span><small>${esc(a)}</small>${esc(b)}</span>`).join("")}</span></span></a>`).join("")}</div>${more}${act?"":nav}<p class="note">${ICENOTE}</p></div></main>`}
+ return hd+`<main class="g"><div class="wrap">${bar}${act&&!FL.length?`<p class="empty">Nessun modello con questi filtri.</p>`:""}<div class="iclist">${P.map(t=>`<div class="icw"><a class="iccard" href="#sc-${t.id}" style="--a:${icCol(t.b)[0]};--b:${icCol(t.b)[1]}"><span class="icbg">${iceImg(t.img,t.n,96)}</span><span><b>${esc(t.n)}</b><span class="st">${esc(t.b)}${t.y?" · "+t.y:""}</span>${t.f&&t.f.pr?`<span class="icpr">da ${t.f.pr.toLocaleString("it-IT")} €</span>`:""}<span class="ichl">${(t.hl||[]).map(x=>icShort(x[0],x[1])).map(([a,b])=>`<span><small>${esc(a)}</small>${esc(b)}</span>`).join("")}</span></span></a><button class="iccb${ICMP.includes(t.id)?" on":""}" type="button" data-icc="${t.id}" aria-pressed="${ICMP.includes(t.id)}" aria-label="${ICMP.includes(t.id)?"Togli dal confronto":"Aggiungi al confronto"}">${ICMP.includes(t.id)?"✓ Nel confronto":"+ Confronta"}</button></div>`).join("")}</div>${more}${act?"":nav}<p class="note">${ICENOTE}</p></div></main>`}
 const iceBucket=id=>{let h=5381;for(let i=0;i<id.length;i++)h=((h*33)^id.charCodeAt(i))>>>0;return h%512};
 function iceSheet(id){const C0=iceCatsGet();if(ICE.p[id]===undefined&&C0!==undefined){const b=iceBucket(id);iceGet("b"+b,"/data/p/"+b+".json?v="+(ICE.v||""),d=>{if(d)Object.assign(ICE.p,d);if(!ICE.p[id])ICE.p[id]=false})}const t=ICE.p[id],C=iceCatsGet();
  if(t===undefined)return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a></div>`)+iceLoad();
@@ -1007,6 +1019,7 @@ function render(keep){
  else if(h.startsWith("c-")){const m=h.slice(2).split("--"),c=GC[m[0]],t=c&&m[1]&&c.items.find(x=>x.id===m[1]);html=c?(t?gPage(c,t):gList(c)):home()}
  
  else if(/^top-\d+$/.test(h))html=topPage(+h.slice(4));
+ else if(h.startsWith("ic-cmp-"))html=iceCmp(h.slice(7));
  else if(/^regali-(50|100|300)$/.test(h))html=giftPage(+h.slice(7));
  else if(h==="regalo-telefono")html=giftPhone();
  else if(h.startsWith("tv-")&&tvById[h.slice(3)])html=tvPage(tvById[h.slice(3)]);
@@ -1050,6 +1063,8 @@ document.addEventListener("click",e=>{const ca=e.target.closest("a[data-cp]");if
  if(d.fxopen!==undefined){SHEET="fx";drawSheet();return}
  if(d.fxs){fx(catOf(R())).sort=d.fxs;render(true);return}
  if(d.fxb){const f=fx(catOf(R()));f.brands.has(d.fxb)?f.brands.delete(d.fxb):f.brands.add(d.fxb);render(true);return}
+ if(d.icc){const i=ICMP.indexOf(d.icc);if(i>=0)ICMP.splice(i,1);else if(ICMP.length<3)ICMP.push(d.icc);else{toast("Puoi confrontare al massimo 3 prodotti");return}render(true);return}
+ if(d.icclr!==undefined){ICMP.length=0;if(R().startsWith("ic-cmp-"))history.back();else render(true);return}
  if(d.cx){const [k,id]=d.cx.split("|"),s=cxSet(k);if(s.has(id))s.delete(id);else if(s.size<3)s.add(id);else{toast("Puoi confrontare al massimo 3 prodotti");return}render(true);return}
  if(d.cmpclr){if(d.cmpclr==="phone")cmp.clear();else cxSet(d.cmpclr).clear();if(R().startsWith("cx-")||R().startsWith("cmp-"))history.back();else render(true);return}
  if(d.ht){HT.a[d.ht]=d.v;HT.step++;render();scrollTo(0,0);return}

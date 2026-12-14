@@ -1,0 +1,39 @@
+// Vetrina automatica sul canale Telegram: un prodotto alla volta, con scheda KualPhone e link Amazon.
+// NIENTE prezzi scritti (Amazon ha regole severe sui prezzi non presi dalle sue API). Nessun prezzo inventato.
+// Serve il secret TELEGRAM_BOT_TOKEN. Prova senza inviare: DRY=1 node tools/telegram/vetrina.js
+"use strict";
+const fs = require("fs"), path = require("path");
+const ROOT = path.join(__dirname, "..", "..");
+const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
+const TOKEN = process.env.TELEGRAM_BOT_TOKEN, CHAT = process.env.TELEGRAM_CHAT || "@kualphoneofferte", DRY = !!process.env.DRY;
+const N = +(process.env.VETRINA_N || 1), TAG = "kualphone-21";
+const SENT_F = path.join(__dirname, "vetrina-inviati.json");
+if (!TOKEN && !DRY) { console.log("Vetrina: token mancante, salto"); process.exit(0); }
+if (cfg.demo && !DRY) { console.log("Vetrina: sito in Anteprima, non pubblico"); process.exit(0); }
+const CATS = [["telefoni", "📱", "Smartphone"], ["tv", "📺", "TV"], ["tablet", "🧩", "Tablet"], ["cuffie", "🎧", "Cuffie"], ["smartwatch", "⌚", "Smartwatch"]];
+const rd = f => JSON.parse(fs.readFileSync(f, "utf8"));
+const sent = fs.existsSync(SENT_F) ? rd(SENT_F) : { visti: [], giro: 0 };
+const esc = s => String(s).replace(/[<&>]/g, c => ({ "<": "&lt;", "&": "&amp;", ">": "&gt;" }[c]));
+const az = q => `https://www.amazon.it/s?k=${encodeURIComponent(q)}&tag=${TAG}`;
+// per ogni categoria: prima i modelli più recenti (anno noto), poi gli altri, già visti esclusi
+const pool = CATS.map(([k, em, nome]) => {
+  const f = path.join(ROOT, "public", "data", "cat", k + ".json"); if (!fs.existsSync(f)) return null;
+  const L = rd(f).filter(p => p.img && p.hl && p.hl.length >= 3 && !sent.visti.includes(p.id));
+  L.sort((a, b) => (b.y || 0) - (a.y || 0)); return { k, em, nome, L: L.slice(0, 40) };
+}).filter(c => c && c.L.length);
+if (!pool.length) { console.log("Vetrina: niente di nuovo da pubblicare"); process.exit(0); }
+const scelti = [];
+for (let i = 0; i < N; i++) { const c = pool[(sent.giro + i) % pool.length], p = c.L.shift(); if (p) scelti.push({ c, p }) }
+(async () => {
+  for (const { c, p } of scelti) {
+    const righe = p.hl.slice(0, 4).map(([a, b]) => `• ${esc(a)}: ${esc(b)}`).join("\n");
+    const text = `${c.em} <b>${esc(p.n)}</b>\n${righe}\n\n👉 <a href="${cfg.site}/scheda/${p.id}/">Scheda completa su KualPhone</a>\n🛒 <a href="${az(p.n)}">Vedi su Amazon</a> (il prezzo di oggi lo trovi lì)\n\n<i>Link di affiliazione: come Partner Amazon, KualPhone guadagna dagli acquisti idonei, senza costi per te.</i>`;
+    if (DRY) { console.log(text, "\n---"); continue }
+    const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: CHAT, text, parse_mode: "HTML", link_preview_options: { is_disabled: true } }) });
+    const j = await r.json();
+    if (j.ok) { sent.visti.push(p.id); console.log("Vetrina: pubblicato", p.n) } else console.log("Vetrina: errore", j.description);
+    await new Promise(z => setTimeout(z, 3000));
+  }
+  if (!DRY) { sent.giro += scelti.length; fs.writeFileSync(SENT_F, JSON.stringify(sent)) }
+})();
