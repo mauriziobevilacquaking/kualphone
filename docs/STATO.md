@@ -2,6 +2,13 @@
 
 Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in italiano, sintetiche ma dettagliate; lui non tocca il codice.
 
+## 14/12 sera tardi (20:20-21:00) – controllo sito e prezzi
+- **Pinterest**: account aziendale aperto da Maurizio (info@kualphone.com), ma in Metricool il tasto "Collega un account Pinterest" non apre nulla nelle mie schede (forse popup bloccato). Da riprovare con Maurizio (consentire i popup di metricool.com). TikTok: Maurizio non vuole proseguire nell'app; registrazione sul web o rimandata.
+- **Prezzi**: sono già collegati a ogni prodotto in automatico (codice a barre o nome). Oggi solo 14 prodotti hanno prezzi veri: AliExpress 9 e Xiaomi 5. Mancano le fonti, non il collegamento: chiavi eBay (da Maurizio), MediaWorld e Unieuro (Awin in attesa), TIM (richiesta da fare). Nessun prezzo inventato. L'ultimo giro `Prezzi veri` delle 17:24 è fallito solo per collisione di push (innocuo).
+- **Bug corretto**: nelle schede in elenco, se non c'era una versione italiana, compariva "Versione italiana 322 €" (era il prezzo Global). Ora dice "Solo versione Global". Build e test ok (6.936 pagine, nessun errore JS).
+- Controllati sul sito live: home, ricerca ("samsung a56" trova i modelli), scheda Galaxy A56 (prezzi, avviso Global, Funziona in Italia, TIM/Vodafone/WindTre/Iliad/Fastweb).
+- Da guardare: lo "Storico prezzi" è piatto (un solo punto) finché non ci sono più giri di prezzi.
+
 ## 14/12 sera (18:00-19:15) – nuova chat con PC acceso
 - **eBay Partner Network: account ATTIVO** (email EPNHelp del 14/12, ID 8412506). Per i prezzi eBay servono le chiavi API eBay (sviluppatori), non ancora fatte.
 - **Awin**: Samsung ES rifiutato (14/12). MediaWorld e Unieuro già in attesa. Euronics, Trony ed ePRICE non compaiono nel marketplace Awin Italia: non candidabili lì.
