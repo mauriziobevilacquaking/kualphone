@@ -4,7 +4,7 @@ Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in itali
 
 ## 14/12 11:45 – Controlli (nuova chat)
 - Telegram: il canale ha solo "Channel created"; il workflow Vetrina non ha ancora girato (primo giro alle 12:30). Ricontrollare dopo.
-- Chrome: l'estensione non era collegata, email KualPhone non lette.
+- Email lette alle 11:50 (Chrome, bevilacquaking@gmail.com): **Acer BE, NL, SE approvati** su Awin (5%). **Rifiutati oggi**: LG NL, Vodafone DE, Coolblue Recruitment, Fnac ES. **AliExpress Open Platform: profilo approvato il 13/12** → ora si può creare l'app e avere le chiavi API. eBay: pratica di assistenza n. 00461380 aperta il 13/12, ancora senza risposta. Invito Awin da IB-Elektroniks (CH).
 - Metricool: brand 8102838 senza social collegati; il tool non può creare brand né collegare account.
 
 ## 14/12 – Lavoro del giorno (PUBBLICATO su `main` alle 11; il ramo `inglese` coincide con `main`)
