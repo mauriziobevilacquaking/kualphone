@@ -2,6 +2,15 @@
 
 Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in italiano, sintetiche ma dettagliate; lui non tocca il codice.
 
+## 14/12 sera (18:00-19:15) – nuova chat con PC acceso
+- **eBay Partner Network: account ATTIVO** (email EPNHelp del 14/12, ID 8412506). Per i prezzi eBay servono le chiavi API eBay (sviluppatori), non ancora fatte.
+- **Awin**: Samsung ES rifiutato (14/12). MediaWorld e Unieuro già in attesa. Euronics, Trony ed ePRICE non compaiono nel marketplace Awin Italia: non candidabili lì.
+- **Search Console**: `sitemap.xml` già inviata il 10/12 e letta il 14/12 (stato "Riuscita"). Fatto.
+- **Metricool**: brand rinominato "KualPhone" (id 8102838). Solo Facebook collegato; Instagram da collegare a mano da Maurizio (login suo). Attenzione: il popup "Speak with Metricool from Claude" copre le schede; il suo pulsante "Create a report" apre claude.ai (non cliccare).
+- Immagini dei 4 post social copiate in `src/img/post-*.png` (pubbliche su `kualphone.com/img/`). Testi in `social/testi-social.md`.
+- Corretto "da Infinity €" nella scheda (tab Usato senza offerte).
+- `config.json`: `demo: false` (sito aperto e indicizzato dal 10/12), diverso da quanto scritto nel riassunto della chat precedente.
+
 ## 14/12 pomeriggio – AliExpress attivo (chat delle 12:35)
 - **Account GitHub**: il repo è di `mauriziobevilacquaking`; la Gmail bevilacquaking@gmail.com è legata a un ALTRO account (`ZoroKingMaurizio`, senza accesso al repo). Sul PC Chrome ora è uscito da GitHub; Maurizio è dentro con l'account giusto **solo dal telefono**. Password di mauriziobevilacquaking: Maurizio non la trova (email dell'account sconosciuta, non è nelle due Gmail).
 - **Secret AliExpress messi** (da Maurizio, dal telefono): ALI_APP_KEY, ALI_TRACKING_ID, ALI_APP_SECRET. App AliExpress "KualPhone" ora **Online** (approvata). L'App Secret è stato scritto in chat: se serve più sicurezza, "Reset" su AliExpress e rimetterlo su GitHub.
