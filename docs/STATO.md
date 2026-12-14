@@ -12,6 +12,7 @@ Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in itali
 - **Instagram** @kualphone già collegato a Metricool; programmati gli stessi 4 post (16, 18, 21, 23/12 alle 18:30) su Facebook e Instagram.
 - Aperte per Maurizio (da finire a mano: password, data di nascita, termini): eBay Developers (nome utente kualphone, info@kualphone.com), TikTok e Pinterest (info@kualphone.com). Poi servono le chiavi eBay Production (App ID, Cert ID) come secret GitHub.
 - SIM: Lyca (Awin, approvato). TIM ha un programma Awin (merchant 9773, pagina `ui.awin.com/merchant-profile/9773`): richiesta da fare con il login di Maurizio. Fastweb e Optima non trovati su Awin Italia (da cercare su altre reti). WINDTRE Mobile già in attesa.
+- **Instagram: 32 post programmati** (3 al giorno, 08:30, 12:30 e 20:30, dal 15 al 26/12; il 12:30 manca il 16, 18, 21, 23 perché quel giorno c'è già il post delle 18:30). Immagini `src/img/ig-*.jpg` (25 telefoni consigliati, 4 classifiche KQ, 3 fasce di listino), generate con dati veri della scheda (KQ, batteria, listino). Script in locale, non nel repo: se serve rifarle, rigenerare dai file `public/telefono/*/index.html`. Da fare dopo il 26/12: nuova tornata di post; meglio aggiungere Reels (video) perché Instagram li spinge di più.
 - `config.json`: `demo: false` (sito aperto e indicizzato dal 10/12), diverso da quanto scritto nel riassunto della chat precedente.
 
 ## 14/12 pomeriggio – AliExpress attivo (chat delle 12:35)
