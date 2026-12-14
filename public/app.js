@@ -205,7 +205,7 @@ function listsHtml(){const c=MINE.find(x=>x.id===MY),G={seen:SEEN,cmp:[...cmp],f
  ${L.length?L.map(id=>{const p=byId[id];return p?`<a class="tl" href="#p-${p.id}">${ph(p,44)}<span><b>${esc(p.n)}</b><small>${p.r} GB · ${p.m} GB · da ${p.pr} €</small></span><span style="margin-left:auto;color:var(--pri);font-weight:800;white-space:nowrap">Scheda ›</span></a>`:""}).join(""):`<p class="empty">Ancora vuota.</p>`}
  ${LTAB==="cmp"&&cmp.size>1?`<a class="btn" style="width:100%;margin-top:12px" href="#cmp-${[...cmp].join("-vs-")}">Confronta ${cmp.size} telefoni</a>`:""}</div>`}
 function scoreHtml(){const p=byId[R().slice(2)];if(!p)return"";
- return `<div class="sp" role="dialog" aria-label="Punteggio" style="padding:0;overflow:auto"><div class="sgreen kqbg"><button class="btn ghost" data-close style="float:right;padding:8px 14px;min-height:0">Chiudi</button><div class="sbig"><img src="${BRAIN}" alt="" style="width:96px;height:auto">${f1(p.score)}<span>KQ<br>Quoziente Kual</span></div>
+ return `<div class="sp" role="dialog" aria-label="Punteggio" style="padding:0;overflow:auto"><div class="sgreen kqbg"><button class="btn ghost" data-close style="float:right;padding:8px 14px;min-height:0">Chiudi</button><div class="sbig"><img src="/img/logo-cervello-s.webp" alt="" width="96" height="96" style="width:96px;height:auto">${f1(p.score)}<span>KQ<br>Quoziente Kual</span></div>
  ${subs(p).map(([l,v])=>`<div class="srow"><b>${f1(v)}</b><span>${l} · peso ${[20,25,20,10,25][subs(p).findIndex(x=>x[0]===l)]}%</span></div>`).join("")}<div class="srow" style="border-top:1px solid #ffffff44;margin-top:8px;padding-top:12px"><b>${f1(p.val)}</b><span>KQ€ · qualità-prezzo, a parte</span></div></div>
  <div style="padding:20px"><h3 style="display:block">Come lo calcoliamo</h3><p>Il <b>KQ</b>, il Quoziente Kual, misura <b>quanto è buono il telefono</b>: prestazioni, fotocamera, batteria e ricarica, schermo e connettività, dalle specifiche ufficiali.</p>
  <p>Ogni area prende un voto confrontando il telefono con tutti quelli in vendita oggi, poi facciamo la media con i pesi indicati sopra. La durata (aggiornamenti, impermeabilità, riparabilità) conta dentro design e batteria.</p><p>Il <b>KQ€</b>, il rapporto qualità-prezzo, lo teniamo separato. Così vedi subito sia quanto vale il telefono, sia se a quel prezzo conviene. Altri siti mescolano le due cose e un telefono mediocre ma scontato sembra il migliore.</p>
@@ -564,7 +564,7 @@ function budW(){const bins=[];for(let x=150;x<2000;x+=x<800?50:100)bins.push([x,
  <div class="budl"><span>150 €</span><span>2.000 € e oltre</span></div></div>`}
 function updBud(){const r=$("budr");if(!r)return;const L=P.filter(p=>p.pr<=BUD),b=L.slice().sort((x,y)=>y.score-x.score)[0];const CL=ICE.list.telefoni,cx=CL&&CL.np>=CL.length*.3?CL.filter(t=>t.f&&t.f.pr<=BUD).length:0;
  const CC=iceCatsGet(),cc=CC&&CC.find(x=>x.k==="telefoni"),pri=CL&&CL.np>=CL.length*.3;
- $("budv").textContent=`Fino a ${BUD} €`;$("budn").textContent=pri?`Vedi i ${(L.length+cx).toLocaleString("it-IT")} telefoni`:L.length?`Vedi i ${L.length} telefoni consigliati`:cc?`Nessun consigliato: vedi tutti i ${cc.cnt.toLocaleString("it-IT")} telefoni`:"Nessun telefono a questa cifra";
+ $("budv").textContent=`Fino a ${BUD} €`;$("budn").textContent=pri||L.length?"Vedi i telefoni":cc?"Vedi tutti i telefoni":"Nessun telefono a questa cifra";
  document.querySelectorAll(".bins i").forEach(i=>i.classList.toggle("in",+i.dataset.lo<BUD));
  const bb=$("budb");if(b){bb.href="#p-"+b.id;bb.innerHTML=`${ph(b,40)}<span><small>Il migliore fino a ${BUD} €</small><b>${esc(b.n)}</b><em>KQ ${f1(b.score)} · ${b.pr} €</em></span><i>›</i>`}else{bb.removeAttribute("href");bb.innerHTML="<span><b>Nessun telefono a questa cifra</b></span>"}}
 
@@ -661,7 +661,7 @@ function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout
 function top(active,title,sub,extra=""){
  const cats=[["home","Telefoni",CI.phone],["tv","TV",CI.tv],["categorie","Categorie",CI.grid],["guida","Test",CI.quiz],["sim","SIM",CI.sim],["","Più",CI.more,2]];
  const cico=(h,ic)=>{const c=CIC[h]||CIC[""];return `<span class="cico" style="--c1:${c[0]};--c2:${c[1]};color:${c[1]}">${ic}</span>`};
- return `<header class="mesh g th-${({home:"home",tv:"tv",offerte:"offerte",aste:"aste",guida:"guida",sim:"sim",invita:"invita",profilo:"invita",categorie:"cat"})[active]||"home"}"><svg class="wave" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg1" gradientUnits="userSpaceOnUse" x1="0" x2="800"><stop offset="0" stop-color="#3ddc84"/><stop offset=".5" stop-color="#19c3b3"/><stop offset="1" stop-color="#3ddc84"/></linearGradient><linearGradient id="wg2" gradientUnits="userSpaceOnUse" x1="0" x2="800"><stop offset="0" stop-color="#ff4d8d"/><stop offset=".5" stop-color="#ffb03d"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs><g class="wl wl1"><path class="wglow" d="M0 300 Q 200 190 400 300 T 800 300 T 1200 300 T 1600 300" stroke="url(#wg1)"/><path d="M0 300 Q 200 190 400 300 T 800 300 T 1200 300 T 1600 300" stroke="url(#wg1)" stroke-width="6"/></g><g class="wl wl2"><path class="wglow" d="M0 350 Q 200 420 400 350 T 800 350 T 1200 350 T 1600 350" stroke="url(#wg2)"/><path d="M0 350 Q 200 420 400 350 T 800 350 T 1200 350 T 1600 350" stroke="url(#wg2)" stroke-width="5"/></g><g class="wl wl3"><path d="M0 250 Q 200 150 400 250 T 800 250 T 1200 250 T 1600 250" stroke="#fff" stroke-width="2" opacity=".45"/></g></svg><div class="wrap"><div class="hd"><a class="logo" href="#home" aria-label="KualPhone"><img src="/img/logo.jpg" alt="KualPhone" width="640" height="231"></a>
+ return `<header class="mesh g th-${({home:"home",tv:"tv",offerte:"offerte",aste:"aste",guida:"guida",sim:"sim",invita:"invita",profilo:"invita",categorie:"cat"})[active]||"home"}"><svg class="wave" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg1" gradientUnits="userSpaceOnUse" x1="0" x2="800"><stop offset="0" stop-color="#3ddc84"/><stop offset=".5" stop-color="#19c3b3"/><stop offset="1" stop-color="#3ddc84"/></linearGradient><linearGradient id="wg2" gradientUnits="userSpaceOnUse" x1="0" x2="800"><stop offset="0" stop-color="#ff4d8d"/><stop offset=".5" stop-color="#ffb03d"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs><g class="wl wl1"><path class="wglow" d="M0 300 Q 200 190 400 300 T 800 300 T 1200 300 T 1600 300" stroke="url(#wg1)"/><path d="M0 300 Q 200 190 400 300 T 800 300 T 1200 300 T 1600 300" stroke="url(#wg1)" stroke-width="6"/></g><g class="wl wl2"><path class="wglow" d="M0 350 Q 200 420 400 350 T 800 350 T 1200 350 T 1600 350" stroke="url(#wg2)"/><path d="M0 350 Q 200 420 400 350 T 800 350 T 1200 350 T 1600 350" stroke="url(#wg2)" stroke-width="5"/></g><g class="wl wl3"><path d="M0 250 Q 200 150 400 250 T 800 250 T 1200 250 T 1600 250" stroke="#fff" stroke-width="2" opacity=".45"/></g></svg><div class="wrap"><div class="hd"><a class="logo" href="#home" aria-label="KualPhone"><img class="lk" src="/img/logo-k-s.webp" alt="" width="40" height="40"><span class="lw">Kual<b>Phone</b></span></a>
  <label class="search">${I.search}<input id="q" type="search" placeholder="Cerca" value="${esc(F.q)}" aria-label="Cerca"></label>
  <a class="ic xs" href="#profilo" aria-label="Avvisi prezzo">${I.bell}${ALERTS.length?"<i></i>":""}</a><button class="ic" data-share="" aria-label="Condividi">${I.share}</button><button class="ic lst" data-lists aria-label="Le tue liste">${I.list}</button><button class="ic" data-th aria-label="Cambia tema chiaro o scuro">${document.documentElement.dataset.kp==="dark"?I.sun:I.moon}</button><a class="ic" href="#profilo" aria-label="Profilo">${I.user}</a></div>
  <nav class="cats">${cats.map(([h,l,ic,soon])=>soon===2?`<button class="cat" data-more>${cico(h,ic)}${l}</button>`:soon?`<button class="cat soon" data-soon="${l}">${cico(h,ic)}${l}<small>presto</small></button>`:`<a class="cat${h===active?" on":""}" href="#${h}">${cico(h,ic)}${l}</a>`).join("")}</nav>
@@ -676,16 +676,28 @@ function card(p){const pr=F.ita?p.ita:p.pr,o=F.ita?p.offers.find(x=>x.it):p.offe
  <div class="pcb"><div class="spec"><div class="kqm">${ring(p.score)}<small>KQ</small></div><div><div class="mini"><span><small>Schermo</small>${String(p.s).replace(".",",")}"</span><span><small>Peso</small>${p.w} g</span><span><small>Batteria</small>${p.bat} mAh</span><span><small>Ricarica</small>${p.ch} W</span></div><div class="nets" style="margin-top:6px"><span>5G</span><span>NFC</span><span>${p.ip}</span></div></div></div>
  <div class="pbox">${!F.ita&&!o.it?`<div class="st">Versione italiana ${p.ita} €</div>`:`<div class="st">${nNeg(p)}</div>`}<a class="ppill" href="#p-${p.id}">${pr} €</a><div class="st">${o.est?(o.est===1?"prezzo di listino":"prezzo indicativo"):"su "+o.s+" · ore "+UPT}</div></div></div></article>`}
 
+function homeExtra(){
+ spLoad();
+ const used=new Set(),pairs=[],S=P.slice().sort((a,b)=>b.val-a.val);
+ for(const a of S){if(pairs.length>=5)break;if(used.has(a.id))continue;let c=P.filter(x=>x.id!==a.id&&!used.has(x.id)).sort((x,y)=>(x.b===a.b?0:1)-(y.b===a.b?0:1)||Math.abs(x.pr-a.pr)-Math.abs(y.pr-a.pr))[0];if(!c)continue;used.add(a.id);used.add(c.id);pairs.push([a,c])}
+ const side=x=>`<span class="cct"><b>${esc(x.n)}</b><small>${x.r} GB · ${x.m} GB</small><strong>${x.pr} €</strong></span>`;
+ const cc=pairs.map(([a,b])=>`<a class="ccr" href="#cmp-${a.id}-vs-${b.id}">${side(a)}<span class="ccv">${ph(a,52)}<i>vs</i>${ph(b,52)}</span>${side(b)}</a>`).join("");
+ const tiers=[["Fascia alta",x=>x.pr>=700],["Fascia media",x=>x.pr>=300&&x.pr<700],["Fascia bassa",x=>x.pr<300]];
+ const kq=tiers.map(([l,f])=>{const x=P.filter(f).sort((a,b)=>b.score-a.score)[0];return x?`<a class="kqr" href="#p-${x.id}"><small>${l}</small><span class="kqi">${ph(x,64)}</span><span class="kqn"><b>${esc(x.n)}</b><em>${x.pr} €</em></span><span class="kqk">${ring(x.score,44)}<small>KQ</small></span></a>`:""}).join("");
+ const L=ICE.list&&ICE.list.telefoni,w=L?L.filter(t=>t.img).slice(0,5):[];
+ const wl=w.map((t,i)=>{const e=icePr(t.id),pr=e?Math.round(Math.min(...e.o.map(o=>o.v+(o.sp||0)))):0;return `<a class="wsr" href="#sc-${t.id}"><b>${i+1}</b><span class="spi-w">${iceImg(t.img,t.n,48)}</span><span class="wsn">${esc(t.n)}</span>${pr?`<em>${pr} €</em>`:""}</a>`}).join("");
+ return `<section class="hx"><h2>Confronti comuni</h2><div class="hxl">${cc}</div></section><section class="hx"><h2>Migliori KQ</h2><div class="hxl">${kq}</div></section>${wl?`<section class="hx"><h2>I più desiderati</h2><div class="hxl">${wl}</div><a class="hxm" href="#ct-telefoni">Vedere lista completa ›</a></section>`:""}`}
 function home(){
  const shown=filtered(),best=P.slice().sort((a,b)=>b.val-a.val).slice(0,10),nOff=P.reduce((t,p)=>t+p.offers.length,0);
  return top("home","Quanto vuoi spendere per il tuo prossimo telefono?",`Sposta il cursore: ti mostriamo subito il migliore.`,budW())+
- `<main class="g"><div class="wrap"><a class="budb budm" id="budb" href="#home"></a>${iceHomeBan()}<p class="trust"><span aria-hidden="true">🛡️</span> Solo negozi partner ufficiali e verificati: aziende registrate, condizioni di vendita chiare, recesso e garanzia di legge. <a href="#info-negozi">Come li scegliamo</a></p>
+ `<main class="g"><div class="wrap"><a class="budb budm" id="budb" href="#home"></a>${iceHomeBan()}<a class="tgb" href="https://t.me/kualphoneofferte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path d="M5.400 11.800 17.600 7c.6-.2 1.100.1.900 1l-2.100 9.800c-.2.700-.6.900-1.200.5l-3.300-2.400-1.600 1.500c-.2.200-.3.300-.7.300l.2-3.400 6.200-5.600c.3-.2-.1-.4-.4-.2l-7.700 4.800-3.300-1c-.7-.2-.7-.7.200-1z" fill="#fff"/></svg><span><b>Offerte e telefoni scelti, su Telegram</b><small>Ogni giorno i telefoni migliori, con scheda e link al negozio. Gratis.</small></span><i>›</i></a><p class="trust"><span aria-hidden="true">🛡️</span> Solo negozi partner ufficiali e verificati: aziende registrate, condizioni di vendita chiare, recesso e garanzia di legge. <a href="#info-negozi">Come li scegliamo</a></p>
  <section><h2>Categorie</h2><div class="catstrip">${CATLIST.map(c=>`<a class="cs" href="${c.h}"><span class="csi" style="background:${c.bg}">${c.big()}</span><span>${c.n}</span></a>`).join("")}<a class="cs" href="#categorie"><span class="csi" style="background:var(--panel);font-size:22px;font-weight:800">›</span><span>Tutte</span></a></div></section>
+ ${homeExtra()}
  <div class="cols"><section><h2>Top 10 · <em>qualità-prezzo</em></h2><ol class="top">${best.map((p,i)=>`<li><a href="#p-${p.id}"><span class="rk">${i+1}</span>${ph(p,46)}<span class="tn">${esc(p.n)}<span>KQ€ ${f1(p.val)}</span></span><span class="tp">${p.pr} €</span></a></li>`).join("")}</ol></section>
  <section><h2>Non sai cosa scegliere?</h2><div class="tiles">
  <a class="tile" href="#guida" style="background:linear-gradient(135deg,#7b4dff,#ff4d8d)"><span class="tg"><span class="ill">${ILL.test}</span><i class="tgo">›</i></span><b>Test</b><span>Il telefono giusto per te in 6 domande</span><em class="tf">1 minuto · gratis</em></a>
  <a class="tile" href="#sim" style="background:linear-gradient(135deg,#12b886,#19a3c3)"><span class="tg"><span class="ill">${ILL.sim}</span><i class="tgo">›</i></span><b>Offerte SIM</b><span>Tariffe aggiornate ogni 3 ore, anche eSIM</span></a></div></section></div>
- <h2 id="tutti">Tutti i telefoni <span class="st" style="font-weight:600">${shown.length} risultati</span></h2>
+ <h2 id="tutti">Telefoni consigliati</h2>
  <div class="list">${shown.length?shown.map(card).join(""):`<p class="empty">Nessun telefono con questi filtri.</p>`}</div>
  <p class="note">I prezzi mostrati sono di listino al lancio o indicativi; il prezzo di oggi lo vedi sul negozio. Se compri dai nostri link riceviamo una commissione, senza costi in più per te.</p></div></main>`;
 }
@@ -703,7 +715,7 @@ function sheet(p){
  return top("home","","",`<div class="crumb"><a href="#home">Telefoni</a> › <span>${esc(p.b)}</span>${isL(p)?"":`<span class="cr2">Aggiornato oggi ${UPT}</span>`}<button class="hbtn" data-share="">Condividi</button></div><div class="phero">${ph(p,190)}<div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><button class="rbtn" data-score aria-label="Come calcoliamo il KQ">${ring(p.score,64).replace('fill="currentColor"','fill="#fff"').replace('stroke="var(--line)"','stroke="#ffffff33"')}</button><span class="pills" style="margin:0"><span>${esc(p.b)} · ${p.y}</span></span><button class="hbtn" data-f="${p.id}">${FAV.has(p.id)?"♥ Salvato":"♡ Salva"}</button></div><h1 style="margin:0">${esc(p.n)}</h1>
  <button class="vsel" data-vs><span>${best.it?"Italia":"Global"} · ${va.r} GB · ${va.m} GB<small>${p.vars.length>1?p.vars.length+" versioni da":(VERP.has(p.n)?"Listino":"Indicativo")} ${p.pr} €</small></span><i>⌄</i></button></div></div>`)+
  `<main class="g"><div class="wrap">${best.it?"":`<div class="warn"><b>Il prezzo più basso è una versione Global</b><br>Funziona in Italia, ma la garanzia non è italiana e il caricabatterie può avere la spina diversa. ${ita?`Versione italiana da ${ita.t} €.`:"Per la versione italiana guarda anche Amazon ed eBay qui sotto."}</div>`}
- <div class="two"><div class="box"><h2 style="margin-top:0">Sommario</h2><div class="sum"><button class="kcard" data-score><img class="brain${an&&!RM?" anim":""}" src="${BRAIN}" alt="" width="360" height="297"><span class="kqt"><span class="kql">KQ</span><b class="kqnum"${an&&!RM?` data-v="${p.score}"`:""}>${f1(p.score)}</b><span class="kqe">KQ€ ${f1(p.val)}</span><small>Come lo calcoliamo ›</small></span></button>
+ <div class="two"><div class="box"><h2 style="margin-top:0;display:flex;align-items:center;gap:8px">Sommario<img class="sealm" src="/img/bollo-qualita-s.webp" alt="Bollo di qualità" width="40" height="40" loading="lazy"></h2><div class="sum"><button class="kcard" data-score><img class="brain${an&&!RM?" anim":""}" src="${BRAIN}" alt="" width="360" height="297"><span class="kqt"><span class="kql">KQ</span><b class="kqnum"${an&&!RM?` data-v="${p.score}"`:""}>${f1(p.score)}</b><span class="kqe">KQ€ ${f1(p.val)}</span><small>Come lo calcoliamo ›</small></span></button>
  <div class="bars">${bars.map(([l,v])=>`<div class="bar"><span>${l}</span><i><b style="width:${v*10}%"></b></i><em>${f1(v)}</em></div>`).join("")}</div></div>
  ${(()=>{const [pr,co]=proCon(p),rv=REV[p.id]||[];return `<div class="pc2"><div class="pcc good">${MASC.good}<b>Punti forti</b><ul class="dl">${pr.map(x=>`<li class="s1">${x}</li>`).join("")}</ul></div><div class="pcc bad">${MASC.bad}<b>Da sapere</b><ul class="dl">${co.map(x=>`<li class="s-1">${x}</li>`).join("")||'<li class="s0">Niente di rilevante</li>'}</ul></div></div><p class="st" style="margin:10px 0 0">Valutazione utenti: ${rv.length?(rv.reduce((a,r)=>a+r.s,0)/rv.length).toFixed(1).replace(".",",")+"/5 su "+rv.length:"ancora nessuna"}</p>`})()}</div>
  <div class="box"><h2 style="margin-top:0">Funziona in Italia?</h2>${["TIM","Vodafone","WindTre","Iliad","Fastweb"].map(o=>`<div class="opr"><b>${o}</b><span class="ok">✓ 4G e 5G</span></div>`).join("")}<p class="st" style="margin:10px 0 0">Ha la banda 4G 20 (800 MHz), quella che copre campagne e interni, e il 5G n78. Le versioni cinesi spesso non la hanno: per quelle te lo segnaliamo.</p><a class="btn ghost" href="#sim" style="margin-top:12px">Vedi le offerte SIM</a></div></div>
@@ -897,6 +909,44 @@ const icfDefs=k=>{const C=ICE.cats,c=C&&C.find(x=>x.k===k),d=c&&c.fil||[],L=ICE.
 const icfNum=v=>String(v).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");
 const icfLab=(F,v)=>F.u==="m"?"almeno "+(F.un===" GB"&&v>=1000?v/1000+" TB":icfNum(v)+(F.un||"")):F.u==="M"?"fino a "+(F.un===" g"&&v>=1000?icfNum(v/1000)+" kg":icfNum(v)+(F.un||"")):String(v);
 let CF={k:"",lim:48};
+const ICFI={
+ b:'<path d="M20 12 12 20 4 12V4h8z"/><circle cx="8" cy="8" r="1.4"/>',
+ pr:'<path d="M17 6.5A6 6 0 1 0 17 17.5M5 10h9M5 14h9"/>',
+ y:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ ram:'<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 16v3M11 16v3M15 16v3M7 11v2M11 11v2M15 11v2"/>',
+ mem:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+ bat:'<rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M9 10l-1.5 3H11l-1.5 3"/>',
+ fch:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',
+ sc:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ hz:'<path d="M2 12h3l2-6 3 12 3-9 2 3h7"/>',
+ pan:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ mp:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+ rete:'<path d="M5 20v-3M10 20v-7M15 20v-11M20 20V5"/>',
+ nfc:'<path d="M8 6a8 8 0 0 1 0 12M12 8a5 5 0 0 1 0 8M16 10a2 2 0 0 1 0 4"/>',
+ sim:'<path d="M7 3h7l4 4v14H7z"/><rect x="10" y="11" width="5" height="6" rx="1"/>',
+ esim:'<path d="M7 3h7l4 4v14H7z"/><path d="M10 14h5M12.5 11.5v5"/>',
+ jack:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+ sd:'<path d="M7 3h8l3 3v15H7z"/><path d="M10 6v3M12.5 6v3M15 6v3"/>',
+ ip:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',
+ acq:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',
+ peso:'<path d="M6 8h12l2 12H4z"/><circle cx="12" cy="5" r="2"/>',
+ form:'<rect x="4" y="4" width="16" height="16" rx="3"/>',
+ os:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/>',
+ tipo:'<path d="M20 12 12 20 4 12V4h8z"/><circle cx="8" cy="8" r="1.4"/>',
+ wch:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>',
+ res:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M7 21h10"/>',
+ smart:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9l5 2.500-5 2.500z"/>',
+ wifi:'<path d="M3 9a13 13 0 0 1 18 0M6 12.500a8.500 8.500 0 0 1 12 0M9.500 16a3.500 3.500 0 0 1 5 0"/><circle cx="12" cy="19" r="1"/>',
+ gps:'<path d="M12 21s6-5.500 6-11a6 6 0 0 0-12 0c0 5.500 6 11 6 11z"/><circle cx="12" cy="10" r="2.200"/>',
+ audio:'<path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6"/>',
+ bt:'<path d="m7 7 10 10-5 4V3l5 4L7 17"/>',
+ anc:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M3 3l18 18"/>',
+ cls:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',
+ kg:'<path d="M6 8h12l2 12H4z"/><circle cx="12" cy="5" r="2"/>',
+ lt:'<path d="M6 4h12v16H6zM6 10h12"/>'};
+const icfIco=k=>`<svg class="ifico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICFI[k]||'<rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/>'}</svg>`;
+
 function icfPass(t,k){const f=t.f||{};if(CF.b&&!CF.b.split("|").includes(t.b))return false;if(CF.y&&!(t.y>=+CF.y))return false;
  if(CF.q){const n=(t.n+" "+t.b).toLowerCase();if(!CF.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>n.includes(w)))return false}
  for(const F of icfDefs(k)){const v=CF[F.k];if(v===undefined||v==="")continue;const x=f[F.k];
@@ -909,8 +959,8 @@ const icfFmt=(F,v)=>{const u=icfUnit(F);if(u===" GB"&&v>=1000)return icfNum(Math
 function icfHist(vals,all){const n=vals.length,B=Math.min(28,n),c=new Array(B).fill(0);for(const v of all){const i=vals.indexOf(v);if(i>=0)c[Math.min(B-1,Math.floor(i/n*B))]++}const m=Math.max(...c)||1;return c.map(x=>Math.max(6,Math.round(x/m*100)))}
 function icfBar(k,L,N){const actK=Object.keys(CF).filter(x=>!["k","lim","so","q"].includes(x)&&CF[x]!==""&&CF[x]!==undefined);
  const dot=on=>on?'<i class="ifdot"></i>':"";
- const block=(key,title,body,on)=>`<section class="ifs-sec" data-k="${key}"><h3>${dot(on)}${esc(title)}${on?`<em>${esc(on)}</em>`:""}</h3>${body}</section>`;
- const row=(key,title,body,on)=>{const o=ICE.open||(ICE.open=new Set());return `<details class="ifx" data-k="${key}"${o.has(key)||on?" open":""}><summary><span>${dot(on)}${esc(title)}</span>${on?`<em>${esc(on)}</em>`:""}</summary><div class="ifb">${body}</div></details>`};
+ const block=(key,title,body,on)=>`<section class="ifs-sec" data-k="${key}"><h3>${dot(on)}${icfIco(key)}${esc(title)}${on?`<em>${esc(on)}</em>`:""}</h3>${body}</section>`;
+ const row=(key,title,body,on)=>{const o=ICE.open||(ICE.open=new Set());return `<details class="ifx" data-k="${key}"${o.has(key)||on?" open":""}><summary><span>${dot(on)}${icfIco(key)}${esc(title)}</span>${on?`<em>${esc(on)}</em>`:""}</summary><div class="ifb">${body}</div></details>`};
  const chips=(key,vals,multi=true)=>{const S=String(CF[key]||"").split("|");return `<div class="ifc">${vals.map(([v,l,c])=>`<button type="button" class="ichip${S.includes(String(v))?" on":""}" data-cf="${key}" data-v="${esc(String(v))}"${multi?"":' data-one="1"'}>${esc(l)}${c!=null?` <small>${c}</small>`:""}</button>`).join("")}</div>`};
  const slider=(F,vals,all)=>{const n=vals.length;let a=0,b=n-1;if(CF[F.k]){const [lo,hi]=String(CF[F.k]).split("~").map(Number);a=Math.max(0,vals.findIndex(v=>v>=lo));const r=[...vals].reverse().findIndex(v=>v<=hi);b=r<0?n-1:n-1-r;if(b<a)b=a}
   const pa=n>1?a/(n-1)*100:0,pb=n>1?b/(n-1)*100:100,H=icfHist(vals,all);
@@ -921,8 +971,9 @@ function icfBar(k,L,N){const actK=Object.keys(CF).filter(x=>!["k","lim","so","q"
  body+=`<section class="ifs-sec"><h3>Ordina</h3><label class="ifsel"><select class="icf" data-cf="so" aria-label="Ordina">${sorts.map(([v,l])=>`<option value="${v}"${String(CF.so||"")===v?" selected":""}>${esc(l)}</option>`).join("")}</select></label></section>`;
  const num=F=>{const has=L.filter(t=>t.f&&t.f[F.k]!==undefined);const all=has.map(t=>+t.f[F.k]).filter(v=>v>0);const vals=[...new Set(all)].sort((a,b)=>a-b);return {vals,all}};
  if(prF){const {vals,all}=num(prF);if(vals.length>1){const on=actK.includes("pr");const [lo,hi]=on?String(CF.pr).split("~").map(Number):[];body+=block("pr","Prezzo",slider(prF,vals,all)+`<p class="ifnote">Solo i modelli con un prezzo dei negozi partner.</p>`,on?icfFmt(prF,lo)+" – "+icfFmt(prF,hi):"")}}
- const cnt={};L.forEach(t=>cnt[t.b]=(cnt[t.b]||0)+1);const brands=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);const sel=String(CF.b||"").split("|").filter(Boolean);
+ const cnt={};L.forEach(t=>cnt[t.b]=(cnt[t.b]||0)+1);const brands=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);if(cnt.Apple){brands.splice(brands.indexOf("Apple"),1);brands.splice(1,0,"Apple")}const sel=String(CF.b||"").split("|").filter(Boolean);
  const showB=ICE.allb?brands:[...new Set([...brands.slice(0,9),...sel])];
+ body+=`<section class="ifs-sec"><h3>${icfIco("sc")}Cerca per nome</h3><div class="ifc">${["iPhone","Galaxy","Pixel","Redmi","Poco","Moto","Reno","Nothing"].map(x=>`<button type="button" class="ichip${String(CF.q||"").toLowerCase()===x.toLowerCase()?" on":""}" data-cfq="${x}">${x}</button>`).join("")}</div></section>`;
  body+=block("b","Marche",chips("b",showB.map(b=>[b,b,cnt[b]]))+(brands.length>9?`<button type="button" class="ifmore">${ICE.allb?"Vedere meno":"Vedere altro…"}</button>`:""),sel.length?sel.join(", "):"");
  for(const F of D){if(F.k==="pr")continue;const has=L.filter(t=>t.f&&t.f[F.k]!==undefined);if(has.length<3)continue;const on=actK.includes(F.k);
   if(F.u==="e"){const c2={};has.forEach(t=>c2[t.f[F.k]]=(c2[t.f[F.k]]||0)+1);const vs=Object.keys(c2).sort((a,b)=>c2[b]-c2[a]).slice(0,16);if(vs.length>1)body+=row(F.k,F.l,chips(F.k,vs.map(v=>[v,v,c2[v]])),on?String(CF[F.k]).split("|").join(", "):"")}
@@ -931,7 +982,7 @@ function icfBar(k,L,N){const actK=Object.keys(CF).filter(x=>!["k","lim","so","q"
   else{const {vals,all}=num(F);if(vals.length>1){const [lo,hi]=on?String(CF[F.k]).split("~").map(Number):[];body+=row(F.k,F.l,slider(F,vals,all),on?icfFmt(F,lo)+" – "+icfFmt(F,hi):"")}}}
  const yrs=[...new Set(L.map(t=>t.y).filter(Boolean))].sort((a,b)=>b-a).slice(0,6);if(yrs.length>1)body+=row("y","Anno di uscita",chips("y",yrs.map(y=>[y,"dal "+y]),false),CF.y?"dal "+CF.y:"");
  const na=actK.length;
- const bar=`<div class="ifbar2"><button type="button" class="ifopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z" fill="currentColor"/></svg>Filtri${na?` <b>${na}</b>`:""}</button><label class="ifq"><input class="icf" id="icq" data-cf="q" type="search" placeholder="Cerca modello" value="${esc(CF.q||"")}" autocomplete="off" aria-label="Cerca modello"></label></div>`;
+ const bar=`<div class="ifbar2"><button type="button" class="ifopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z" fill="currentColor"/></svg>Filtri${na?` <b>${na}</b>`:""}</button><label class="ifq">${I.search}<input class="icf" id="icq" data-cf="q" type="search" placeholder="Cerca un modello" value="${esc(CF.q||"")}" autocomplete="off" aria-label="Cerca modello"></label></div>`;
  const sheet=ICE.sheet?`<div class="ifsheet" role="dialog" aria-modal="true" aria-label="Filtri"><div class="ifs-in"><header class="ifs-h"><h2><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>Filtri</h2><button type="button" class="ifclose" aria-label="Chiudi i filtri">✕</button></header><div class="ifs-body">${body}</div><footer class="ifs-f"><button type="button" class="ifcnt${na?" on":""}"${na?' title="Azzera i filtri"':""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>${na?na+(na>1?" filtri attivi":" filtro attivo"):"Nessun filtro"}</span>${na?"<small>Azzera</small>":""}</button><button type="button" class="ifgo">Vedi i ${N.toLocaleString("it-IT")} risultati</button></footer></div></div>`:"";
  return bar+sheet}
 
@@ -1051,6 +1102,37 @@ document.addEventListener("input",e=>{const t=e.target;
  if(t.id==="fMax")F.max=+t.value;else if(t.id==="fW")F.w=+t.value;else return;
  t.previousElementSibling.querySelector("span").textContent=t.id==="fMax"?(F.max>=2000?"nessun limite":F.max+" €"):F.w+" g"});
 document.addEventListener("change",e=>{if(["fMax","fW","fxMax"].includes(e.target.id))render(true)});
+// ===== Ricerca a finestra (popup) su tutto il catalogo telefoni =====
+const SPQ={open:0,q:"",all:null};
+const spNorm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const spKey=(n,b)=>{let k=spNorm(n).replace(/[^a-z0-9]/g,""),bb=spNorm(b).replace(/[^a-z0-9]/g,"");if(bb&&k.startsWith(bb))k=k.slice(bb.length);return k};
+function spItems(){if(SPQ.all)return SPQ.all;const out=[],seen=new Set();
+ for(const p of P){seen.add(spKey(p.n,p.b));out.push({n:p.n,b:p.b,y:p.y,h:"#p-"+p.id,sc:p.score,pr:p.pr,p})}
+ const L=ICE.list&&ICE.list.telefoni;if(L){for(const t of L){const k=spKey(t.n,t.b);if(seen.has(k))continue;seen.add(k);const e=icePr(t.id);out.push({n:t.n,b:t.b,y:t.y,h:"#sc-"+t.id,pr:e?Math.round(Math.min(...e.o.map(o=>o.v+(o.sp||0)))):0,img:t.img})}SPQ.all=out}
+ return out}
+function spLoad(){if(ICE.list&&ICE.list.telefoni!==undefined||SPQ.ld)return;SPQ.ld=1;fetch("/data/cat/telefoni.json?v="+(ICE.v||"")).then(r=>r.ok?r.json():false).catch(()=>false).then(d=>{if(d){ICE.list.telefoni=icePrezzi(d);SPQ.all=null}SPQ.ld=0;if(SPQ.open)spDraw();else render(true)})}
+function spRow(x){const t=x.p?`<span class="spi">${ph(x.p,52)}</span>`:`<span class="spi">${x.img?iceImg(x.img,x.n,52):""}</span>`;
+ return `<a class="spr" href="${x.h}" data-spc><span class="spi-w">${t}</span><span class="spt"><b>${esc(x.n)}</b><small>${esc(x.b||"")}${x.y?" · "+x.y:""}</small></span>${x.sc?`<span class="spk"><i>${ring(x.sc,38)}</i><small>KQ</small></span>`:""}${x.pr?`<span class="spp"><small>Da</small>${x.pr} €</span>`:""}</a>`}
+function spDraw(){const b=document.getElementById("spbody");if(!b)return;const q=spNorm(SPQ.q).trim(),ws=q.split(/\s+/).filter(Boolean),all=spItems();
+ if(!ws.length){const top=all.filter(x=>x.p).sort((a,b)=>b.sc-a.sc).slice(0,5);
+  b.innerHTML=`<p class="sph">Scegli una marca o un nome</p><div class="spch">${["iPhone","Galaxy","Pixel","Xiaomi","Redmi","Motorola","OPPO","Honor","Nothing","OnePlus"].map(c=>`<button type="button" data-spq="${c}">${c}</button>`).join("")}</div><p class="sph">I migliori per KQ</p>${top.map(spRow).join("")}`;return}
+ const m=all.filter(x=>{const n=spNorm(x.n+" "+(x.b||""));return ws.every(w=>n.includes(w))});
+ m.sort((a,b)=>(spNorm(b.n).startsWith(ws[0])-spNorm(a.n).startsWith(ws[0]))||((b.sc||0)-(a.sc||0))||((b.y||0)-(a.y||0)));
+ const sh=m.slice(0,30);
+ b.innerHTML=sh.length?`<p class="sph">${m.length} ${m.length===1?"telefono":"telefoni"}${m.length>30?" · mostro i primi 30":""}</p>${sh.map(spRow).join("")}${m.length>30?`<a class="spmore" href="#ct-telefoni" data-spc data-spq2="${esc(SPQ.q)}">Vedi tutti nel catalogo ›</a>`:""}`:`<p class="empty" style="padding:20px 4px">Nessun telefono trovato. Prova con meno parole, per esempio solo la marca.</p>`}
+function spOpen(v){if(SPQ.open)return;SPQ.open=1;SPQ.q=v||"";const d=document.createElement("div");d.id="spop";d.className="spop";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Cerca un telefono");
+ d.innerHTML=`<div class="spin"><div class="sph2"><label class="spq">${I.search}<input id="spq" type="search" inputmode="search" enterkeyhint="search" placeholder="Cerca un telefono, es. iPhone 17" autocomplete="off" aria-label="Cerca un telefono" value="${esc(SPQ.q)}"></label><button type="button" class="spx" data-spx>Chiudi</button></div><div id="spbody" class="spb"></div></div>`;
+ document.body.appendChild(d);document.documentElement.classList.add("nosc");spLoad();spDraw();setTimeout(()=>{const i=document.getElementById("spq");if(i)i.focus()},30)}
+function spClose(){const d=document.getElementById("spop");if(d)d.remove();SPQ.open=0;if(!ICE.sheet)document.documentElement.classList.remove("nosc")}
+document.addEventListener("focusin",e=>{if(e.target.id==="q"){e.target.blur();spOpen("")}});
+document.addEventListener("click",e=>{const cq=e.target.closest&&e.target.closest("[data-cfq]");if(cq){const v=cq.dataset.cfq;if(String(CF.q||"").toLowerCase()===v.toLowerCase())delete CF.q;else CF.q=v;CF.lim=ICEPG;icfRender();return}const t=e.target;if(t.closest&&t.closest("label.search")&&!SPQ.open){spOpen("");return}
+ if(!SPQ.open)return;
+ if(t.closest("[data-spx]")||t.id==="spop"){spClose();return}
+ const c=t.closest("[data-spq]");if(c){SPQ.q=c.dataset.spq;const i=document.getElementById("spq");i.value=SPQ.q;spDraw();i.focus();return}
+ if(t.closest("[data-spc]"))spClose()});
+document.addEventListener("input",e=>{if(e.target.id==="spq"){SPQ.q=e.target.value;spDraw()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&SPQ.open)spClose()});
+addEventListener("hashchange",()=>{if(SPQ.open)spClose()});
 document.addEventListener("click",e=>{const ca=e.target.closest("a[data-cp]");if(ca){try{navigator.clipboard.writeText(ca.dataset.cp)}catch(x){}}
  const t=e.target.closest("button");
  if(e.target.id==="sheet"){SHEET=null;drawSheet();return}
