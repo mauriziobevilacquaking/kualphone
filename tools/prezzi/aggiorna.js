@@ -98,15 +98,16 @@ async function aliexpress() {
   if (!env.ALI_APP_KEY || !env.ALI_APP_SECRET || !env.ALI_TRACKING_ID) return log("AliExpress: chiavi mancanti, salto");
   let n = 0, err = 0;
   // solo prodotti del catalogo base e telefoni Icecat (tutto il catalogo richiederebbe troppo tempo)
-  const LISTA = PROD.filter(p => !p.ice || /^telefon/.test(p.c));
+  // solo prodotti con prezzo di listino: senza un riferimento AliExpress restituisce cover, ricambi e imitazioni
+  const LISTA = PROD.filter(p => p.pr > 0);
+  const ALI_NO = /ricondizionat|refurbish|usat[oa]|used|second hand|copia|replica|clone|versione cinese|china version|cn version|rom globale|global rom|demo|vetrina|solo scatola|box only|modello|dummy|giocattolo|toy/i;
   log("AliExpress: prodotti da cercare", LISTA.length);
   for (const p of LISTA) {
     const prm = { method: "aliexpress.affiliate.product.query", app_key: env.ALI_APP_KEY, timestamp: String(Date.now()), sign_method: "sha256",
       keywords: p.n, target_currency: "EUR", target_language: "IT", ship_to_country: "IT", tracking_id: env.ALI_TRACKING_ID,
       page_size: "40", sort: "SALE_PRICE_ASC" };
     // AliExpress vuole i prezzi in centesimi; senza prezzo di listino usa solo il minimo della categoria
-    if (p.pr) { prm.min_sale_price = String(Math.round(p.pr * 0.45 * 100)); prm.max_sale_price = String(Math.round(p.pr * 1.8 * 100)); }
-    else prm.min_sale_price = String((MINP[p.c] || 15) * 100);
+    prm.min_sale_price = String(Math.round(p.pr * 0.7 * 100)); prm.max_sale_price = String(Math.round(p.pr * 1.3 * 100));
     const base = Object.keys(prm).sort().map(k => k + prm[k]).join("");
     prm.sign = crypto.createHmac("sha256", env.ALI_APP_SECRET).update(base).digest("hex").toUpperCase();
     const r = await fetch("https://api-sg.aliexpress.com/sync", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" }, body: new URLSearchParams(prm) });
@@ -122,6 +123,8 @@ async function aliexpress() {
     for (const it of list) {
       const v = +(it.target_sale_price || it.sale_price);
       if (match(it.product_title, v) !== p) continue;
+      if (ALI_NO.test(it.product_title) || v < p.pr * 0.7 || v > p.pr * 1.3) continue;   // AliExpress: niente usato/imitazioni, prezzo vicino al listino
+      log("AliExpress: ok", p.n, "→", v, "€ |", String(it.product_title).slice(0, 120));
       const pc = it.promo_code_info || {};
       const c = pc.promo_code && (!pc.code_mini_spend || +String(pc.code_mini_spend).replace(/[^0-9.]/g, "") <= v) ? String(pc.promo_code) : "";
       add(p, { s: "AliExpress", v, sp: 0, u: it.promotion_link, it: false, z: "cn", ...(c ? { c } : {}) }); n++; break;
