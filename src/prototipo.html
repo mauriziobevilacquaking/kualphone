@@ -1269,6 +1269,7 @@ function sheet(p){
  ${PTAB==="new"?newHtml:usedHtml}`}</section>
  ${histBox(p,"telefono:"+p.id)}</div>
  ${accPhone(p)}
+ <div class="box" style="margin-bottom:14px"><h2 style="margin-top:0">Telefoni scelti da noi, su Telegram</h2><p class="st" style="margin:-6px 0 10px">Ogni post ha la scheda e il link al negozio. Gratis, puoi uscire quando vuoi.</p><a class="btn ghost" href="https://t.me/kualphoneofferte" target="_blank" rel="noopener" style="padding:9px 14px">Apri il canale Telegram</a></div>
   <div class="two"><div class="box"><h2 style="margin-top:0">Scheda tecnica</h2><div class="scroll"><table><tbody>${spec.map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div>
  <div><div class="box"><h2 style="margin-top:0">Confrontalo con</h2><div class="sug">${sim.map(x=>`<a href="#cmp-${p.id}-vs-${x.id}"><span>${esc(x.n)}</span><b>${x.pr} €</b></a>`).join("")}</div></div>
  <div class="box"><h2 style="margin-top:0">Opinioni degli utenti</h2>${opinions(p)}</div></div></div></div></main>`;
