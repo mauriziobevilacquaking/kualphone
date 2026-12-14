@@ -5,6 +5,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.environ.get('KP_SRC') or os.path.join(ROOT, 'src')   # per la versione inglese: cartella con i testi tradotti
 src = open(os.path.join(SRC, 'prototipo.html'), encoding='utf8').read()
 out = os.environ.get('KP_OUT') or os.path.join(ROOT, 'public'); os.makedirs(out + '/img', exist_ok=True)
+import shutil
+if os.path.isdir(os.path.join(SRC, 'img')):
+    for _f in os.listdir(os.path.join(SRC, 'img')): shutil.copy(os.path.join(SRC, 'img', _f), os.path.join(out, 'img', _f))
 
 def take_b64(s, marker, path):
     i = s.find(marker); j = s.find('"', i)
@@ -12,7 +15,6 @@ def take_b64(s, marker, path):
     open(os.path.join(out, path), 'wb').write(base64.b64decode(data))
     return s[:i] + '/' + path + s[j:]
 src = take_b64(src, 'data:image/webp;base64,', 'img/kq-cervello.webp')
-src = take_b64(src, 'data:image/jpeg;base64,', 'img/logo.jpg')
 
 css = src[src.find('<style>') + 7: src.find('</style>')]
 body = src[src.find('</style>') + 8: src.find('<script')]

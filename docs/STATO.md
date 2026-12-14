@@ -96,3 +96,11 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 9. Lingue: prima inglese e tedesco, un sottodominio per lingua (limite di file), con negozi e affiliazioni locali.
 10. ~~Togliere l'Anteprima~~ fatto il 10/12 (`demo: false`). Restano da avere prezzi veri su buona parte del catalogo.
 11. Sicurezza: cancellare il messaggio Telegram con la password di Awin e cambiare quella password.
+
+## 14/12 sera — ricerca, filtri, logo
+- Ricerca "Cerca" ora è un popup (come schema generico, nessun dato Kimovil): cerca in tutto il catalogo telefoni, mostra foto, nome, KQ (se c'è) e "Da X €" (solo prezzi veri). Codice: blocco `SPQ`/`spOpen` in `src/prototipo.html`.
+- Filtri catalogo: icona per ogni caratteristica (`ICFI`), sezione "Cerca per nome" (iPhone, Galaxy…), Apple tra le prime marche, nuova barra Filtri + Cerca, misure più piccole su telefono.
+- Pulsante rosso home: tolto il numero dei telefoni.
+- Telegram: box invito in home, nelle schede e nel footer.
+- Loghi di Maurizio in `src/img/` (copiati in `public/img` da `split.py`): logo K rosa in testata, bollo qualità in footer e schede, cervello nel popup KQ. `logo.jpg` ora vive in `src/img/`.
+- Da fare con il PC: rinomina brand Metricool, Instagram, Awin, Search Console.
