@@ -9,6 +9,9 @@ Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in itali
 - **Metricool**: brand rinominato "KualPhone" (id 8102838). Solo Facebook collegato; Instagram da collegare a mano da Maurizio (login suo). Attenzione: il popup "Speak with Metricool from Claude" copre le schede; il suo pulsante "Create a report" apre claude.ai (non cliccare).
 - Immagini dei 4 post social copiate in `src/img/post-*.png` (pubbliche su `kualphone.com/img/`). Testi in `social/testi-social.md`.
 - Corretto "da Infinity €" nella scheda (tab Usato senza offerte).
+- **Instagram** @kualphone già collegato a Metricool; programmati gli stessi 4 post (16, 18, 21, 23/12 alle 18:30) su Facebook e Instagram.
+- Aperte per Maurizio (da finire a mano: password, data di nascita, termini): eBay Developers (nome utente kualphone, info@kualphone.com), TikTok e Pinterest (info@kualphone.com). Poi servono le chiavi eBay Production (App ID, Cert ID) come secret GitHub.
+- SIM: Lyca (Awin, approvato). TIM ha un programma Awin (merchant 9773, pagina `ui.awin.com/merchant-profile/9773`): richiesta da fare con il login di Maurizio. Fastweb e Optima non trovati su Awin Italia (da cercare su altre reti). WINDTRE Mobile già in attesa.
 - `config.json`: `demo: false` (sito aperto e indicizzato dal 10/12), diverso da quanto scritto nel riassunto della chat precedente.
 
 ## 14/12 pomeriggio – AliExpress attivo (chat delle 12:35)
