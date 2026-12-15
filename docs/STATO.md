@@ -1,4 +1,17 @@
-# KualPhone – stato del progetto (14 dicembre 2026, notte)
+# KualPhone – stato del progetto (15 dicembre 2026)
+
+## 15/12 – Fase 0 e Fase 1 (migrazione) – brief di Maurizio
+- **Fase 0 (su main)**: le offerte delle nostre pagine (`telefono:`, `console:`…) vanno anche sulla scheda del catalogo dello stesso prodotto (nome uguale o `tools/prezzi/alias.json`). Tabella offerte: ordine per costo totale (prodotto + spedizione), etichetta "Miglior prezzo", badge negozio con soli fatti (`STB` in `src/prototipo.html`: negozio ufficiale, garanzia eBay, protezione AliExpress, spedisce dall'Italia/dall'estero), data dell'ultimo controllo per ogni offerta (campo `t` in `prezzi.js`). Tolto "ITA" fisso e "Aggiornati oggi alle…".
+- **Fase 1 (ramo `migrazione`, poi main)**:
+  - Schede: `/scheda/<id>/` → `/prodotto/<slug>/` (max 60 car.). Slug calcolato da `tools/slug/normalizza.js` (una sola funzione per sito, Function e build). `node tools/slug/genera.js --scrivi` rigenera `src/slug.js`, `functions/_slug.js`, `mappa-speciali.json` (303 collisioni, 29,7 KB), `mappa-completa.json` (solo test), `titoli.json`. Esce con errore se due prodotti collidono.
+  - Redirect: `functions/scheda/[[path]].js`, 301 in un salto; se la scheda nuova non esiste → 301 a `/categorie/`. Test: `node tools/slug/test-redirect.js <sito>` (tutte le 6.501). In CI: `.github/workflows/migrazione.yml` sull'anteprima. Le 301 restano almeno 12 mesi.
+  - Guide: `/aiuto/<k>/` → `/guide/<k>/`, `/guida/` → `/guide/` (in `public/_redirects`, scritto da prerender). "Aggiornato il" = data vera da git (`tools/guide-date.py` → `src/guide-date.json`; rilanciarlo quando si cambia una guida, con la storia completa).
+  - Livelli schede (in `prerender.js`): A = almeno un'offerta (sitemap, priorità 0,9); B = ≥ 30 specifiche + foto + categoria con ≥ 20 schede A (sitemap); C = resto (`noindex,follow`, fuori sitemap). Si ricalcola a ogni costruzione (anche dopo ogni giro prezzi).
+  - Sitemap: `sitemap.xml` è un indice → `sitemap-prodotti/categorie/guide/pagine.xml`. `lastmod` solo se vera (prezzi o guida).
+  - Titoli schede: "Nome breve — Prezzo e scheda tecnica | KualPhone", ≤ 65 caratteri, unici (la build si blocca se due coincidono). BreadcrumbList JSON-LD su tutte le pagine con briciole.
+  - NON ancora fatto: categorie a `/smartphone/`, `/tv/`… (conflitto con le nostre pagine `/tv/` e `/telefono/`); togliere le schede C dagli elenchi di categoria (svuoterebbe il catalogo: decisione di Maurizio).
+
+## (prima)
 
 Leggere all'inizio di ogni nuova chat. Proprietario: Maurizio. Risposte in italiano, sintetiche ma dettagliate; lui non tocca il codice.
 
