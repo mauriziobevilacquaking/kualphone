@@ -1,17 +1,22 @@
-// Storico prezzi su D1 (database gratuito di Cloudflare). Solo aggiunte: una riga per prodotto e per giorno (il prezzo minimo del giorno).
-// POST /api/storico   header "x-storico-key" = segreto STORICO_KEY   corpo {"g":"2026-12-15","r":[["scheda:xyz",199.9,3],...]}
-// GET  /api/storico?k=scheda:xyz   → {"k":..., "s":[["2026-12-15",199.9],...]}  (ultimi 180 giorni, in cache 1 ora)
-// La tabella si crea da sola alla prima scrittura: nessun passaggio manuale sul database.
-const SQL = "CREATE TABLE IF NOT EXISTS prezzi_storico (k TEXT NOT NULL, g TEXT NOT NULL, minimo REAL NOT NULL, negozi INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (k, g))";
+// Storico prezzi su D1 (gratis). Solo aggiunte: una riga per prodotto e per giorno (prezzo minimo del giorno).
+// POST /api/storico  → legge /data/prezzi.js DAL SITO STESSO e salva i minimi di oggi. Nessuna chiave: chi lo chiama
+//                      non può inviare dati, può solo far rileggere il nostro file (al massimo una volta ogni 30 minuti).
+// GET  /api/storico?k=scheda:xyz → {"k":..., "s":[["2026-12-15",199.9],...]} (ultimi 180 giorni, cache 1 ora)
+const T = "CREATE TABLE IF NOT EXISTS prezzi_storico (k TEXT NOT NULL, g TEXT NOT NULL, minimo REAL NOT NULL, negozi INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (k, g))";
+const M = "CREATE TABLE IF NOT EXISTS prezzi_storico_meta (id INTEGER PRIMARY KEY, ultimo INTEGER)";
 export async function onRequestPost({ request, env }) {
-  if (!env.STORICO_KEY || request.headers.get("x-storico-key") !== env.STORICO_KEY) return new Response("no", { status: 401 });
-  let b; try { b = JSON.parse(await request.text()); } catch { return new Response("json", { status: 400 }); }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(b.g || "") || !Array.isArray(b.r)) return new Response("dati", { status: 400 });
-  await env.DB.prepare(SQL).run();
+  await env.DB.batch([env.DB.prepare(T), env.DB.prepare(M)]);
+  const now = Date.now(), m = await env.DB.prepare("SELECT ultimo FROM prezzi_storico_meta WHERE id = 1").first();
+  if (m && now - m.ultimo < 30 * 60e3) return new Response(JSON.stringify({ salto: "già fatto da poco" }), { headers: { "content-type": "application/json" } });
+  const r = await env.ASSETS.fetch(new URL("/data/prezzi.js", request.url));
+  if (!r.ok) return new Response("prezzi non letti", { status: 502 });
+  const s = await r.text(), j = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1));
+  const g = new Date().toISOString().slice(0, 10);
   const st = env.DB.prepare("INSERT INTO prezzi_storico (k, g, minimo, negozi) VALUES (?, ?, ?, ?) ON CONFLICT(k, g) DO UPDATE SET minimo = MIN(minimo, excluded.minimo), negozi = MAX(negozi, excluded.negozi)");
-  const righe = b.r.filter(x => Array.isArray(x) && typeof x[0] === "string" && x[1] > 0).slice(0, 5000);
-  for (let i = 0; i < righe.length; i += 90) await env.DB.batch(righe.slice(i, i + 90).map(x => st.bind(x[0].slice(0, 200), b.g, +x[1], +x[2] || 1)));
-  return new Response(JSON.stringify({ ok: righe.length }), { headers: { "content-type": "application/json" } });
+  const righe = Object.entries(j.p || {}).map(([k, v]) => [k, Math.min(...v.o.map(o => o.v + (o.sp || 0))), v.o.length]).filter(x => x[1] > 0);
+  for (let i = 0; i < righe.length; i += 90) await env.DB.batch(righe.slice(i, i + 90).map(x => st.bind(x[0].slice(0, 200), g, x[1], x[2])));
+  await env.DB.prepare("INSERT INTO prezzi_storico_meta (id, ultimo) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET ultimo = excluded.ultimo").bind(now).run();
+  return new Response(JSON.stringify({ ok: righe.length, g }), { headers: { "content-type": "application/json" } });
 }
 export async function onRequestGet({ request, env }) {
   const k = new URL(request.url).searchParams.get("k") || "";

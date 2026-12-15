@@ -29,11 +29,6 @@ jobs:
           FEED_EXTRA: ${{ secrets.FEED_EXTRA }}
           KELKOO_TOKEN: ${{ secrets.KELKOO_TOKEN }}
         run: node tools/prezzi/aggiorna.js
-      - name: Storico su D1
-        env:
-          STORICO_KEY: ${{ secrets.STORICO_KEY }}
-          STORICO_URL: ${{ secrets.STORICO_URL }}
-        run: node tools/prezzi/storico-d1.js || true
       - name: Ci sono novità?
         id: diff
         run: git diff --quiet public/data/prezzi.js public/data/sim.js || echo "si=1" >> "$GITHUB_OUTPUT"
@@ -57,3 +52,6 @@ jobs:
           git commit -m "Prezzi aggiornati $(date -u +'%d/%m %H:%M')"
           git pull --rebase -X theirs || (git rebase --abort; git fetch origin main && git reset --soft origin/main && git commit -qm "Prezzi aggiornati (ricostruito)")
           git push
+      - name: Storico su D1 (dopo la pubblicazione, così il sito ha i prezzi nuovi)
+        if: always()
+        run: sleep 120 && node tools/prezzi/storico-d1.js || true

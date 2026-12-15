@@ -1,0 +1,100 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>KualPhone – azioni</title>
+<style>body{font:16px/1.5 system-ui;max-width:760px;margin:auto;padding:16px}code{background:#eee;padding:2px 5px;border-radius:4px}button{margin-left:6px;font-size:13px}pre{white-space:pre-wrap;background:#f6f6f6;padding:10px}h2{margin-top:28px}</style></head><body>
+<h1>Azioni che restano a Maurizio</h1>
+
+<p>Regola: ogni azione finisce con <b>un solo clic</b>. Tutto il resto è già pronto.</p>
+<p>Pagina comoda con tutti i link e i pulsanti &quot;copia&quot;: <code>docs/AZIONI/index.html</code><button onclick="cp(this)">copia</button> (aprila dal telefono o dal PC).</p>
+<p>Mentre aspetti, il sito funziona: prezzi AliExpress e Xiaomi, link &quot;Cerca su Amazon · eBay&quot;, storico che si riempie da solo.</p>
+
+<p>Già fatto da Claude, <b>non serve nessuna azione</b>: storico prezzi su D1 (nessuna chiave da inserire), sitemap (stesso indirizzo già inviato a Google, ora è un indice), pipeline dei feed, redirect delle vecchie schede.</p>
+
+<hr>
+
+<h2>1. eBay – chiavi per i prezzi (BLOCCANTE per i prezzi eBay) · 3 minuti</h2>
+<p>- <b>Cosa</b>: quando arriva l&#x27;email di eBay &quot;account approvato&quot;, apri la pagina delle chiavi e crea le chiavi <b>Production</b>.</p>
+<p>- <b>Perché</b>: senza chiavi eBay non mostriamo i prezzi eBay (nuovi e ricondizionati).</p>
+<p>- <b>Link</b>: <a href="https://developer.ebay.com/my/keys" target="_blank" rel="noopener">https://developer.ebay.com/my/keys</a></p>
+<p>- <b>Clic finale</b>: &quot;Create a keyset&quot; nella colonna <b>Production</b>. Se chiede delle notifiche di cancellazione account: scegli &quot;Not persisting eBay data&quot; (esenzione).</p>
+<p>- <b>Risultato</b>: vedi App ID e Cert ID.</p>
+<p>- <b>Se non lo fai</b>: niente prezzi eBay; restano i link &quot;Cerca su eBay&quot;.</p>
+<label><input type="checkbox"> fatto</label>
+
+<h2>2. eBay – incolla le 2 chiavi su GitHub (BLOCCANTE, segue la 1) · 2 minuti</h2>
+<p>GitHub non permette a Claude di scrivere i segreti da qui, quindi servono 2 incolla.</p>
+<p>- <b>Link 1</b>: <a href="https://github.com/mauriziobevilacquaking/kualphone/settings/secrets/actions/new" target="_blank" rel="noopener">https://github.com/mauriziobevilacquaking/kualphone/settings/secrets/actions/new</a></p>
+<p>  - Nome: <code>EBAY_CLIENT_ID</code><button onclick="cp(this)">copia</button> · Valore: l&#x27;<b>App ID</b> della pagina eBay · Clic: &quot;Add secret&quot;</p>
+<p>- <b>Link 2</b>: stesso link</p>
+<p>  - Nome: <code>EBAY_CLIENT_SECRET</code><button onclick="cp(this)">copia</button> · Valore: il <b>Cert ID</b> · Clic: &quot;Add secret&quot;</p>
+<p>- (<code>EBAY_CAMPAIGN_ID</code><button onclick="cp(this)">copia</button> va già messo con l&#x27;ID campagna di eBay Partner Network; se non c&#x27;è: nome <code>EBAY_CAMPAIGN_ID</code><button onclick="cp(this)">copia</button>, valore dalla pagina <a href="https://partner.ebay.com/" target="_blank" rel="noopener">https://partner.ebay.com/</a> › Campagne.)</p>
+<p>- <b>Risultato</b>: al giro prezzi successivo (ogni 3 ore) compaiono i prezzi eBay.</p>
+<label><input type="checkbox"> fatto</label>
+
+<h2>3. Awin – iscrizione a 3 programmi (BLOCCANTE per più negozi) · 3 minuti</h2>
+<p>Serve accettare i termini di ogni negozio: lo può fare solo il titolare.</p>
+<p>- <b>TIM</b>: <a href="https://ui.awin.com/merchant-profile/9773" target="_blank" rel="noopener">https://ui.awin.com/merchant-profile/9773</a> → clic <b>&quot;Iscriviti al programma&quot;</b></p>
+<p>- <b>Whirlpool IT</b> e <b>Comet IT</b>: <a href="https://ui.awin.com/awin/affiliate/3180851/merchant-directory/index" target="_blank" rel="noopener">https://ui.awin.com/awin/affiliate/3180851/merchant-directory/index</a> → scrivi il nome nella ricerca → clic <b>&quot;Iscriviti&quot;</b></p>
+<p>- <b>Risultato</b>: quando approvano, il loro elenco prodotti entra da solo nel sito (nessuna modifica al codice).</p>
+<p>- <b>Se non lo fai</b>: restano Xiaomi, Vodafone, Lyca e quelli già &quot;in attesa&quot;.</p>
+<label><input type="checkbox"> fatto</label>
+
+<h2>4. Tradedoubler – registrazione publisher (OPZIONALE, più negozi) · 4 minuti</h2>
+<p>- <b>Link</b>: <a href="https://publisher.tradedoubler.com/public/aSignup.action?language=it&amp;country=IT" target="_blank" rel="noopener">https://publisher.tradedoubler.com/public/aSignup.action?language=it&amp;country=IT</a></p>
+<p>- Dati da usare: sito <code><a href="https://kualphone.com</code><button" target="_blank" rel="noopener">https://kualphone.com</code><button</a> onclick="cp(this)">copia</button>, email <code>info@kualphone.com</code><button onclick="cp(this)">copia</button>, categoria &quot;Comparatore prezzi / Elettronica&quot;.</p>
+<p>- <b>Clic finale</b>: invio del modulo (password e termini li metti tu).</p>
+<p>- Dopo l&#x27;approvazione: programmi da chiedere (elenco pubblico: <a href="https://directory.tradedoubler.com/it/programs" target="_blank" rel="noopener">https://directory.tradedoubler.com/it/programs</a>): Galaxus IT, Philips Hue IT, Vogel&#x27;s IT, più Unieuro/ePrice/Monclick se compaiono.</p>
+<p>- <b>Se non lo fai</b>: niente negozi Tradedoubler. Il resto funziona.</p>
+<label><input type="checkbox"> fatto</label>
+
+<h2>5. Due email già scritte (OPZIONALE) · 1 minuto ciascuna</h2>
+<p>Sono in <code>docs/EMAIL/</code><button onclick="cp(this)">copia</button> (e nella pagina <code>docs/AZIONI/index.html</code><button onclick="cp(this)">copia</button> con pulsante copia). In cima a ogni file c&#x27;è dove incollarla: Kelkoo e Awin non hanno un indirizzo email pubblico, si usa il loro modulo.</p>
+<p>- <code>kelkoo-clausola-esclusiva.txt</code><button onclick="cp(this)">copia</button> → chiede il testo esatto della clausola (se vale solo per singolo negozio, possiamo usarlo).</p>
+<p>- <code>awin-sollecito-mediaworld-unieuro.txt</code><button onclick="cp(this)">copia</button> → chiede l&#x27;esito delle candidature MediaWorld e Unieuro.</p>
+<label><input type="checkbox"> fatto</label>
+
+<h2>6. Controllo velocità (OPZIONALE) · 1 minuto</h2>
+<p>- <b>Link</b>: <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fkualphone.com%2F&amp;form_factor=mobile" target="_blank" rel="noopener">https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fkualphone.com%2F&amp;form_factor=mobile</a></p>
+<p>- <b>Clic finale</b>: nessuno, la pagina parte da sola. Se il punteggio è sotto 70, mandami uno screenshot.</p>
+<label><input type="checkbox"> fatto</label>
+
+<h2>7. Search Console – sitemap (OPZIONALE) · 1 minuto</h2>
+<p>La sitemap ha lo stesso indirizzo di prima, Google la rilegge da solo. Solo se vuoi accelerare:</p>
+<p>- <b>Link</b>: <a href="https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3Akualphone.com" target="_blank" rel="noopener">https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3Akualphone.com</a> (se la proprietà è &quot;prefisso URL&quot;: <a href="https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fkualphone.com%2F" target="_blank" rel="noopener">https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fkualphone.com%2F</a>)</p>
+<p>- Valore: <code>sitemap.xml</code><button onclick="cp(this)">copia</button> · <b>Clic finale</b>: &quot;Invia&quot;</p>
+<label><input type="checkbox"> fatto</label>
+
+<hr>
+<p>Azioni rimaste: 7 (3 bloccanti, 4 opzionali). Non delegabili all&#x27;API: eBay (1+2), Awin (3), Tradedoubler (4).</p>
+
+<h2>Email: awin-sollecito-mediaworld-unieuro.txt</h2><pre>DOVE: pagina del programma su Awin › &quot;Account Users&quot; › &quot;Send Email&quot; (scrive direttamente al negozio)
+  MediaWorld: <a href="https://ui.awin.com/merchant-profile/18529" target="_blank" rel="noopener">https://ui.awin.com/merchant-profile/18529</a>
+  Unieuro:    <a href="https://ui.awin.com/merchant-profile/10139" target="_blank" rel="noopener">https://ui.awin.com/merchant-profile/10139</a>
+Oggetto: Publisher 3180851 (KualPhone) – candidature MediaWorld e Unieuro
+
+Buongiorno,
+
+sono Maurizio, titolare di KualPhone (<a href="https://kualphone.com" target="_blank" rel="noopener">https://kualphone.com</a>), publisher Awin ID 3180851.
+
+Ho inviato la candidatura ai programmi MediaWorld IT (18529) e Unieuro IT (10139), che risultano ancora &quot;in attesa&quot;. KualPhone è un comparatore di prezzi italiano: abbiniamo i prodotti dei feed alle schede tecniche tramite codice a barre (EAN), mostriamo il costo totale con spedizione e la data dell&#x27;ultimo controllo, senza codici sconto né pubblicità a pagamento.
+
+Potete aiutarmi a sapere se serve altro per l&#x27;approvazione?
+
+Grazie,
+Maurizio
+KualPhone – info@kualphone.com
+</pre><button onclick="cp(this,1)">copia tutta l'email</button>
+<h2>Email: kelkoo-clausola-esclusiva.txt</h2><pre>DOVE: modulo &quot;Contact&quot; del Kelkoo Publisher Center (indirizzo email pubblico non trovato): <a href="https://docs.kelkoogroup.com/for-publishers/publisher-center" target="_blank" rel="noopener">https://docs.kelkoogroup.com/for-publishers/publisher-center</a>
+Oggetto: KualPhone – testo della clausola di esclusiva
+
+Buongiorno,
+
+sono Maurizio, titolare di KualPhone (<a href="https://kualphone.com" target="_blank" rel="noopener">https://kualphone.com</a>), comparatore di prezzi italiano di telefoni ed elettronica.
+
+Prima di firmare l&#x27;accordo publisher vorrei leggere il testo esatto della clausola di esclusiva. In particolare mi serve sapere:
+1. se l&#x27;esclusiva vale per tutto il sito o solo per i singoli negozi mostrati tramite Kelkoo;
+2. se posso continuare a mostrare, sulle stesse pagine, offerte che arrivano da altre reti (Awin, eBay Partner Network, AliExpress, Amazon).
+
+Grazie,
+Maurizio
+KualPhone – info@kualphone.com
+</pre><button onclick="cp(this,1)">copia tutta l'email</button>
+<script>function cp(b,all){const t=all?b.previousElementSibling.innerText:b.previousElementSibling.innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent="copiato ✓";setTimeout(()=>b.textContent=all?"copia tutta l'email":"copia",1500)})}</script></body></html>
