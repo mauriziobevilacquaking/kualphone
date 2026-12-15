@@ -647,9 +647,9 @@ const storeRows=n=>`<p class="st" style="margin:-6px 0 8px">Prezzo non ancora di
 const lstRow=(t,n)=>storeRows(n)+`<p class="st" style="margin:8px 0 0">${t.offers[0].est===1?`${t.pr} € è il prezzo di listino al lancio: di solito oggi costa meno.`:`${t.pr} € è un prezzo indicativo, non ancora verificato: quello vero lo vedi sul negozio.`}</p>`;
 function kpReal(t,key,phone){const r=KPR[key];if(!r||!r.o||!r.o.length)return;
  const o=r.o.map(x=>({s:x.s,v:Math.round(x.v),sp:x.sp||0,t:Math.round(x.v+(x.sp||0)),it:x.it!==false,zone:x.z||"it",cp:x.c||"",u:x.u,ck:x.t||""})).sort((a,b)=>a.t-b.t);
- t.lp=t.lp||t.pr;t.offers=o;t.pr=o[0].t;t.real=true;if(!phone&&r.h&&r.h.length>1){t.hist=r.h.slice(-26);t.hist[t.hist.length-1]=t.pr}
+ t.lp=t.lp||t.pr;t.offers=o;t.pr=o[0].t;t.real=true;t.hd=r.d||"";t.hok=(r.n||0)>=14;if(!phone&&r.h&&r.h.length>1&&(r.n||0)>=14){t.hist=r.h.slice(-26);t.hist[t.hist.length-1]=t.pr}
  if(phone){t.ita=(o.find(x=>x.it)||o[0]).t;t.vars=[{r:t.r,m:t.m,d:0,n:o.length}];t.used=[];
-  t.hist=r.h&&r.h.length>1?r.h.slice(-26):Array(26).fill(t.pr);t.hist[t.hist.length-1]=t.pr;t.deal=Math.max(0,Math.round((t.hist[0]-t.pr)/t.hist[0]*100))}}
+  t.hist=r.h&&r.h.length>1&&(r.n||0)>=14?r.h.slice(-26):Array(26).fill(t.pr);t.hist[t.hist.length-1]=t.pr;t.deal=Math.max(0,Math.round((t.hist[0]-t.pr)/t.hist[0]*100))}}
 // Tabella offerte: badge del negozio (fatti, non voti) e data dell'ultimo controllo di quel prezzo
 const STB={Xiaomi:"Negozio ufficiale del marchio",eBay:"Garanzia cliente eBay",AliExpress:"Protezione acquirente AliExpress",Amazon:"Venduto o spedito da Amazon"};
 const offIt=o=>o.it!==false&&(o.zone||o.z||"it")!=="cn";
@@ -657,9 +657,9 @@ function offB(o){return `<span class="tag${offIt(o)?" ita":""}">${offIt(o)?"Sped
 function offD(o){const d=o.ck||o.t&&String(o.t).includes("T")&&o.t;if(!d)return "";const x=new Date(d+(d.length===16?"Z":""));return isNaN(x)?"":`<br><span class="st">Prezzo controllato il ${x.toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</span>`}
 const HMAP={};
 function histBox(t,k){HMAP[k]=t;const h=t.hist;let g;
- if(h&&h.length>1){const mn=Math.min(...h),mx=Math.max(...h),pts=h.map((v,i)=>`${i/(h.length-1)*300},${8+(mx-v)/(mx-mn||1)*84}`).join(" ");
+ if(h&&h.length>1&&t.hok!==false){const mn=Math.min(...h),mx=Math.max(...h),pts=h.map((v,i)=>`${i/(h.length-1)*300},${8+(mx-v)/(mx-mn||1)*84}`).join(" ");
   g=`<div class="hist" id="hist" data-id="${k}"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--pri)" stroke-width="3" vector-effect="non-scaling-stroke"/><line id="hx" y1="0" y2="100" stroke="var(--soft)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/></svg><div id="htip" class="htip" hidden></div></div><div class="st" style="display:flex;justify-content:space-between"><span>Massimo ${mx} €</span><span>Minimo ${mn} €</span></div><p class="st" style="margin:4px 0 0">Trascina il dito sul grafico</p>`}
- else g=`<p class="st" style="margin:0">Il grafico si riempie da solo giorno per giorno, da quando arrivano i prezzi veri dei negozi.</p>`;
+ else g=`<p class="st" style="margin:0">Storico in costruzione${t.hd?" dal "+new Date(t.hd+"T12:00:00Z").toLocaleDateString("it-IT",{day:"numeric",month:"long"}):""}. Il grafico compare dopo 14 giorni di dati veri.</p>`;
  return `<div class="box"><h2 style="margin-top:0">Storico prezzi</h2>${g}<h2>Avvisami se scende</h2><form class="alert" id="al" data-k="${k}"><input id="alv" type="number" inputmode="numeric" value="${Math.round(t.pr*.9)}" aria-label="Prezzo"><button class="btn">Crea avviso</button></form><div id="alok"></div></div>`}
 // Accessori da abbinare: ricerche su Amazon con il nostro tag (si guadagna su tutto il carrello)
 const AZ=q=>`href="https://www.amazon.it/s?k=${encodeURIComponent(q)}&tag=kualphone-21" target="_blank" rel="noopener sponsored nofollow"`;

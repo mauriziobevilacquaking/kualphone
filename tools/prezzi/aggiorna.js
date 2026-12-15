@@ -339,7 +339,7 @@ async function kelkoo() {
     const days = Object.keys(st).sort().slice(-183); for (const d of Object.keys(st)) if (!days.includes(d)) delete st[d];
     const vals = days.map(d => st[d]), step = Math.max(1, Math.ceil(vals.length / 26));
     const hist = vals.filter((_, i) => (vals.length - 1 - i) % step === 0);
-    out[k] = { o, h: hist };
+    out[k] = { o, h: hist, n: days.length, d: days[0] };
   }
   fs.writeFileSync(STO_F, JSON.stringify(sto));
   fs.writeFileSync(OUT_F, "window.KP_PREZZI=" + JSON.stringify({ agg: new Date().toISOString(), p: out }) + ";\n");

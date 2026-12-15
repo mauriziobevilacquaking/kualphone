@@ -29,6 +29,11 @@ jobs:
           FEED_EXTRA: ${{ secrets.FEED_EXTRA }}
           KELKOO_TOKEN: ${{ secrets.KELKOO_TOKEN }}
         run: node tools/prezzi/aggiorna.js
+      - name: Storico su D1
+        env:
+          STORICO_KEY: ${{ secrets.STORICO_KEY }}
+          STORICO_URL: ${{ secrets.STORICO_URL }}
+        run: node tools/prezzi/storico-d1.js || true
       - name: Ci sono novità?
         id: diff
         run: git diff --quiet public/data/prezzi.js public/data/sim.js || echo "si=1" >> "$GITHUB_OUTPUT"
