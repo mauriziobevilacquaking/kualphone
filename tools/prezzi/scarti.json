@@ -1,0 +1,40 @@
+{
+ "agg": "2026-12-15T11:03:58.981Z",
+ "totale_scartati": 27552,
+ "per_motivo": {
+  "Xiaomi IT | non disponibile": 643,
+  "Xiaomi IT | nessun prodotto del catalogo": 738,
+  "Xiaomi IT | accessorio o ricambio": 23,
+  "GSMnet IT | negozio di accessori": 26148
+ },
+ "esempi": {
+  "Xiaomi IT | non disponibile": [
+   "Mijia Refrigerator Pro Multi-Door 546L French Door",
+   "Mijia Refrigerator Pro Multi-Door 546L Cross Door",
+   "Mijia Tri-Drum Washer Dryer Pro 12kg",
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Burgundy Red",
+   "Xiaomi Braided Strap Lavender Purple"
+  ],
+  "Xiaomi IT | nessun prodotto del catalogo": [
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
+   "Xiaomi Clip Frost Purple",
+   "Xiaomi Clip Sand Gold"
+  ],
+  "Xiaomi IT | accessorio o ricambio": [
+   "Xiaomi Magnetic Remote Stand Silver",
+   "Xiaomi 18 Pro Max Silicone Magnetic Case",
+   "Xiaomi 18 Pro Silicone Magnetic Case",
+   "Mijia Capsule Coffee Machine",
+   "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover"
+  ],
+  "GSMnet IT | negozio di accessori": [
+   "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 64Gb per Apple Lightning S",
+   "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 128Gb per Apple Lightning ",
+   "Scheda di Memoria SDXC Emtec SpeedIn Pro, 128Gb, Classe 10 / UHS-1 U3 ECMSD128GXC10SP",
+   "Card Memoria CompactFlash SanDisk Extreme, 64Gb, UDMA 7 SDCFXSB-064G-G46",
+   "Scheda di Memoria SDXC SanDisk Extreme, 64Gb, Classe 10 / UHS-1 U3 SDSDXV2-064G-GNCIN"
+  ]
+ }
+}
