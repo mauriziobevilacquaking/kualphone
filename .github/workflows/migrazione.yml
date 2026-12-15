@@ -21,9 +21,8 @@ jobs:
       - name: Aspetta l'anteprima
         run: |
           B=${{ inputs.sito || 'https://migrazione.kualphone.pages.dev' }}
-          V=$(md5sum public/app.js | cut -c1-8)
           for i in $(seq 1 60); do
-            if curl -s "$B/" | grep -q "app.js?v=$V"; then echo "anteprima pronta"; exit 0; fi
+            if curl -sL "$B/prodotto/samsung-galaxy-a57-5g/" | grep -q 'name="kp-id"'; then echo "sito pronto"; exit 0; fi
             sleep 20
           done
           echo "anteprima non pronta"; exit 1
