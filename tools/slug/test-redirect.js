@@ -5,9 +5,10 @@ const fs = require("fs"), path = require("path");
 const BASE = (process.argv[2] || "").replace(/\/$/, "");
 if (!BASE) { console.error("manca l'indirizzo del sito"); process.exit(2); }
 const D = path.join(__dirname, "..", "..", "public", "data");
-const ids = [];
+let ids = [];
 for (const c of JSON.parse(fs.readFileSync(path.join(D, "catalogo.json"), "utf8")).cats)
   for (const t of JSON.parse(fs.readFileSync(path.join(D, "cat", c.k + ".json"), "utf8"))) ids.push(t.id);
+if (process.env.CAMPIONE) { const n = +process.env.CAMPIONE, st = Math.max(1, Math.floor(ids.length / n)); ids = ids.filter((_, k) => k % st === 0).slice(0, n); }
 const atteso = JSON.parse(fs.readFileSync(path.join(__dirname, "mappa-completa.json"), "utf8"));
 const errori = [], C = +process.env.CONC || 24;
 let i = 0, fatti = 0;

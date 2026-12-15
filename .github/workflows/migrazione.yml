@@ -9,24 +9,17 @@ on:
       sito:
         description: "Sito da provare"
         default: "https://migrazione.kualphone.pages.dev"
+      campione:
+        description: "Quante schede provare (vuoto = tutte)"
+        default: ""
 jobs:
   prova:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Aspetta l'anteprima
-        run: |
-          B=${{ inputs.sito || 'https://migrazione.kualphone.pages.dev' }}
-          curl -sIL "$B/prodotto/samsung-galaxy-a57-5g/" | grep -iE "^HTTP|^location|^server|^cf-" | head -12
-          curl -sI "$B/scheda/samsung-galaxy-a57-5g/" | grep -iE "^HTTP|^location" | head -3
-          for i in $(seq 1 30); do
-            if curl -sL "$B/prodotto/samsung-galaxy-a57-5g/" | grep -q 'name="kp-id"'; then echo "sito pronto"; exit 0; fi
-            sleep 20
-          done
-          echo "anteprima non pronta"; exit 1
       - name: Prova i redirect
-        run: node tools/slug/test-redirect.js ${{ inputs.sito || 'https://migrazione.kualphone.pages.dev' }}
+        run: CAMPIONE=${{ inputs.campione || '' }} node tools/slug/test-redirect.js ${{ inputs.sito || 'https://migrazione.kualphone.pages.dev' }}
