@@ -1,0 +1,27 @@
+name: Prova migrazione
+# A ogni push sul ramo "migrazione": aspetta l'anteprima di Cloudflare e prova TUTTE le vecchie URL /scheda/ (301, un salto, pagina giusta).
+# Se fallisce, il ramo NON va unito a main.
+on:
+  push:
+    branches: [migrazione]
+  workflow_dispatch:
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Aspetta l'anteprima
+        run: |
+          B=https://migrazione.kualphone.pages.dev
+          V=$(md5sum public/app.js | cut -c1-8)
+          for i in $(seq 1 60); do
+            if curl -s "$B/" | grep -q "app.js?v=$V"; then echo "anteprima pronta"; exit 0; fi
+            sleep 20
+          done
+          echo "anteprima non pronta"; exit 1
+      - name: Prova i redirect
+        run: node tools/slug/test-redirect.js https://migrazione.kualphone.pages.dev
