@@ -30,7 +30,7 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const norm = s => String(s || "").toLowerCase().replace(/(\d)\s*\+\s*(\d)/g, "$1 $2").replace(/\+/g, " plus ").replace(/["”″]/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 const toks = s => norm(s).split(" ").filter(Boolean);
 const MOD = new Set(["pro", "plus", "max", "ultra", "lite", "fe", "mini", "neo", "se", "fold", "flip", "edge", "air", "slim", "oled", "combo"]);
-const NO = /\b(cover|custodia|custodie|pellicol|vetro temperato|case|cavo|caricatore|caricabatter|alimentatore|supporto|ricambi|compatibile|per iphone|per samsung|per xiaomi|staffa|telecomando|cinturino|skin|adesiv|batteria di ricambio|display lcd|scocca|guscio|portafoglio|stand|dock|filtro|sacchett|cialde|capsule|accessori)\b/;
+const NO = /\b(ventola|ventole|cooler|raffreddamento|dissipatore|gamepad|joystick|trigger|controller per|pellicola|tastiera per|cuffie per|ricambio|sostituzione|cover|custodia|custodie|pellicol|vetro temperato|case|cavo|caricatore|caricabatter|alimentatore|supporto|ricambi|compatibile|per iphone|per samsung|per xiaomi|staffa|telecomando|cinturino|skin|adesiv|batteria di ricambio|display lcd|scocca|guscio|portafoglio|stand|dock|filtro|sacchett|cialde|capsule|accessori)\b/;
 const PROD = CAT.map(p => {
   const t = toks(p.n).filter(w => w !== "5g" && w !== "4g");
   if (p.b && !t.includes(norm(p.b)) && !/^(apple|google)$/i.test(p.b)) t.unshift(norm(p.b).split(" ")[0]);
@@ -88,7 +88,7 @@ async function ebay() {
     for (const it of (await r.json()).itemSummaries || []) {
       const v = +it.price?.value, sp = +(it.shippingOptions?.[0]?.shippingCost?.value || 0);
       if (match(it.title, v) !== p) continue;
-      add(p, { s: "eBay", v, sp, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: true }); n++; break;
+      add(p, { s: "eBay", v, sp, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: true, ti: it.title }); n++; break;
     }
     await new Promise(r => setTimeout(r, 150));
   }
@@ -96,6 +96,22 @@ async function ebay() {
 }
 
 // ---------- AliExpress (Affiliate API) ----------
+const ALI_ACC_SRC = "ventol|cooler|raffredd|dissipat|gamepad|joystick|controller per|trigger|pellicola|ricambio|scheda madre|motherboard|compatibil|sostituzion|caricatore per|batteria per|tastiera per";
+function modelloIntero(p, title) {
+  const lt = toks(title), b0 = norm(p.b || "").split(" ")[0], mod = p.t.filter(w => w !== b0);
+  if (!mod.length) return false;
+  const PER = w => /^(per|for|compatibile|compatible|para|pour|fur)$/.test(w);
+  if (mod.length > 4) {   // nomi lunghi del catalogo: tutte le parole presenti, e nessun "per" prima della prima
+    if (!mod.every(w => lt.includes(w))) return false;
+    const f = Math.min(...mod.map(w => lt.indexOf(w)));
+    return !lt.slice(0, f).some(PER);
+  }
+  for (let k = 0; k + mod.length <= lt.length; k++) if (mod.every((w, j) => lt[k + j] === w)) {
+    if (lt.slice(0, k).some(w => /^(per|for|compatibile|compatible|para|pour|fur)$/.test(w))) return false;
+    return !/^\d{1,3}$/.test(lt[k + mod.length] || "");
+  }
+  return false;
+}
 async function aliexpress() {
   if (!env.ALI_APP_KEY || !env.ALI_APP_SECRET || !env.ALI_TRACKING_ID) return log("AliExpress: chiavi mancanti, salto");
   let n = 0, err = 0;
@@ -106,16 +122,7 @@ async function aliexpress() {
   log("AliExpress: prodotti da cercare", LISTA.length);
   const ALI_ACC = /ventol|cooler|raffredd|dissipat|gamepad|joystick|controller per|trigger|tasti(ere)? per|cuffie per|auricolari per|vetro|obiettiv|lente|scheda madre|motherboard|ricambio|driver|adatt[oa] (per|a)|compatibil|sostituzion|alimentazione materiale|pellicola|protezione|custodia|borsa|ugello|estrusore|tastiera per|batteria per|caricatore per/i;
   // il titolo deve parlare del prodotto, non di un accessorio "per" il prodotto, e non di un altro modello (es. "Ear (3)" al posto di "Ear")
-  const aliTitoloOk = (p, title) => {
-    // il nome del modello (senza marca) deve comparire TUTTO di fila; prima di lui niente "per/for/compatibile";
-    // dopo di lui non un altro numero (es. "Ear (3)" al posto di "Ear")
-    const lt = toks(title), b0 = norm(p.b || "").split(" ")[0], mod = p.t.filter(w => w !== b0);
-    if (!mod.length) return false;
-    let i = -1;
-    for (let k = 0; k + mod.length <= lt.length; k++) if (mod.every((w, j) => lt[k + j] === w)) { i = k; break; }
-    if (i < 0 || lt.slice(0, i).some(w => /^(per|for|compatibile|compatible|para|pour|fur)$/.test(w))) return false;
-    return !/^\d{1,3}$/.test(lt[i + mod.length] || "");
-  };
+  const aliTitoloOk = modelloIntero;
   for (const p of LISTA) {
     const prm = { method: "aliexpress.affiliate.product.query", app_key: env.ALI_APP_KEY, timestamp: String(Date.now()), sign_method: "sha256",
       keywords: p.n, target_currency: "EUR", target_language: "IT", ship_to_country: "IT", tracking_id: env.ALI_TRACKING_ID,
@@ -148,7 +155,7 @@ async function aliexpress() {
       log("AliExpress: ok", p.n, "→", v, "€ |", String(it.product_title).slice(0, 120));
       const pc = it.promo_code_info || {};
       const c = pc.promo_code && (!pc.code_mini_spend || +String(pc.code_mini_spend).replace(/[^0-9.]/g, "") <= v) ? String(pc.promo_code) : "";
-      add(p, { s: "AliExpress", v, sp: 0, u: it.promotion_link, it: false, z: "cn", ...(c ? { c } : {}) }); n++; break;
+      add(p, { s: "AliExpress", v, sp: 0, u: it.promotion_link, it: false, z: "cn", ti: it.product_title, ...(c ? { c } : {}) }); n++; break;
     }
     await new Promise(r => setTimeout(r, 250));
   }
@@ -196,7 +203,7 @@ async function aliexpress() {
   }
   log("AliExpress catalogo: nuove offerte", n2);
   fs.writeFileSync(CF, JSON.stringify(cache));
-  for (const [k, o] of Object.entries(cache.o)) { const p = PROD.find(x => x.k === k); if (!p || !o.ti || ALI_ACC.test(o.ti) || ALI_NO.test(o.ti) || !aliTitoloOk(p, o.ti)) { delete cache.o[k]; continue; } add(p, { s: "AliExpress", v: o.v, sp: 0, u: o.u, it: false, z: "cn", t: o.t, ...(o.c ? { c: o.c } : {}) }); }
+  for (const [k, o] of Object.entries(cache.o)) { const p = PROD.find(x => x.k === k); if (!p || !o.ti || ALI_ACC.test(o.ti) || ALI_NO.test(o.ti) || !aliTitoloOk(p, o.ti)) { delete cache.o[k]; continue; } add(p, { s: "AliExpress", v: o.v, sp: 0, u: o.u, it: false, z: "cn", t: o.t, ti: o.ti, ...(o.c ? { c: o.c } : {}) }); }
 }
 
 // ---------- Awin (cataloghi dei negozi approvati) ----------
@@ -235,7 +242,7 @@ function feedRow(o, f) {
   if (p && (v < (MINP[p.c] || 15))) return "prezzo troppo basso (accessorio?)";
   if (!p) { if (NO.test(" " + norm(title) + " ")) return "accessorio o ricambio"; p = match(title, v); via = "nome"; }
   if (!p) return "nessun prodotto del catalogo";
-  return { p, off: { s: shopName(shop), v, sp, u: link, it: true, via } };
+  return { p, off: { s: shopName(shop), v, sp, u: link, it: true, via, ti: title } };
 }
 function salvaScarti() {
   try {
@@ -330,13 +337,19 @@ async function kelkoo() {
     for (const [s, o] of Object.entries(found[k])) { const c = dst[s]; if (!c || o.v + (o.sp || 0) < c.v + (c.sp || 0)) dst[s] = o; }
     log("Collegato alla scheda:", k, "→", cand);
   }
+  // controllo finale uguale per tutte le fonti: titolo dell'annuncio con parole da accessorio o senza il modello intero → offerta tolta
+  const ACC_ALL = new RegExp(NO.source + "|" + ALI_ACC_SRC, "i");
+  for (const [k, by] of Object.entries(found)) { const p = PROD.find(x => x.k === k); if (!p) continue;
+    for (const [sname, o] of Object.entries(by)) { if (!o.ti || o.via === "gtin" || o.via === "mpn") continue;
+      if (ACC_ALL.test(" " + norm(o.ti) + " ") || !modelloIntero(p, o.ti)) { scarta(sname, "controllo finale: non è il prodotto", o.ti); delete by[sname]; } }
+    if (!Object.keys(by).length) delete found[k]; }
   salvaScarti();
   const keys = Object.keys(found);
   if (!keys.length) { log("Nessun prezzo trovato: non cambio niente."); return; }
   const sto = fs.existsSync(STO_F) ? JSON.parse(fs.readFileSync(STO_F, "utf8")) : {};
   const day = new Date().toISOString().slice(0, 10), out = {};
   for (const k of keys) {
-    const o = Object.values(found[k]).sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0))).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, t: new Date(x.t || NOW).toISOString().slice(0, 16), ...(x.z ? { z: x.z } : {}), ...(x.c ? { c: x.c } : {}) }));
+    const o = Object.values(found[k]).sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0))).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, t: new Date(x.t || NOW).toISOString().slice(0, 16), ...(x.z ? { z: x.z } : {}), ...(x.c ? { c: x.c } : {}), ...(x.ti ? { ti: String(x.ti).slice(0, 140) } : {}) }));
     const min = Math.min(...o.map(x => x.v + x.sp));
     const st = (sto[k] ||= {}); st[day] = Math.round(Math.min(st[day] ?? Infinity, min));
     const days = Object.keys(st).sort().slice(-183); for (const d of Object.keys(st)) if (!days.includes(d)) delete st[d];
