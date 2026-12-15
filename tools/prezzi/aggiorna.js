@@ -104,14 +104,17 @@ async function aliexpress() {
   const LISTA = PROD.filter(p => p.pr > 0);
   const ALI_NO = /ricondizionat|refurbish|usat[oa]|used|second hand|copia|replica|clone|versione cinese|china version|cn version|rom globale|global rom|demo|vetrina|solo scatola|box only|modello|dummy|giocattolo|toy/i;
   log("AliExpress: prodotti da cercare", LISTA.length);
-  const ALI_ACC = /obiettiv|lente|scheda madre|motherboard|ricambio|driver|adatt[oa] (per|a)|compatibil|sostituzion|alimentazione materiale|pellicola|protezione|custodia|borsa|ugello|estrusore|tastiera per|batteria per|caricatore per/i;
+  const ALI_ACC = /ventol|cooler|raffredd|dissipat|gamepad|joystick|controller per|trigger|tasti(ere)? per|cuffie per|auricolari per|vetro|obiettiv|lente|scheda madre|motherboard|ricambio|driver|adatt[oa] (per|a)|compatibil|sostituzion|alimentazione materiale|pellicola|protezione|custodia|borsa|ugello|estrusore|tastiera per|batteria per|caricatore per/i;
   // il titolo deve parlare del prodotto, non di un accessorio "per" il prodotto, e non di un altro modello (es. "Ear (3)" al posto di "Ear")
   const aliTitoloOk = (p, title) => {
-    const lt = toks(title), mod = p.t.filter(w => w !== norm(p.b || "").split(" ")[0]);
-    const i = lt.findIndex(w => mod.includes(w));
-    if (i < 0 || lt.slice(0, i).includes("per")) return false;
-    let j = i; while (j < lt.length && p.t.includes(lt[j])) j++;
-    return !/^\d{1,3}$/.test(lt[j] || "");
+    // il nome del modello (senza marca) deve comparire TUTTO di fila; prima di lui niente "per/for/compatibile";
+    // dopo di lui non un altro numero (es. "Ear (3)" al posto di "Ear")
+    const lt = toks(title), b0 = norm(p.b || "").split(" ")[0], mod = p.t.filter(w => w !== b0);
+    if (!mod.length) return false;
+    let i = -1;
+    for (let k = 0; k + mod.length <= lt.length; k++) if (mod.every((w, j) => lt[k + j] === w)) { i = k; break; }
+    if (i < 0 || lt.slice(0, i).some(w => /^(per|for|compatibile|compatible|para|pour|fur)$/.test(w))) return false;
+    return !/^\d{1,3}$/.test(lt[i + mod.length] || "");
   };
   for (const p of LISTA) {
     const prm = { method: "aliexpress.affiliate.product.query", app_key: env.ALI_APP_KEY, timestamp: String(Date.now()), sign_method: "sha256",
@@ -187,13 +190,13 @@ async function aliexpress() {
     if (ok.length >= 2 && ok[ok.length - 1].v <= ok[0].v * 1.7) {
       const m = ok[Math.floor((ok.length - 1) / 2)], pc = m.it.promo_code_info || {};
       const c = pc.promo_code && (!pc.code_mini_spend || +String(pc.code_mini_spend).replace(/[^0-9.]/g, "") <= m.v) ? String(pc.promo_code) : "";
-      cache.o[p.k] = { v: m.v, u: m.it.promotion_link, c, t: now }; n2++;
+      cache.o[p.k] = { v: m.v, u: m.it.promotion_link, c, t: now, ti: String(m.it.product_title || "").slice(0, 200) }; n2++;
     }
     await new Promise(r => setTimeout(r, 250));
   }
   log("AliExpress catalogo: nuove offerte", n2);
   fs.writeFileSync(CF, JSON.stringify(cache));
-  for (const [k, o] of Object.entries(cache.o)) { const p = PROD.find(x => x.k === k); if (p) add(p, { s: "AliExpress", v: o.v, sp: 0, u: o.u, it: false, z: "cn", t: o.t, ...(o.c ? { c: o.c } : {}) }); }
+  for (const [k, o] of Object.entries(cache.o)) { const p = PROD.find(x => x.k === k); if (!p || !o.ti || ALI_ACC.test(o.ti) || ALI_NO.test(o.ti) || !aliTitoloOk(p, o.ti)) { delete cache.o[k]; continue; } add(p, { s: "AliExpress", v: o.v, sp: 0, u: o.u, it: false, z: "cn", t: o.t, ...(o.c ? { c: o.c } : {}) }); }
 }
 
 // ---------- Awin (cataloghi dei negozi approvati) ----------
