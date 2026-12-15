@@ -21,7 +21,9 @@ jobs:
       - name: Aspetta l'anteprima
         run: |
           B=${{ inputs.sito || 'https://migrazione.kualphone.pages.dev' }}
-          for i in $(seq 1 60); do
+          curl -sIL "$B/prodotto/samsung-galaxy-a57-5g/" | grep -iE "^HTTP|^location|^server|^cf-" | head -12
+          curl -sI "$B/scheda/samsung-galaxy-a57-5g/" | grep -iE "^HTTP|^location" | head -3
+          for i in $(seq 1 30); do
             if curl -sL "$B/prodotto/samsung-galaxy-a57-5g/" | grep -q 'name="kp-id"'; then echo "sito pronto"; exit 0; fi
             sleep 20
           done
