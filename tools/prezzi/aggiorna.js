@@ -11,13 +11,13 @@ const { Readable } = require("stream");
 const ROOT = path.join(__dirname, "..", "..");
 const CAT0 = JSON.parse(fs.readFileSync(path.join(__dirname, "catalogo.json"), "utf8"));
 // + tutti i prodotti del catalogo Icecat (chiave "scheda:<id>"), con i codici a barre (EAN) per l'abbinamento esatto
-const GTIN = new Map();
+const GTIN = new Map(), MPN = new Map();
 const CAT = (() => {
   const out = [...CAT0], dir = path.join(ROOT, "public", "data");
   try {
     const cats = JSON.parse(fs.readFileSync(path.join(dir, "catalogo.json"), "utf8")).cats || [];
     for (const c of cats) for (const t of JSON.parse(fs.readFileSync(path.join(dir, "cat", c.k + ".json"), "utf8"))) out.push({ k: "scheda:" + t.id, n: t.n, b: t.b, c: c.k, ice: 1 });
-    for (const f of fs.readdirSync(path.join(dir, "p"))) for (const [id, p] of Object.entries(JSON.parse(fs.readFileSync(path.join(dir, "p", f), "utf8")))) for (const g of p.gtin || []) GTIN.set(String(g).replace(/^0+/, ""), "scheda:" + id);
+    for (const f of fs.readdirSync(path.join(dir, "p"))) for (const [id, p] of Object.entries(JSON.parse(fs.readFileSync(path.join(dir, "p", f), "utf8")))) { for (const g of p.gtin || []) GTIN.set(String(g).replace(/^0+/, ""), "scheda:" + id); if (p.code && String(p.code).length >= 5) MPN.set(String(p.code).toLowerCase().replace(/[^a-z0-9]/g, ""), "scheda:" + id); }
   } catch (e) { console.log("catalogo Icecat non letto:", e.message); }
   return out;
 })();
@@ -205,6 +205,70 @@ function csvRow(line) { const out = []; let cur = "", q = false;
 const shopName = s => String(s).replace(/\s*(IT|Italia|Italy|\.it)\s*$/i, "").trim();
 const SIM = [];
 const TELCO = /lyca|very mobile|ho\.? ?mobile|windtre|wind tre|vodafone|iliad|kena|fastweb|tim\b|sky wifi|lebara|saily|holafly|airalo|o2|congstar|giffgaff|voxi|smarty|simyo|odido|sfr|ee mobile|three/i;
+// ---------- pipeline feed: una riga -> offerta abbinata, oppure uno scarto con il motivo ----------
+// Ordine di abbinamento: 1) codice a barre (GTIN/EAN)  2) codice modello (MPN)  3) nome + prezzo (match(), con soglie di prezzo)
+// Gli scarti sono contati per motivo e salvati in tools/prezzi/scarti.json (con alcuni esempi), così si vede cosa non entra e perché.
+const SCARTI = { per_motivo: {}, esempi: {} };
+function scarta(src, motivo, titolo) {
+  const k = src + " | " + motivo; SCARTI.per_motivo[k] = (SCARTI.per_motivo[k] || 0) + 1;
+  const e = (SCARTI.esempi[k] ||= []); if (e.length < 5 && titolo) e.push(String(titolo).slice(0, 90));
+}
+const numf = x => { let t = String(x || "").replace(/[^0-9.,]/g, ""); if (!t) return NaN; if (t.includes(",") && t.includes(".")) t = t.replace(/\./g, "").replace(",", "."); else if (t.includes(",")) t = t.replace(",", "."); const v = parseFloat(t); return isNaN(v) ? NaN : v; };
+function feedRow(o, f) {
+  const title = o.title || o.product_name, shop = o.advertiser_name || o.merchant_name || f.nome;
+  if (!title) return "senza titolo";
+  if (/out.of.stock|esaurit|non disponibil/i.test(o.availability || "") || o.in_stock === "0" || o.stock_status === "out_of_stock") return "non disponibile";
+  if (o.condition && !/new|nuovo/i.test(o.condition)) return "non nuovo";
+  const v = numf(o.sale_price) || numf(o.price) || numf(o.search_price);
+  if (!(v > 0)) return "senza prezzo";
+  const sp = numf((o.shipping || "").split(":").pop()) || numf(o.delivery_cost) || 0;
+  const link = o.aw_deep_link || o.link;
+  if (!link) return "senza link";
+  if (!f.telco && ACC_SHOP.test(shop + " " + f.nome)) return "negozio di accessori";
+  if (f.telco) { SIM.push({ op: shopName(shop), n: title, v, u: link, img: o.image_link || o.aw_image_url || "", d: String(o.description || "").slice(0, 220) }); return "sim"; }
+  const ean = String(o.gtin || o.ean || o.product_gtin || "").replace(/^0+/, ""), mpn = String(o.mpn || o.model_number || o.product_model || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  let pk = (ean && GTIN.get(ean)) || (mpn.length >= 5 && MPN.get(mpn)) || "", via = ean && GTIN.get(ean) ? "gtin" : pk ? "mpn" : "nome";
+  let p = pk ? PROD.find(x => x.k === pk) : null;
+  if (p && (v < (MINP[p.c] || 15))) return "prezzo troppo basso (accessorio?)";
+  if (!p) { if (NO.test(" " + norm(title) + " ")) return "accessorio o ricambio"; p = match(title, v); via = "nome"; }
+  if (!p) return "nessun prodotto del catalogo";
+  return { p, off: { s: shopName(shop), v, sp, u: link, it: true, via } };
+}
+function salvaScarti() {
+  try {
+    const tot = Object.values(SCARTI.per_motivo).reduce((a, b) => a + b, 0);
+    fs.writeFileSync(path.join(__dirname, "scarti.json"), JSON.stringify({ agg: new Date().toISOString(), totale_scartati: tot, ...SCARTI }, null, 1));
+    const top = Object.entries(SCARTI.per_motivo).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => v + " × " + k).join("; ");
+    if (tot) log("Scarti dei feed:", tot, "→", top);
+  } catch (e) {}
+}
+// legge un feed CSV (anche .gz) e passa ogni riga alla pipeline
+async function leggiFeed(f, url) {
+  const r = await fetch(url);
+  if (!r.ok || !r.body) { log("Feed", f.nome, "errore", r.status); return 0; }
+  let st = Readable.fromWeb(r.body); if (/\.gz(\?|$)/i.test(url) || /gzip/i.test(r.headers.get("content-type") || "")) st = st.pipe(zlib.createGunzip());
+  const rl = readline.createInterface({ input: st, crlfDelay: Infinity });
+  let head = null, buf = "", ok = 0, tot = 0;
+  for await (const line of rl) {
+    buf = buf ? buf + "\n" + line : line;
+    if ((buf.match(/"/g) || []).length % 2) continue;
+    const c = csvRow(buf); buf = "";
+    if (!head) { head = c.map(x => x.trim()); continue; }
+    const o = Object.fromEntries(head.map((k, i) => [k, c[i]])); tot++;
+    const x = feedRow(o, f);
+    if (x === "sim") continue;
+    if (typeof x === "string") { scarta(f.nome, x, o.title || o.product_name); continue; }
+    add(x.p, x.off); ok++;
+  }
+  log("Feed", f.nome, "- righe", tot, "- abbinate", ok);
+  return ok;
+}
+// Altri negozi/reti (Tradedoubler, eBay Partner, Tradetracker…): secret FEED_EXTRA = [{"nome":"Unieuro","url":"https://…"}]
+async function feedExtra() {
+  if (!env.FEED_EXTRA) return log("Feed extra: nessuno configurato, salto");
+  let L; try { L = JSON.parse(env.FEED_EXTRA); } catch (e) { return log("Feed extra: FEED_EXTRA non valido"); }
+  for (const f of L) { try { await leggiFeed({ nome: f.nome, telco: !!f.telco }, f.url); } catch (e) { log("Feed", f.nome, "errore", e.message); } }
+}
 async function awin() {
   // Nuovo formato Awin (feed Google): elenco feed e download con publisher ID + chiave di Create-a-Feed
   const key = env.AWIN_FEED_KEY, pub = env.AWIN_PUBLISHER_ID || "3180851";
@@ -219,33 +283,7 @@ async function awin() {
   log("Awin: feed dei negozi approvati", feeds.map(f => f.nome).join(", ") || "nessuno");
   const num = x => { const m = String(x || "").replace(",", ".").match(/[0-9]+(\.[0-9]+)?/); return m ? +m[0] : NaN; };
   let n = 0;
-  for (const f of feeds) {
-    const r = await fetch(f.url);
-    if (!r.ok || !r.body) { log("Awin:", f.nome, r.status); continue; }
-    const rl = readline.createInterface({ input: Readable.fromWeb(r.body).pipe(zlib.createGunzip()), crlfDelay: Infinity });
-    let head = null, buf = "";
-    for await (const line of rl) {
-      buf = buf ? buf + "\n" + line : line;
-      if ((buf.match(/"/g) || []).length % 2) continue;   // campo tra virgolette su più righe
-      const c = csvRow(buf); buf = "";
-      if (!head) { head = c; continue; }
-      const o = Object.fromEntries(head.map((k, i) => [k, c[i]]));
-      // due formati: feed "Google" (title, price, sale_price, shipping) e feed classico Awin (product_name, search_price, delivery_cost)
-      const title = o.title || o.product_name, shop = o.advertiser_name || o.merchant_name || f.nome;
-      if (/out.of.stock|esaurit/i.test(o.availability || "") || o.in_stock === "0") continue;
-      if (o.condition && !/new|nuovo/i.test(o.condition)) continue;
-      const v = num(o.sale_price) || num(o.price) || num(o.search_price);
-      const sp = num((o.shipping || "").split(":").pop()) || num(o.delivery_cost) || 0;
-      const link = o.aw_deep_link || o.link;
-      if (!f.telco && ACC_SHOP.test(shop + " " + f.nome)) continue;
-      if (f.telco) { SIM.push({ op: shopName(shop), n: title, v, u: link, img: o.image_link || o.aw_image_url || "", d: String(o.description || "").slice(0, 220) }); continue; }
-      const ean = String(o.gtin || o.ean || o.product_gtin || "").replace(/^0+/, "");
-      const pk = ean && GTIN.get(ean);
-      const p = pk ? PROD.find(x => x.k === pk) : match(title, v);
-      if (!p) continue;
-      add(p, { s: shopName(shop), v, sp, u: link, it: true }); n++;
-    }
-  }
+  for (const f of feeds) { try { n += await leggiFeed(f, f.url); } catch (e) { log("Awin:", f.nome, "errore", e.message); } }
   log("Awin: righe abbinate", n);
 }
 
@@ -274,7 +312,7 @@ async function kelkoo() {
 
 // ---------- salvataggio ----------
 (async () => {
-  for (const f of [ebay, aliexpress, awin, kelkoo]) { try { await f(); } catch (e) { log(f.name + ": errore", e.message); } }
+  for (const f of [ebay, aliexpress, awin, feedExtra, kelkoo]) { try { await f(); } catch (e) { log(f.name + ": errore", e.message); } }
   if (SIM.length) { SIM.sort((a, b) => a.v - b.v); fs.writeFileSync(path.join(ROOT, "public", "data", "sim.js"), "window.KP_SIM=" + JSON.stringify({ agg: new Date().toISOString(), o: SIM }) + ";\n"); log("SIM vere:", SIM.length); }
   // stessa offerta anche sulla scheda del catalogo dello stesso prodotto (nome uguale, oppure tools/prezzi/alias.json)
   const ALIAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "alias.json"), "utf8")); } catch (e) { return {}; } })();
@@ -289,6 +327,7 @@ async function kelkoo() {
     for (const [s, o] of Object.entries(found[k])) { const c = dst[s]; if (!c || o.v + (o.sp || 0) < c.v + (c.sp || 0)) dst[s] = o; }
     log("Collegato alla scheda:", k, "→", cand);
   }
+  salvaScarti();
   const keys = Object.keys(found);
   if (!keys.length) { log("Nessun prezzo trovato: non cambio niente."); return; }
   const sto = fs.existsSync(STO_F) ? JSON.parse(fs.readFileSync(STO_F, "utf8")) : {};
