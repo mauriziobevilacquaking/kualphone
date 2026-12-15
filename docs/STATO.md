@@ -173,3 +173,9 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Awin da richiedere (lo fa Maurizio): TIM (9773), Whirlpool IT (EPC 0,51), Comet IT (EPC 0,07), Vodafone eSim IT, Vodafone Business IT.
 - Altre reti gratuite: Tradedoubler (Galaxus IT, Philips Hue IT, Vogel's IT), Tradetracker, Effiliation, Kwanko, Webgains, CJ, Rakuten. Non ancora richieste.
 - Trovaprezzi/Idealo/Kelkoo: non sono fonti di prezzi per noi.
+
+## 15/12 12:30 – errore offerta sbagliata (ventola per ROG Phone 3 a 73,69 €)
+- Causa: il controllo del titolo prendeva il "3" di "Cooler 3" come numero del modello.
+- Correzioni valide per TUTTE le fonti (AliExpress, Awin, eBay, feed extra, Kelkoo): il nome del modello deve comparire intero e di fila (nomi lunghi: tutte le parole), mai dopo "per/for/compatibile"; più parole da accessorio (ventola, cooler, raffreddamento, gamepad, ecc.); controllo finale su tutte le offerte prima di pubblicare (salta solo quelle abbinate col codice a barre o il codice modello). Gli scarti finiscono in `tools/prezzi/scarti.json` con il motivo.
+- Ogni offerta salva il titolo dell'annuncio (`ti`) e la scheda lo mostra ("Annuncio: «…»"): un errore si vede a occhio.
+- La cache AliExpress senza titolo è stata svuotata e si ricostruisce da sola.
