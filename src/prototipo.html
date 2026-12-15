@@ -1091,6 +1091,8 @@ function cxPage(k,ids){const L=ids.map(i=>catItems(k).find(t=>t.id===i)).filter(
  `<main class="g"><div class="wrap"><div class="box"><div class="scroll"><table class="cmpgrid"><thead><tr><th></th>${L.map(t=>`<th class="n"><a href="${itemHref(k,t)}">${esc(t.n)}</a></th>`).join("")}</tr></thead><tbody>${rows.map(([l,g,d,fm])=>{const v=L.map(g),b=d>0?Math.max(...v):d<0?Math.min(...v):null;return `<tr><th>${l}</th>${L.map(t=>`<td class="n${b!==null&&g(t)===b?" win":""}">${fm(g(t))}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div>
  <button class="btn ghost" data-cmpclr="${k}">Svuota il confronto</button></div></main>`}
 let HT={k:"",step:0,a:{}};
+// "aggiornato il": data vera dell'ultima modifica della guida (src/guide-date.json, da tools/guide-date.py)
+function guideAgg(k){const d=(typeof GUIDE_DATE!=="undefined"&&GUIDE_DATE[k])||"";return d?` · Aggiornato il ${new Date(d+"T12:00:00Z").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}`:""}
 function budQ(k){const p=catItems(k).map(t=>t.pr).sort((a,b)=>a-b),q=i=>Math.ceil(p[Math.floor(p.length*i)]/10)*10;return["bud","Quanto vuoi spendere al massimo?",[[String(q(.34)),`Fino a ${q(.34)} €`],[String(q(.67)),`Fino a ${q(.67)} €`],["any","Non importa, voglio il migliore"]]]}
 function hQs(k){if(k==="tv")return[["dist","Quanto è lontano il divano dalla TV?",[["s","Meno di 1 metro e mezzo"],["m","Tra 1 metro e mezzo e 2 metri e mezzo"],["l","Più di 2 metri e mezzo"]]],["use","Cosa guardi di più?",[["tg","Telegiornale e programmi"],["film","Film e serie"],["sport","Sport e partite"],["game","Videogiochi"]]],["easy","Deve essere facile da usare?",[["y","Sì, il più semplice possibile"],["n","Non importa"]]],budQ(k)];
  if(k==="laptop")return[["use","Per cosa lo userai?",[["web","Internet, posta e videochiamate"],["office","Ufficio e scuola"],["foto","Foto e video"],["game","Videogiochi"]]],["port","Lo porterai fuori casa?",[["y","Sì, deve essere leggero"],["n","No, resta quasi sempre a casa"]]],["big","Preferisci uno schermo grande?",[["y","Sì, ci vedo meglio in grande"],["n","Va bene normale"]]],budQ(k)];
@@ -1105,7 +1107,7 @@ function hWhy(k,t,a){const S=Object.fromEntries(t.subs),r=[];
  else{const p=t.subs[+a.pri];if(p)r.push(`${p[0]}: ${f1(p[1])}/10`);const top2=t.subs.slice().sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>x[0].toLowerCase());r.push(`Il meglio: ${top2.join(" e ")}`)}
  r.push(`${t.pr} € ${suS(t)}`);return r.filter(Boolean)}
 function hPage(k){if(HT.k!==k)HT={k,step:0,a:{}};const Q=hQs(k),nm=catName(k),act=k==="tv"?"tv":"categorie";
- if(HT.step<Q.length){const [key,q,o]=Q[HT.step];return top(act,`Ti aiutiamo a scegliere: ${nm}`,`Domanda ${HT.step+1} di ${Q.length}. Rispondi come ti viene, non serve essere esperti.`)+`<main class="g big-ui"><div class="wrap" style="max-width:720px"><div class="prog"><i style="width:${(HT.step+1)/Q.length*100}%"></i></div>
+ if(HT.step<Q.length){const [key,q,o]=Q[HT.step];return top(act,`Ti aiutiamo a scegliere: ${nm}`,`Domanda ${HT.step+1} di ${Q.length}. Rispondi come ti viene, non serve essere esperti.`+guideAgg(k))+`<main class="g big-ui"><div class="wrap" style="max-width:720px"><div class="prog"><i style="width:${(HT.step+1)/Q.length*100}%"></i></div>
   <h2 style="margin-top:6px">${q}</h2><div class="opts">${o.map(([v,l])=>`<button class="opt" data-ht="${key}" data-v="${v}">${l}</button>`).join("")}</div>${HT.step?`<button class="btn ghost" data-hback style="margin-top:14px">Indietro</button>`:""}</div></main>`}
  const a=HT.a,lim=a.bud&&a.bud!=="any"?+a.bud:1e9,c=catItems(k).filter(t=>t.pr<=lim).map(t=>({t,s:hScore(k,t,a)})).sort((x,y)=>y.s-x.s).slice(0,3);
  if(!c.length)return top(act,"Nessun risultato","Con questo budget non troviamo nulla. Prova ad alzarlo.")+`<main class="g"><div class="wrap"><button class="btn" data-hrestart>Ricomincia</button></div></main>`;
@@ -1381,7 +1383,7 @@ function tWhy(p,a){const r=[];
  if(a.keep!=="2")r.push(`Aggiornamenti fino al ${p.upd}`);r.push(`${p.pr} € ${suS(p)}`);return r}
 function test(){
  if(T.step<TQ.length){const [k,t,o]=TQ[T.step];
-  return top("guida","Test: lo smartphone per te",`Domanda ${T.step+1} di ${TQ.length}`)+`<main class="g"><div class="wrap" style="max-width:720px"><div class="prog"><i style="width:${(T.step+1)/TQ.length*100}%"></i></div>
+  return top("guida","Test: lo smartphone per te",`Domanda ${T.step+1} di ${TQ.length}`+guideAgg("_test"))+`<main class="g"><div class="wrap" style="max-width:720px"><div class="prog"><i style="width:${(T.step+1)/TQ.length*100}%"></i></div>
   <h2 style="margin-top:6px;font-size:28px">${t}</h2><div class="opts">${o.map(([v,l])=>`<button class="opt" data-t="${k}" data-v="${v}">${l}</button>`).join("")}</div>
   ${T.step?`<button class="btn ghost" data-back style="margin-top:14px">Indietro</button>`:""}</div></main>`}
  const a=T.a,c=P.filter(p=>p.pr<=+a.bud&&(a.br==="any"||p.b===a.br)).map(p=>({p,s:tScore(p,a)})).sort((x,y)=>y.s-x.s).slice(0,3);
