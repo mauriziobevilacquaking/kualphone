@@ -44,6 +44,7 @@ const TITOLI=(()=>{const T={},g={};for(const id in PD){T[id]=titolo(id);(g[T[id]
 const livello=id=>{const x=PD[id];if(!x)return"C";if(x.A)return"A";if(x.full&&(ACNT[x.c]||0)>=20)return"B";return"C"};
 const GD=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"src/guide-date.json"),"utf8"))}catch(e){return{}}})();
 const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html)};
+try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname,"liste.js")),{stdio:"inherit"})}catch(e){console.log("liste.js non riuscito:",e.message)}
 (async()=>{
  // pagina base per il server di prova
  write("/",shell({title:"KualPhone",desc:"",canon:"/",noindex:true}));
@@ -69,7 +70,7 @@ const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdir
     /^\/scheda\//.test(u)?(EN?`${n}: full data sheet with specifications. Compare and choose on KualPhone.`:`${n}: scheda tecnica completa con le caratteristiche. Confronta e scegli su KualPhone.`):/^\/confronto\//.test(u)?(EN?`${n}: full comparison of prices, KQ score, performance, battery and camera. Find out which is better value.`:`${n}: confronto completo di prezzi, punteggio KQ, prestazioni, batteria e fotocamera. Scopri quale conviene.`):(hp||ps[0]||n);
    d=d.replace(/\s+/g," ");if(d.length>158)d=d.slice(0,155).replace(/\s\S*$/,"")+"…";
    const cr=[...document.querySelectorAll("#app .crumb a")].map(a=>[a.textContent.trim(),a.getAttribute("href")]).filter(x=>x[0]&&x[1]&&x[1].startsWith("/"));
-   return {rt:R(),crumb:cr,h1:n,title:document.title,desc:d,
+   return {noidx:!!document.querySelector("#app [data-noindex]"),rt:R(),crumb:cr,h1:n,title:document.title,desc:d,
     app:document.getElementById("app").innerHTML,fab:document.getElementById("fab").innerHTML,
     links:[...document.querySelectorAll('a[href^="/"]')].map(a=>a.getAttribute("href").split("?")[0])}},[u,EN]);
   pages.push({u,...r});
@@ -83,6 +84,7 @@ const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdir
   if(x.rt&&x.rt.startsWith("sc-")){x.id=x.rt.slice(3);x.liv=livello(x.id);if(x.liv==="C"&&!noindex)noindex="noindex,follow";
    x.title=TITOLI[x.id]||x.title
    head+=`\n<meta name="kp-id" content="${esc(x.id)}">`;(tdup[x.title]||=[]).push(x.u)}
+  if(x.noidx&&!noindex){noindex="noindex,follow";x.liv="C"}
   if(x.crumb&&x.crumb.length){const it=[...x.crumb,[x.h1||x.title,x.u]].map(([n,h],i)=>({"@type":"ListItem",position:i+1,name:n,item:CFG.site+h}));
    head+=`\n<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:it}).replace(/</g,"\\u003c")}</script>`}
   write(x.u,shell({title:x.title,desc:x.desc,canon:x.u,noindex,app:x.app,fab:x.fab,head}))}
@@ -93,7 +95,7 @@ const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdir
  const today=new Date().toISOString().slice(0,10);
  // sitemap divise per tipo; lastmod solo quando è una data vera (prezzi per le schede A, modifica per le guide)
  const pagg=(PZ.agg||"").slice(0,10),U=x=>{const lm=x.liv==="A"?pagg:/^\/guide\//.test(x.u)?(GD[x.u==="/guide/"?"_test":x.u.split("/")[2]]||""):"";return `<url><loc>${CFG.site}${x.u}</loc>${lm?`<lastmod>${lm}</lastmod>`:""}${x.liv==="A"?"<priority>0.9</priority>":""}</url>`};
- const ok=pages.filter(x=>x.u!=="/profilo/"&&x.liv!=="C"),grp={prodotti:ok.filter(x=>x.id),categorie:ok.filter(x=>/^\/(catalogo|categoria|categorie|marche)\//.test(x.u)),guide:ok.filter(x=>/^\/guide\//.test(x.u))};
+ const ok=pages.filter(x=>x.u!=="/profilo/"&&x.liv!=="C"),grp={prodotti:ok.filter(x=>x.id),categorie:ok.filter(x=>/^\/(catalogo|categoria|categorie|marche|marca|migliori|offerte|confronti-popolari)\//.test(x.u)),guide:ok.filter(x=>/^\/guide\//.test(x.u))};
  grp.pagine=ok.filter(x=>!grp.prodotti.includes(x)&&!grp.categorie.includes(x)&&!grp.guide.includes(x));
  for(const f of fs.readdirSync(PUB))if(/^sitemap.*\.xml$/.test(f))fs.rmSync(path.join(PUB,f));
  for(const [k,L] of Object.entries(grp))fs.writeFileSync(path.join(PUB,`sitemap-${k}.xml`),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${L.map(U).join("\n")}\n</urlset>\n`);

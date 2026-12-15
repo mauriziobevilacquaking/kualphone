@@ -1,10 +1,10 @@
 // Rotte con indirizzi veri (buoni per Google) al posto di #rotte.
-const PRE={sc:"prodotto",ct:"catalogo",p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"guide",top:"migliori-sotto",vai:"vai",info:"info"};
+const PRE={sc:"prodotto",ct:"catalogo",p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"guide",mig:"migliori",off:"offerte",mq:"marca",top:"migliori-sotto",vai:"vai",info:"info"};
 const PREK=Object.fromEntries(Object.entries(PRE).map(([k,v])=>[v,k]));
 // schede prodotto: indirizzo breve /prodotto/<slug>/ calcolato dall'id (src/slug.js); qui si ricorda il percorso inverso
 const SL2ID={};
-function toPath(r){if(!r||r==="home")return"/";if(r==="guida")return"/guide/";if(r.startsWith("sc-")){const id=r.slice(3),s=slugProdotto(id);SL2ID[s]=id;return `/prodotto/${s}/`}const m=r.match(/^([a-z]+)-(.+)$/);return m&&PRE[m[1]]?`/${PRE[m[1]]}/${m[2]}/`:`/${r}/`}
-function toRoute(p){p=decodeURIComponent(p).replace(/^\/+|\/+$/g,"");if(!p||p==="index.html")return"home";const i=p.indexOf("/");if(i<0)return p==="guide"?"guida":p;const a=p.slice(0,i),b=p.slice(i+1);
+function toPath(r){if(!r||r==="home")return"/";if(r==="guida")return"/guide/";if(r==="confpop")return"/confronti-popolari/";if(r.startsWith("sc-")){const id=r.slice(3),s=slugProdotto(id);SL2ID[s]=id;return `/prodotto/${s}/`}const m=r.match(/^([a-z]+)-(.+)$/);return m&&PRE[m[1]]?`/${PRE[m[1]]}/${m[2]}/`:`/${r}/`}
+function toRoute(p){p=decodeURIComponent(p).replace(/^\/+|\/+$/g,"");if(!p||p==="index.html")return"home";const i=p.indexOf("/");if(i<0)return p==="guide"?"guida":p==="confronti-popolari"?"confpop":p;const a=p.slice(0,i),b=p.slice(i+1);
  if(a==="prodotto"){let id=SL2ID[b];if(!id){const m=document.querySelector('meta[name="kp-id"]');if(m&&decodeURIComponent(location.pathname).replace(/\/+$/,"").endsWith("/"+b))id=m.content}return "sc-"+(id||b)}
  if(a==="scheda")return "sc-"+b;if(a==="aiuto")return "aiuto-"+b;
  return PREK[a]?PREK[a]+"-"+b:p}
