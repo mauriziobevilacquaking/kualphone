@@ -148,6 +148,50 @@ async function aliexpress() {
     await new Promise(r => setTimeout(r, 250));
   }
   log("AliExpress: offerte trovate", n);
+  // ---- tutto il catalogo Icecat (senza prezzo di listino): una fetta a ogni giro, risultati tenuti in cache ----
+  const CF = path.join(__dirname, "ali-cache.json");
+  let cache = { cur: 0, o: {} }; try { cache = JSON.parse(fs.readFileSync(CF, "utf8")); } catch (e) {}
+  const ICE = PROD.filter(p => p.ice && !p.pr && p.t.length >= 2 && (MINP[p.c] || 15) >= 20);
+  const SLICE = 350, now = Date.now();
+  for (const k of Object.keys(cache.o)) if (now - cache.o[k].t > 5 * 864e5) delete cache.o[k];
+  const sub = []; for (let i = 0; i < Math.min(SLICE, ICE.length); i++) sub.push(ICE[(cache.cur + i) % ICE.length]);
+  cache.cur = (cache.cur + SLICE) % Math.max(1, ICE.length);
+  log("AliExpress catalogo: modelli", ICE.length, "- questo giro", sub.length, "- in cache", Object.keys(cache.o).length);
+  let n2 = 0, err2 = 0;
+  for (const p of sub) {
+    const lo = Math.round((MINP[p.c] || 15) * 1.5);
+    const prm = { method: "aliexpress.affiliate.product.query", app_key: env.ALI_APP_KEY, timestamp: String(Date.now()), sign_method: "sha256",
+      keywords: p.n, target_currency: "EUR", target_language: "IT", ship_to_country: "IT", tracking_id: env.ALI_TRACKING_ID,
+      page_size: "40", sort: "SALE_PRICE_ASC", min_sale_price: String(lo * 100) };
+    const base = Object.keys(prm).sort().map(k => k + prm[k]).join("");
+    prm.sign = crypto.createHmac("sha256", env.ALI_APP_SECRET).update(base).digest("hex").toUpperCase();
+    let r, j;
+    for (let k = 0; k < 3; k++) {
+      r = await fetch("https://api-sg.aliexpress.com/sync", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" }, body: new URLSearchParams(prm) });
+      if (!r.ok) break; j = await r.json();
+      if (!(j.error_response && j.error_response.code === "ApiCallLimit")) break;
+      await new Promise(res => setTimeout(res, 2000));
+    }
+    if (!r.ok) continue;
+    if (j.error_response) { if (++err2 >= 15) { log("AliExpress catalogo: troppi errori, stop"); break; } continue; }
+    const ok = [];
+    for (const it of j.aliexpress_affiliate_product_query_response?.resp_result?.result?.products?.product || []) {
+      const v = +(it.target_sale_price || it.sale_price);
+      if (!(v >= lo) || match(it.product_title, v) !== p || ALI_NO.test(it.product_title) || ALI_ACC.test(it.product_title) || !aliTitoloOk(p, it.product_title)) continue;
+      ok.push({ v, it });
+    }
+    // servono almeno 2 annunci che si somigliano: si prende quello di mezzo, mai il più basso
+    ok.sort((a, b) => a.v - b.v);
+    if (ok.length >= 2 && ok[ok.length - 1].v <= ok[0].v * 1.7) {
+      const m = ok[Math.floor((ok.length - 1) / 2)], pc = m.it.promo_code_info || {};
+      const c = pc.promo_code && (!pc.code_mini_spend || +String(pc.code_mini_spend).replace(/[^0-9.]/g, "") <= m.v) ? String(pc.promo_code) : "";
+      cache.o[p.k] = { v: m.v, u: m.it.promotion_link, c, t: now }; n2++;
+    }
+    await new Promise(r => setTimeout(r, 250));
+  }
+  log("AliExpress catalogo: nuove offerte", n2);
+  fs.writeFileSync(CF, JSON.stringify(cache));
+  for (const [k, o] of Object.entries(cache.o)) { const p = PROD.find(x => x.k === k); if (p) add(p, { s: "AliExpress", v: o.v, sp: 0, u: o.u, it: false, z: "cn", ...(o.c ? { c: o.c } : {}) }); }
 }
 
 // ---------- Awin (cataloghi dei negozi approvati) ----------
