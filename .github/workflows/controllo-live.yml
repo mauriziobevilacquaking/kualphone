@@ -1,0 +1,25 @@
+name: Controllo sito vero
+# Dopo ogni pubblicazione (costruzione del sito o giro prezzi) prova il sito vero come un browser. Esito nel riepilogo del run.
+on:
+  workflow_run:
+    workflows: ["Costruisci sito", "Prezzi veri"]
+    types: [completed]
+  workflow_dispatch:
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Aspetta che Cloudflare pubblichi
+        run: sleep 150
+      - name: Controllo
+        run: node tools/controllo-live.js 50 | tee esito.txt; exit ${PIPESTATUS[0]}
+      - name: Riepilogo
+        if: always()
+        run: { echo '```'; cat esito.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

@@ -100,6 +100,8 @@ try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname
  for(const f of fs.readdirSync(PUB))if(/^sitemap.*\.xml$/.test(f))fs.rmSync(path.join(PUB,f));
  for(const [k,L] of Object.entries(grp))fs.writeFileSync(path.join(PUB,`sitemap-${k}.xml`),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${L.map(U).join("\n")}\n</urlset>\n`);
  fs.writeFileSync(path.join(PUB,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(grp).map(k=>`<sitemap><loc>${CFG.site}/sitemap-${k}.xml</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
+ // controllo: nessuna pagina C o lista vuota in sitemap (blocca la costruzione)
+ {const bad=Object.values(grp).flat().filter(x=>x.liv==="C"||x.noidx);console.log("controllo sitemap: pagine C o vuote in sitemap =",bad.length);if(bad.length){console.error("BLOCCO:",bad.slice(0,5).map(x=>x.u));process.exitCode=1}}
  const lv={A:0,B:0,C:0};for(const x of pages)if(x.liv)lv[x.liv]++;console.log("schede per livello:",JSON.stringify(lv),"| sitemap:",Object.entries(grp).map(([k,L])=>k+" "+L.length).join(", "));
  const AIB=["GPTBot","ChatGPT-User","CCBot","ClaudeBot","anthropic-ai","Google-Extended","PerplexityBot","Bytespider","Amazonbot","Applebot-Extended","meta-externalagent","Diffbot","Omgilibot","ImagesiftBot"];
  fs.writeFileSync(path.join(PUB,"robots.txt"),`User-agent: *\nDisallow: /vai/\nDisallow: /api/\n\n${AIB.map(b=>`User-agent: ${b}\nDisallow: /`).join("\n\n")}\n\nSitemap: ${CFG.site}/sitemap.xml\n`);
