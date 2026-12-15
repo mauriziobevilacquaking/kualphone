@@ -3,6 +3,8 @@
 // Serve il secret TELEGRAM_BOT_TOKEN. Prova senza inviare: DRY=1 node tools/telegram/vetrina.js
 "use strict";
 const fs = require("fs"), path = require("path");
+const { normalizza } = require("../slug/normalizza"), SLUG_SP = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "slug", "mappa-speciali.json"), "utf8"));
+const slugProdotto = id => SLUG_SP[id] || normalizza(id);
 const ROOT = path.join(__dirname, "..", "..");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN, CHAT = process.env.TELEGRAM_CHAT || "@kualphoneofferte", DRY = !!process.env.DRY;
@@ -27,7 +29,7 @@ for (let i = 0; i < N; i++) { const c = pool[(sent.giro + i) % pool.length], p =
 (async () => {
   for (const { c, p } of scelti) {
     const righe = p.hl.slice(0, 4).map(([a, b]) => `• ${esc(a)}: ${esc(b)}`).join("\n");
-    const text = `${c.em} <b>${esc(p.n)}</b>\n${righe}\n\n👉 <a href="${cfg.site}/scheda/${p.id}/">Scheda completa su KualPhone</a>\n🛒 <a href="${az(p.n)}">Vedi su Amazon</a> (il prezzo di oggi lo trovi lì)\n\n<i>Link di affiliazione: come Partner Amazon, KualPhone guadagna dagli acquisti idonei, senza costi per te.</i>`;
+    const text = `${c.em} <b>${esc(p.n)}</b>\n${righe}\n\n👉 <a href="${cfg.site}/prodotto/${slugProdotto(p.id)}/">Scheda completa su KualPhone</a>\n🛒 <a href="${az(p.n)}">Vedi su Amazon</a> (il prezzo di oggi lo trovi lì)\n\n<i>Link di affiliazione: come Partner Amazon, KualPhone guadagna dagli acquisti idonei, senza costi per te.</i>`;
     if (DRY) { console.log(text, "\n---"); continue }
     // foto del prodotto: Icecat (jpg) oppure il disegno locale (svg -> png con sharp); se manca, solo testo
     let foto = null;

@@ -1,8 +1,13 @@
 // Rotte con indirizzi veri (buoni per Google) al posto di #rotte.
-const PRE={sc:"scheda",ct:"catalogo",p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"aiuto",top:"migliori-sotto",vai:"vai",info:"info"};
+const PRE={sc:"prodotto",ct:"catalogo",p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"guide",top:"migliori-sotto",vai:"vai",info:"info"};
 const PREK=Object.fromEntries(Object.entries(PRE).map(([k,v])=>[v,k]));
-function toPath(r){if(!r||r==="home")return"/";const m=r.match(/^([a-z]+)-(.+)$/);return m&&PRE[m[1]]?`/${PRE[m[1]]}/${m[2]}/`:`/${r}/`}
-function toRoute(p){p=decodeURIComponent(p).replace(/^\/+|\/+$/g,"");if(!p||p==="index.html")return"home";const i=p.indexOf("/");if(i<0)return p;const a=p.slice(0,i),b=p.slice(i+1);return PREK[a]?PREK[a]+"-"+b:p}
+// schede prodotto: indirizzo breve /prodotto/<slug>/ calcolato dall'id (src/slug.js); qui si ricorda il percorso inverso
+const SL2ID={};
+function toPath(r){if(!r||r==="home")return"/";if(r==="guida")return"/guide/";if(r.startsWith("sc-")){const id=r.slice(3),s=slugProdotto(id);SL2ID[s]=id;return `/prodotto/${s}/`}const m=r.match(/^([a-z]+)-(.+)$/);return m&&PRE[m[1]]?`/${PRE[m[1]]}/${m[2]}/`:`/${r}/`}
+function toRoute(p){p=decodeURIComponent(p).replace(/^\/+|\/+$/g,"");if(!p||p==="index.html")return"home";const i=p.indexOf("/");if(i<0)return p==="guide"?"guida":p;const a=p.slice(0,i),b=p.slice(i+1);
+ if(a==="prodotto"){let id=SL2ID[b];if(!id){const m=document.querySelector('meta[name="kp-id"]');if(m&&decodeURIComponent(location.pathname).replace(/\/+$/,"").endsWith("/"+b))id=m.content}return "sc-"+(id||b)}
+ if(a==="scheda")return "sc-"+b;if(a==="aiuto")return "aiuto-"+b;
+ return PREK[a]?PREK[a]+"-"+b:p}
 function R(){return toRoute(location.pathname)}
 function go(r){history.pushState(null,"",toPath(r));dispatchEvent(new PopStateEvent("popstate"))}
 // vecchi link con # → indirizzo vero
@@ -11,7 +16,8 @@ fromHash();addEventListener("hashchange",()=>{if(fromHash())dispatchEvent(new Po
 // trasforma i link #rotta in /indirizzo/ e aggiorna il titolo della pagina
 function fixLinks(){for(const a of document.querySelectorAll('a[href^="#"]')){const h=a.getAttribute("href");if(h.length>1)a.setAttribute("href",toPath(h.slice(1)))}
  for(const a of document.querySelectorAll('a[href^="/vai/"]'))a.rel="nofollow sponsored";
- const h1=document.querySelector("#app h1");const t=(h1?h1.textContent.trim():"")||"Scegli il telefono giusto";const nt=(R()==="home"?"KualPhone – Confronta prezzi e scegli il telefono giusto":t+" – KualPhone");if(document.title!==nt)document.title=nt}
+ const h1=document.querySelector("#app h1");const t=(h1?h1.textContent.trim():"")||"Scegli il telefono giusto";let nt=(R()==="home"?"KualPhone – Confronta prezzi e scegli il telefono giusto":t+" – KualPhone");
+ if(R().startsWith("sc-")&&h1){const nb=nomeBreve(t);nt=`${nb} — Prezzo e scheda tecnica | KualPhone`;if(nt.length>70)nt=`${nb} — Prezzo e scheda | KualPhone`}if(document.title!==nt)document.title=nt}
 new MutationObserver(fixLinks).observe(document.documentElement,{childList:true,subtree:true});
 addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target)return;const h=a.getAttribute("href");if(!h.startsWith("/")||h.startsWith("//")||/\.(xml|txt|jpg|webp|png)$/.test(h))return;e.preventDefault();if(toRoute(h)!==R()||location.hash)go(toRoute(h))});
 // clic verso i negozi: il link va DIRETTO al negozio (mai mascherato). In parallelo registriamo il clic su /api/out

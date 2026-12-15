@@ -34,7 +34,7 @@ for a, b in rep:
     js = js.replace(a, b)
 if 'location.hash' in js: sys.exit('restano location.hash')
 
-shim = open(os.path.join(SRC, 'router.js'), encoding='utf8').read()
+shim = 'const GUIDE_DATE=' + open(os.path.join(ROOT, 'src', 'guide-date.json'), encoding='utf8').read().replace('\n', '') + ';\n' + open(os.path.join(ROOT, 'src', 'slug.js'), encoding='utf8').read() + '\n' + open(os.path.join(SRC, 'router.js'), encoding='utf8').read()
 open(os.path.join(out, 'app.js'), 'w', encoding='utf8').write(shim + '\n' + js)
 open(os.path.join(out, 'app.css'), 'w', encoding='utf8').write(css + '\n' + open(os.path.join(SRC, 'extra.css'), encoding='utf8').read())
 open(os.path.join(SRC, 'body.html'), 'w', encoding='utf8').write(body)
