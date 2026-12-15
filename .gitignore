@@ -1,4 +1,6 @@
-node_modules/
 .DS_Store
-src-en/
+.wrangler
+node_modules
+node_modules/
 public-en/
+src-en/

@@ -33,4 +33,18 @@ function normalizza(input, max = MAX) {
 }
 // aggiunge un suffisso (codice modello o numero) senza sforare il massimo
 function conSuffisso(base, suf, max = MAX) { suf = slugify(suf); return tronca(base, max - suf.length - 1) + "-" + suf; }
-module.exports = { normalizza, conSuffisso, slugify, tronca, MAX };
+// nome breve per i titoli: stessa regola dello slug, ma con le parole originali
+function nomeBreve(n, max = 44) {
+  const w = String(n).replace(/[®™©]/g, "").replace(/\s+/g, " ").trim().split(" ");
+  const low = w.map(x => slugify(x));
+  let i = low.findIndex((x, k) => k >= 2 && (TECH.has(x) || /^i[3579]$/.test(x) || /^\(?intel|amd/.test(x)));
+  let out = i > 0 ? w.slice(0, i) : w;
+  out = out.filter((x, k) => !COLORI.has(slugify(x)) || k < 2);
+  const VUOTE = /^(con|per|da|di|a|e|in|ed|del|della|dei|al|alla|the|with|and|for|[-–(,/])$/i;
+  const pulisci = a => { while (a.length > 2 && (GENERIC.has(slugify(a[a.length - 1])) || VUOTE.test(a[a.length - 1]))) a.pop(); return a; };
+  out = pulisci(out);
+  let t = out.join(" ").replace(/[\s,(–-]+$/, "");
+  if (t.length > max) { t = t.slice(0, max + 1); t = pulisci(t.slice(0, t.lastIndexOf(" ")).split(" ")).join(" ").replace(/[\s,(–-]+$/, ""); }
+  return t;
+}
+if (typeof module !== "undefined") module.exports = { normalizza, conSuffisso, slugify, tronca, nomeBreve, MAX };

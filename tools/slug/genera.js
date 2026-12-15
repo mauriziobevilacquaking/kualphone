@@ -37,5 +37,25 @@ const json = JSON.stringify(mappa);
 const gz = require("zlib").gzipSync(json).length;
 console.log(JSON.stringify({ prodotti: items.length, ...stat, slug_duplicati_dopo_suffisso: dupl, slug_oltre_60: lunghi, invariati: items.length - Object.keys(mappa).length, redirect: Object.keys(mappa).length, mappa_completa_byte: json.length, file_speciali_voci: Object.keys(speciali).length, file_speciali_byte: JSON.stringify(speciali).length, file_speciali_gzip: require("zlib").gzipSync(JSON.stringify(speciali)).length }, null, 1));
 if (dupl > 0 || lunghi > 0) { console.error("BLOCCO: collisioni o slug troppo lunghi"); process.exitCode = 1; }
-if (process.argv.includes("--scrivi")) { fs.writeFileSync(path.join(__dirname, "mappa-completa.json"), json); fs.writeFileSync(path.join(__dirname, "mappa-speciali.json"), JSON.stringify(speciali)); }
+if (process.argv.includes("--scrivi")) {
+  fs.writeFileSync(path.join(__dirname, "mappa-completa.json"), json);
+  fs.writeFileSync(path.join(__dirname, "mappa-speciali.json"), JSON.stringify(speciali));
+  // stessa funzione + casi speciali, per il browser (src/slug.js) e per la Function dei redirect (functions/_slug.js)
+  const code = fs.readFileSync(path.join(__dirname, "normalizza.js"), "utf8").replace(/^"use strict";\n/, "").replace(/^if \(typeof module[^\n]*\n?/m, "");
+  // titoli: nome breve; se due prodotti hanno lo stesso nome breve, si aggiunge il codice modello
+  const { nomeBreve } = require("./normalizza");
+  const nb = {}, cnt = {};
+  for (const it of items) { nb[it.id] = nomeBreve(it.n); cnt[nb[it.id]] = (cnt[nb[it.id]] || 0) + 1; }
+  const TIT = {};
+  for (const it of items) if (cnt[nb[it.id]] > 1) TIT[it.id] = nomeBreve(it.n, 40) + (it.code ? " " + it.code : "");
+  const tdup = {}; for (const it of items) { const t = TIT[it.id] || nb[it.id]; tdup[t] = (tdup[t] || 0) + 1; }
+  const restano = Object.entries(tdup).filter(([, v]) => v > 1);
+  for (const it of items) { const t = TIT[it.id] || nb[it.id]; if (tdup[t] > 1) TIT[it.id] = t + " (" + it.id.slice(-12) + ")"; }
+  console.log("titoli con codice aggiunto:", Object.keys(TIT).length, "- ancora uguali dopo il codice (risolti con l'id):", restano.length);
+  const SP = "const SLUG_SPECIALI=" + JSON.stringify(speciali) + ";\nfunction slugProdotto(id){return SLUG_SPECIALI[id]||normalizza(id)}\n";
+  fs.writeFileSync(path.join(__dirname, "titoli.json"), JSON.stringify(TIT));   // solo per la costruzione delle pagine
+  const head = "// GENERATO da tools/slug/genera.js: non modificare a mano.\n";
+  fs.writeFileSync(path.join(__dirname, "..", "..", "src", "slug.js"), head + code + SP);
+  fs.writeFileSync(path.join(__dirname, "..", "..", "functions", "_slug.js"), head + code + SP + "export { slugProdotto, normalizza, SLUG_SPECIALI };\n");
+}
 if (process.argv.includes("--esempi")) { const k = Object.keys(mappa); for (let i = 0; i < k.length; i += Math.floor(k.length / 25)) console.log(k[i], "\n   →", mappa[k[i]]); }
