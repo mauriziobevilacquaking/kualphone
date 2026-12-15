@@ -56,8 +56,10 @@ function match(title, price) {
   return best;
 }
 const found = {}; // chiave prodotto -> { negozio -> offerta più economica }
+const NOW = Date.now();
 function add(p, o) {
   if (!(o.v > 0) || !o.u) return;
+  o.t = o.t || NOW;                                   // quando abbiamo controllato questo prezzo
   const s = (found[p.k] ||= {});
   const tot = o.v + (o.sp || 0), cur = s[o.s];
   if (!cur || tot < cur.v + (cur.sp || 0)) s[o.s] = o;
@@ -191,7 +193,7 @@ async function aliexpress() {
   }
   log("AliExpress catalogo: nuove offerte", n2);
   fs.writeFileSync(CF, JSON.stringify(cache));
-  for (const [k, o] of Object.entries(cache.o)) { const p = PROD.find(x => x.k === k); if (p) add(p, { s: "AliExpress", v: o.v, sp: 0, u: o.u, it: false, z: "cn", ...(o.c ? { c: o.c } : {}) }); }
+  for (const [k, o] of Object.entries(cache.o)) { const p = PROD.find(x => x.k === k); if (p) add(p, { s: "AliExpress", v: o.v, sp: 0, u: o.u, it: false, z: "cn", t: o.t, ...(o.c ? { c: o.c } : {}) }); }
 }
 
 // ---------- Awin (cataloghi dei negozi approvati) ----------
@@ -274,12 +276,25 @@ async function kelkoo() {
 (async () => {
   for (const f of [ebay, aliexpress, awin, kelkoo]) { try { await f(); } catch (e) { log(f.name + ": errore", e.message); } }
   if (SIM.length) { SIM.sort((a, b) => a.v - b.v); fs.writeFileSync(path.join(ROOT, "public", "data", "sim.js"), "window.KP_SIM=" + JSON.stringify({ agg: new Date().toISOString(), o: SIM }) + ";\n"); log("SIM vere:", SIM.length); }
+  // stessa offerta anche sulla scheda del catalogo dello stesso prodotto (nome uguale, oppure tools/prezzi/alias.json)
+  const ALIAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "alias.json"), "utf8")); } catch (e) { return {}; } })();
+  const ICEID = new Set(PROD.filter(p => p.ice).map(p => p.k));
+  for (const k of Object.keys(found)) {
+    if (k.startsWith("scheda:")) continue;
+    const p = PROD.find(x => x.k === k); if (!p) continue;
+    const sl = s => norm(s).replace(/ /g, "-");
+    const cand = ALIAS[k] || [sl((p.b || "") + " " + p.n), sl(p.n)].map(x => "scheda:" + x).find(x => ICEID.has(x));
+    if (!cand || !ICEID.has(cand)) continue;
+    const dst = (found[cand] ||= {});
+    for (const [s, o] of Object.entries(found[k])) { const c = dst[s]; if (!c || o.v + (o.sp || 0) < c.v + (c.sp || 0)) dst[s] = o; }
+    log("Collegato alla scheda:", k, "→", cand);
+  }
   const keys = Object.keys(found);
   if (!keys.length) { log("Nessun prezzo trovato: non cambio niente."); return; }
   const sto = fs.existsSync(STO_F) ? JSON.parse(fs.readFileSync(STO_F, "utf8")) : {};
   const day = new Date().toISOString().slice(0, 10), out = {};
   for (const k of keys) {
-    const o = Object.values(found[k]).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, ...(x.z ? { z: x.z } : {}), ...(x.c ? { c: x.c } : {}) }));
+    const o = Object.values(found[k]).sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0))).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, t: new Date(x.t || NOW).toISOString().slice(0, 16), ...(x.z ? { z: x.z } : {}), ...(x.c ? { c: x.c } : {}) }));
     const min = Math.min(...o.map(x => x.v + x.sp));
     const st = (sto[k] ||= {}); st[day] = Math.round(Math.min(st[day] ?? Infinity, min));
     const days = Object.keys(st).sort().slice(-183); for (const d of Object.keys(st)) if (!days.includes(d)) delete st[d];
