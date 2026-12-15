@@ -1,0 +1,36 @@
+"use strict";
+// Funzione pura: nome prodotto -> slug breve (brand + modello + variante chiave), max 60 caratteri.
+// Nessun accesso a file o rete: stessi input, stesso risultato. La collisione si risolve in genera.js.
+const MAX = 60;
+const accent = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "");
+// dal primo di questi termini in poi sono dati tecnici (processore, memoria, ecc.), non il modello
+const TECH = new Set(["intel", "amd", "ryzen", "core", "celeron", "pentium", "athlon", "snapdragon", "mediatek", "exynos", "geforce", "nvidia", "radeon", "ddr4", "ddr5", "lpddr5", "ssd", "hdd", "nvme", "wuxga", "fhd", "uhd", "qhd", "wqhd", "oled", "amoled", "lcd", "led", "qled", "mini-led"]);
+// parole generiche in coda al nome (tipo di prodotto), da togliere
+const GENERIC = new Set(["computer", "portatile", "notebook", "laptop", "pc", "cuffie", "cuffia", "auricolari", "smartphone", "telefono", "cellulare", "tablet", "televisore", "tv", "monitor", "lavatrice", "asciugatrice", "frigorifero", "lavastoviglie", "aspirapolvere", "con", "senza", "filo", "fili", "wireless", "bluetooth", "rumore", "cancellazione", "certificate", "per", "microsoft", "teams", "connettore", "usb-c", "usb", "monoaurali", "stereo"]);
+const COLORI = new Set(["nero", "bianco", "blu", "rosso", "verde", "grigio", "argento", "oro", "rosa", "viola", "giallo", "arancione", "black", "white", "blue", "red", "green", "gray", "grey", "silver", "gold", "pink", "purple", "titanio", "titanium", "midnight", "starlight", "graphite", "grafite", "beige", "marrone", "azzurro", "turchese"]);
+const STORAGE = /^(\d{2,4})gb$|^(\d)tb$/;
+const slugify = s => accent(s).toLowerCase().replace(/[®™©]/g, "").replace(/["'’()+,]/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+function tronca(s, max) {                       // taglia a confine di parola
+  if (s.length <= max) return s;
+  const c = s.slice(0, max + 1), i = c.lastIndexOf("-");
+  return (i > 0 ? c.slice(0, i) : c.slice(0, max)).replace(/-+$/, "");
+}
+// Input: il vecchio slug (o il nome). Dipende SOLO dal testo, così il Worker può ricalcolare lo slug nuovo
+// da quello vecchio senza una mappa di 6.500 righe. brand = prima parola dello slug.
+function normalizza(input, max = MAX) {
+  let t = slugify(input).split("-").filter(Boolean);
+  const m = [];                                     // "128 gb" -> "128gb"
+  for (let k = 0; k < t.length; k++) { if (/^\d{2,4}$/.test(t[k]) && /^(gb|tb)$/.test(t[k + 1] || "") && +t[k] >= 16) { m.push(t[k] + t[k + 1]); k++; } else m.push(t[k]); }
+  t = m;
+  const brand = t[0];
+  const i = t.findIndex((w, k) => k >= 2 && (TECH.has(w) || /^i[3579]$/.test(w)));
+  if (i > 0) t = t.slice(0, i);                     // dal primo termine tecnico in poi: via
+  t = t.filter(w => !COLORI.has(w));
+  while (t.length > 2 && (GENERIC.has(t[t.length - 1]))) t.pop();
+  t = t.filter((w, k) => !(k >= 2 && /^(con|senza|per)$/.test(w)));
+  if (brand && t[0] !== brand) t.unshift(brand);
+  return tronca(t.join("-").replace(/(\d+)(gb|tb)\b/g, "$1-$2"), max) || "prodotto";
+}
+// aggiunge un suffisso (codice modello o numero) senza sforare il massimo
+function conSuffisso(base, suf, max = MAX) { suf = slugify(suf); return tronca(base, max - suf.length - 1) + "-" + suf; }
+module.exports = { normalizza, conSuffisso, slugify, tronca, MAX };

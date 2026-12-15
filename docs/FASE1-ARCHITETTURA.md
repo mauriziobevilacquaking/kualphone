@@ -40,3 +40,10 @@ Slug: brand + modello + variante chiave, troncato a confine di parola; in caso d
 3. Hub home, hub marca, hub categoria+fascia (≥ 8 prodotti).
 4. Sitemap divise per tipo, build completa + `tools/test.js`, crawl 404, push.
 Rischio: cambiare 6.500 URL già in Google; per questo i 301 vanno online insieme alle nuove pagine, in un solo rilascio.
+
+---
+# Fase 1 – passo 1 (15/12): inventario e funzione di normalizzazione (sito NON toccato)
+- `tools/slug/inventario.py` → `docs/inventario-url.csv` (479 righe: 434 in sitemap non-scheda + 45 pagine su disco fuori sitemap).
+- `tools/slug/normalizza.js` (funzione pura, input = vecchio slug) e `tools/slug/genera.js` (collisioni, suffisso col codice modello, blocco se duplicati o > 60). Esce con errore se due prodotti collidono.
+- Risultato: 6.501 schede, 4.067 cambiano slug, 2.434 invariate; 115 gruppi con collisione (303 prodotti) risolti con il codice modello; 0 duplicati, 0 slug > 60.
+- Peso del file per il Worker: solo i casi che la funzione non riproduce da sola (303 voci) = 29,7 KB (5 KB gzip). La mappa completa (410 KB) serve solo ai test.
