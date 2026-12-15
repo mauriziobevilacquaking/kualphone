@@ -1,0 +1,4 @@
+/guida /guide/ 301
+/guida/ /guide/ 301
+/aiuto/:k/ /guide/:k/ 301
+/aiuto/:k /guide/:k/ 301
