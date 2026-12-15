@@ -1,11 +1,11 @@
 {
- "agg": "2026-12-15T11:59:09.212Z",
- "totale_scartati": 27554,
+ "agg": "2026-12-15T14:04:13.514Z",
+ "totale_scartati": 27442,
  "per_motivo": {
   "Xiaomi IT | non disponibile": 643,
   "Xiaomi IT | nessun prodotto del catalogo": 738,
   "Xiaomi IT | accessorio o ricambio": 23,
-  "GSMnet IT | negozio di accessori": 26148,
+  "GSMnet IT | negozio di accessori": 26036,
   "Xiaomi | controllo finale: non è il prodotto": 1,
   "AliExpress | controllo finale: non è il prodotto": 1
  },
