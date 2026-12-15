@@ -5,6 +5,10 @@ on:
   push:
     branches: [migrazione]
   workflow_dispatch:
+    inputs:
+      sito:
+        description: "Sito da provare"
+        default: "https://migrazione.kualphone.pages.dev"
 jobs:
   prova:
     runs-on: ubuntu-latest
@@ -16,7 +20,7 @@ jobs:
           node-version: 22
       - name: Aspetta l'anteprima
         run: |
-          B=https://migrazione.kualphone.pages.dev
+          B=${{ inputs.sito || 'https://migrazione.kualphone.pages.dev' }}
           V=$(md5sum public/app.js | cut -c1-8)
           for i in $(seq 1 60); do
             if curl -s "$B/" | grep -q "app.js?v=$V"; then echo "anteprima pronta"; exit 0; fi
@@ -24,4 +28,4 @@ jobs:
           done
           echo "anteprima non pronta"; exit 1
       - name: Prova i redirect
-        run: node tools/slug/test-redirect.js https://migrazione.kualphone.pages.dev
+        run: node tools/slug/test-redirect.js ${{ inputs.sito || 'https://migrazione.kualphone.pages.dev' }}
