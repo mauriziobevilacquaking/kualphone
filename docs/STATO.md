@@ -179,3 +179,8 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Correzioni valide per TUTTE le fonti (AliExpress, Awin, eBay, feed extra, Kelkoo): il nome del modello deve comparire intero e di fila (nomi lunghi: tutte le parole), mai dopo "per/for/compatibile"; più parole da accessorio (ventola, cooler, raffreddamento, gamepad, ecc.); controllo finale su tutte le offerte prima di pubblicare (salta solo quelle abbinate col codice a barre o il codice modello). Gli scarti finiscono in `tools/prezzi/scarti.json` con il motivo.
 - Ogni offerta salva il titolo dell'annuncio (`ti`) e la scheda lo mostra ("Annuncio: «…»"): un errore si vede a occhio.
 - La cache AliExpress senza titolo è stata svuotata e si ricostruisce da sola.
+
+## 15/12 13:30 – chiusure tecniche
+- `/api/storico`: forma dei dati controllata, chiave `tipo:slug` validata, prezzi fuori scala (< 1 € o > 20.000 €) e salti oltre 5 volte rispetto a ieri scartati, max 1 scrittura ogni 30 minuti, max 10 POST al minuto per IP (429), altri metodi 405. Tabella dei limiti: `prezzi_storico_lim` (la vecchia `prezzi_storico_meta` aveva un'altra forma e dava errore 500). Provato in locale.
+- Sitemap: 0 pagine di livello C e 0 liste vuote in sitemap; la costruzione si blocca se succede. Le pagine "Offerte" vuote non sono più collegate, quindi non vengono più create.
+- Controllo sito vero: `.github/workflows/controllo-live.yml` dopo ogni costruzione e giro prezzi (user agent da browser). kualphone.com risponde 403 a parte delle richieste dai server GitHub (protezione anti-robot Cloudflare): il controllo ripete sulla stessa pubblicazione su kualphone.pages.dev. Primo esito: 121 prove, 0 errori.

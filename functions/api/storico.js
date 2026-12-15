@@ -5,19 +5,19 @@
 //   massimo 20.000 righe; un prezzo che cambia di oltre 5 volte rispetto al giorno prima viene scartato.
 // GET  /api/storico?k=scheda:xyz → {"k":..., "s":[["2026-12-15",199.9],...]} (ultimi 180 giorni, in cache 1 ora)
 const T = "CREATE TABLE IF NOT EXISTS prezzi_storico (k TEXT NOT NULL, g TEXT NOT NULL, minimo REAL NOT NULL, negozi INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (k, g))";
-const M = "CREATE TABLE IF NOT EXISTS prezzi_storico_meta (id TEXT PRIMARY KEY, ultimo INTEGER, n INTEGER DEFAULT 0)";
+const M = "CREATE TABLE IF NOT EXISTS prezzi_storico_lim (id TEXT PRIMARY KEY, ultimo INTEGER, n INTEGER DEFAULT 0)";
 const KEY = /^[a-z]{2,12}:[a-z0-9][a-z0-9-]{0,110}$/;
 const J = (d, st = 200, h = {}) => new Response(JSON.stringify(d), { status: st, headers: { "content-type": "application/json", "cache-control": "no-store", ...h } });
 async function limiteIp(env, req, max) {   // finestra di 1 minuto per IP
   const ip = req.headers.get("cf-connecting-ip") || "0", min = Math.floor(Date.now() / 60e3), id = "ip:" + ip + ":" + min;
-  const r = await env.DB.prepare("INSERT INTO prezzi_storico_meta (id, ultimo, n) VALUES (?, ?, 1) ON CONFLICT(id) DO UPDATE SET n = n + 1 RETURNING n").bind(id, Date.now()).first();
-  if (Math.random() < 0.02) await env.DB.prepare("DELETE FROM prezzi_storico_meta WHERE id LIKE 'ip:%' AND ultimo < ?").bind(Date.now() - 3600e3).run();
+  const r = await env.DB.prepare("INSERT INTO prezzi_storico_lim (id, ultimo, n) VALUES (?, ?, 1) ON CONFLICT(id) DO UPDATE SET n = n + 1 RETURNING n").bind(id, Date.now()).first();
+  if (Math.random() < 0.02) await env.DB.prepare("DELETE FROM prezzi_storico_lim WHERE id LIKE 'ip:%' AND ultimo < ?").bind(Date.now() - 3600e3).run();
   return (r && r.n) > max;
 }
 export async function onRequestPost({ request, env }) {
   await env.DB.batch([env.DB.prepare(T), env.DB.prepare(M)]);
   if (await limiteIp(env, request, 10)) return J({ errore: "troppe richieste" }, 429, { "retry-after": "60" });
-  const now = Date.now(), m = await env.DB.prepare("SELECT ultimo FROM prezzi_storico_meta WHERE id = 'scrittura'").first();
+  const now = Date.now(), m = await env.DB.prepare("SELECT ultimo FROM prezzi_storico_lim WHERE id = 'scrittura'").first();
   if (m && now - m.ultimo < 30 * 60e3) return J({ salto: "già fatto da poco" });
   const r = await env.ASSETS.fetch(new URL("/data/prezzi.js", request.url));
   if (!r.ok) return J({ errore: "prezzi non letti" }, 502);
@@ -42,7 +42,7 @@ export async function onRequestPost({ request, env }) {
   const ok = righe.filter(x => { const p = prev[x[0]]; if (p && (x[1] > p * 5 || x[1] < p / 5)) { sc("salto oltre 5 volte"); return false; } return true; });
   const st = env.DB.prepare("INSERT INTO prezzi_storico (k, g, minimo, negozi) VALUES (?, ?, ?, ?) ON CONFLICT(k, g) DO UPDATE SET minimo = MIN(minimo, excluded.minimo), negozi = MAX(negozi, excluded.negozi)");
   for (let i = 0; i < ok.length; i += 90) await env.DB.batch(ok.slice(i, i + 90).map(x => st.bind(x[0], g, x[1], x[2])));
-  await env.DB.prepare("INSERT INTO prezzi_storico_meta (id, ultimo) VALUES ('scrittura', ?) ON CONFLICT(id) DO UPDATE SET ultimo = excluded.ultimo").bind(now).run();
+  await env.DB.prepare("INSERT INTO prezzi_storico_lim (id, ultimo) VALUES ('scrittura', ?) ON CONFLICT(id) DO UPDATE SET ultimo = excluded.ultimo").bind(now).run();
   return J({ ok: ok.length, g, scarti });
 }
 export async function onRequestGet({ request, env }) {
