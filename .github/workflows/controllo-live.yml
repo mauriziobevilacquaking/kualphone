@@ -19,7 +19,13 @@ jobs:
       - name: Aspetta che Cloudflare pubblichi
         run: sleep 150
       - name: Controllo
-        run: node tools/controllo-live.js 50 | tee esito.txt; exit ${PIPESTATUS[0]}
+        shell: bash
+        run: |
+          set -o pipefail
+          node tools/controllo-live.js 50 | tee esito.txt
       - name: Riepilogo
         if: always()
-        run: { echo '```'; cat esito.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat esito.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
