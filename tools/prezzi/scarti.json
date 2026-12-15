@@ -1,11 +1,13 @@
 {
- "agg": "2026-12-15T11:29:26.306Z",
- "totale_scartati": 27552,
+ "agg": "2026-12-15T11:59:09.212Z",
+ "totale_scartati": 27554,
  "per_motivo": {
   "Xiaomi IT | non disponibile": 643,
   "Xiaomi IT | nessun prodotto del catalogo": 738,
   "Xiaomi IT | accessorio o ricambio": 23,
-  "GSMnet IT | negozio di accessori": 26148
+  "GSMnet IT | negozio di accessori": 26148,
+  "Xiaomi | controllo finale: non è il prodotto": 1,
+  "AliExpress | controllo finale: non è il prodotto": 1
  },
  "esempi": {
   "Xiaomi IT | non disponibile": [
@@ -35,6 +37,12 @@
    "Scheda di Memoria SDXC Emtec SpeedIn Pro, 128Gb, Classe 10 / UHS-1 U3 ECMSD128GXC10SP",
    "Card Memoria CompactFlash SanDisk Extreme, 64Gb, UDMA 7 SDCFXSB-064G-G46",
    "Scheda di Memoria SDXC SanDisk Extreme, 64Gb, Classe 10 / UHS-1 U3 SDSDXV2-064G-GNCIN"
+  ],
+  "Xiaomi | controllo finale: non è il prodotto": [
+   "Xiaomi Smart Band 8/9/10 Straps White"
+  ],
+  "AliExpress | controllo finale: non è il prodotto": [
+   "Nintendo Switch 2 Originale al 100% con Schermo da 7.9'', Joy-Con, Audio Migliorato, Conso"
   ]
  }
 }
