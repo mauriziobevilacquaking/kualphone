@@ -72,7 +72,7 @@ const lite = p => { const t = p.t.filter((w, i, a) => !/^\d+(gb|tb)$/.test(w) &&
 //  A) i ~144 prodotti con prezzo di listino, cercati per nome (come prima)
 //  B) tutto il catalogo con codice a barre, a fette di 400 per giro; i risultati restano in tools/prezzi/ebay-cache.json per 4 giorni
 // titoli da escludere sempre: usato mascherato, preordini, edizioni da collezione, esemplari difettosi
-const NO_EB = /ricondizionat|refurbish|usat[oa]\b|used|difettos|per ricambi|non funzionante|solo scatola|box only|dummy|vetrina|pari al nuov|come nuov|seminuov|semi nuov|open ?box|preorder|pre-order|preordine|pre ordine|collector|esposizione|grade [a-c]\b|exdemo|ex demo|b-?stock/i;
+const NO_EB = /ricondizionat|refurbish|usat[oa]\b|used|difettos|per ricambi|non funzionante|solo scatola|box only|dummy|vetrina|pari al nuov|come nuov|seminuov|semi nuov|open ?box|preorder|pre-order|preordine|pre ordine|collector|esposizione|grade [a-c]\b|exdemo|ex demo|b-?stock|eccellente|ottim[eo] condizioni|buone condizioni|scatola aperta|versione cina|versione globale|global version|us version|\bchina\b|\bcina\b|\b(sm-)?[a-z]\d{3,4}u1?\b/i;
 const EBAY_CAT = { telefono: "9355", tv: "11071", tablet: "171485", laptop: "177", watch: "178893", buds: "112529", console: "139971", monitor: "80053" };
 const EBAY_CF = path.join(__dirname, "ebay-cache.json");
 async function ebay() {
@@ -120,7 +120,7 @@ async function ebay() {
   const BYK = new Map(PROD.map(p => [p.k, p]));
   let cache = { cur: 0, o: {} }; try { cache = JSON.parse(fs.readFileSync(EBAY_CF, "utf8")); } catch (e) {}
   const now = Date.now();
-  for (const k of Object.keys(cache.o)) if (now - cache.o[k].t > 5 * 864e5 || !BYK.has(k)) delete cache.o[k];
+  for (const k of Object.keys(cache.o)) if (now - cache.o[k].t > 5 * 864e5 || !BYK.has(k) || (cache.o[k].via === "nome" && cache.o[k].q !== 2)) delete cache.o[k];   // q:2 = versione con controlli più severi (16/12 sera)
   const NAME_CATS = { telefoni: "9355", tablet: "171485", smartwatch: "178893", cuffie: "112529", console: "139971" };   // categorie dove la ricerca per nome è affidabile
   const L = PROD.filter(p => p.ice && KG.has(p.k) && !NAME_CATS[p.c]), SLICE = 150;
   const sub = []; for (let i = 0; i < Math.min(SLICE, L.length); i++) sub.push(L[(cache.cur + i) % L.length]);
@@ -150,7 +150,7 @@ async function ebay() {
     const b0 = norm(p.b || "").split(" ")[0];
     const nomeQ = String(p.n).replace(/\b\d+\s?(gb|tb)\b/gi, "").replace(/\s+/g, " ").trim();
     const q = new URLSearchParams({ q: toks(nomeQ).includes(b0) ? nomeQ : (p.b || "") + " " + nomeQ, limit: "50", category_ids: NAME_CATS[p.c],
-      filter: "buyingOptions:{FIXED_PRICE},conditions:{NEW},priceCurrency:EUR,deliveryCountry:IT" });
+      filter: "buyingOptions:{FIXED_PRICE},conditions:{NEW},priceCurrency:EUR,deliveryCountry:IT,itemLocationCountry:IT" });
     const j = await cerca(q); nf++;
     if (!j) { await sleep(120); continue; }
     let ok = [];
@@ -163,9 +163,10 @@ async function ebay() {
       if (!modelloIntero(p, ti) || !stessoModello(p, ti)) { scarta("eBay", "nome: modello diverso", ti); continue; }
       ok.push({ v, sp, ti, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: (it.itemLocation?.country || "IT") === "IT" });
     }
-    if (ok.length >= 3) { const vs = ok.map(o => o.v).sort((a, b) => a - b), med = vs[Math.floor((vs.length - 1) / 2)]; ok = ok.filter(o => o.v >= med * 0.6); }
+    // senza prezzo di listino servono almeno 2 annunci italiani dello stesso modello (conferma reciproca); il più economico non può stare sotto il 60% della mediana
+    if (ok.length >= 2) { const vs = ok.map(o => o.v).sort((a, b) => a - b), med = vs[Math.floor((vs.length - 1) / 2)]; ok = ok.filter(o => o.v >= med * 0.6); } else ok = [];
     ok.sort((a, b) => (a.v + a.sp) - (b.v + b.sp));
-    if (ok[0]) { cache.o[p.k] = { ...ok[0], t: now, via: "nome" }; nn++; }
+    if (ok[0]) { cache.o[p.k] = { ...ok[0], t: now, via: "nome", q: 2 }; nn++; }
     await sleep(120);
   }
   cache.cur2 = ((cache.cur2 || 0) + nf) % Math.max(1, LN.length);
