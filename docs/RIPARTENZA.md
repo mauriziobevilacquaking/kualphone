@@ -34,9 +34,22 @@
 Tutte in `docs/AZIONI-UTENTE.md` (pagina con pulsanti copia: `docs/AZIONI/index.html`, email in `docs/EMAIL/`):
 1. Awin: candidature TIM, Whirlpool, Comet (registrazione già fatta). 2. Registrazione Tradedoubler, poi Galaxus, Philips Hue, Vogel's. 3–4. Chiavi eBay quando arriva l'approvazione. 5–7 facoltative: email Kelkoo e sollecito MediaWorld/Unieuro, PageSpeed, sitemap su Search Console.
 
-## Ancora da fare (lato Claude)
-- Collegare i feed appena Awin/Tradedoubler approvano; prezzi eBay quando arrivano le chiavi.
-- Offerte "vero calo" rispetto alla mediana 30 giorni (servono 14+ giorni di storico).
-- Categorie con indirizzi `/smartphone/`, `/tv/`… (conflitto con le pagine `/telefono/`, `/tv/` esistenti).
-- Offerte Amazon sotto 30 € (senza prezzo, con data di verifica e scadenza 72 ore); 200 prodotti controllati a mano; Icecat con offerte dei distributori.
-- Lista precedente: Pinterest e TikTok su Metricool, più offerte SIM, Reels, foto vere dei 25 telefoni, siti esteri (UK, poi BE/NL), post Instagram dopo il 26/12, spostare di un'ora i post Telegram con l'ora legale (chiedere prima).
+## Novità del 16/12
+- Schede "dal negozio ufficiale" (`tools/prezzi/catalogo-negozi.js`): i modelli che un negozio ufficiale vende, ma che Icecat gratuito non ha, entrano con nome, foto, versioni, colori e codici a barre del negozio. Prezzo agganciato col codice a barre.
+- Prodotti con prezzo vero: 147 (erano 15). Schede A in sitemap: 135 (erano 3). Controllo sito vero: 0 errori. Storico D1: 200.
+- Regola zero in `CLAUDE.md`, decisioni in `docs/DECISIONI.md`.
+
+## Nuovi compiti (PC acceso: usare il browser integrato, già con login a Gmail e Awin)
+1. **Awin – candidature** (Maurizio clicca solo "Iscriviti"): aprire TIM (https://ui.awin.com/merchant-profile/9773), Whirlpool IT, Comet IT; cercare nella directory altri negozi ufficiali di marca con feed (Motorola, Nothing, OnePlus, Lenovo, HP, Dyson…). Controllare lo stato di MediaWorld, Unieuro, Samsung, Oppo, Honor, Sony, LG.
+2. **Tradedoubler**: aprire la registrazione publisher e compilare tutto tranne password e termini. Poi Galaxus, Philips Hue, Vogel's.
+3. **eBay Developers**: controllare in Gmail se l'account è approvato; guidare la creazione delle chiavi Production e l'incolla dei 2 segreti GitHub.
+4. **Kimovil**: dalle sue pagine offerte, vedere per quali reti passano i link (solo per sapere a quali programmi candidarsi; niente copia di dati).
+5. **Kelkoo**: recuperare il testo della clausola di esclusiva (Publisher Center). **Miravia**: cercarlo nella directory Awin.
+6. **Search Console**: inviare di nuovo `sitemap.xml`; controllare le pagine indicizzate. **PageSpeed**: misurare home e una scheda.
+7. **Metricool**: collegare Pinterest (popup consentiti per metricool.com); TikTok via web. Preparare post con i prodotti che hanno prezzo vero.
+8. **Più prezzi senza attese**: ripetere "schede dal negozio" per ogni nuovo negozio ufficiale approvato; migliorare l'abbinamento dei feed (righe GSMnet, Kelkoo).
+9. **Qualità**: controllare a campione 20 schede "dal negozio" (doppioni, colori presi come modello) e correggere `catalogo-negozi.js`.
+
+## Ancora da fare (senza fretta)
+- Sconti veri: partono da soli verso il 28/12 (14 giorni di storico).
+- Amazon sotto 30 € (rimandato, vedi DECISIONI), 200 prodotti controllati a mano, siti esteri (UK, poi BE/NL), Reels, foto vere dei 25 telefoni, post Instagram dopo il 26/12, post Telegram +1 ora con l'ora legale (chiedere prima).
