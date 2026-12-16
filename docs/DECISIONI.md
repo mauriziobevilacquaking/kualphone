@@ -26,3 +26,5 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - 16/12 – **Telegram a 4 post al giorno** (09:00, 12:30, 19:00, 21:30 ora italiana d'inverno) e con prezzo vero (negozio + data) quando c'è; prima i prodotti con prezzo. Motivo: Maurizio chiede più traffico; i prezzi mostrati sono solo quelli già verificati dal sito, mai Amazon. Con l'ora legale: spostare i cron di un'ora.
 
 - 16/12: ID app e ID campagna eBay messi nel workflow (non sono segreti); resta segreto solo il Cert ID. Auto mode ha bloccato una prova che stampava parti del segreto: non si ripete.
+
+- 16/12: eBay cerca per codice a barre a fette di 400 per giro (non tutto insieme) per stare sotto il limite giornaliero; offerta tenuta 4 giorni in cache. Si prende l'annuncio nuovo più economico (prezzo + spedizione) che supera i controlli; venditori fuori Italia ammessi se spediscono in Italia (segnati come non italiani).

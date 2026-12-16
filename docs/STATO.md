@@ -224,3 +224,10 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Secrets GitHub: `EBAY_CLIENT_SECRET` inserito da Maurizio dal PC (browser integrato, GitHub ora connesso). ID app e campagna eBay (5339275499) sono nel workflow `prezzi.yml` (non segreti).
 - Prova "Prezzi veri": eBay risponde 401 invalid_client due volte. Il codice ora fa trim della chiave. Se persiste: Maurizio rigenera il Cert ID su developer.ebay.com/my/keys e lo reincolla su GitHub (matita su EBAY_CLIENT_SECRET).
 - Verifica: nel log di "Prezzi veri" deve comparire "eBay: offerte trovate N".
+
+## 16/12 – eBay, passo per passo
+- Causa vera del 401: la chiave Production era **disattivata** finché non si sceglie la gestione "Marketplace Account Deletion". Maurizio ha attivato l'esenzione ("Exempted", non conserviamo dati utenti eBay) alle 10:53.
+- Il Cert ID ora è giusto: l'errore è passato da `invalid_client` a `unauthorized_client` (chiave non ancora abilitata).
+- `ebay()` riscritto: A) 144 prodotti con prezzo di listino per nome; B) tutto il catalogo con codice a barre (6.275) a fette di 400 per giro, cache `tools/prezzi/ebay-cache.json` 4 giorni. ~544 ricerche per giro × 8 giri = ~4.350/giorno (limite eBay ~5.000). Scarti: accessori, usato/ricondizionato, marca assente nel titolo, prezzi sotto il 60% della mediana dello stesso codice.
+- Catalogo intero coperto in circa 2 giorni (16 giri).
+- Tradedoubler: Maurizio lo fa in un'altra chat (prompt dato).
