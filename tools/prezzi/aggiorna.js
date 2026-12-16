@@ -290,7 +290,7 @@ async function awin() {
   const rows = (await lr.text()).split(/\r?\n/).filter(Boolean).map(csvRow), h = rows.shift().map(x => x.toLowerCase());
   const col = n => h.findIndex(x => x === n);
   const iS = col("membership status"), iL = col("language"), iN = col("advertiser name"), iU = col("url"), iR = col("primary region");
-  const feeds = rows.filter(r => /^(joined|active)$/i.test(r[iS] || "") && /ital/i.test(r[iL] || "") ).map(r => ({ nome: r[iN], url: r[iU], reg: r[iR], telco: TELCO.test(r[iN]) || /telco/i.test(r[col("vertical")] || "") }));
+  const feeds = rows.filter(r => /^(joined|active)$/i.test(r[iS] || "") && /ital/i.test(r[iL] || "") && (!r[iR] || /^(it|italy|italia)$/i.test(r[iR].trim())) && !/\s(CH|DE|AT|FR|ES|UK|GB|NL|BE|PL|SE|DK|NO|FI|PT|IE|US)$/i.test((r[iN] || "").trim())).map(r => ({ nome: r[iN], url: r[iU], reg: r[iR], telco: TELCO.test(r[iN]) || /telco/i.test(r[col("vertical")] || "") }));
   log("Awin: feed dei negozi approvati", feeds.map(f => f.nome).join(", ") || "nessuno");
   const num = x => { const m = String(x || "").replace(",", ".").match(/[0-9]+(\.[0-9]+)?/); return m ? +m[0] : NaN; };
   let n = 0;
