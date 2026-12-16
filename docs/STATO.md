@@ -1,4 +1,12 @@
-# KualPhone – stato del progetto (15 dicembre 2026)
+# KualPhone – stato del progetto (16 dicembre 2026, sera)
+
+## 16/12 sera – chat SITO (prezzi, affiliazioni, posta, Google)
+- **eBay**: "Prezzi veri" gira bene (93 offerte per nome). Il codice a barre rendeva quasi zero (28 su 1.200 cercati): ora telefoni, tablet, smartwatch, cuffie e console del catalogo (~1.500 schede) si cercano **per nome** (250 a giro, solo venditori in Italia, almeno 2 annunci dello stesso modello, il più economico non sotto il 60% della mediana). Codice a barre: 150 a giro per le altre categorie. Totale ~544 ricerche a giro × 8 = sotto il limite eBay (~5.000/giorno). Primo giro di prova: prodotti con prezzo **243 → 399**; poi trovati errori (usato "Come Nuovo", preordine Switch 2 collector, versioni USA "…U", Cina, Smart Band 9 "Active") e stretti i controlli: `NO_EB` condiviso da tutte le strade eBay, finestra prezzo 60–150% del listino, "Active" è un modello diverso. Le offerte cache per nome vecchie sono svuotate (campo `q:2`).
+- **Awin** (letto 16/12 ~17:30): approvati ancora 4 (Lyca, GSMnet, Xiaomi, Vodafone IT); **29 in attesa**, nessuna risposta nuova. Candidatura **Pixmania IT** (141.000 prodotti, feed, fino al 7%) preparata nel browser integrato: manca la spunta dei termini (azione 1d). Darty PT rifiutato (non nostro).
+- **Tradedoubler**: account attivato, ma la richiesta per kualphone.com è stata **RIFIUTATA alle 15:54 ("No traffic")**. Galaxus, Philips Hue, Vogel's non raggiungibili ora. Da riprovare quando Search Console mostra visite (almeno qualche centinaio al mese).
+- **Posta** (info@kualphone.com, letta da Gmail /u/0): nessuna risposta Kelkoo. Mail di eBay del 16/12 mattina ("keyset disabled") già risolta. Niente cancellato.
+- **Google**: sitemap già "Riuscita" (2.274 pagine, letta il 16/12). PageSpeed mobile: home 100/96/100/100; scheda prodotto 72 (CLS 1,19: il footer saltava perché la scheda veniva sostituita da "Caricamento…" mentre arrivavano i dati). Corretto in `src/prototipo.html` (resta la pagina già pronta; foto principale `fetchpriority=high`). Da ricontrollare dopo la costruzione.
+- **Qualità**: 31 gruppi di schede con lo stesso nome (varianti Icecat con codice, es. Galaxy S22 con e senza SM-…): non unite (indirizzi già assegnati, prezzi e codici a barre diversi). 16 nomi di portatili Lenovo finiscono con " |" (cosmetico, da pulire nell'importazione del lunedì).
 
 
 ## 16/12 mezzogiorno – richieste di Maurizio sulla scheda telefono

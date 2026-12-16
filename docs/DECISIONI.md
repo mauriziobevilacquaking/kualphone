@@ -38,3 +38,12 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - Link di affiliazione: restano nel codice (non si possono nascondere: le reti vietano il cloaking).
 - Anti-AI: robots.txt con 38 bot di intelligenza artificiale bloccati, meta `tdm-reservation`, file `/.well-known/tdmrep.json`, clausola nei Termini d'uso (riserva dei diritti di estrazione testo e dati, art. 70-quater L. 633/1941). Protezione vera contro i bot scorretti: attivare in Cloudflare "Block AI bots" (azione di Maurizio, un clic).
 - 16/12: offerte eBay per codice a barre accettate solo se il titolo ha lo stesso modello (codice tipo a54/s22/fold7, o numero tipo "Razr 50"), nessuna parola Pro/Ultra/Plus in più o in meno. Meglio perdere qualche offerta giusta che mostrarne una sbagliata.
+
+## 16/12 sera – chat SITO
+- eBay per **nome** sul catalogo (telefoni, tablet, smartwatch, cuffie, console): resa 80% contro 2% del codice a barre, ma il primo giro ha lasciato passare usato "Come Nuovo", versioni USA (SM-…U), Cina, preordini. Decisione: solo venditori in Italia, almeno 2 annunci dello stesso modello, prezzo ≥ 60% della mediana, `NO_EB` comune. Meglio meno prezzi ma giusti (regola zero "precisione prima della quantità").
+- TV, portatili, elettrodomestici restano solo con codice a barre su eBay (nomi lunghi o codici: la ricerca per nome non è affidabile).
+- Finestra prezzo eBay per prodotti con listino: 60–150% (prima 45–180%): AirPods Pro 2 a 105 € e DJI Pocket 3 a 250 € non sono prezzi veri.
+- "Active" aggiunto alle parole che distinguono un modello (Smart Band 9 ≠ Smart Band 9 Active).
+- Schede doppie per nome (31 gruppi): **non unite**. Motivo: indirizzi /prodotto/ già assegnati e indicizzati, codici a barre diversi; unire richiederebbe redirect e rischia di mescolare prezzi.
+- Tradedoubler rifiutato per "No traffic": nessuna replica. Si riprova con numeri di Search Console.
+- Candidature Awin: una per volta, perché ogni modulo chiede la spunta dei termini (di Maurizio). Pixmania IT è la prima (fa elettronica, ha feed).

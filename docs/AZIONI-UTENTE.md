@@ -15,12 +15,13 @@ Già fatto da Claude, **non serve nessuna azione**: storico prezzi su D1 (nessun
   - 1a. **TIM**: https://ui.awin.com/awin/affiliate/3180851/merchant-profile/9773 → clic **"Iscriviti al programma"** → incolla il messaggio sotto, spunta i termini, clic **"Iscriviti"**. (16/12: il modulo era già compilato nel browser integrato; manca solo la spunta dei termini e il clic.) Nota: TIM paga in media dopo 351 giorni e non ha elenco prodotti: serve solo per SIM e fibra.
   - 1b. **Whirlpool IT** (EPC 0,51 €, ha elenco prodotti): https://ui.awin.com/awin/affiliate/3180851/merchant-profile/28557 · **Comet IT**: https://ui.awin.com/awin/affiliate/3180851/merchant-profile/23030 → stesso schema.
   - Messaggio da incollare: «Gestiamo kualphone.com, sito italiano di confronto prezzi e schede tecniche di telefoni, tablet, TV ed elettrodomestici. Mostriamo solo offerte vere dei negozi partner, con data dell'ultimo controllo, e link sponsorizzati (rel sponsored). Pagina per i partner: https://kualphone.com/info/partner/»
+  - 1d. **Pixmania IT** (elettronica, 141.000 prodotti, feed, fino al 7%): https://ui.awin.com/awin/affiliate/3180851/merchant-profile/126341 → clic **"Iscriviti al programma"** → il messaggio è già scritto, spunta i termini, clic **"Iscriviti"**. (16/12: il modulo era già compilato nel browser integrato.)
   - 1c. **MediaWorld** e **Unieuro** sono già "in attesa": per sollecitarle c'è l'email pronta (azione 5).
 - **Risultato**: quando un negozio approva, il suo elenco prodotti entra da solo nel sito.
 - **Se non lo fai**: restano Xiaomi, Vodafone, Lyca e quelli già "in attesa".
 - [ ] fatto
 
-## 2. Tradedoubler – registrazione come publisher (BLOCCANTE per i negozi Tradedoubler) · 4 minuti
+## 2. Tradedoubler – **RIFIUTATO il 16/12 ("No traffic")**: non fare nulla ora; si riprova quando Search Console mostra visite. (Testo sotto = vecchio piano.)
 - **Link** (verificato 16/12; il vecchio indirizzo non esiste più): https://publishers.tradedoubler.com/en/publishers/signup/ · passo 1: email `info@kualphone.com` + password (la scegli tu).
 - Dati da usare: sito `https://kualphone.com` · email `info@kualphone.com` · tipo di sito `Comparatore prezzi` · categoria `Computer ed Elettronica`
 - **Clic finale**: invio del modulo (password e termini li metti tu).
