@@ -32,3 +32,8 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 ## 16/12 – Amazon in evidenza (Maurizio: servono 3 vendite con tag kualphone-21)
 - Riga Amazon.it sempre visibile nelle schede (anche quando ci sono altri prezzi), stile Kimovil: bandierina Italia + "Consegna veloce con Prime, dove disponibile" (detto con riserva: non verificato per singolo prodotto). Niente logo Amazon disegnato (regola del progetto): lettera su fondo arancio. Prezzo non mostrato: non lo abbiamo, non si inventa.
 - Per fare le 3 vendite in fretta: far girare link con tag su Telegram/social verso schede con riga Amazon.
+
+## 16/12 – privacy del titolare e protezione dai copiatori (richiesta di Maurizio)
+- Tolti da tutte le pagine: partita IVA, nome in piè di pagina, città, "Awin" e il publisher ID. Restano: "ditta individuale KualPhone" e l'email nell'informativa privacy (la legge chiede almeno chi è il titolare); dati fiscali "su richiesta scritta". Rischio noto: art. 7 D.Lgs. 70/2003 per i siti commerciali chiede nome, sede e P.IVA visibili; se un negozio o una rete li richiede, rimetterli subito in Privacy.
+- Link di affiliazione: restano nel codice (non si possono nascondere: le reti vietano il cloaking).
+- Anti-AI: robots.txt con 38 bot di intelligenza artificiale bloccati, meta `tdm-reservation`, file `/.well-known/tdmrep.json`, clausola nei Termini d'uso (riserva dei diritti di estrazione testo e dati, art. 70-quater L. 633/1941). Protezione vera contro i bot scorretti: attivare in Cloudflare "Block AI bots" (azione di Maurizio, un clic).

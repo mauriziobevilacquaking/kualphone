@@ -14,6 +14,7 @@ function shell({title,desc,canon,noindex,app="",fab="",head=""}){
  return `<!doctype html><html lang="${EN?"en":"it"}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+<meta name="tdm-reservation" content="1">
 <link rel="canonical" href="${CFG.site}${canon}">${noindex?`\n<meta name="robots" content="${noindex===true?"noindex":noindex}">`:""}${head}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${CFG.site}${canon}"><meta property="og:image" content="${CFG.site}/img/logo.jpg"><meta property="og:locale" content="${EN?"en_GB":"it_IT"}">${HREF(canon)}
 <meta name="theme-color" content="#4a43b8"><link rel="icon" href="/img/logo.jpg"><link rel="manifest" href="/manifest.webmanifest">
@@ -103,7 +104,8 @@ try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname
  // controllo: nessuna pagina C o lista vuota in sitemap (blocca la costruzione)
  {const bad=Object.values(grp).flat().filter(x=>x.liv==="C"||x.noidx);console.log("controllo sitemap: pagine C o vuote in sitemap =",bad.length);if(bad.length){console.error("BLOCCO:",bad.slice(0,5).map(x=>x.u));process.exitCode=1}}
  const lv={A:0,B:0,C:0};for(const x of pages)if(x.liv)lv[x.liv]++;console.log("schede per livello:",JSON.stringify(lv),"| sitemap:",Object.entries(grp).map(([k,L])=>k+" "+L.length).join(", "));
- const AIB=["GPTBot","ChatGPT-User","CCBot","ClaudeBot","anthropic-ai","Google-Extended","PerplexityBot","Bytespider","Amazonbot","Applebot-Extended","meta-externalagent","Diffbot","Omgilibot","ImagesiftBot"];
+ const AIB=["GPTBot","ChatGPT-User","CCBot","ClaudeBot","anthropic-ai","Google-Extended","PerplexityBot","Bytespider","Amazonbot","Applebot-Extended","meta-externalagent","Diffbot","Omgilibot","ImagesiftBot","Claude-Web","cohere-ai","cohere-training-data-crawler","FacebookBot","Meta-ExternalFetcher","PetalBot","Timpibot","AI2Bot","Ai2Bot-Dolma","img2dataset","DuckAssistBot","MistralAI-User","YouBot","GoogleOther","Google-CloudVertexBot","Scrapy","Webzio-Extended","PanguBot","Kangaroo Bot"];
+ fs.mkdirSync(path.join(PUB,".well-known"),{recursive:true});fs.writeFileSync(path.join(PUB,".well-known","tdmrep.json"),JSON.stringify([{location:"/*","tdm-reservation":1}]));
  fs.writeFileSync(path.join(PUB,"robots.txt"),`User-agent: *\nDisallow: /vai/\nDisallow: /api/\n\n${AIB.map(b=>`User-agent: ${b}\nDisallow: /`).join("\n\n")}\n\nSitemap: ${CFG.site}/sitemap.xml\n`);
  console.log("pagine:",pages.length,"errori JS:",errs.length?errs.slice(0,5):"nessuno");
 })();
