@@ -1,8 +1,12 @@
 {
- "agg": "2026-12-16T16:03:44.608Z",
- "totale_scartati": 27391,
+ "agg": "2026-12-16T16:36:41.022Z",
+ "totale_scartati": 30516,
  "per_motivo": {
-  "eBay | codice a barre ma modello diverso": 1,
+  "eBay | nome: titolo da accessorio/usato": 85,
+  "eBay | nome: modello diverso": 2899,
+  "eBay | nome: marca assente": 135,
+  "eBay | codice a barre ma modello diverso": 6,
+  "eBay | codice a barre ma marca assente": 1,
   "Xiaomi IT | non disponibile": 654,
   "Xiaomi IT | nessun prodotto del catalogo": 299,
   "Xiaomi IT | accessorio o ricambio": 147,
@@ -12,8 +16,36 @@
   "Xiaomi | controllo finale: non è il prodotto": 2
  },
  "esempi": {
+  "eBay | nome: titolo da accessorio/usato": [
+   "Xiaomi 18 Pro Max Bianco 12GB RAM 512GB ROM smartphone con scatola e cavo",
+   "Xiaomi 18 Pro Max Bianco 12GB RAM 512GB ROM smartphone con scatola e cavo",
+   "Xiaomi Redmi Note 17 5G 256 GB ROM 6+6 RAM GB Black NUOVO (mai usato) Affare",
+   "Xiaomi Redmi Note 17 5G 256 GB ROM 6+6 RAM GB Black NUOVO (mai usato) Affare",
+   "compatibile con XIAOMI Telefono cellulare sbloccato REDMI 17C 5G 4GB 128GB 6000M"
+  ],
+  "eBay | nome: modello diverso": [
+   "Smartphone Xiaomi 18 Pro Max 12/512GB velvet red",
+   "VERSIONE GLOBALE Xiaomi 18 Pro Max 6.9'' HyperOS Snapdragon 8 Elite Extreme Gen 6",
+   "Xiaomi  18 pro max! 4 colori,Confezione sigillata,Smartphone Originale Xiaomi!",
+   "Xiaomi 18 Pro Max, 1 TB - cosmic blue - versione Cina/Per il mercato tedesco",
+   "Originale Xiaomi 17 Pro Max 512 GB 16 GB bianco modello Cina sbloccato GSM"
+  ],
+  "eBay | nome: marca assente": [
+   "POCO X8s 12GB/512GB Blu 5G Dual SIM senza Simlock Smartphone",
+   "POCO X8 Pro Smartphone 8+512GB Nero Dimensity 8500 Ultra Batteria 6500mAh (typ)",
+   "POCO X8, Smartphone 12+256GB, Arancione, Batteria 8340Mah, Hypercharge 67W",
+   "POCO X8 Pro, Smartphone 12+512GB, Verde, Dimensity 8500-Ultra Batteria 6500mAh",
+   "POCO X8 Pro Smartphone 12+512GB Bianco Dimensity 8500 Ultra Batteria 6500mAh"
+  ],
   "eBay | codice a barre ma modello diverso": [
-   "HISENSE u6kq 55 '' 4k ultra hd smart tv (New) "
+   "Lenovo ThinkPad L14 Gen 4 i7-1355U 16GB 512GB SSD Win11 Pro 14\" FHD Black WiFi 6",
+   "Lenovo Thinkpad T14s G6 XL1 14\" FHD 500cd U5-225U 12core 16GB 512GB W11P 3J.Gar.",
+   "Lenovo Thinkpad T14s G6 21R1CTO1WWDE3 14\" FHD 500cd U5-225U 16GB 512GB W11P 3J.G",
+   "Lenovo Thinkpad T14s G6 21R1003BGE 14 FHD U5-225U 12core 16GB 512GB W11P 3J.Gar.",
+   "Lenovo Thinkpad T14s G6 21R1 XL1 14 FHD U5-225U 12core 16 GB 1 TB W11P 3 anni. Gar."
+  ],
+  "eBay | codice a barre ma marca assente": [
+   "Yoga Slim 7x Copilot+ PC il primo Next Gen AI PC Notebook 14.5 16GB 1TB Nero"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
