@@ -193,3 +193,9 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Corretto: entrava il feed **Lyca Mobile CH** (Svizzera) tra le SIM: ora solo feed per l'Italia.
 - Nuovo: `tools/prezzi/non-abbinati.json` = righe valide dei negozi senza scheda (oggi 732 Xiaomi con codice a barre: Xiaomi 18 Pro, POCO X8, Redmi Note 17, TV, aspirapolvere…). L'import Icecat li cerca per codice a barre e li aggiunge al catalogo con la scheda ufficiale; il prezzo si aggancia da solo. Import lanciato il 16/12 alle 01:34 (dura circa un'ora).
 - Nuovo: indirizzi `/prodotto/` già assegnati bloccati in `tools/slug/assegnati.json`; i prodotti nuovi ricevono l'indirizzo a ogni costruzione (`split.py` lancia `genera.js`), con blocco se collidono.
+
+## 16/12 notte (03:45) – più prezzi
+- Icecat gratuito non ha i Xiaomi nuovi (ricerca per codice a barre: "GTIN can not be found"; alcuni solo con Icecat a pagamento). Quindi: **schede dal negozio ufficiale** (`tools/prezzi/catalogo-negozi.js`, memoria `catalogo-negozi.json`): nome, foto, versioni, colori, codici a barre dal negozio ufficiale del marchio; prezzo agganciato col codice a barre. Gira prima e dopo `aggiorna.js` nel workflow "Prezzi veri". La scheda dice "scheda tecnica completa non ancora disponibile".
+- Risultato: 138 schede nuove (Xiaomi 18 Pro/Pro Max, POCO X8/F9, Redmi Note 17, Pad 8, TV F 2026, Smart Band 11, Buds 8, robot aspirapolvere…). **Prodotti con prezzo vero: 15 → 147. Schede A: 3 → 135.** Righe Xiaomi abbinate: 10 → 322. Sitemap: 1.718 schede (A 135 + B 1.583: la categoria telefoni ora ha ≥ 20 A), 0 pagine C.
+- Lyca CH sparita (SIM vere: 26, solo Italia). Storico D1: 200, 147 righe. Controllo sito vero: 0 errori.
+- Prossimo: altri negozi ufficiali con feed (Samsung, Oppo, Honor, Sony, LG sono "in attesa" su Awin: entrano da soli quando approvano).

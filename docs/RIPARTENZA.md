@@ -22,7 +22,7 @@
 - Controllo automatico sul sito vero dopo ogni pubblicazione (`controllo-live.yml`): ultimo esito 121 prove, 0 errori (kualphone.com dà 403 ai server GitHub, si prova su kualphone.pages.dev).
 
 ## Numeri oggi
-- 6.501 schede; prodotti con prezzo vero: 16 (solo prezzi controllati). Schede A in sitemap: 3.
+- 6.783 schede (138 "dal negozio ufficiale"); prodotti con prezzo vero: 147. Schede A in sitemap: 135.
 
 ## Affiliazioni
 - Awin publisher ID 3180851. Approvati: Xiaomi IT, Vodafone IT, Lyca. In attesa: MediaWorld, Unieuro, Back Market, Phoneclick, Samsung, Oppo, Honor, LG, Sony, Wind Tre, Sky e altri.

@@ -8,7 +8,7 @@ Un turno è finito quando è tutto verde:
 3. Sitemap: 0 pagine di livello C, 0 liste vuote.
 4. Ultimo giro prezzi riuscito e storico D1 = 200.
 5. `docs/STATO.md` aggiornato; ogni cosa che dipende da Maurizio è in `docs/AZIONI-UTENTE.md` con un clic finale.
-Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare): prodotti con prezzo vero (oggi 15), schede A in sitemap (oggi 3).
+Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare): prodotti con prezzo vero (16/12: 147), schede A in sitemap (16/12: 135).
 
 ## Decisioni
 - 16/12 – **Sconti veri**: solo con ≥ 14 giorni di storico, confronto con la mediana degli ultimi 30 giorni (escluso oggi), soglia −5%. Calcolati in `tools/prezzi/aggiorna.js` (campo `cv`), mostrati in cima a `/offerte/`. Motivo: il brief vieta gli sconti dichiarati dal negozio.
