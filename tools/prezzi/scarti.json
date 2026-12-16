@@ -1,14 +1,14 @@
 {
- "agg": "2026-12-16T17:18:51.351Z",
- "totale_scartati": 28649,
+ "agg": "2026-12-16T18:30:39.838Z",
+ "totale_scartati": 28822,
  "per_motivo": {
-  "eBay | nome: modello diverso": 1118,
-  "eBay | nome: marca assente": 69,
-  "eBay | nome: titolo da accessorio/usato": 58,
-  "eBay | codice a barre ma modello diverso": 12,
-  "eBay | codice a barre ma marca assente": 1,
+  "eBay | controllo modello in cache: diverso": 8,
+  "eBay | nome: modello diverso": 1182,
+  "eBay | nome: marca assente": 88,
+  "eBay | nome: titolo da accessorio/usato": 148,
+  "eBay | codice a barre ma modello diverso": 7,
   "Xiaomi IT | non disponibile": 657,
-  "Xiaomi IT | nessun prodotto del catalogo": 300,
+  "Xiaomi IT | nessun prodotto del catalogo": 298,
   "Xiaomi IT | accessorio o ricambio": 147,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 9,
   "GSMnet IT | negozio di accessori": 26249,
@@ -16,36 +16,40 @@
   "Xiaomi | controllo finale: non è il prodotto": 2
  },
  "esempi": {
+  "eBay | controllo modello in cache: diverso": [
+   "Motorola Edge 30 Pro Dual Sim 256GB ROM + 12GB  Cosmos Blue Global FU",
+   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
+   "Vibratore Premium Samsung Galaxy A41 A415/Galaxy A51 5G A516/Galaxy A31 A315",
+   "Honor Magic V3 512GB 12GB RAM Nero Black 5G aperto solo per testarlo ",
+   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA"
+  ],
   "eBay | nome: modello diverso": [
-   "HONOR MAGIC 5 LITE 5G 128GB 6 GB RAM DISPLAY 6.67\" ANDROID DUAL SIM NERO",
-   "Smartphone Honor Magic 5 Lite 5G 8+256GB titanium silver",
-   "Honor Magic 5 Lite",
-   "honor magic 5 lite 128gb rom 6gb ram emerald green       ",
-   "SAMSUNG GALAXY S24 FE 5G DS 8GB 128GB BLU SMARTPHONE AI GARANZIA"
+   "TCL 305i smartphone android 2GB ram + 6GB muse Blue Dual SIM Quad-Core",
+   "Motorola Razr 70 Plus 12+512GB 6.9\" 5G Pantone Mountain View ITA",
+   "Motorola Razr 70 Plus 12+512GB 6.9\" 5G Pantone Mountain View ITA",
+   "Motorola razr 70 plus 17,5 cm (6.9\") Doppia SIM Android 16.0 5G USB tipo-C 12 GB",
+   "Motorola razr 70 plus 6.9\" SIM Android 16.0 5G USB tipo-C Smartphone PBCF0004SE"
   ],
   "eBay | nome: marca assente": [
-   "Smartphone Cellulare Moto G06 4G Lte Tendrill 6,88\"  4+128GB  Batteria 5200mAh",
-   "Smartphone 6,88\" MOTO G06 4G Lte Tendrill ( 128GB Ram 4GB Batteria 5200mAh ) PB",
-   "Smartphone 6,88\" MOTO G06 4G Lte Tendrill ( 256GB Ram 8GB Batteria 5200mAh ) PB",
-   "Smartphone 6,88\" MOTO G06 4G Lte Tendrill ( 256GB Ram 8GB Batteria 5200mAh ) PB",
-   "Smartphone 6,88\" MOTO G06 4G Lte Tendrill ( 256GB Ram 4GB Batteria 5200mAh ) PB"
+   "Smartphone 6,9\" 70 PRO NXTPAPER 5G Nebula gold ( 256GB Ram 8GB Batteria 5200mAh",
+   "Smartphone 6,9\" 70 PRO NXTPAPER 5G Nebula gold ( 512GB Ram 8GB Batteria 5200mAh",
+   "Smartphone 7,6\" GALAXY AI Z FOLD8 5G Cream ( 256GB Ram 12GB Batteria 4800mAh )",
+   "Smartphone 7,6\" GALAXY AI Z FOLD8 5G Lavender ( 256GB Ram 12GB Batteria 4800mAh",
+   "telefono cellulare android"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Motorola Moto G06 Smartphone 6,88\" RAM 8 GB STORAGE 256 GB BLU ITALIA+ COVER",
-   "Samsung Galaxy S20+ plus 5g SM-G986U1 - 128GB - Cosmic Black (Senza operatore)..",
-   "Samsung Galaxy Z Flip5 5G 512GB -  Pari al Nuovo - Garanzia 12 Mesi✅",
-   "Samsung Galaxy Z Flip6 5G Dual Sim 12GB / 256GB F741B - BLUE  - EX DEMO",
-   "Samsung Galaxy Z Flip 4 128GB Bora Purple - NUOVO Mai Usato - Scatola Completa"
+   "Samsung Galaxy Z Fold8 Ultra 256GB Graphite 12GB RAM 5G Pari al Nuovo",
+   "Smartphone Oppo Reno 16 FS 5G purple black        Bundle Box con cover magnetic",
+   "Smartphone Oppo Reno 16 Pro 5G starlight black    Bundle Box con cover magnetic",
+   "Smartphone Oppo Reno 16 FS 5G pop white           Bundle Box con cover magnetic",
+   "Samsung Galaxy Z Flip 8 256GB Color Crema+Custodia magnetica trasparente"
   ],
   "eBay | codice a barre ma modello diverso": [
-   "HP EliteBook 640 G11 / 14 AG WUXGA / Ul",
-   "HP Notebook EliteBook 640 G11Ultra 7 165U 14\" FullHD 16GB RAM 512GB SSD Argento",
-   "HP HP EliteBook 640 G11 Notebook",
-   "HP ProBook 440 G11 14\" WUXGA Intel Core Ultra 5 8GB 256GB SSD Win 11 Pro WiFi 6E",
-   "HP NB PROBOOK 440 G11 ULTRA 5-125U 8GB 256GB 14 WIN 11 PRO 2YW"
-  ],
-  "eBay | codice a barre ma marca assente": [
-   "Notebook 14\" PROBOOK 440 G11 ( Intel Core Ultra 5 125U 8GB 256GB ) Silver 9Y7B9"
+   "Lenovo ThinkPad T14s 2-in-1 Gen 1 Notebook",
+   "HP Notebook EliteBook 8 G1i 14\" Intel Core Ultra 5 226V Argento 16GB RAM",
+   "HP Notebook EliteBook 8 G1a 14\" WUXGA AMD Ryzen AI 7 350 Argento",
+   "HP Elitebook 8 G1a AMD Ryzen AI 7 350 16GB AMD Radeon Graphics 512GB 14\" WUXGA W",
+   "HP HP EliteBook 8 G1a 14 Next Gen AI Wolf Pro Security Notebook"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
