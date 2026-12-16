@@ -121,6 +121,21 @@ async function ebay() {
   const sub = []; for (let i = 0; i < Math.min(SLICE, L.length); i++) sub.push(L[(cache.cur + i) % L.length]);
   const ACC = new RegExp(NO.source + "|" + ALI_ACC_SRC, "i");
   const NO_EB = /ricondizionat|refurbish|usat[oa]\b|used|difettos|per ricambi|non funzionante|solo scatola|box only|dummy|vetrina/i;
+  // il codice a barre dei venditori a volte è sbagliato: il titolo deve avere lo stesso modello (es. "s22", "a54", "50" di "Razr 50")
+  const MEM = /^\d+(gb|tb|mb|mah|mp|hz|w|mm|cm|l|kg)$/;
+  const stessoModello = (p, ti) => {
+    const lt = toks(p.mods.has("plus") ? ti : String(ti).replace(/\+/g, " ")), set = new Set([...lt, ...lt.slice(1).map((w, i) => lt[i] + w)]);   // "fold 7" vale come "fold7"
+    const nome = p.t.filter(w => w !== "5g" && w !== "4g" && !MEM.test(w));
+    const codici = nome.filter(w => /^[a-z]{1,5}\d{1,3}[a-z]?$/.test(w));          // a54, s22, g52, fold7 (non i codici prodotto lunghi)
+    if (!codici.every(w => set.has(w))) return false;
+    const num = codici.length ? null : nome.find(w => /^\d{1,3}$/.test(w));       // "Razr 50", "Edge 30", "Note 17"
+    if (num && !set.has(num)) return false;
+    const pm = new Set([...p.mods, ...[...MOD].filter(m => p.t.some(w => w.startsWith(m) && /\d/.test(w)))]);
+    if (lt.some(w => MOD.has(w) && !pm.has(w))) return false;
+    if ([...p.mods].some(w => !set.has(w))) return false;
+    return true;
+  };
+  for (const [k, o] of Object.entries(cache.o)) if (!stessoModello(BYK.get(k), o.ti)) { scarta("eBay", "codice a barre ma modello diverso", o.ti); delete cache.o[k]; }
   let fatti = 0, n2 = 0;
   for (const p of sub) {
     if (stop) break;
@@ -136,6 +151,7 @@ async function ebay() {
       if (!(v >= (MINP[p.c] || 15))) continue;
       if (ACC.test(" " + norm(ti) + " ") || NO_EB.test(ti)) { scarta("eBay", "codice a barre ma titolo da accessorio/usato", ti); continue; }
       if (b0 && !toks(ti).includes(b0) && !modelloIntero(p, ti)) { scarta("eBay", "codice a barre ma marca assente", ti); continue; }
+      if (!stessoModello(p, ti)) { scarta("eBay", "codice a barre ma modello diverso", ti); continue; }
       ok.push({ v, sp, ti, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: (it.itemLocation?.country || "IT") === "IT" });
     }
     // prezzi troppo bassi rispetto agli altri annunci dello stesso codice: sospetti, scartati

@@ -237,3 +237,5 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - `ebay()` riscritto: A) 144 prodotti con prezzo di listino per nome; B) tutto il catalogo con codice a barre (6.275) a fette di 400 per giro, cache `tools/prezzi/ebay-cache.json` 4 giorni. ~544 ricerche per giro × 8 giri = ~4.350/giorno (limite eBay ~5.000). Scarti: accessori, usato/ricondizionato, marca assente nel titolo, prezzi sotto il 60% della mediana dello stesso codice.
 - Catalogo intero coperto in circa 2 giorni (16 giri).
 - Tradedoubler: Maurizio lo fa in un'altra chat (prompt dato).
+- **eBay attivo (16/12 13:36)**: mancava "Enable OAuth" sulla chiave Production (attivato da Maurizio). Primo giro: 93 offerte per nome + 27 per codice a barre → prodotti con prezzo vero da 152 a **242**. Aggiunto controllo "stesso modello" sulle offerte per codice a barre (i venditori a volte usano l'EAN sbagliato: A17 su A54, S23 Ultra su S22 Ultra, G75 su G52): 5 offerte su 27 tolte.
+- Resa per codice a barre ~6% a giro (eBay non ha tutti i modelli): a catalogo completo (2 giorni) si stimano 300–400 schede in più.
