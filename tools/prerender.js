@@ -88,6 +88,12 @@ try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname
   if(x.noidx&&!noindex){noindex="noindex,follow";x.liv="C"}
   if(x.crumb&&x.crumb.length){const it=[...x.crumb,[x.h1||x.title,x.u]].map(([n,h],i)=>({"@type":"ListItem",position:i+1,name:n,item:CFG.site+h}));
    head+=`\n<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:it}).replace(/</g,"\\u003c")}</script>`}
+  // Product + AggregateOffer solo per schede con prezzo vero (nessuna disponibilità, nessuna valutazione inventata)
+  if(x.id&&x.liv!=="C"){const pz=PZ.p["scheda:"+x.id],of=pz&&pz.o?pz.o.filter(o=>o.v>0):[];
+   if(of.length){const tot=of.map(o=>+(o.v+(o.sp||0)).toFixed(2)),im=(x.app.match(/class="icgi" src="([^"]+)"/)||[])[1];
+    const pr={"@context":"https://schema.org","@type":"Product",name:x.h1||x.title,url:CFG.site+x.u,...(im?{image:[im]}:{}),
+     offers:{"@type":"AggregateOffer",priceCurrency:"EUR",lowPrice:Math.min(...tot),highPrice:Math.max(...tot),offerCount:of.length,offers:of.map(o=>({"@type":"Offer",priceCurrency:"EUR",price:+(o.v+(o.sp||0)).toFixed(2),seller:{"@type":"Organization",name:o.s}}))}};
+    head+=`\n<script type="application/ld+json">${JSON.stringify(pr).replace(/</g,"\\u003c")}</script>`}}
   write(x.u,shell({title:x.title,desc:x.desc,canon:x.u,noindex,app:x.app,fab:x.fab,head}))}
  const dup=Object.entries(tdup).filter(([,v])=>v.length>1);
  if(dup.length){console.error("BLOCCO: titoli uguali tra schede:",dup.slice(0,5));process.exitCode=1}
