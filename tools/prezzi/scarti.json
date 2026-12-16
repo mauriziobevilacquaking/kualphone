@@ -1,15 +1,23 @@
 {
- "agg": "2026-12-16T12:09:59.076Z",
- "totale_scartati": 27360,
+ "agg": "2026-12-16T12:45:15.216Z",
+ "totale_scartati": 27394,
  "per_motivo": {
-  "Xiaomi IT | non disponibile": 653,
-  "Xiaomi IT | nessun prodotto del catalogo": 300,
+  "eBay | codice a barre ma marca assente": 4,
+  "Xiaomi IT | non disponibile": 654,
+  "Xiaomi IT | nessun prodotto del catalogo": 299,
   "Xiaomi IT | accessorio o ricambio": 147,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 9,
   "GSMnet IT | negozio di accessori": 26249,
+  "eBay | controllo finale: non è il prodotto": 30,
   "Xiaomi | controllo finale: non è il prodotto": 2
  },
  "esempi": {
+  "eBay | codice a barre ma marca assente": [
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   "Smartphone Sansung Galaxy Z Flip 4 - 256 GB ",
+   "Telefono cellulare resistente per le aziende THINKPHONE-25 8GB 256GB PB5W0001SE",
+   "Telefono cellulare resistente per le aziende THINKPHONE-25 8GB 256GB PB5W0001SE"
+  ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
    "Mijia Refrigerator Pro Multi-Door 546L Cross Door",
@@ -18,9 +26,9 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi Clip Frost Purple",
    "Xiaomi Clip Sand Gold"
   ],
@@ -45,9 +53,16 @@
    "Card Memoria CompactFlash SanDisk Extreme, 64Gb, UDMA 7 SDCFXSB-064G-G46",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola"
   ],
+  "eBay | controllo finale: non è il prodotto": [
+   "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
+   "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
+   "oneplus nord 5 8-256 Gb Nuovo",
+   "Smart TV 55\" 4K UHD LCD Google TV BRAVIA 7 II Classe E Nero K-55XR75M2 Sony",
+   "Philips LatteGo Macchina Caffè Automatica Espresso Nero EP3347/90 Serie 3300"
+  ],
   "Xiaomi | controllo finale: non è il prodotto": [
-   "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
-   "Xiaomi Smart Band 8/9/10 Straps White"
+   "Xiaomi Smart Band 8/9/10 Straps White",
+   "Xiaomi Pad 8 / 8 Pro Keyboard Italy"
   ]
  }
 }
