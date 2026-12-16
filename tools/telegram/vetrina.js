@@ -1,5 +1,6 @@
 // Vetrina automatica sul canale Telegram: un prodotto alla volta, con scheda KualPhone e link Amazon.
-// NIENTE prezzi scritti (Amazon ha regole severe sui prezzi non presi dalle sue API). Nessun prezzo inventato.
+// Prezzi: solo quelli VERI già controllati dal sito (prezzi.js, mai Amazon), con negozio e data. Nessun prezzo inventato.
+// I prodotti con prezzo vero vanno per primi.
 // Serve il secret TELEGRAM_BOT_TOKEN. Prova senza inviare: DRY=1 node tools/telegram/vetrina.js
 "use strict";
 const fs = require("fs"), path = require("path");
@@ -12,7 +13,9 @@ const N = +(process.env.VETRINA_N || 1), TAG = "kualphone-21";
 const SENT_F = path.join(__dirname, "vetrina-inviati.json");
 if (!TOKEN && !DRY) { console.log("Vetrina: token mancante, salto"); process.exit(0); }
 if (cfg.demo && !DRY) { console.log("Vetrina: sito in Anteprima, non pubblico"); process.exit(0); }
-const CATS = [["telefoni", "📱", "Smartphone"], ["tv", "📺", "TV"], ["tablet", "🧩", "Tablet"], ["cuffie", "🎧", "Cuffie"], ["smartwatch", "⌚", "Smartwatch"]];
+const CATS = [["telefoni", "📱", "Smartphone"], ["tv", "📺", "TV"], ["tablet", "🧩", "Tablet"], ["cuffie", "🎧", "Cuffie"], ["smartwatch", "⌚", "Smartwatch"], ["monitor", "🖥️", "Monitor"], ["aspirapolvere", "🧹", "Aspirapolvere"], ["altoparlanti", "🔊", "Altoparlanti"]];
+let PZ = {}; try { const t = fs.readFileSync(path.join(ROOT, "public", "data", "prezzi.js"), "utf8"); PZ = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)).p || {}; } catch (e) {}
+const migliore = id => { const o = ((PZ["scheda:" + id] || {}).o || []).filter(x => x.v > 0 && !/amazon/i.test(x.s)); return o.sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0)))[0] };
 const rd = f => JSON.parse(fs.readFileSync(f, "utf8"));
 const sent = fs.existsSync(SENT_F) ? rd(SENT_F) : { visti: [], giro: 0 };
 const esc = s => String(s).replace(/[<&>]/g, c => ({ "<": "&lt;", "&": "&amp;", ">": "&gt;" }[c]));
@@ -21,15 +24,22 @@ const az = q => `https://www.amazon.it/s?k=${encodeURIComponent(q)}&tag=${TAG}`;
 const pool = CATS.map(([k, em, nome]) => {
   const f = path.join(ROOT, "public", "data", "cat", k + ".json"); if (!fs.existsSync(f)) return null;
   const L = rd(f).filter(p => p.img && p.hl && p.hl.length >= 3 && !sent.visti.includes(p.id));
-  L.sort((a, b) => (b.y || 0) - (a.y || 0)); return { k, em, nome, L: L.slice(0, 40) };
+  L.sort((a, b) => (migliore(b.id) ? 1 : 0) - (migliore(a.id) ? 1 : 0) || (b.y || 0) - (a.y || 0)); return { k, em, nome, L: L.slice(0, 40) };
 }).filter(c => c && c.L.length);
 if (!pool.length) { console.log("Vetrina: niente di nuovo da pubblicare"); process.exit(0); }
-const scelti = [];
-for (let i = 0; i < N; i++) { const c = pool[(sent.giro + i) % pool.length], p = c.L.shift(); if (p) scelti.push({ c, p }) }
+// prima le categorie che hanno prodotti con prezzo vero
+pool.sort((a, b) => (migliore(b.L[0].id) ? 1 : 0) - (migliore(a.L[0].id) ? 1 : 0));
+const scelti = [], giaN = new Set(), nuovo = p => { const k = p.n.toLowerCase(); if (giaN.has(k)) return false; giaN.add(k); return true };
+// 1) prima i prodotti con prezzo vero (a rotazione tra le categorie), 2) poi gli altri
+const conPrezzo = pool.map(c => ({ c, L: c.L.filter(p => migliore(p.id)) })).filter(x => x.L.length);
+for (let i = 0; i < N && conPrezzo.length; i++) { const x = conPrezzo[(sent.giro + i) % conPrezzo.length], p = x.L.shift(); while (p && !nuovo(p)) p = x.L.shift(); if (p) scelti.push({ c: x.c, p }); if (!x.L.length) conPrezzo.splice(conPrezzo.indexOf(x), 1) }
+for (let i = scelti.length; i < N; i++) { const c = pool[(sent.giro + i) % pool.length], p = c.L.shift(); while (p && !nuovo(p)) p = c.L.shift(); if (p) scelti.push({ c, p }) }
 (async () => {
   for (const { c, p } of scelti) {
     const righe = p.hl.slice(0, 4).map(([a, b]) => `• ${esc(a)}: ${esc(b)}`).join("\n");
-    const text = `${c.em} <b>${esc(p.n)}</b>\n${righe}\n\n👉 <a href="${cfg.site}/prodotto/${slugProdotto(p.id)}/">Scheda completa su KualPhone</a>\n🛒 <a href="${az(p.n)}">Vedi su Amazon</a> (il prezzo di oggi lo trovi lì)\n\n<i>Link di affiliazione: come Partner Amazon, KualPhone guadagna dagli acquisti idonei, senza costi per te.</i>`;
+    const m = migliore(p.id), dt = m && m.t ? new Date(m.t).toLocaleDateString("it-IT", { day: "numeric", month: "numeric" }) : "";
+    const prezzo = m ? `\n💶 <b>da ${m.v.toFixed(2).replace(".", ",")} €</b> da ${esc(m.s)}${m.sp ? " (+" + m.sp.toFixed(2).replace(".", ",") + " € spedizione)" : ""}${dt ? " · controllato il " + dt : ""}\n` : "";
+    const text = `${c.em} <b>${esc(p.n)}</b>\n${righe}\n${prezzo}\n👉 <a href="${cfg.site}/prodotto/${slugProdotto(p.id)}/">Scheda completa su KualPhone</a>\n🛒 <a href="${az(p.n)}">Vedi su Amazon</a> (il prezzo di oggi lo trovi lì)${m ? "" : ""}\n\n<i>Link di affiliazione: come Partner Amazon, KualPhone guadagna dagli acquisti idonei, senza costi per te.</i>`;
     if (DRY) { console.log(text, "\n---"); continue }
     // foto del prodotto: Icecat (jpg) oppure il disegno locale (svg -> png con sharp); se manca, solo testo
     let foto = null;

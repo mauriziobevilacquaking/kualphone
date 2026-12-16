@@ -1,10 +1,12 @@
 name: Vetrina Telegram
 # Un prodotto con scheda e link Amazon sul canale Telegram, senza prezzi scritti.
-# Due post al giorno (12:30 e 19:00 ora italiana d'inverno), uno per volta. Anche a mano da Actions.
+# Quattro post al giorno (09:00, 12:30, 19:00 e 21:30 ora italiana d'inverno), uno per volta. Anche a mano da Actions.
 on:
   schedule:
+    - cron: "0 8 * * *"
     - cron: "30 11 * * *"
     - cron: "0 18 * * *"
+    - cron: "30 20 * * *"
   workflow_dispatch:
     inputs:
       quanti:
