@@ -28,3 +28,7 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - 16/12: ID app e ID campagna eBay messi nel workflow (non sono segreti); resta segreto solo il Cert ID. Auto mode ha bloccato una prova che stampava parti del segreto: non si ripete.
 
 - 16/12: eBay cerca per codice a barre a fette di 400 per giro (non tutto insieme) per stare sotto il limite giornaliero; offerta tenuta 4 giorni in cache. Si prende l'annuncio nuovo più economico (prezzo + spedizione) che supera i controlli; venditori fuori Italia ammessi se spediscono in Italia (segnati come non italiani).
+
+## 16/12 – Amazon in evidenza (Maurizio: servono 3 vendite con tag kualphone-21)
+- Riga Amazon.it sempre visibile nelle schede (anche quando ci sono altri prezzi), stile Kimovil: bandierina Italia + "Consegna veloce con Prime, dove disponibile" (detto con riserva: non verificato per singolo prodotto). Niente logo Amazon disegnato (regola del progetto): lettera su fondo arancio. Prezzo non mostrato: non lo abbiamo, non si inventa.
+- Per fare le 3 vendite in fretta: far girare link con tag su Telegram/social verso schede con riga Amazon.
