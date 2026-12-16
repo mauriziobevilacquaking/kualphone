@@ -1,5 +1,13 @@
 # KualPhone – stato del progetto (15 dicembre 2026)
 
+
+## 16/12 mattina – richieste di Maurizio sugli screenshot Kimovil (chat "verifica")
+- Slider prezzo in home: quando si lascia il dito apre subito la lista telefoni con quel prezzo.
+- Filtri: KQ Qualità-Prezzo (barra colorata rosso→verde), ordinamenti come Kimovil (KQ Qualità-Prezzo, Uscita, Più cercati, Più economici, Più costosi, RAM, Memoria, Batteria, Schermo, Fotocamera, Ricarica), tolto "Tipo" nei telefoni. Lista sempre in ordine KQ qualità-prezzo, prima i prodotti con prezzo; badge KQ sulle schede.
+- Scheda prodotto: galleria grande (fino a 6 foto ufficiali), miniature, "tocca per ingrandire" con foto a tutto schermo.
+- ERRORE TROVATO E CORRETTO: 9 prezzi erano assicurazioni Xiaomi Care (Xiaomi 17T "da 52 €"). Tolte e bloccate in `aggiorna.js`.
+- Prezzi per prodotto: oggi 1 negozio al massimo (134 prodotti). Per arrivare a 3 servono altri negozi affiliati (Awin elettronica, eBay, Amazon).
+
 ## 15/12 (pomeriggio) – Fasi 2, 3, 4
 - **Migrazione online** (Fase 1): provate 50 vecchie schede sul sito vero → 50 su 50 vanno alla pagina giusta. Prova completa (6.501) già passata sull'anteprima. Dal sito vero i server GitHub ricevono 403 (blocco anti-robot): per provare il sito vero si usa `https://kualphone.pages.dev` (workflow "Prova migrazione", campo `campione`).
 - **Fase 2 – feed prezzi** (`tools/prezzi/aggiorna.js`): una riga di feed → 1) codice a barre, 2) codice modello, 3) nome + prezzo. Gli scarti hanno un motivo e finiscono in `tools/prezzi/scarti.json`. Awin passa da qui. Altri negozi/reti (Tradedoubler, Tradetracker, eBay Partner…): basta il secret GitHub `FEED_EXTRA` = `[{"nome":"Unieuro","url":"https://…feed.csv.gz"}]`, senza toccare il codice.
