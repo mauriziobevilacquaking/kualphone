@@ -155,7 +155,7 @@ async function aliexpress() {
       log("AliExpress: ok", p.n, "→", v, "€ |", String(it.product_title).slice(0, 120));
       const pc = it.promo_code_info || {};
       const c = pc.promo_code && (!pc.code_mini_spend || +String(pc.code_mini_spend).replace(/[^0-9.]/g, "") <= v) ? String(pc.promo_code) : "";
-      add(p, { s: "AliExpress", v, sp: 0, u: it.promotion_link, it: false, z: "cn", ti: it.product_title, ...(c ? { c } : {}) }); n++; break;
+      add(p, { s: "AliExpress", v, sp: 0, u: it.promotion_link, it: false, z: "cn", ti: it.product_title, ...(c ? { c } : {}), ...(it.product_main_image_url ? { im: String(it.product_main_image_url) } : {}) }); n++; break;
     }
     await new Promise(r => setTimeout(r, 250));
   }
@@ -350,7 +350,7 @@ async function kelkoo() {
   const sto = fs.existsSync(STO_F) ? JSON.parse(fs.readFileSync(STO_F, "utf8")) : {};
   const day = new Date().toISOString().slice(0, 10), out = {};
   for (const k of keys) {
-    const o = Object.values(found[k]).sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0))).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, t: new Date(x.t || NOW).toISOString().slice(0, 16), ...(x.z ? { z: x.z } : {}), ...(x.c ? { c: x.c } : {}), ...(x.ti ? { ti: String(x.ti).slice(0, 140) } : {}) }));
+    const o = Object.values(found[k]).sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0))).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, t: new Date(x.t || NOW).toISOString().slice(0, 16), ...(x.z ? { z: x.z } : {}), ...(x.c ? { c: x.c } : {}), ...(x.im ? { im: x.im } : {}), ...(x.ti ? { ti: String(x.ti).slice(0, 140) } : {}) }));
     const min = Math.min(...o.map(x => x.v + x.sp));
     const st = (sto[k] ||= {}); st[day] = Math.round(Math.min(st[day] ?? Infinity, min));
     const days = Object.keys(st).sort().slice(-183); for (const d of Object.keys(st)) if (!days.includes(d)) delete st[d];
