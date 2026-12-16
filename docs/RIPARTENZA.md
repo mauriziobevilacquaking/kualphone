@@ -1,55 +1,42 @@
-# KualPhone – riassunto per una nuova chat (16/12/2026)
+# KualPhone – quadro e ripartenza (16/12/2026 sera)
 
 ## Chi e come
-- Proprietario: Maurizio. Sito: https://kualphone.com · repo GitHub `mauriziobevilacquaking/kualphone` (ramo `main`).
-- Rispondere in italiano, parole semplici e frasi corte. "Fai tutto tu": a Maurizio restano solo login, password, codici, termini. Ogni sua azione = un clic finale, con link diretto e valori pronti.
-- Niente spese o piani a pagamento. Niente prezzi, recensioni, offerte inventati. Niente copie da Kimovil.
-- Chiedere prima di toccare `config.json` e gli orari dei workflow.
-- A inizio chat leggere `CLAUDE.md` e `docs/STATO.md`; a fine lavoro aggiornare `docs/STATO.md`.
+- Proprietario: Maurizio. Sito https://kualphone.com · repo `mauriziobevilacquaking/kualphone` (ramo `main`).
+- Italiano, parole semplici. "Fai tutto tu": a Maurizio restano solo login, password, codici, termini, soldi, dati aziendali. Ogni sua azione = un clic finale con link diretto e valori pronti.
+- Regole in `CLAUDE.md` (regola zero, niente prezzi/recensioni inventati, niente Kimovil). Leggere `docs/STATO.md` e `docs/DECISIONI.md`.
+- Lavoro in **due chat parallele** (vedi sotto chi tocca cosa). Sempre `git pull --rebase` prima di `git push`.
 
-## Com'è fatto il sito
-- Sito statico su Cloudflare Pages (con D1 gratis). Si modifica `src/prototipo.html` (e `src/*`), poi `python3 tools/split.py && node tools/prerender.js && node tools/test.js`. Non toccare a mano `public/`.
-- Prezzi ogni 3 ore (workflow "Prezzi veri"); sito ricostruito da solo a ogni modifica di `src/` ("Costruisci sito").
-
-## Fatto il 14–15/12
-- Filtri per tutte le 20 categorie; "Prezzo non ancora disponibile" con link Amazon/eBay; filtri a 0 risultati grigi.
-- Migrazione: schede da `/scheda/<id>/` a `/prodotto/<slug>/` (max 60 caratteri), redirect 301 in un salto (`functions/scheda/[[path]].js`), guide da `/aiuto/` a `/guide/` con "Aggiornato il". Titoli unici e brevi, briciole (BreadcrumbList).
-- Sitemap a 3 livelli: A con offerta (in sitemap), B scheda completa (in sitemap se la categoria ha ≥ 20 A), C resto (noindex, fuori sitemap). Oggi: 0 pagine C e 0 liste vuote in sitemap; la costruzione si blocca se succede.
-- Tabella offerte: ordine per costo totale, "Miglior prezzo", badge negozio, data del controllo, titolo dell'annuncio.
-- Prezzi: pipeline dei feed (codice a barre → codice modello → nome), scarti con motivo in `tools/prezzi/scarti.json`; nuovi negozi via secret `FEED_EXTRA`. AliExpress su tutto il catalogo con controlli severi (dopo l'errore "ventola per ROG Phone 3": nome modello intero, niente "per/compatibile", parole da accessorio, controllo finale per tutte le fonti).
-- Storico prezzi su D1 (`functions/api/storico.js`), senza chiavi, con validazione e limiti; grafico dopo 14 giorni.
-- Pagine nuove: `/migliori/<cat>/`, `/offerte/`, `/marca/<marca>/`, `/confronti-popolari/`.
-- Controllo automatico sul sito vero dopo ogni pubblicazione (`controllo-live.yml`): ultimo esito 121 prove, 0 errori (kualphone.com dà 403 ai server GitHub, si prova su kualphone.pages.dev).
-
-## Numeri oggi
-- 6.783 schede (138 "dal negozio ufficiale"); prodotti con prezzo vero: 147. Schede A in sitemap: 135.
+## Quadro del sito (16/12 sera)
+- Online, `demo: false`. Sito statico su Cloudflare Pages + D1. Build: `python3 tools/split.py && node tools/prerender.js && node tools/test.js`.
+- Catalogo: **6.780 schede**. Foto: tutte (5.225 con 3+ foto). Caratteristiche: 6.359 con 15+.
+- **Prezzi veri: 243 prodotti (3,6%)** → eBay 104, Xiaomi 130, AliExpress 33. È il vuoto principale.
+- Workflow: "Prezzi veri" ogni 3 ore; "Costruisci sito"; "Controllo sito vero" (ultimi tutti verdi); "Vetrina Telegram" 4 post/giorno; Icecat il lunedì.
+- Storico prezzi su D1: i cali veri partono da soli verso il 28/12 (servono 14 giorni).
 
 ## Affiliazioni
-- Awin publisher ID 3180851. Approvati: Xiaomi IT, Vodafone IT, Lyca. In attesa: MediaWorld, Unieuro, Back Market, Phoneclick, Samsung, Oppo, Honor, LG, Sony, Wind Tre, Sky e altri.
-- eBay Partner Network 8412506; eBay Developers: account in revisione (poi chiavi Production → secret `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET`).
-- AliExpress attivo. Amazon `kualphone-21`: servono 3 vendite entro circa l'8/6/2027 (mai comprare dai propri link).
-- Kelkoo: clausola di esclusiva non firmata. Tradedoubler: da registrare.
+| Rete | Stato |
+|---|---|
+| eBay Partner Network | **ATTIVO dal 16/12** (campagna 5339275499; chiave Production con esenzione account-deletion e OAuth). Per nome (144 prodotti) + tutto il catalogo per codice a barre, 400 per giro, cache 4 giorni (`tools/prezzi/ebay-cache.json`). Catalogo completo in ~2 giorni. |
+| Awin (3180851) | Approvati: Xiaomi, Vodafone, Lyca, GSMnet (solo accessori, scartato). In attesa 26: MediaWorld, Unieuro, Samsung, Honor, Sony, LG, Back Market, Acer, Dyson, Electrolux, Wind Tre, Sky, Very, PcComponentes, reBuy, Yeppon, Teknozone… + Whirlpool e Comet (16/12). TIM: non confermato. Rifiutati: alternate, Vodafone eSim, Sky Wifi (riprovare dopo 30 giorni). |
+| AliExpress | Attivo (controlli severi su accessori). |
+| Amazon `kualphone-21` | Solo link senza prezzo finché non arrivano 3 vendite. |
+| Kelkoo | Domanda sulla clausola 7.1 inviata il 16/12 (modulo contact-us). Risposta a info@kualphone.com. Firmare solo se l'esclusiva vale solo per i negozi Kelkoo. |
+| Tradedoubler | Registrazione avviata da Maurizio in un'altra chat il 16/12: stato da verificare. Poi Galaxus, Philips Hue, Vogel's. |
 
-## Azioni di Maurizio
-Tutte in `docs/AZIONI-UTENTE.md` (pagina con pulsanti copia: `docs/AZIONI/index.html`, email in `docs/EMAIL/`):
-1. Awin: candidature TIM, Whirlpool, Comet (registrazione già fatta). 2. Registrazione Tradedoubler, poi Galaxus, Philips Hue, Vogel's. 3–4. Chiavi eBay quando arriva l'approvazione. 5–7 facoltative: email Kelkoo e sollecito MediaWorld/Unieuro, PageSpeed, sitemap su Search Console.
+## Social
+- Metricool brand 8102838: Facebook, Instagram (kualphone), Pinterest collegati. Programmati fino al 26/12: 4 post Facebook + 28 Instagram.
+- Pinterest: **nessuna bacheca** → serve login di Maurizio per crearle, poi pin programmati.
+- TikTok @kualphone: da passare a Business e collegare a Metricool.
+- Telegram: canale @kualphoneofferte, bot @kualphone_offerte_bot. "Vetrina" 4 post/giorno (09:00, 12:30, 19:00, 21:30 d'inverno) con foto e prezzo vero (negozio + data). Con l'ora legale spostare i cron di un'ora.
 
-## Novità del 16/12
-- Schede "dal negozio ufficiale" (`tools/prezzi/catalogo-negozi.js`): i modelli che un negozio ufficiale vende, ma che Icecat gratuito non ha, entrano con nome, foto, versioni, colori e codici a barre del negozio. Prezzo agganciato col codice a barre.
-- Prodotti con prezzo vero: 147 (erano 15). Schede A in sitemap: 135 (erano 3). Controllo sito vero: 0 errori. Storico D1: 200.
-- Regola zero in `CLAUDE.md`, decisioni in `docs/DECISIONI.md`.
+## Email
+- Il Gmail collegato a Claude è ora **richieste.kw.italia@gmail.com** (lavoro KW): nessuna mail KualPhone lì.
+- La posta di **info@kualphone.com** (risposte Kelkoo, Tradedoubler, Awin) non è leggibile dalle chat: aprirla dal browser integrato se Maurizio è collegato, oppure chiedergli un inoltro.
 
-## Nuovi compiti (PC acceso: usare il browser integrato, già con login a Gmail e Awin)
-1. **Awin – candidature** (Maurizio clicca solo "Iscriviti"): aprire TIM (https://ui.awin.com/merchant-profile/9773), Whirlpool IT, Comet IT; cercare nella directory altri negozi ufficiali di marca con feed (Motorola, Nothing, OnePlus, Lenovo, HP, Dyson…). Controllare lo stato di MediaWorld, Unieuro, Samsung, Oppo, Honor, Sony, LG.
-2. **Tradedoubler**: aprire la registrazione publisher e compilare tutto tranne password e termini. Poi Galaxus, Philips Hue, Vogel's.
-3. **eBay Developers**: controllare in Gmail se l'account è approvato; guidare la creazione delle chiavi Production e l'incolla dei 2 segreti GitHub.
-4. **Kimovil**: dalle sue pagine offerte, vedere per quali reti passano i link (solo per sapere a quali programmi candidarsi; niente copia di dati).
-5. **Kelkoo**: recuperare il testo della clausola di esclusiva (Publisher Center). **Miravia**: cercarlo nella directory Awin.
-6. **Search Console**: inviare di nuovo `sitemap.xml`; controllare le pagine indicizzate. **PageSpeed**: misurare home e una scheda.
-7. **Metricool**: collegare Pinterest (popup consentiti per metricool.com); TikTok via web. Preparare post con i prodotti che hanno prezzo vero.
-8. **Più prezzi senza attese**: ripetere "schede dal negozio" per ogni nuovo negozio ufficiale approvato; migliorare l'abbinamento dei feed (righe GSMnet, Kelkoo).
-9. **Qualità**: controllare a campione 20 schede "dal negozio" (doppioni, colori presi come modello) e correggere `catalogo-negozi.js`.
+## Azioni di Maurizio ancora aperte
+1. Pinterest: login per creare le bacheche. 2. TikTok Business + Metricool. 3. Tradedoubler: finire registrazione. 4. Kelkoo: girare la risposta quando arriva. 5. Search Console: reinviare `sitemap.xml`. 6. Sicurezza: cambiare la password Awin (era finita in un messaggio Telegram).
 
-## Ancora da fare (senza fretta)
-- Sconti veri: partono da soli verso il 28/12 (14 giorni di storico).
-- Amazon sotto 30 € (rimandato, vedi DECISIONI), 200 prodotti controllati a mano, siti esteri (UK, poi BE/NL), Reels, foto vere dei 25 telefoni, post Instagram dopo il 26/12, post Telegram +1 ora con l'ora legale (chiedere prima).
+## Divisione del lavoro tra le due chat
+- **Chat SITO**: `src/`, `tools/prezzi/`, `tools/slug/`, `functions/`, `config.json`, workflow prezzi/sito/icecat, `docs/STATO.md`, `docs/DECISIONI.md`, `docs/AZIONI-UTENTE.md`.
+- **Chat SOCIAL**: `tools/telegram/`, `social/`, workflow `vetrina.yml`, Metricool, Pinterest, TikTok, Instagram, Facebook. Scrive il suo stato in `docs/SOCIAL.md` (non in STATO.md).
+- Non toccare i file dell'altra chat. Nel browser integrato aprire sempre **schede nuove**.
