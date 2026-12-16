@@ -1,8 +1,8 @@
 {
- "agg": "2026-12-16T13:23:37.658Z",
- "totale_scartati": 27398,
+ "agg": "2026-12-16T16:03:44.608Z",
+ "totale_scartati": 27391,
  "per_motivo": {
-  "eBay | codice a barre ma modello diverso": 8,
+  "eBay | codice a barre ma modello diverso": 1,
   "Xiaomi IT | non disponibile": 654,
   "Xiaomi IT | nessun prodotto del catalogo": 299,
   "Xiaomi IT | accessorio o ricambio": 147,
@@ -13,11 +13,7 @@
  },
  "esempi": {
   "eBay | codice a barre ma modello diverso": [
-   "Samsung Galaxy A17 5G 128GB/256GB 6.7\" Exynos 133 50MP 5000mAh sbloccato dual sim",
-   "Samsung Galaxy S23 Ultra SM-S918B/DS - 256GB - Phantom Black (TIM)",
-   "Motorola Edge 70 5G 12+512GB 6.7\" PANTONE Gadget Grey  ultra sottile 5.99mm",
-   "Motorola Moto e7 Power XT2097 blu dual sim 4 GB/64 GB smartphone Android NUOVO",
-   "Motorola Moto G75 5G grigio antracite 128 GB + 8 GB Dual SIM sbloccato senza SIM NUOVO"
+   "HISENSE u6kq 55 '' 4k ultra hd smart tv (New) "
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
