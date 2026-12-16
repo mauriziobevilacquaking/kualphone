@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-16T04:02:05.482Z",
- "totale_scartati": 27130,
+ "agg": "2026-12-16T06:49:19.998Z",
+ "totale_scartati": 27129,
  "per_motivo": {
   "Xiaomi IT | non disponibile": 650,
-  "Xiaomi IT | nessun prodotto del catalogo": 411,
+  "Xiaomi IT | nessun prodotto del catalogo": 409,
   "Xiaomi IT | accessorio o ricambio": 23,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 9,
   "GSMnet IT | negozio di accessori": 26036,
-  "Xiaomi | controllo finale: non è il prodotto": 1
+  "Xiaomi | controllo finale: non è il prodotto": 2
  },
  "esempi": {
   "Xiaomi IT | non disponibile": [
@@ -46,6 +46,7 @@
    "Scheda di Memoria SDXC SanDisk Extreme, 64Gb, Classe 10 / UHS-1 U3 SDSDXV2-064G-GNCIN"
   ],
   "Xiaomi | controllo finale: non è il prodotto": [
+   "Protezione danno accidentale e furto Xiaomi Care Redmi Note 15 5G",
    "Xiaomi Smart Band 8/9/10 Straps White"
   ]
  }
