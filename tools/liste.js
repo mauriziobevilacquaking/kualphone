@@ -10,6 +10,7 @@ const D = path.join(__dirname, "..", "public", "data");
 const cats = JSON.parse(fs.readFileSync(path.join(D, "catalogo.json"), "utf8")).cats;
 let pz = { p: {} }; try { const s = fs.readFileSync(path.join(D, "prezzi.js"), "utf8"); pz = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1)); } catch (e) {}
 const slim = t => ({ id: t.id, n: t.n, b: t.b, img: t.img, y: t.y || 0, hl: (t.hl || []).slice(0, 3) });
+const cali = [];
 const out = { migliori: {}, offerte: {}, marche: {}, confronti: [] };
 const brand = {};
 for (const c of cats) {
@@ -18,6 +19,7 @@ for (const c of cats) {
   out.migliori[c.k] = L.filter(t => t.img).sort((a, b) => score(b) - score(a)).slice(0, 12).map(slim);
   const off = L.filter(t => pz.p["scheda:" + t.id] && pz.p["scheda:" + t.id].o.length);
   if (off.length) out.offerte[c.k] = off.map(slim);
+  for (const t of off) { const cv = pz.p["scheda:" + t.id].cv; if (cv) cali.push({ ...slim(t), cv }); }
   for (const t of L) { const b = (t.b || "").trim(); if (!b) continue; (brand[b] ||= { n: 0, cats: {}, top: [] }); brand[b].n++; brand[b].cats[c.k] = (brand[b].cats[c.k] || 0) + 1; brand[b].top.push(t); }
 }
 for (const [b, v] of Object.entries(brand)) {
@@ -28,5 +30,6 @@ for (const [b, v] of Object.entries(brand)) {
 }
 const cd = path.join(__dirname, "..", "public", "confronto");
 if (fs.existsSync(cd)) out.confronti = fs.readdirSync(cd).filter(x => x.includes("-vs-")).sort();
+out.cali = cali.sort((a, b) => b.cv.p - a.cv.p);
 fs.writeFileSync(path.join(D, "liste.json"), JSON.stringify(out));
 console.log("liste:", Object.keys(out.migliori).length, "categorie,", Object.keys(out.offerte).length, "con offerte,", Object.keys(out.marche).length, "marche,", out.confronti.length, "confronti");

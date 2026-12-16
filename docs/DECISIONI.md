@@ -1,0 +1,17 @@
+# Decisioni prese da Claude senza chiedere (regola zero, 16/12/2026)
+Si chiede a Maurizio solo per: login, password, codici, termini, soldi. Il resto si decide qui, con il motivo.
+
+## Definizione di "fatto" (non scritta nel brief: la fisso io)
+Un turno è finito quando è tutto verde:
+1. Costruzione del sito senza errori e `tools/test.js` = "NESSUN PROBLEMA".
+2. "Controllo sito vero" dopo la pubblicazione = OK (0 errori).
+3. Sitemap: 0 pagine di livello C, 0 liste vuote.
+4. Ultimo giro prezzi riuscito e storico D1 = 200.
+5. `docs/STATO.md` aggiornato; ogni cosa che dipende da Maurizio è in `docs/AZIONI-UTENTE.md` con un clic finale.
+Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare): prodotti con prezzo vero (oggi 15), schede A in sitemap (oggi 3).
+
+## Decisioni
+- 16/12 – **Sconti veri**: solo con ≥ 14 giorni di storico, confronto con la mediana degli ultimi 30 giorni (escluso oggi), soglia −5%. Calcolati in `tools/prezzi/aggiorna.js` (campo `cv`), mostrati in cima a `/offerte/`. Motivo: il brief vieta gli sconti dichiarati dal negozio.
+- 16/12 – **Categorie a `/smartphone/`, `/tv/`…: NON le faccio.** Motivo: `/tv/` è già usato dalle nostre schede TV e `/telefono/` è indicizzato; cambiare 145 indirizzi di categoria porta rischio SEO senza guadagno. Le categorie restano a `/catalogo/<cat>/`.
+- 16/12 – **Amazon sotto 30 €: rimandato.** Motivo: il catalogo non ha accessori e senza API non possiamo mostrare prezzi; i link "Cerca su Amazon" sono già su tutte le schede. Si riapre quando arriva il catalogo accessori.
+- 16/12 – **Precisione prima della quantità**: un'offerta incerta non va online. Meglio 15 prezzi giusti che 30 con una ventola.

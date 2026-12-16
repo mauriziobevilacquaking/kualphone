@@ -355,7 +355,14 @@ async function kelkoo() {
     const days = Object.keys(st).sort().slice(-183); for (const d of Object.keys(st)) if (!days.includes(d)) delete st[d];
     const vals = days.map(d => st[d]), step = Math.max(1, Math.ceil(vals.length / 26));
     const hist = vals.filter((_, i) => (vals.length - 1 - i) % step === 0);
-    out[k] = { o, h: hist, n: days.length, d: days[0] };
+    // calo vero: solo con almeno 14 giorni di dati; confronto con la mediana degli ultimi 30 giorni (escluso oggi). Lo sconto è calcolato da noi, non dichiarato dal negozio.
+    let cv;
+    if (days.length >= 14) {
+      const prev = days.slice(-31, -1).map(d => st[d]).sort((a, b) => a - b), med = prev[Math.floor((prev.length - 1) / 2)];
+      const now = st[days[days.length - 1]];
+      if (med > 0 && now <= med * 0.95) cv = { m: Math.round(med), p: Math.round((1 - now / med) * 100) };
+    }
+    out[k] = { o, h: hist, n: days.length, d: days[0], ...(cv ? { cv } : {}) };
   }
   fs.writeFileSync(STO_F, JSON.stringify(sto));
   fs.writeFileSync(OUT_F, "window.KP_PREZZI=" + JSON.stringify({ agg: new Date().toISOString(), p: out }) + ";\n");

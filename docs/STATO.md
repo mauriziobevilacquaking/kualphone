@@ -184,3 +184,8 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - `/api/storico`: forma dei dati controllata, chiave `tipo:slug` validata, prezzi fuori scala (< 1 € o > 20.000 €) e salti oltre 5 volte rispetto a ieri scartati, max 1 scrittura ogni 30 minuti, max 10 POST al minuto per IP (429), altri metodi 405. Tabella dei limiti: `prezzi_storico_lim` (la vecchia `prezzi_storico_meta` aveva un'altra forma e dava errore 500). Provato in locale.
 - Sitemap: 0 pagine di livello C e 0 liste vuote in sitemap; la costruzione si blocca se succede. Le pagine "Offerte" vuote non sono più collegate, quindi non vengono più create.
 - Controllo sito vero: `.github/workflows/controllo-live.yml` dopo ogni costruzione e giro prezzi (user agent da browser). kualphone.com risponde 403 a parte delle richieste dai server GitHub (protezione anti-robot Cloudflare): il controllo ripete sulla stessa pubblicazione su kualphone.pages.dev. Primo esito: 121 prove, 0 errori.
+
+## 16/12 notte
+- Verifiche: storico D1 sul sito vero = 200 ("ok 15"); "Controllo sito vero" verde a ogni giro; sitemap 0 pagine C. Prodotti con prezzo vero: 15.
+- Fatto: sconti veri (mediana 30 giorni, si attivano da soli dopo 14 giorni di storico, cioè dal 28/12 circa) in cima a `/offerte/`.
+- Regola zero in `CLAUDE.md`; decisioni e definizione di "fatto" in `docs/DECISIONI.md`.
