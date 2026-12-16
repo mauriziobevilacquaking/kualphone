@@ -12,6 +12,9 @@ on:
       quanti:
         description: "Quanti prodotti pubblicare"
         default: "1"
+      cards:
+        description: "1 = crea le immagini dei post social (public/social/cards) invece di pubblicare"
+        default: "0"
 permissions:
   contents: write
 concurrency:
@@ -29,15 +32,19 @@ jobs:
       - name: Strumento per le foto
         run: npm i --no-save sharp
       - name: Pubblica sul canale
+        if: ${{ inputs.cards != '1' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           VETRINA_N: ${{ inputs.quanti }}
         run: node tools/telegram/vetrina.js
+      - name: Immagini per Instagram, Facebook e Pinterest
+        if: ${{ inputs.cards == '1' }}
+        run: node social/cards.js
       - name: Salva i prodotti già pubblicati
         run: |
           git config user.name "KualPhone bot"
           git config user.email "info@kualphone.com"
-          git add tools/telegram/vetrina-inviati.json
+          git add tools/telegram/vetrina-inviati.json tools/telegram/inviati.json public/social/cards
           git commit -m "Vetrina Telegram: elenco aggiornato" || exit 0
           for i in 1 2 3 4 5; do
             git pull --rebase -X theirs && git push && exit 0

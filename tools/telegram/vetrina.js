@@ -15,6 +15,7 @@ if (!TOKEN && !DRY) { console.log("Vetrina: token mancante, salto"); process.exi
 if (cfg.demo && !DRY) { console.log("Vetrina: sito in Anteprima, non pubblico"); process.exit(0); }
 const CATS = [["telefoni", "📱", "Smartphone"], ["tv", "📺", "TV"], ["tablet", "🧩", "Tablet"], ["cuffie", "🎧", "Cuffie"], ["smartwatch", "⌚", "Smartwatch"], ["monitor", "🖥️", "Monitor"], ["aspirapolvere", "🧹", "Aspirapolvere"], ["altoparlanti", "🔊", "Altoparlanti"]];
 let PZ = {}; try { const t = fs.readFileSync(path.join(ROOT, "public", "data", "prezzi.js"), "utf8"); PZ = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)).p || {}; } catch (e) {}
+const offerte = id => ((PZ["scheda:" + id] || {}).o || []).filter(x => x.v > 0 && !/amazon/i.test(x.s)).sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0)));
 const migliore = id => { const o = ((PZ["scheda:" + id] || {}).o || []).filter(x => x.v > 0 && !/amazon/i.test(x.s)); return o.sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0)))[0] };
 const rd = f => JSON.parse(fs.readFileSync(f, "utf8"));
 const sent = fs.existsSync(SENT_F) ? rd(SENT_F) : { visti: [], giro: 0 };
@@ -40,11 +41,17 @@ const conPrezzo = pool.map(c => ({ c, L: c.L.filter(p => migliore(p.id)) })).fil
 for (let i = 0; i < N && conPrezzo.length; i++) { const x = conPrezzo[(sent.giro + i) % conPrezzo.length]; let p = x.L.shift(); while (p && !nuovo(p)) p = x.L.shift(); if (p) scelti.push({ c: x.c, p }); if (!x.L.length) conPrezzo.splice(conPrezzo.indexOf(x), 1) }
 for (let i = scelti.length; i < N; i++) { const c = pool[(sent.giro + i) % pool.length]; let p = c.L.shift(); while (p && !nuovo(p)) p = c.L.shift(); if (p) scelti.push({ c, p }) }
 (async () => {
+  if (!DRY && !sent.benvenuto) { const w = `👋 <b>Benvenuto su KualPhone Offerte</b>\n\nOgni giorno 4 prodotti scelti con il <b>prezzo vero più basso</b> trovato nei negozi italiani (con negozio e data), foto, caratteristiche e link diretto all'offerta.\n\n🔎 Confronto completo: ${cfg.site}\n📲 Inoltra il canale a chi sta per comprare un telefono: https://t.me/kualphoneofferte\n\n<i>Niente prezzi inventati: se il prezzo cambia, lo aggiorniamo.</i>`;
+    const r = await (await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: CHAT, text: w, parse_mode: "HTML", link_preview_options: { is_disabled: true } }) })).json();
+    if (r.ok) { sent.benvenuto = r.result.message_id; await fetch(`https://api.telegram.org/bot${TOKEN}/pinChatMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: CHAT, message_id: r.result.message_id, disable_notification: true }) }) } }
   for (const { c, p } of scelti) {
     const righe = scegliHl(p.hl).map(([a, b]) => `• ${esc(a)}: ${esc(b)}`).join("\n");
     const m = migliore(p.id), dt = m && m.t ? new Date(m.t).toLocaleDateString("it-IT", { day: "numeric", month: "numeric" }) : "";
-    const prezzo = m ? `\n💶 <b>da ${m.v.toFixed(2).replace(".", ",")} €</b> da ${esc(m.s)}${m.sp ? " (+" + m.sp.toFixed(2).replace(".", ",") + " € spedizione)" : ""}${dt ? " · controllato il " + dt : ""}\n` : "";
-    const text = `${c.em} <b>${esc(pulisci(p.n))}</b>\n${righe}\n${prezzo}\n👉 <a href="${cfg.site}/prodotto/${slugProdotto(p.id)}/">Scheda completa su KualPhone</a>${m && m.u && /^https:\/\/www\.ebay\.it\//.test(m.u) ? `\n🏷️ <a href="${esc(m.u)}">Vai all'offerta su ${esc(m.s)}</a>` : ""}\n🛒 <a href="${az(pulisci(p.n))}">Vedi su Amazon</a> (il prezzo di oggi lo trovi lì)${m ? "" : ""}\n\n📣 Inoltra a chi sta per comprare: @kualphoneofferte\n<i>Link di affiliazione: come Partner Amazon, KualPhone guadagna dagli acquisti idonei, senza costi per te.</i>`;
+    const fm = v => v.toFixed(2).replace(".", ",").replace(",00", "") + " €";
+    const lista = offerte(p.id).slice(0, 3).map((o, i) => `${["🥇", "🥈", "🥉"][i]} ${/^https:\/\//.test(o.u || "") ? `<a href="${esc(o.u)}">${esc(o.s)}</a>` : esc(o.s)}: <b>${fm(o.v + (o.sp || 0))}</b>${o.sp ? " (spedizione inclusa)" : ""}`).join("\n");
+    const prezzo = m ? `\n💶 <b>da ${fm(m.v + (m.sp || 0))}</b> · prezzi veri controllati il ${dt || "oggi"}\n${lista}\n` : "";
+    const text = `${c.em} <b>${esc(pulisci(p.n))}</b>${m ? " — da " + fm(m.v + (m.sp || 0)) : ""}\n${righe}\n${prezzo}\n👉 <a href="${cfg.site}/prodotto/${slugProdotto(p.id)}/">Scheda completa su KualPhone</a>
+🛒 <a href="${az(pulisci(p.n))}">Vedi su Amazon</a> (prezzo aggiornato lì)${m ? "" : ""}\n\n📣 Inoltra a chi sta per comprare: @kualphoneofferte\n<i>I link dei negozi sono di affiliazione: come Partner Amazon, KualPhone guadagna dagli acquisti idonei, senza costi per te.</i>`;
     if (DRY) { console.log(text, "\n---"); continue }
     // foto del prodotto: Icecat (jpg) oppure il disegno locale (svg -> png con sharp); se manca, solo testo
     let foto = null;
