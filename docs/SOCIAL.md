@@ -37,3 +37,10 @@ Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post c
 | Data | Telegram iscritti | IG follower | FB follower | Note |
 |---|---|---|---|---|
 | 16/12 | da leggere | da leggere | da leggere | partenza |
+
+## Aggiornamento 16/12 sera
+- Immagini "card" (foto prodotto + prezzo grande + negozi + kualphone.com) generate da `social/cards.js` (workflow vetrina.yml, input cards=1) in `public/social/cards/<id>.jpg`, servite da kualphone.com/social/cards/. Verificato: Metricool le scarica.
+- Tutti i 45 post Metricool dal 27/12 al 25/01 (30 IG, 14 FB, 1 carosello) ora usano le card. IG: link scheda nel primo commento. FB: link scheda nel testo.
+- Telegram: post con fino a 3 negozi (link affiliazione diretto), link scheda, invito a inoltrare, messaggio di benvenuto fissato.
+- Da fare: Pinterest (onboarding aperto, login già fatto dall'utente, non rifare), TikTok Business, Reels con musica, SmartLink link-in-bio.
+- Per la chat SITO: prezzi eBay sospetti (Galaxy S24 873,70 €, Motorola signature 1218,99 €); aggiunta cartella public/social/.
