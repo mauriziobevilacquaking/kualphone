@@ -21,7 +21,8 @@ for (const k of Object.keys(CAT)) {
     .sort((a, b) => b.y - a.y || b.o.v - a.o.v);
 }
 const dt = o => { const d = o.t ? new Date(o.t) : new Date("2026-12-16"); return d.getDate() + "/" + (d.getMonth() + 1) };
-const riga = x => `${CAT[x.k][0]} ${x.n}\n💶 da ${eur(x.o.v)} su ${x.o.s}${x.o.sp ? " (+" + eur(x.o.sp) + " di spedizione)" : ""} · visto il ${dt(x.o)}\n${x.hl.map(([a, b]) => "• " + (l => l[0].toUpperCase() + l.slice(1))(a.replace(/^Dimensioni diagonale schermo/i, "Schermo").replace(/^Capacità (della )?/i, "")) + ": " + b).join("\n")}`;
+const card = id => `https://kualphone.com/social/cards/${id}.jpg`;
+const riga = x => `${CAT[x.k][0]} ${x.n}\n💶 da ${eur(x.o.v + (x.o.sp || 0))} su ${x.o.s}${x.o.sp ? " (spedizione inclusa)" : ""} · visto il ${dt(x.o)}\n${x.hl.map(([a, b]) => "• " + (l => l[0].toUpperCase() + l.slice(1))(a.replace(/^Dimensioni diagonale schermo/i, "Schermo").replace(/^Capacità (della )?/i, "")) + ": " + b).join("\n")}`;
 const tag = x => "#" + (x.b || "").toLowerCase().replace(/[^a-z0-9]/g, "") + " #" + CAT[x.k][1].toLowerCase() + " #offerte #kualphone";
 const ORDINE = ["telefoni", "telefoni", "smartwatch", "telefoni", "cuffie", "tablet", "telefoni", "monitor", "altoparlanti", "telefoni", "aspirapolvere", "console", "fotocamere", "cuffie"];
 const usati = new Set(), prendi = (k, brand) => { const L = tutti[k] || []; const x = L.find(p => !usati.has(p.id) && (!brand || p.b !== brand)) || L.find(p => !usati.has(p.id)); if (x) usati.add(x.id); return x };
@@ -29,16 +30,16 @@ const piano = []; let ultimoBrand = "";
 for (let d = 0; d < 30; d++) {
   const data = new Date(Date.UTC(2026, 11, 27 + d)), iso = data.toISOString().slice(0, 10), wd = data.getUTCDay();
   const x = prendi(ORDINE[d % ORDINE.length], ultimoBrand) || prendi("telefoni"); if (!x) continue; ultimoBrand = x.b;
-  piano.push({ rete: "instagram", tipo: "POST", quando: iso + "T19:00:00", prodotti: [x.id], url: x.url, media: [x.foto],
-    testo: `${riga(x)}\n\n👉 Scheda completa e confronto prezzi: link in bio (kualphone.com)\n📲 Offerte ogni giorno su Telegram: t.me/kualphoneofferte\nIl prezzo può cambiare: controlla sempre la scheda aggiornata.\n\n${tag(x)}` });
-  if (d % 2 === 0) piano.push({ rete: "facebook", tipo: "POST", quando: iso + "T20:00:00", prodotti: [x.id], url: x.url, media: [x.foto],
+  piano.push({ rete: "instagram", tipo: "POST", quando: iso + "T19:00:00", prodotti: [x.id], url: x.url, media: [card(x.id)],
+    testo: `${riga(x)}\n\n👉 Tutti i negozi e i prezzi: link in bio (kualphone.com)\n📲 Offerte ogni giorno su Telegram: t.me/kualphoneofferte\nIl prezzo può cambiare: controlla sempre la scheda aggiornata.\n\n${tag(x)}` });
+  if (d % 2 === 0) piano.push({ rete: "facebook", tipo: "POST", quando: iso + "T20:00:00", prodotti: [x.id], url: x.url, media: [card(x.id)],
     testo: `${riga(x)}\n\n👉 Scheda completa e confronto prezzi: ${x.url}\n📲 Offerte ogni giorno su Telegram: https://t.me/kualphoneofferte\nIl prezzo può cambiare: controlla sempre la scheda aggiornata.` });
   if (wd === 3 || wd === 0) { // mercoledì e domenica: carosello "5 con prezzo vero" (a rotazione di categoria)
     const kc = ["telefoni", "cuffie", "smartwatch", "monitor", "aspirapolvere", "altoparlanti"][(Math.floor(d / 3)) % 6];
     const L = (tutti[kc] || []).filter(p => !usati.has(p.id)).slice(0, 5).sort((a, b) => a.o.v - b.o.v);
     if (L.length >= 3) { L.forEach(p => usati.add(p.id));
-      piano.push({ rete: "instagram", tipo: "CAROSELLO", quando: iso + "T12:30:00", prodotti: L.map(p => p.id), url: "https://kualphone.com", media: L.map(p => p.foto),
-        testo: `${CAT[kc][0]} ${L.length} ${CAT[kc][1].toLowerCase()} con prezzo vero, dal più basso 👇\n\n${L.map((p, i) => `${i + 1}. ${p.n}: da ${eur(p.o.v)} su ${p.o.s}`).join("\n")}\n\nPrezzi visti il ${dt(L[0].o)}: possono cambiare. Schede e confronto: link in bio (kualphone.com)\n📲 Telegram: t.me/kualphoneofferte\n\n#${CAT[kc][1].toLowerCase()} #offerte #risparmiare #kualphone` }) }
+      piano.push({ rete: "instagram", tipo: "CAROSELLO", quando: iso + "T12:30:00", prodotti: L.map(p => p.id), url: "https://kualphone.com", media: L.map(p => card(p.id)),
+        testo: `${CAT[kc][0]} ${L.length} ${CAT[kc][1].toLowerCase()} con prezzo vero, dal più basso 👇\n\n${L.map((p, i) => `${i + 1}. ${p.n}: da ${eur(p.o.v + (p.o.sp || 0))} su ${p.o.s}`).join("\n")}\n\nPrezzi visti il ${dt(L[0].o)}: possono cambiare. Schede e confronto: link in bio (kualphone.com)\n📲 Telegram: t.me/kualphoneofferte\n\n#${CAT[kc][1].toLowerCase()} #offerte #risparmiare #kualphone` }) }
   }
 }
 fs.writeFileSync(path.join(__dirname, "piano-post.json"), JSON.stringify(piano, null, 1));
