@@ -189,3 +189,7 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Verifiche: storico D1 sul sito vero = 200 ("ok 15"); "Controllo sito vero" verde a ogni giro; sitemap 0 pagine C. Prodotti con prezzo vero: 15.
 - Fatto: sconti veri (mediana 30 giorni, si attivano da soli dopo 14 giorni di storico, cioè dal 28/12 circa) in cima a `/offerte/`.
 - Regola zero in `CLAUDE.md`; decisioni e definizione di "fatto" in `docs/DECISIONI.md`.
+- Corretto: il controllo finale toglieva la Nintendo Switch 2 vera dalla scheda del catalogo (ora il controllo è prima della copia sulle schede uguali).
+- Corretto: entrava il feed **Lyca Mobile CH** (Svizzera) tra le SIM: ora solo feed per l'Italia.
+- Nuovo: `tools/prezzi/non-abbinati.json` = righe valide dei negozi senza scheda (oggi 732 Xiaomi con codice a barre: Xiaomi 18 Pro, POCO X8, Redmi Note 17, TV, aspirapolvere…). L'import Icecat li cerca per codice a barre e li aggiunge al catalogo con la scheda ufficiale; il prezzo si aggancia da solo. Import lanciato il 16/12 alle 01:34 (dura circa un'ora).
+- Nuovo: indirizzi `/prodotto/` già assegnati bloccati in `tools/slug/assegnati.json`; i prodotti nuovi ricevono l'indirizzo a ogni costruzione (`split.py` lancia `genera.js`), con blocco se collidono.

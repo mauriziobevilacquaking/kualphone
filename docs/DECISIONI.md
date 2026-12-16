@@ -15,3 +15,6 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - 16/12 – **Categorie a `/smartphone/`, `/tv/`…: NON le faccio.** Motivo: `/tv/` è già usato dalle nostre schede TV e `/telefono/` è indicizzato; cambiare 145 indirizzi di categoria porta rischio SEO senza guadagno. Le categorie restano a `/catalogo/<cat>/`.
 - 16/12 – **Amazon sotto 30 €: rimandato.** Motivo: il catalogo non ha accessori e senza API non possiamo mostrare prezzi; i link "Cerca su Amazon" sono già su tutte le schede. Si riapre quando arriva il catalogo accessori.
 - 16/12 – **Precisione prima della quantità**: un'offerta incerta non va online. Meglio 15 prezzi giusti che 30 con una ventola.
+- 16/12 – **Catalogo guidato dai negozi**: i prodotti che un negozio approvato vende (con codice a barre) entrano nel catalogo se Icecat ha la scheda ufficiale. Senza scheda Icecat non creo pagine (sarebbero pagine povere).
+- 16/12 – **Indirizzi fissi**: un indirizzo /prodotto/ assegnato non cambia più, anche se arriva un prodotto con nome simile (il nuovo prende il suffisso).
+- 16/12 – **Solo Italia**: feed di altri paesi (CH, DE, …) esclusi anche se in lingua italiana.
