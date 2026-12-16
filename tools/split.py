@@ -1,11 +1,15 @@
 # Trasforma il prototipo (un file unico con #rotte) nel sito vero:
 # CSS, JS e immagini separati, rotte con indirizzi reali (/telefono/oppo-reno-14-f/).
+import subprocess, sys
 import re, base64, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.environ.get('KP_SRC') or os.path.join(ROOT, 'src')   # per la versione inglese: cartella con i testi tradotti
 src = open(os.path.join(SRC, 'prototipo.html'), encoding='utf8').read()
 out = os.environ.get('KP_OUT') or os.path.join(ROOT, 'public'); os.makedirs(out + '/img', exist_ok=True)
 import shutil
+# indirizzi /prodotto/ dei prodotti nuovi (quelli vecchi restano fissi: tools/slug/assegnati.json); si ferma se due prodotti collidono
+_r = subprocess.run(['node', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'slug', 'genera.js'), '--scrivi'], capture_output=True, text=True)
+if _r.returncode: sys.exit('slug: ' + _r.stdout[-400:] + _r.stderr[-400:])
 if os.path.isdir(os.path.join(SRC, 'img')):
     for _f in os.listdir(os.path.join(SRC, 'img')): shutil.copy(os.path.join(SRC, 'img', _f), os.path.join(out, 'img', _f))
 

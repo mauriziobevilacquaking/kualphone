@@ -407,6 +407,26 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
     const p = scheda(d, k); if (!p.n || !p.img || p.sp.length < 2) return; const semplice = /cellulari|telefonini/i.test(cn); if (MINY[k] && !semplice && p.y && p.y < MINY[k]) return; if (k === "telefoni") p.f.tipo = semplice ? "Telefono semplice" : "Smartphone";
     out.push(p);
   });
+  // prodotti dei negozi approvati senza scheda (tools/prezzi/non-abbinati.json): cerco su Icecat per codice a barre.
+  // Così entrano nel catalogo i modelli che un negozio vende davvero, e il prezzo si aggancia da solo col codice a barre.
+  try {
+    const NA = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/prezzi/non-abbinati.json"), "utf8"));
+    const eans = [...new Set(NA.map(x => String(x.ean || "").replace(/\D/g, "")).filter(x => x.length >= 8))].slice(0, 1500);
+    const gia = new Set(out.map(p => String(p.ic))); let n = 0, nc = 0;
+    log("codici a barre dai negozi da cercare:", eans.length);
+    await pool(eans, 6, async ean => {
+      let d = null;
+      for (let i = 0; i < 2 && !d; i++) { try { const j = await get(`https://live.icecat.biz/api/?UserName=${encodeURIComponent(USER)}&Language=it&GTIN=${ean}`, { json: true }); d = j && j.data; } catch (e) { if (/HTTP 4/.test(e.message)) break; await sleep(1500); } }
+      if (!d || !d.GeneralInfo || gia.has(String(d.GeneralInfo.IcecatId))) return;
+      const cn = (d.GeneralInfo.Category && d.GeneralInfo.Category.Name && d.GeneralInfo.Category.Name.Value) || "";
+      if (!cn || NO.test(cn)) { nc++; return; }
+      const m = MAP.find(x => x[2].test(cn)); if (!m) { nc++; return; }
+      const p = scheda(d, m[0]); if (!p.n || !p.img || p.sp.length < 2) return;
+      if (m[0] === "telefoni") p.f.tipo = /cellulari|telefonini/i.test(cn) ? "Telefono semplice" : "Smartphone";
+      gia.add(String(p.ic)); out.push(p); n++;
+    });
+    log("aggiunti dai codici a barre dei negozi:", n, "- categoria non nostra:", nc);
+  } catch (e) { log("codici a barre negozi: salto", e.message); }
   // doppioni (stesso nome nella stessa categoria): tengo il più cercato
   { const ord = new Map(jobs.map(([k, id], i) => [String(id), i])); out.sort((a, b) => (ord.get(String(a.ic)) ?? 1e9) - (ord.get(String(b.ic)) ?? 1e9)); const vis = new Set();
     const keep = []; for (const p of out) { const key = p.c + "|" + p.n.toLowerCase(); if (vis.has(key)) continue; vis.add(key); keep.push(p) } out.length = 0; out.push(...keep) }

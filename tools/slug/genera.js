@@ -21,10 +21,22 @@ for (const [base, g] of gruppi) {
   if (g.length === 1) { stat.singoli++; continue; }
   stat.collisioni_gruppi++; stat.collisioni_prodotti += g.length;
 }
+// Indirizzi già assegnati (tools/slug/assegnati.json) non cambiano MAI: i prodotti nuovi si adattano a loro.
+const AF = path.join(__dirname, "assegnati.json");
+const ass = fs.existsSync(AF) ? JSON.parse(fs.readFileSync(AF, "utf8")) : null;
+if (ass) for (const it of items) if (ass[it.id]) usati.add(ass[it.id]);
 for (const [base, g] of gruppi) for (const it of g) {
-  let s = it.base;
-  if (g.length > 1) { const c = it.code && conSuffisso(it.base, it.code); if (c && !usati.has(c)) { s = c; stat.suffisso_codice++; } else { let n = 2; while (usati.has(s = conSuffisso(it.base, String(n)))) n++; stat.suffisso_numero++; } }
-  if (ecc[it.id] !== undefined) { s = typeof ecc[it.id] === "string" ? ecc[it.id] : ecc[it.id].fuso; stat.eccezioni++; }
+  let s;
+  if (ass && ass[it.id]) s = ass[it.id];
+  else {
+    const nuoviNelGruppo = g.filter(x => !(ass && ass[x.id])).length;
+    s = it.base;
+    if (g.length > 1 || usati.has(s)) {
+      const c = it.code && conSuffisso(it.base, it.code);
+      if (c && !usati.has(c)) { s = c; stat.suffisso_codice++; } else { let n = 2; while (usati.has(s = conSuffisso(it.base, String(n)))) n++; stat.suffisso_numero++; }
+    }
+    if (ecc[it.id] !== undefined) { s = typeof ecc[it.id] === "string" ? ecc[it.id] : ecc[it.id].fuso; stat.eccezioni++; }
+  }
   usati.add(s); nuovo[it.id] = s;
 }
 const fin = new Set(Object.values(nuovo)), fusi = Object.values(ecc).filter(v => typeof v === "object").length;
@@ -37,7 +49,8 @@ const json = JSON.stringify(mappa);
 const gz = require("zlib").gzipSync(json).length;
 console.log(JSON.stringify({ prodotti: items.length, ...stat, slug_duplicati_dopo_suffisso: dupl, slug_oltre_60: lunghi, invariati: items.length - Object.keys(mappa).length, redirect: Object.keys(mappa).length, mappa_completa_byte: json.length, file_speciali_voci: Object.keys(speciali).length, file_speciali_byte: JSON.stringify(speciali).length, file_speciali_gzip: require("zlib").gzipSync(JSON.stringify(speciali)).length }, null, 1));
 if (dupl > 0 || lunghi > 0) { console.error("BLOCCO: collisioni o slug troppo lunghi"); process.exitCode = 1; }
-if (process.argv.includes("--scrivi")) {
+if (process.argv.includes("--scrivi") && !process.exitCode) {
+  fs.writeFileSync(AF, JSON.stringify(Object.assign(ass || {}, nuovo)));
   fs.writeFileSync(path.join(__dirname, "mappa-completa.json"), json);
   fs.writeFileSync(path.join(__dirname, "mappa-speciali.json"), JSON.stringify(speciali));
   // stessa funzione + casi speciali, per il browser (src/slug.js) e per la Function dei redirect (functions/_slug.js)

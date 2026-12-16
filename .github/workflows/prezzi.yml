@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "KualPhone bot"
           git config user.email "info@kualphone.com"
-          git add -A public tools/prezzi tools/telegram
+          git add -A public tools/prezzi tools/telegram tools/slug src/slug.js functions/_slug.js
           git commit -m "Prezzi aggiornati $(date -u +'%d/%m %H:%M')"
           git pull --rebase -X theirs || (git rebase --abort; git fetch origin main && git reset --soft origin/main && git commit -qm "Prezzi aggiornati (ricostruito)")
           git push

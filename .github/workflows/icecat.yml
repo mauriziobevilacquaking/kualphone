@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "KualPhone bot"
           git config user.email "info@kualphone.com"
-          git add -A public tools/icecat tools/prezzi
+          git add -A public tools/icecat tools/prezzi tools/slug src/slug.js functions/_slug.js
           git commit -m "Catalogo Icecat aggiornato $(date -u +'%d/%m %H:%M')" || exit 0
           git pull --rebase -X theirs || (git rebase --abort; git fetch origin main && git reset --soft origin/main && git commit -qm "Catalogo Icecat aggiornato (ricostruito)")
           git push
