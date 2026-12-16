@@ -325,6 +325,12 @@ async function kelkoo() {
 (async () => {
   for (const f of [ebay, aliexpress, awin, feedExtra, kelkoo]) { try { await f(); } catch (e) { log(f.name + ": errore", e.message); } }
   if (SIM.length) { SIM.sort((a, b) => a.v - b.v); fs.writeFileSync(path.join(ROOT, "public", "data", "sim.js"), "window.KP_SIM=" + JSON.stringify({ agg: new Date().toISOString(), o: SIM }) + ";\n"); log("SIM vere:", SIM.length); }
+  // controllo finale uguale per tutte le fonti: titolo dell'annuncio con parole da accessorio o senza il modello intero → offerta tolta
+  const ACC_ALL = new RegExp(NO.source + "|" + ALI_ACC_SRC, "i");
+  for (const [k, by] of Object.entries(found)) { const p = PROD.find(x => x.k === k); if (!p) continue;
+    for (const [sname, o] of Object.entries(by)) { if (!o.ti || o.via === "gtin" || o.via === "mpn" || o.via === "alias") continue;
+      if (ACC_ALL.test(" " + norm(o.ti) + " ") || !modelloIntero(p, o.ti)) { scarta(sname, "controllo finale: non è il prodotto", o.ti); delete by[sname]; } }
+    if (!Object.keys(by).length) delete found[k]; }
   // stessa offerta anche sulla scheda del catalogo dello stesso prodotto (nome uguale, oppure tools/prezzi/alias.json)
   const ALIAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "alias.json"), "utf8")); } catch (e) { return {}; } })();
   const ICEID = new Set(PROD.filter(p => p.ice).map(p => p.k));
@@ -335,15 +341,9 @@ async function kelkoo() {
     const cand = ALIAS[k] || [sl((p.b || "") + " " + p.n), sl(p.n)].map(x => "scheda:" + x).find(x => ICEID.has(x));
     if (!cand || !ICEID.has(cand)) continue;
     const dst = (found[cand] ||= {});
-    for (const [s, o] of Object.entries(found[k])) { const c = dst[s]; if (!c || o.v + (o.sp || 0) < c.v + (c.sp || 0)) dst[s] = o; }
+    for (const [s, o] of Object.entries(found[k])) { const c = dst[s]; if (!c || o.v + (o.sp || 0) < c.v + (c.sp || 0)) dst[s] = { ...o, via: "alias" }; }   // già controllata sul prodotto di origine
     log("Collegato alla scheda:", k, "→", cand);
   }
-  // controllo finale uguale per tutte le fonti: titolo dell'annuncio con parole da accessorio o senza il modello intero → offerta tolta
-  const ACC_ALL = new RegExp(NO.source + "|" + ALI_ACC_SRC, "i");
-  for (const [k, by] of Object.entries(found)) { const p = PROD.find(x => x.k === k); if (!p) continue;
-    for (const [sname, o] of Object.entries(by)) { if (!o.ti || o.via === "gtin" || o.via === "mpn") continue;
-      if (ACC_ALL.test(" " + norm(o.ti) + " ") || !modelloIntero(p, o.ti)) { scarta(sname, "controllo finale: non è il prodotto", o.ti); delete by[sname]; } }
-    if (!Object.keys(by).length) delete found[k]; }
   salvaScarti();
   const keys = Object.keys(found);
   if (!keys.length) { log("Nessun prezzo trovato: non cambio niente."); return; }
