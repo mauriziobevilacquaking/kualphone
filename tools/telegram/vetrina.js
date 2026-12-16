@@ -32,8 +32,8 @@ pool.sort((a, b) => (migliore(b.L[0].id) ? 1 : 0) - (migliore(a.L[0].id) ? 1 : 0
 const scelti = [], giaN = new Set(), nuovo = p => { const k = p.n.toLowerCase(); if (giaN.has(k)) return false; giaN.add(k); return true };
 // 1) prima i prodotti con prezzo vero (a rotazione tra le categorie), 2) poi gli altri
 const conPrezzo = pool.map(c => ({ c, L: c.L.filter(p => migliore(p.id)) })).filter(x => x.L.length);
-for (let i = 0; i < N && conPrezzo.length; i++) { const x = conPrezzo[(sent.giro + i) % conPrezzo.length], p = x.L.shift(); while (p && !nuovo(p)) p = x.L.shift(); if (p) scelti.push({ c: x.c, p }); if (!x.L.length) conPrezzo.splice(conPrezzo.indexOf(x), 1) }
-for (let i = scelti.length; i < N; i++) { const c = pool[(sent.giro + i) % pool.length], p = c.L.shift(); while (p && !nuovo(p)) p = c.L.shift(); if (p) scelti.push({ c, p }) }
+for (let i = 0; i < N && conPrezzo.length; i++) { const x = conPrezzo[(sent.giro + i) % conPrezzo.length]; let p = x.L.shift(); while (p && !nuovo(p)) p = x.L.shift(); if (p) scelti.push({ c: x.c, p }); if (!x.L.length) conPrezzo.splice(conPrezzo.indexOf(x), 1) }
+for (let i = scelti.length; i < N; i++) { const c = pool[(sent.giro + i) % pool.length]; let p = c.L.shift(); while (p && !nuovo(p)) p = c.L.shift(); if (p) scelti.push({ c, p }) }
 (async () => {
   for (const { c, p } of scelti) {
     const righe = p.hl.slice(0, 4).map(([a, b]) => `• ${esc(a)}: ${esc(b)}`).join("\n");
