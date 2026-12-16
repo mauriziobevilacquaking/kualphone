@@ -218,7 +218,7 @@ const TELCO = /lyca|very mobile|ho\.? ?mobile|windtre|wind tre|vodafone|iliad|ke
 // ---------- pipeline feed: una riga -> offerta abbinata, oppure uno scarto con il motivo ----------
 // Ordine di abbinamento: 1) codice a barre (GTIN/EAN)  2) codice modello (MPN)  3) nome + prezzo (match(), con soglie di prezzo)
 // Gli scarti sono contati per motivo e salvati in tools/prezzi/scarti.json (con alcuni esempi), così si vede cosa non entra e perché.
-const SCARTI = { per_motivo: {}, esempi: {} };
+const SCARTI = { per_motivo: {}, esempi: {} }, NONABB = [];   // righe valide senza scheda: base per allargare il catalogo
 function scarta(src, motivo, titolo) {
   const k = src + " | " + motivo; SCARTI.per_motivo[k] = (SCARTI.per_motivo[k] || 0) + 1;
   const e = (SCARTI.esempi[k] ||= []); if (e.length < 5 && titolo) e.push(String(titolo).slice(0, 90));
@@ -241,12 +241,13 @@ function feedRow(o, f) {
   let p = pk ? PROD.find(x => x.k === pk) : null;
   if (p && (v < (MINP[p.c] || 15))) return "prezzo troppo basso (accessorio?)";
   if (!p) { if (NO.test(" " + norm(title) + " ")) return "accessorio o ricambio"; p = match(title, v); via = "nome"; }
-  if (!p) return "nessun prodotto del catalogo";
+  if (!p) { if (NONABB.length < 3000) NONABB.push({ s: shop, t: String(title).slice(0, 140), v, ean, mpn: o.mpn || "", img: o.image_link || o.aw_image_url || o.merchant_image_url || "", u: link, cat: o.merchant_category || o.category_name || o.product_type || "" }); return "nessun prodotto del catalogo"; }
   return { p, off: { s: shopName(shop), v, sp, u: link, it: true, via, ti: title } };
 }
 function salvaScarti() {
   try {
     const tot = Object.values(SCARTI.per_motivo).reduce((a, b) => a + b, 0);
+    fs.writeFileSync(path.join(__dirname, "non-abbinati.json"), JSON.stringify(NONABB));
     fs.writeFileSync(path.join(__dirname, "scarti.json"), JSON.stringify({ agg: new Date().toISOString(), totale_scartati: tot, ...SCARTI }, null, 1));
     const top = Object.entries(SCARTI.per_motivo).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => v + " × " + k).join("; ");
     if (tot) log("Scarti dei feed:", tot, "→", top);
