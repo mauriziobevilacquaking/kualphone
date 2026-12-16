@@ -219,3 +219,8 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Risultato: 138 schede nuove (Xiaomi 18 Pro/Pro Max, POCO X8/F9, Redmi Note 17, Pad 8, TV F 2026, Smart Band 11, Buds 8, robot aspirapolvere…). **Prodotti con prezzo vero: 15 → 147. Schede A: 3 → 135.** Righe Xiaomi abbinate: 10 → 322. Sitemap: 1.718 schede (A 135 + B 1.583: la categoria telefoni ora ha ≥ 20 A), 0 pagine C.
 - Lyca CH sparita (SIM vere: 26, solo Italia). Storico D1: 200, 147 righe. Controllo sito vero: 0 errori.
 - Prossimo: altri negozi ufficiali con feed (Samsung, Oppo, Honor, Sony, LG sono "in attesa" su Awin: entrano da soli quando approvano).
+
+## 16/12 mattina – eBay
+- Secrets GitHub: `EBAY_CLIENT_SECRET` inserito da Maurizio dal PC (browser integrato, GitHub ora connesso). ID app e campagna eBay (5339275499) sono nel workflow `prezzi.yml` (non segreti).
+- Prova "Prezzi veri": eBay risponde 401 invalid_client due volte. Il codice ora fa trim della chiave. Se persiste: Maurizio rigenera il Cert ID su developer.ebay.com/my/keys e lo reincolla su GitHub (matita su EBAY_CLIENT_SECRET).
+- Verifica: nel log di "Prezzi veri" deve comparire "eBay: offerte trovate N".

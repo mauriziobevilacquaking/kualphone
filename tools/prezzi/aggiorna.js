@@ -71,7 +71,7 @@ async function ebay() {
   if (!env.EBAY_CLIENT_ID || !env.EBAY_CLIENT_SECRET || !env.EBAY_CAMPAIGN_ID) return log("eBay: chiavi mancanti, salto");
   const tr = await fetch("https://api.ebay.com/identity/v1/oauth2/token", {
     method: "POST",
-    headers: { Authorization: "Basic " + Buffer.from(env.EBAY_CLIENT_ID + ":" + env.EBAY_CLIENT_SECRET).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { Authorization: "Basic " + Buffer.from(env.EBAY_CLIENT_ID.trim() + ":" + env.EBAY_CLIENT_SECRET.trim()).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" },
     body: "grant_type=client_credentials&scope=" + encodeURIComponent("https://api.ebay.com/oauth/api_scope")
   });
   if (!tr.ok) return log("eBay: accesso rifiutato", tr.status, (await tr.text()).slice(0, 200));
