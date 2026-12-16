@@ -44,3 +44,5 @@ Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post c
 - Telegram: post con fino a 3 negozi (link affiliazione diretto), link scheda, invito a inoltrare, messaggio di benvenuto fissato.
 - Da fare: Pinterest (onboarding aperto, login già fatto dall'utente, non rifare), TikTok Business, Reels con musica, SmartLink link-in-bio.
 - Per la chat SITO: prezzi eBay sospetti (Galaxy S24 873,70 €, Motorola signature 1218,99 €); aggiunta cartella public/social/.
+- Pinterest: account Business creato (KualPhone). 5 bacheche: Smartphone, Smartwatch, Cuffie e audio, Console e gaming, Tablet e PC. 10 pin programmati in Metricool (27/12–18/01, ore 10), ognuno con card e link scheda.
+- TikTok: da collegare a Metricool (https://app.metricool.com/brands/connections?blogId=8102838) dopo il passaggio a Business: serve login utente. Nessun video ancora.
