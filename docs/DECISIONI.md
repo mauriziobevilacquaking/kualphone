@@ -47,3 +47,5 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - Schede doppie per nome (31 gruppi): **non unite**. Motivo: indirizzi /prodotto/ già assegnati e indicizzati, codici a barre diversi; unire richiederebbe redirect e rischia di mescolare prezzi.
 - Tradedoubler rifiutato per "No traffic": nessuna replica. Si riprova con numeri di Search Console.
 - Candidature Awin: una per volta, perché ogni modulo chiede la spunta dei termini (di Maurizio). Pixmania IT è la prima (fa elettronica, ha feed).
+
+- 16/12 sera: Maurizio dice **no** a dati personali, nomi e a citare i dati dei produttori sul sito. Quindi: niente nome/foto/P.IVA/sede in "Chi siamo" e piè di pagina (restano solo quelli già nella Privacy, minimo di legge), testo "Come scegliamo" senza Icecat/produttori. Rischio noto per le reti (audit 16/12): senza dati aziendali visibili le reti selettive possono rifiutare.
