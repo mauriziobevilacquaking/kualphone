@@ -1,12 +1,12 @@
 {
- "agg": "2026-12-16T10:49:05.713Z",
- "totale_scartati": 27147,
+ "agg": "2026-12-16T12:09:59.076Z",
+ "totale_scartati": 27360,
  "per_motivo": {
   "Xiaomi IT | non disponibile": 653,
   "Xiaomi IT | nessun prodotto del catalogo": 300,
   "Xiaomi IT | accessorio o ricambio": 147,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 9,
-  "GSMnet IT | negozio di accessori": 26036,
+  "GSMnet IT | negozio di accessori": 26249,
   "Xiaomi | controllo finale: non è il prodotto": 2
  },
  "esempi": {
@@ -43,7 +43,7 @@
    "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 128Gb per Apple Lightning ",
    "Scheda di Memoria SDXC Emtec SpeedIn Pro, 128Gb, Classe 10 / UHS-1 U3 ECMSD128GXC10SP",
    "Card Memoria CompactFlash SanDisk Extreme, 64Gb, UDMA 7 SDCFXSB-064G-G46",
-   "Scheda di Memoria SDXC SanDisk Extreme, 64Gb, Classe 10 / UHS-1 U3 SDSDXV2-064G-GNCIN"
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola"
   ],
   "Xiaomi | controllo finale: non è il prodotto": [
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
