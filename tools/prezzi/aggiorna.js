@@ -29,7 +29,7 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 // ---------- riconoscimento del prodotto giusto ----------
 const norm = s => String(s || "").toLowerCase().replace(/(\d)\s*\+\s*(\d)/g, "$1 $2").replace(/\+/g, " plus ").replace(/["”″]/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 const toks = s => norm(s).split(" ").filter(Boolean);
-const MOD = new Set(["pro", "plus", "max", "ultra", "lite", "fe", "mini", "neo", "se", "fold", "flip", "edge", "air", "slim", "oled", "combo"]);
+const MOD = new Set(["pro", "plus", "max", "ultra", "lite", "fe", "mini", "neo", "se", "fold", "flip", "edge", "air", "slim", "oled", "combo", "active"]);
 const NO = /\b(protezione|danno accidentale|danni accidentali|danno|xiaomi care|applecare|samsung care|assicurazion|garanzia estesa|estensione (di )?garanzia|furto|ventola|ventole|cooler|raffreddamento|dissipatore|gamepad|joystick|trigger|controller per|pellicola|tastiera per|cuffie per|ricambio|sostituzione|cover|custodia|custodie|pellicol|vetro temperato|case|cavo|caricatore|caricabatter|alimentatore|supporto|ricambi|compatibile|per iphone|per samsung|per xiaomi|staffa|telecomando|cinturino|skin|adesiv|batteria di ricambio|display lcd|scocca|guscio|portafoglio|stand|dock|filtro|sacchett|cialde|capsule|accessori)\b/;
 const PROD = CAT.map(p => {
   const t = toks(p.n).filter(w => w !== "5g" && w !== "4g");
@@ -71,6 +71,8 @@ const lite = p => { const t = p.t.filter((w, i, a) => !/^\d+(gb|tb)$/.test(w) &&
 // Limite eBay: circa 5.000 ricerche al giorno. Il lavoro gira 8 volte al giorno:
 //  A) i ~144 prodotti con prezzo di listino, cercati per nome (come prima)
 //  B) tutto il catalogo con codice a barre, a fette di 400 per giro; i risultati restano in tools/prezzi/ebay-cache.json per 4 giorni
+// titoli da escludere sempre: usato mascherato, preordini, edizioni da collezione, esemplari difettosi
+const NO_EB = /ricondizionat|refurbish|usat[oa]\b|used|difettos|per ricambi|non funzionante|solo scatola|box only|dummy|vetrina|pari al nuov|come nuov|seminuov|semi nuov|open ?box|preorder|pre-order|preordine|pre ordine|collector|esposizione|grade [a-c]\b|exdemo|ex demo|b-?stock/i;
 const EBAY_CAT = { telefono: "9355", tv: "11071", tablet: "171485", laptop: "177", watch: "178893", buds: "112529", console: "139971", monitor: "80053" };
 const EBAY_CF = path.join(__dirname, "ebay-cache.json");
 async function ebay() {
@@ -102,12 +104,12 @@ async function ebay() {
   for (const p of PROD.filter(p => p.pr > 0)) {
     if (stop) break;
     const q = new URLSearchParams({ q: p.n, limit: "50", sort: "price",
-      filter: `buyingOptions:{FIXED_PRICE},conditions:{NEW},price:[${Math.round(p.pr * 0.45)}..${Math.round(p.pr * 1.8)}],priceCurrency:EUR,deliveryCountry:IT,itemLocationCountry:IT` });
+      filter: `buyingOptions:{FIXED_PRICE},conditions:{NEW},price:[${Math.round(p.pr * 0.6)}..${Math.round(p.pr * 1.5)}],priceCurrency:EUR,deliveryCountry:IT,itemLocationCountry:IT` });
     if (EBAY_CAT[p.c]) q.set("category_ids", EBAY_CAT[p.c]);
     const j = await cerca(q); if (!j) continue;
     for (const it of j.itemSummaries || []) {
       const v = +it.price?.value, sp = +(it.shippingOptions?.[0]?.shippingCost?.value || 0);
-      if (match(it.title, v) !== p) continue;
+      if (NO_EB.test(it.title || "") || match(it.title, v) !== p) continue;
       add(p, { s: "eBay", v, sp, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: true, ti: it.title }); n++; break;
     }
     await sleep(120);
@@ -123,7 +125,6 @@ async function ebay() {
   const L = PROD.filter(p => p.ice && KG.has(p.k) && !NAME_CATS[p.c]), SLICE = 150;
   const sub = []; for (let i = 0; i < Math.min(SLICE, L.length); i++) sub.push(L[(cache.cur + i) % L.length]);
   const ACC = new RegExp(NO.source + "|" + ALI_ACC_SRC, "i");
-  const NO_EB = /ricondizionat|refurbish|usat[oa]\b|used|difettos|per ricambi|non funzionante|solo scatola|box only|dummy|vetrina/i;
   // il codice a barre dei venditori a volte è sbagliato: il titolo deve avere lo stesso modello (es. "s22", "a54", "50" di "Razr 50")
   const MEM = /^\d+(gb|tb|mb|mah|mp|hz|w|mm|cm|l|kg)$/;
   const stessoModello = (p, ti) => {
@@ -138,7 +139,7 @@ async function ebay() {
     if ([...p.mods].some(w => !set.has(w))) return false;
     return true;
   };
-  for (const [k, o] of Object.entries(cache.o)) if (!stessoModello(lite(BYK.get(k)), o.ti)) { scarta("eBay", "controllo modello in cache: diverso", o.ti); delete cache.o[k]; }
+  for (const [k, o] of Object.entries(cache.o)) if (NO_EB.test(o.ti || "") || !stessoModello(lite(BYK.get(k)), o.ti)) { scarta("eBay", "controllo modello in cache: diverso", o.ti); delete cache.o[k]; }
   // C) ricerca per NOME per telefoni, tablet, smartwatch, cuffie, console del catalogo (resa molto più alta del codice a barre)
   const LN = PROD.filter(p => p.ice && NAME_CATS[p.c]), NSLICE = 250;
   const MINN = { telefoni: 90, tablet: 90, smartwatch: 40, cuffie: 25, console: 150 };
