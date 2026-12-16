@@ -65,6 +65,8 @@ function add(p, o) {
   if (!cur || tot < cur.v + (cur.sp || 0)) s[o.s] = o;
 }
 
+// nome "pulito" del catalogo: senza memoria (128 GB) e senza 5G/4G, che i venditori scrivono come vogliono
+const lite = p => { const t = p.t.filter((w, i, a) => !/^\d+(gb|tb)$/.test(w) && !/^(gb|tb|5g|4g)$/.test(w) && !(/^\d+$/.test(w) && /^(gb|tb)$/.test(a[i + 1] || ""))); return { ...p, t, mods: new Set(t.filter(w => MOD.has(w))) }; };
 // ---------- eBay (Browse API) ----------
 // Limite eBay: circa 5.000 ricerche al giorno. Il lavoro gira 8 volte al giorno:
 //  A) i ~144 prodotti con prezzo di listino, cercati per nome (come prima)
@@ -116,8 +118,9 @@ async function ebay() {
   const BYK = new Map(PROD.map(p => [p.k, p]));
   let cache = { cur: 0, o: {} }; try { cache = JSON.parse(fs.readFileSync(EBAY_CF, "utf8")); } catch (e) {}
   const now = Date.now();
-  for (const k of Object.keys(cache.o)) if (now - cache.o[k].t > 4 * 864e5 || !BYK.has(k)) delete cache.o[k];
-  const L = PROD.filter(p => p.ice && KG.has(p.k)), SLICE = 400;
+  for (const k of Object.keys(cache.o)) if (now - cache.o[k].t > 5 * 864e5 || !BYK.has(k)) delete cache.o[k];
+  const NAME_CATS = { telefoni: "9355", tablet: "171485", smartwatch: "178893", cuffie: "112529", console: "139971" };   // categorie dove la ricerca per nome è affidabile
+  const L = PROD.filter(p => p.ice && KG.has(p.k) && !NAME_CATS[p.c]), SLICE = 150;
   const sub = []; for (let i = 0; i < Math.min(SLICE, L.length); i++) sub.push(L[(cache.cur + i) % L.length]);
   const ACC = new RegExp(NO.source + "|" + ALI_ACC_SRC, "i");
   const NO_EB = /ricondizionat|refurbish|usat[oa]\b|used|difettos|per ricambi|non funzionante|solo scatola|box only|dummy|vetrina/i;
@@ -135,7 +138,37 @@ async function ebay() {
     if ([...p.mods].some(w => !set.has(w))) return false;
     return true;
   };
-  for (const [k, o] of Object.entries(cache.o)) if (!stessoModello(BYK.get(k), o.ti)) { scarta("eBay", "codice a barre ma modello diverso", o.ti); delete cache.o[k]; }
+  for (const [k, o] of Object.entries(cache.o)) if (!stessoModello(lite(BYK.get(k)), o.ti)) { scarta("eBay", "controllo modello in cache: diverso", o.ti); delete cache.o[k]; }
+  // C) ricerca per NOME per telefoni, tablet, smartwatch, cuffie, console del catalogo (resa molto più alta del codice a barre)
+  const LN = PROD.filter(p => p.ice && NAME_CATS[p.c]), NSLICE = 250;
+  const MINN = { telefoni: 90, tablet: 90, smartwatch: 40, cuffie: 25, console: 150 };
+  let nf = 0, nn = 0;
+  for (let i = 0; i < Math.min(NSLICE, LN.length); i++) {
+    if (stop) break;
+    const p = lite(LN[((cache.cur2 || 0) + i) % LN.length]);
+    const b0 = norm(p.b || "").split(" ")[0];
+    const nomeQ = String(p.n).replace(/\b\d+\s?(gb|tb)\b/gi, "").replace(/\s+/g, " ").trim();
+    const q = new URLSearchParams({ q: toks(nomeQ).includes(b0) ? nomeQ : (p.b || "") + " " + nomeQ, limit: "50", category_ids: NAME_CATS[p.c],
+      filter: "buyingOptions:{FIXED_PRICE},conditions:{NEW},priceCurrency:EUR,deliveryCountry:IT" });
+    const j = await cerca(q); nf++;
+    if (!j) { await sleep(120); continue; }
+    let ok = [];
+    for (const it of j.itemSummaries || []) {
+      const v = +it.price?.value, sp = +(it.shippingOptions?.[0]?.shippingCost?.value || 0), ti = it.title || "";
+      if (!(v >= (MINN[p.c] || 50))) continue;
+      if (sp > v * 0.5) continue;
+      if (ACC.test(" " + norm(ti) + " ") || NO_EB.test(ti)) { scarta("eBay", "nome: titolo da accessorio/usato", ti); continue; }
+      if (b0 && !toks(ti).includes(b0)) { scarta("eBay", "nome: marca assente", ti); continue; }
+      if (!modelloIntero(p, ti) || !stessoModello(p, ti)) { scarta("eBay", "nome: modello diverso", ti); continue; }
+      ok.push({ v, sp, ti, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: (it.itemLocation?.country || "IT") === "IT" });
+    }
+    if (ok.length >= 3) { const vs = ok.map(o => o.v).sort((a, b) => a - b), med = vs[Math.floor((vs.length - 1) / 2)]; ok = ok.filter(o => o.v >= med * 0.6); }
+    ok.sort((a, b) => (a.v + a.sp) - (b.v + b.sp));
+    if (ok[0]) { cache.o[p.k] = { ...ok[0], t: now, via: "nome" }; nn++; }
+    await sleep(120);
+  }
+  cache.cur2 = ((cache.cur2 || 0) + nf) % Math.max(1, LN.length);
+  log("eBay (per nome, catalogo): schede", LN.length, "- questo giro", nf, "- trovati ora", nn);
   let fatti = 0, n2 = 0;
   for (const p of sub) {
     if (stop) break;
@@ -164,7 +197,7 @@ async function ebay() {
   fs.writeFileSync(EBAY_CF, JSON.stringify(cache));
   let usati = 0;
   for (const [k, o] of Object.entries(cache.o)) { const p = BYK.get(k); if (!p) continue;
-    add(p, { s: "eBay", v: o.v, sp: o.sp, u: o.u, it: o.it, ti: o.ti, t: o.t, via: "gtin" }); usati++; }
+    add(p, { s: "eBay", v: o.v, sp: o.sp, u: o.u, it: o.it, ti: o.ti, t: o.t, via: o.via || "gtin" }); usati++; }
   log("eBay (codice a barre): catalogo", L.length, "- questo giro", fatti, "- trovati ora", n2, "- in cache", usati);
 }
 
@@ -402,7 +435,7 @@ async function kelkoo() {
   const ACC_ALL = new RegExp(NO.source + "|" + ALI_ACC_SRC, "i");
   for (const [k, by] of Object.entries(found)) { const p = PROD.find(x => x.k === k); if (!p) continue;
     for (const [sname, o] of Object.entries(by)) { if (!o.ti || o.via === "gtin" || o.via === "mpn" || o.via === "alias") continue;
-      if (ACC_ALL.test(" " + norm(o.ti) + " ") || !modelloIntero(p, o.ti)) { scarta(sname, "controllo finale: non è il prodotto", o.ti); delete by[sname]; } }
+      if (ACC_ALL.test(" " + norm(o.ti) + " ") || !modelloIntero(p.ice ? lite(p) : p, o.ti)) { scarta(sname, "controllo finale: non è il prodotto", o.ti); delete by[sname]; } }
     if (!Object.keys(by).length) delete found[k]; }
   // stessa offerta anche sulla scheda del catalogo dello stesso prodotto (nome uguale, oppure tools/prezzi/alias.json)
   const ALIAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "alias.json"), "utf8")); } catch (e) { return {}; } })();
