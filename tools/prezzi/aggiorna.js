@@ -66,7 +66,11 @@ function add(p, o) {
 }
 
 // ---------- eBay (Browse API) ----------
+// Limite eBay: circa 5.000 ricerche al giorno. Il lavoro gira 8 volte al giorno:
+//  A) i ~144 prodotti con prezzo di listino, cercati per nome (come prima)
+//  B) tutto il catalogo con codice a barre, a fette di 400 per giro; i risultati restano in tools/prezzi/ebay-cache.json per 4 giorni
 const EBAY_CAT = { telefono: "9355", tv: "11071", tablet: "171485", laptop: "177", watch: "178893", buds: "112529", console: "139971", monitor: "80053" };
+const EBAY_CF = path.join(__dirname, "ebay-cache.json");
 async function ebay() {
   if (!env.EBAY_CLIENT_ID || !env.EBAY_CLIENT_SECRET || !env.EBAY_CAMPAIGN_ID) return log("eBay: chiavi mancanti, salto");
   const tr = await fetch("https://api.ebay.com/identity/v1/oauth2/token", {
@@ -76,23 +80,76 @@ async function ebay() {
   });
   if (!tr.ok) return log("eBay: accesso rifiutato", tr.status, (await tr.text()).slice(0, 200));
   const tok = (await tr.json()).access_token;
+  const H = { Authorization: "Bearer " + tok, "X-EBAY-C-MARKETPLACE-ID": "EBAY_IT",
+    "X-EBAY-C-ENDUSERCTX": `affiliateCampaignId=${env.EBAY_CAMPAIGN_ID.trim()},affiliateReferenceId=kualphone` };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let stop = false, err = 0;
+  const cerca = async q => {
+    for (let k = 0; k < 3; k++) {
+      const r = await fetch("https://api.ebay.com/buy/browse/v1/item_summary/search?" + q, { headers: H });
+      if (r.status === 429) { stop = true; log("eBay: limite giornaliero raggiunto, mi fermo"); return null; }
+      if (r.ok) return r.json();
+      if (r.status >= 500) { await sleep(1500); continue; }
+      if (++err <= 5) log("eBay: errore", r.status, (await r.text()).slice(0, 160));
+      return null;
+    }
+    return null;
+  };
+  // A) prodotti con prezzo di listino, per nome
   let n = 0;
-  for (const p of PROD) {
+  for (const p of PROD.filter(p => p.pr > 0)) {
+    if (stop) break;
     const q = new URLSearchParams({ q: p.n, limit: "50", sort: "price",
       filter: `buyingOptions:{FIXED_PRICE},conditions:{NEW},price:[${Math.round(p.pr * 0.45)}..${Math.round(p.pr * 1.8)}],priceCurrency:EUR,deliveryCountry:IT,itemLocationCountry:IT` });
     if (EBAY_CAT[p.c]) q.set("category_ids", EBAY_CAT[p.c]);
-    const r = await fetch("https://api.ebay.com/buy/browse/v1/item_summary/search?" + q, { headers: {
-      Authorization: "Bearer " + tok, "X-EBAY-C-MARKETPLACE-ID": "EBAY_IT",
-      "X-EBAY-C-ENDUSERCTX": `affiliateCampaignId=${env.EBAY_CAMPAIGN_ID},affiliateReferenceId=kualphone` } });
-    if (!r.ok) { log("eBay:", p.n, r.status); continue; }
-    for (const it of (await r.json()).itemSummaries || []) {
+    const j = await cerca(q); if (!j) continue;
+    for (const it of j.itemSummaries || []) {
       const v = +it.price?.value, sp = +(it.shippingOptions?.[0]?.shippingCost?.value || 0);
       if (match(it.title, v) !== p) continue;
       add(p, { s: "eBay", v, sp, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: true, ti: it.title }); n++; break;
     }
-    await new Promise(r => setTimeout(r, 150));
+    await sleep(120);
   }
-  log("eBay: offerte trovate", n);
+  log("eBay (per nome): offerte trovate", n);
+  // B) catalogo per codice a barre, a fette
+  const KG = new Map(); for (const [g, k] of GTIN) { if (!KG.has(k)) KG.set(k, []); KG.get(k).push(g); }
+  const BYK = new Map(PROD.map(p => [p.k, p]));
+  let cache = { cur: 0, o: {} }; try { cache = JSON.parse(fs.readFileSync(EBAY_CF, "utf8")); } catch (e) {}
+  const now = Date.now();
+  for (const k of Object.keys(cache.o)) if (now - cache.o[k].t > 4 * 864e5 || !BYK.has(k)) delete cache.o[k];
+  const L = PROD.filter(p => p.ice && KG.has(p.k)), SLICE = 400;
+  const sub = []; for (let i = 0; i < Math.min(SLICE, L.length); i++) sub.push(L[(cache.cur + i) % L.length]);
+  const ACC = new RegExp(NO.source + "|" + ALI_ACC_SRC, "i");
+  const NO_EB = /ricondizionat|refurbish|usat[oa]\b|used|difettos|per ricambi|non funzionante|solo scatola|box only|dummy|vetrina/i;
+  let fatti = 0, n2 = 0;
+  for (const p of sub) {
+    if (stop) break;
+    const gtin = KG.get(p.k)[0].padStart(13, "0");
+    const q = new URLSearchParams({ gtin, limit: "20", sort: "price",
+      filter: "buyingOptions:{FIXED_PRICE},conditions:{NEW},priceCurrency:EUR,deliveryCountry:IT" });
+    const j = await cerca(q); fatti++;
+    if (!j) { await sleep(120); continue; }
+    const b0 = norm(p.b || "").split(" ")[0];
+    let ok = [];
+    for (const it of j.itemSummaries || []) {
+      const v = +it.price?.value, sp = +(it.shippingOptions?.[0]?.shippingCost?.value || 0), ti = it.title || "";
+      if (!(v >= (MINP[p.c] || 15))) continue;
+      if (ACC.test(" " + norm(ti) + " ") || NO_EB.test(ti)) { scarta("eBay", "codice a barre ma titolo da accessorio/usato", ti); continue; }
+      if (b0 && !toks(ti).includes(b0) && !modelloIntero(p, ti)) { scarta("eBay", "codice a barre ma marca assente", ti); continue; }
+      ok.push({ v, sp, ti, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: (it.itemLocation?.country || "IT") === "IT" });
+    }
+    // prezzi troppo bassi rispetto agli altri annunci dello stesso codice: sospetti, scartati
+    if (ok.length >= 3) { const vs = ok.map(o => o.v).sort((a, b) => a - b), med = vs[Math.floor((vs.length - 1) / 2)]; ok = ok.filter(o => o.v >= med * 0.6); }
+    ok.sort((a, b) => (a.v + a.sp) - (b.v + b.sp));
+    if (ok[0]) { cache.o[p.k] = { ...ok[0], t: now }; n2++; } else delete cache.o[p.k];
+    await sleep(120);
+  }
+  cache.cur = (cache.cur + fatti) % Math.max(1, L.length);
+  fs.writeFileSync(EBAY_CF, JSON.stringify(cache));
+  let usati = 0;
+  for (const [k, o] of Object.entries(cache.o)) { const p = BYK.get(k); if (!p) continue;
+    add(p, { s: "eBay", v: o.v, sp: o.sp, u: o.u, it: o.it, ti: o.ti, t: o.t, via: "gtin" }); usati++; }
+  log("eBay (codice a barre): catalogo", L.length, "- questo giro", fatti, "- trovati ora", n2, "- in cache", usati);
 }
 
 // ---------- AliExpress (Affiliate API) ----------
