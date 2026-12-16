@@ -1,0 +1,39 @@
+# KualPhone – stato SOCIAL (chat SOCIAL, aggiornato 16/12/2026 sera)
+
+Ambito: `tools/telegram/`, `social/`, workflow `vetrina.yml`, Metricool (brand 8102838), Pinterest, TikTok, Instagram, Facebook.
+
+## Telegram (@kualphoneofferte)
+- Workflow "Vetrina Telegram": 4 post/giorno (09:00, 12:30, 19:00, 21:30 ora d'inverno; con l'ora legale spostare i cron di 1 ora).
+- 16/12: il post delle 12:30 era stato annullato perché il workflow usava la stessa coda dei prezzi. Ora ha una coda sua (`concurrency: vetrina`).
+- Testi: caratteristiche scelte per utilità (schermo, RAM/memoria, batteria, processore, fotocamera), titolo pulito, prezzo vero + negozio + data, link alla scheda, link all'offerta eBay (campagna 5339275499) quando il prezzo viene da eBay, invito a inoltrare il canale.
+- Prima i prodotti con prezzo vero (oggi 175 schede con prezzo + foto, soprattutto telefoni, Xiaomi, eBay).
+- Prova senza inviare: `DRY=1 VETRINA_N=4 node tools/telegram/vetrina.js`.
+
+## Instagram e Facebook (Metricool)
+- Già presenti prima: 4 post Facebook + 28 Instagram fino al 26/12 (KQ, classifiche).
+- Nuovi: **45 post dal 27/12 al 25/01**: 30 Instagram (ogni giorno 19:00), 14 Facebook (ogni 2 giorni 20:00, con link alla scheda nel testo), 1 carosello Instagram (27/12 12:30, 5 telefoni).
+- Tutti con prezzo vero da `public/data/prezzi.js` (con negozio e data "visto il 16/12"), foto del sito (Icecat), frase "il prezzo può cambiare".
+- Instagram non ha link cliccabili: il link alla scheda è nel **primo commento**; "link in bio" porta a kualphone.com. Metricool: il brand non ha SmartLinks → da creare a mano (poi si possono collegare ai post).
+- Piano generato da `social/genera-piano.js` → `social/piano-post.json` (rigenerabile con prezzi aggiornati).
+- Non programmato: post S26 Ultra (nome variante "Enterprise Edition" non coincideva col prezzo). Reel: non fatti (serve video; la shell non raggiunge le foto).
+
+## Pinterest e TikTok
+- Pinterest: login fatto da Maurizio (account "info"). Pinterest manda tutto alla procedura "Descrivi la tua azienda" (Business hub): scelto "Altro", manca "Avanti" e i passi seguenti (sito, termini). Dopo: creare 6 bacheche (Smartphone, Smartwatch, Cuffie e audio, Tablet, TV e monitor, Casa e robot) e programmare i pin con Metricool (pinterestData.boardId + pinLink alla scheda). Nessuna bacheca creata finora. Nota: un secondo tentativo di login ha dato "Too Many Requests"; non ripetere il login.
+- TikTok @kualphone: da passare a Business e collegare a Metricool (accessi di Maurizio).
+
+## Piano 30 giorni (17/12 → 15/01)
+| Settimana | Cosa | Misura |
+|---|---|---|
+| 1 (17–23/12) | Telegram 4/giorno; IG/FB già in coda fino al 26/12; Pinterest bacheche; TikTok Business | iscritti canale, follower IG/FB |
+| 2 (24–30/12) | Parte la coda 27/12; primi pin; primi video TikTok | click da IG/FB/Pinterest (Metricool), visite sito |
+| 3 (31/12–6/1) | Rigenerare piano con prezzi nuovi (`node social/genera-piano.js`) e riempire dal 26/1 | post con più interazioni |
+| 4 (7–15/1) | Duplicare i formati migliori; più caroselli e Reel | confronto settimana per settimana |
+Ogni lunedì: statistiche Metricool (follower, copertura, interazioni, click) e iscritti Telegram → riga in fondo a questo file.
+
+## Regole che seguo
+Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post con prodotto rimanda alla sua scheda; prezzi sempre con negozio e data.
+
+## Misure (da compilare ogni lunedì)
+| Data | Telegram iscritti | IG follower | FB follower | Note |
+|---|---|---|---|---|
+| 16/12 | da leggere | da leggere | da leggere | partenza |
