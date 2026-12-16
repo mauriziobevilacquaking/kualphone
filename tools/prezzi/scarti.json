@@ -1,51 +1,51 @@
 {
- "agg": "2026-12-16T16:36:41.022Z",
- "totale_scartati": 30516,
+ "agg": "2026-12-16T17:18:51.351Z",
+ "totale_scartati": 28649,
  "per_motivo": {
-  "eBay | nome: titolo da accessorio/usato": 85,
-  "eBay | nome: modello diverso": 2899,
-  "eBay | nome: marca assente": 135,
-  "eBay | codice a barre ma modello diverso": 6,
+  "eBay | nome: modello diverso": 1118,
+  "eBay | nome: marca assente": 69,
+  "eBay | nome: titolo da accessorio/usato": 58,
+  "eBay | codice a barre ma modello diverso": 12,
   "eBay | codice a barre ma marca assente": 1,
-  "Xiaomi IT | non disponibile": 654,
-  "Xiaomi IT | nessun prodotto del catalogo": 299,
+  "Xiaomi IT | non disponibile": 657,
+  "Xiaomi IT | nessun prodotto del catalogo": 300,
   "Xiaomi IT | accessorio o ricambio": 147,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 9,
   "GSMnet IT | negozio di accessori": 26249,
-  "eBay | controllo finale: non è il prodotto": 30,
+  "eBay | controllo finale: non è il prodotto": 27,
   "Xiaomi | controllo finale: non è il prodotto": 2
  },
  "esempi": {
-  "eBay | nome: titolo da accessorio/usato": [
-   "Xiaomi 18 Pro Max Bianco 12GB RAM 512GB ROM smartphone con scatola e cavo",
-   "Xiaomi 18 Pro Max Bianco 12GB RAM 512GB ROM smartphone con scatola e cavo",
-   "Xiaomi Redmi Note 17 5G 256 GB ROM 6+6 RAM GB Black NUOVO (mai usato) Affare",
-   "Xiaomi Redmi Note 17 5G 256 GB ROM 6+6 RAM GB Black NUOVO (mai usato) Affare",
-   "compatibile con XIAOMI Telefono cellulare sbloccato REDMI 17C 5G 4GB 128GB 6000M"
-  ],
   "eBay | nome: modello diverso": [
-   "Smartphone Xiaomi 18 Pro Max 12/512GB velvet red",
-   "VERSIONE GLOBALE Xiaomi 18 Pro Max 6.9'' HyperOS Snapdragon 8 Elite Extreme Gen 6",
-   "Xiaomi  18 pro max! 4 colori,Confezione sigillata,Smartphone Originale Xiaomi!",
-   "Xiaomi 18 Pro Max, 1 TB - cosmic blue - versione Cina/Per il mercato tedesco",
-   "Originale Xiaomi 17 Pro Max 512 GB 16 GB bianco modello Cina sbloccato GSM"
+   "HONOR MAGIC 5 LITE 5G 128GB 6 GB RAM DISPLAY 6.67\" ANDROID DUAL SIM NERO",
+   "Smartphone Honor Magic 5 Lite 5G 8+256GB titanium silver",
+   "Honor Magic 5 Lite",
+   "honor magic 5 lite 128gb rom 6gb ram emerald green       ",
+   "SAMSUNG GALAXY S24 FE 5G DS 8GB 128GB BLU SMARTPHONE AI GARANZIA"
   ],
   "eBay | nome: marca assente": [
-   "POCO X8s 12GB/512GB Blu 5G Dual SIM senza Simlock Smartphone",
-   "POCO X8 Pro Smartphone 8+512GB Nero Dimensity 8500 Ultra Batteria 6500mAh (typ)",
-   "POCO X8, Smartphone 12+256GB, Arancione, Batteria 8340Mah, Hypercharge 67W",
-   "POCO X8 Pro, Smartphone 12+512GB, Verde, Dimensity 8500-Ultra Batteria 6500mAh",
-   "POCO X8 Pro Smartphone 12+512GB Bianco Dimensity 8500 Ultra Batteria 6500mAh"
+   "Smartphone Cellulare Moto G06 4G Lte Tendrill 6,88\"  4+128GB  Batteria 5200mAh",
+   "Smartphone 6,88\" MOTO G06 4G Lte Tendrill ( 128GB Ram 4GB Batteria 5200mAh ) PB",
+   "Smartphone 6,88\" MOTO G06 4G Lte Tendrill ( 256GB Ram 8GB Batteria 5200mAh ) PB",
+   "Smartphone 6,88\" MOTO G06 4G Lte Tendrill ( 256GB Ram 8GB Batteria 5200mAh ) PB",
+   "Smartphone 6,88\" MOTO G06 4G Lte Tendrill ( 256GB Ram 4GB Batteria 5200mAh ) PB"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Motorola Moto G06 Smartphone 6,88\" RAM 8 GB STORAGE 256 GB BLU ITALIA+ COVER",
+   "Samsung Galaxy S20+ plus 5g SM-G986U1 - 128GB - Cosmic Black (Senza operatore)..",
+   "Samsung Galaxy Z Flip5 5G 512GB -  Pari al Nuovo - Garanzia 12 Mesi✅",
+   "Samsung Galaxy Z Flip6 5G Dual Sim 12GB / 256GB F741B - BLUE  - EX DEMO",
+   "Samsung Galaxy Z Flip 4 128GB Bora Purple - NUOVO Mai Usato - Scatola Completa"
   ],
   "eBay | codice a barre ma modello diverso": [
-   "Lenovo ThinkPad L14 Gen 4 i7-1355U 16GB 512GB SSD Win11 Pro 14\" FHD Black WiFi 6",
-   "Lenovo Thinkpad T14s G6 XL1 14\" FHD 500cd U5-225U 12core 16GB 512GB W11P 3J.Gar.",
-   "Lenovo Thinkpad T14s G6 21R1CTO1WWDE3 14\" FHD 500cd U5-225U 16GB 512GB W11P 3J.G",
-   "Lenovo Thinkpad T14s G6 21R1003BGE 14 FHD U5-225U 12core 16GB 512GB W11P 3J.Gar.",
-   "Lenovo Thinkpad T14s G6 21R1 XL1 14 FHD U5-225U 12core 16 GB 1 TB W11P 3 anni. Gar."
+   "HP EliteBook 640 G11 / 14 AG WUXGA / Ul",
+   "HP Notebook EliteBook 640 G11Ultra 7 165U 14\" FullHD 16GB RAM 512GB SSD Argento",
+   "HP HP EliteBook 640 G11 Notebook",
+   "HP ProBook 440 G11 14\" WUXGA Intel Core Ultra 5 8GB 256GB SSD Win 11 Pro WiFi 6E",
+   "HP NB PROBOOK 440 G11 ULTRA 5-125U 8GB 256GB 14 WIN 11 PRO 2YW"
   ],
   "eBay | codice a barre ma marca assente": [
-   "Yoga Slim 7x Copilot+ PC il primo Next Gen AI PC Notebook 14.5 16GB 1TB Nero"
+   "Notebook 14\" PROBOOK 440 G11 ( Intel Core Ultra 5 125U 8GB 256GB ) Silver 9Y7B9"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -55,11 +55,11 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
-   "Xiaomi Clip Frost Purple",
-   "Xiaomi Clip Sand Gold"
+   "Xiaomi Clip Pearl White",
+   "Xiaomi Clip Graphite Black"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi Magnetic Remote Stand Silver",
@@ -72,8 +72,8 @@
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
    "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones Black",
-   "Xiaomi Type-C Earphones White"
+   "Xiaomi Type-C Earphones White",
+   "Xiaomi Type-C Earphones Black"
   ],
   "GSMnet IT | negozio di accessori": [
    "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 64Gb per Apple Lightning S",
@@ -84,14 +84,14 @@
   ],
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
+   "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
    "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
    "oneplus nord 5 8-256 Gb Nuovo",
-   "Smart TV 55\" 4K UHD LCD Google TV BRAVIA 7 II Classe E Nero K-55XR75M2 Sony",
    "Philips LatteGo Macchina Caffè Automatica Espresso Nero EP3347/90 Serie 3300"
   ],
   "Xiaomi | controllo finale: non è il prodotto": [
-   "Xiaomi Smart Band 8/9/10 Straps White",
-   "Xiaomi Pad 8 / 8 Pro Keyboard Italy"
+   "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
+   "Xiaomi Smart Band 8/9/10 Straps White"
   ]
  }
 }
