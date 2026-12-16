@@ -12,15 +12,16 @@ Già fatto da Claude, **non serve nessuna azione**: storico prezzi su D1 (nessun
 - **Stato**: account publisher **KualPhone, ID 3180851**, attivo. Non serve rifarla.
 - Link (solo se un giorno servisse un nuovo account): https://ui.awin.com/publisher-signup/it/awin/step1
 - Candidature ai singoli programmi (BLOCCANTI per più negozi) · 3 minuti, un clic ciascuna:
-  - 1a. **TIM**: https://ui.awin.com/merchant-profile/9773 → clic **"Iscriviti al programma"**
-  - 1b. **Whirlpool IT** e **Comet IT**: https://ui.awin.com/awin/affiliate/3180851/merchant-directory/index → scrivi il nome nella ricerca → clic **"Iscriviti"**
+  - 1a. **TIM**: https://ui.awin.com/awin/affiliate/3180851/merchant-profile/9773 → clic **"Iscriviti al programma"** → incolla il messaggio sotto, spunta i termini, clic **"Iscriviti"**. (16/12: il modulo era già compilato nel browser integrato; manca solo la spunta dei termini e il clic.) Nota: TIM paga in media dopo 351 giorni e non ha elenco prodotti: serve solo per SIM e fibra.
+  - 1b. **Whirlpool IT** (EPC 0,51 €, ha elenco prodotti): https://ui.awin.com/awin/affiliate/3180851/merchant-profile/28557 · **Comet IT**: https://ui.awin.com/awin/affiliate/3180851/merchant-profile/23030 → stesso schema.
+  - Messaggio da incollare: «Gestiamo kualphone.com, sito italiano di confronto prezzi e schede tecniche di telefoni, tablet, TV ed elettrodomestici. Mostriamo solo offerte vere dei negozi partner, con data dell'ultimo controllo, e link sponsorizzati (rel sponsored). Pagina per i partner: https://kualphone.com/info/partner/»
   - 1c. **MediaWorld** e **Unieuro** sono già "in attesa": per sollecitarle c'è l'email pronta (azione 5).
 - **Risultato**: quando un negozio approva, il suo elenco prodotti entra da solo nel sito.
 - **Se non lo fai**: restano Xiaomi, Vodafone, Lyca e quelli già "in attesa".
 - [ ] fatto
 
 ## 2. Tradedoubler – registrazione come publisher (BLOCCANTE per i negozi Tradedoubler) · 4 minuti
-- **Link**: https://publisher.tradedoubler.com/public/aSignup.action?language=it&country=IT
+- **Link** (verificato 16/12; il vecchio indirizzo non esiste più): https://publishers.tradedoubler.com/en/publishers/signup/ · passo 1: email `info@kualphone.com` + password (la scegli tu).
 - Dati da usare: sito `https://kualphone.com` · email `info@kualphone.com` · tipo di sito `Comparatore prezzi` · categoria `Computer ed Elettronica`
 - **Clic finale**: invio del modulo (password e termini li metti tu).
 - **Risultato**: approvazione in 1–3 giorni lavorativi (email a info@kualphone.com).
@@ -33,7 +34,7 @@ Già fatto da Claude, **non serve nessuna azione**: storico prezzi su D1 (nessun
 - [ ] fatto
 
 ## 3. eBay – chiavi per i prezzi (BLOCCANTE per i prezzi eBay) · 3 minuti
-- **Cosa**: quando arriva l'email di eBay "account approvato", crea le chiavi **Production**.
+- **Cosa**: l'account eBay Developers è **approvato** (email "Welcome to the eBay Developers Program" del 15/12). Crea le chiavi **Production**. Utente: `kualphone`.
 - **Link**: https://developer.ebay.com/my/keys
 - **Clic finale**: "Create a keyset" nella colonna Production. Se chiede le notifiche di cancellazione account: "Not persisting eBay data".
 - **Se non lo fai**: niente prezzi eBay; restano i link "Cerca su eBay".

@@ -185,6 +185,15 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Sitemap: 0 pagine di livello C e 0 liste vuote in sitemap; la costruzione si blocca se succede. Le pagine "Offerte" vuote non sono più collegate, quindi non vengono più create.
 - Controllo sito vero: `.github/workflows/controllo-live.yml` dopo ogni costruzione e giro prezzi (user agent da browser). kualphone.com risponde 403 a parte delle richieste dai server GitHub (protezione anti-robot Cloudflare): il controllo ripete sulla stessa pubblicazione su kualphone.pages.dev. Primo esito: 121 prove, 0 errori.
 
+## 16/12 mattina – ripartenza, nuovi compiti
+- **Awin** (letto dall'account, 16/12 ~08:00): approvati 4 (Lyca, GSMnet, Xiaomi, Vodafone IT). **In attesa 26** (tra cui MediaWorld, Unieuro, Samsung, Sony, LG, Honor, Phoneclick, Back Market, PcComponentes, Acer IT, Dyson, Electrolux, Teknozone, reBuy, Yeppon, Wind Tre, Ho.Mobile, Very Mobile, Sky, Nespresso). **Rifiutati 3**: alternate, Vodafone eSim, Sky Wifi (si può riprovare dopo 30 giorni). Oppo non compare in nessun elenco. Nothing, OnePlus, Lenovo, HP non trovati su Awin Italia; Motorola solo Brasile.
+- TIM (9773): profilo aperto, nessun elenco prodotti, pagamento medio 351 giorni. Modulo di iscrizione compilato, in attesa di spunta termini e clic di Maurizio. Whirlpool IT = merchant 28557, Comet IT = 23030.
+- **Tradedoubler**: l'indirizzo vero è `publishers.tradedoubler.com/en/publishers/signup/` (passo 1 = email + password; il resto dopo).
+- **eBay Developers**: approvato (email del 15/12). Per le chiavi serve il login eBay di Maurizio.
+- **Qualità schede "dal negozio"** (`catalogo-negozi.js`): trovati e corretti titoli con " | Sito ufficiale …" (slug lunghissimi), "50\" 50 Inch" doppio e colori usati come modello (Cloud, Glacier, Nebula, Titan, Juniper, Ripple, Ceramic, Sunset, Celestial, Deep, Vivid, Moonlight). Il giro "Prezzi veri" li applica. Da ricontrollare dopo il giro: monitor "EU" contro "2026" (G27Qi, G24i, G34WQi) possono essere lo stesso prodotto; non unito perché non verificabile.
+- PageSpeed: il servizio web impiega minuti da questo browser; l'API è bloccata dalla rete. Resta in AZIONI (opzionale).
+- Kimovil: pagine "dove comprare" indovinate danno 404; non fatto (valore basso).
+
 ## 16/12 notte
 - Verifiche: storico D1 sul sito vero = 200 ("ok 15"); "Controllo sito vero" verde a ogni giro; sitemap 0 pagine C. Prodotti con prezzo vero: 15.
 - Fatto: sconti veri (mediana 30 giorni, si attivano da soli dopo 14 giorni di storico, cioè dal 28/12 circa) in cima a `/offerte/`.

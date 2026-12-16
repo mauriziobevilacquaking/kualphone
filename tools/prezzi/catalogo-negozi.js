@@ -7,7 +7,7 @@
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..", ".."), D = path.join(ROOT, "public", "data"), MEM = path.join(__dirname, "catalogo-negozi.json");
 const NEGOZI_UFFICIALI = /^(xiaomi|samsung|oppo|honor|sony|lg|motorola|nothing|oneplus|google|apple|huawei|realme|vivo)\b/i;
-const COLORI = new Set("black white blue red green purple gold silver gray grey pink orange yellow brown beige velvet cosmic sky teal midnight lavender moon sand titanium mint ocean aurora graphite starlight cream lilac jade frost ice navy olive coral charcoal obsidian pearl rose champagne nero bianco blu rosso verde viola oro argento grigio rosa arancione giallo azzurro".split(" "));
+const COLORI = new Set("black white blue red green purple gold silver gray grey pink orange yellow brown beige velvet cosmic sky teal midnight lavender moon sand titanium mint ocean aurora cloud glacier nebula titan juniper ripple ceramic sunset celestial deep vivid moonlight graphite starlight cream lilac jade frost ice navy olive coral charcoal obsidian pearl rose champagne nero bianco blu rosso verde viola oro argento grigio rosa arancione giallo azzurro".split(" "));
 const CAT = [
   ["telefoni", (t, c) => c === "267" && !/cover|case|custodia/i.test(t)],
   ["tv", (t, c) => c === "404" || /\btv\b/i.test(t) && /\b\d{2}\b/.test(t)],
@@ -20,7 +20,7 @@ const CAT = [
 ];
 const slug = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/["'’()+]/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 const bucket = id => { let h = 5381; for (let i = 0; i < id.length; i++) h = ((h * 33) ^ id.charCodeAt(i)) >>> 0; return h % 512; };
-const titolo = t => t.replace(/([a-z])(\d+\s*(GB|TB))/gi, "$1 $2").replace(/\s+/g, " ").trim();
+const titolo = t => t.split(/\s+\|\s+/)[0].replace(/(\d{2,3})["”″]?\s+\1\s*inch\b/gi, '$1"').replace(/([a-z])(\d+\s*(GB|TB))/gi, "$1 $2").replace(/\s+/g, " ").trim();
 function base(t) {   // toglie memoria e colore: le varianti diventano un solo prodotto
   let s = titolo(t).replace(/\b\d+\s*GB\s*\+\s*\d+\s*(GB|TB)\b/gi, "").replace(/\b\d+\s*(GB|TB)\b/gi, "").replace(/\s+/g, " ").trim();
   const w = s.split(" "); while (w.length > 2 && COLORI.has(w[w.length - 1].toLowerCase())) w.pop();
