@@ -14,7 +14,9 @@ on:
         default: "1"
 permissions:
   contents: write
-concurrency: prezzi
+concurrency:
+  group: vetrina
+  cancel-in-progress: false
 jobs:
   vetrina:
     runs-on: ubuntu-latest
