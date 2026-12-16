@@ -1,6 +1,12 @@
 # KualPhone – stato del progetto (15 dicembre 2026)
 
 
+## 16/12 mezzogiorno – richieste di Maurizio sulla scheda telefono
+- Protezioni/assicurazioni mai tra i prezzi (già bloccate in `aggiorna.js`); ora compaiono solo nel box "Abbinali" della scheda telefono, come extra facoltativo (Amazon).
+- Miniature foto: vanno a capo, si vedono tutte. Importazione Icecat: fino a 12 foto per prodotto (prima 6); vale dal prossimo lunedì.
+- Negozi senza prezzo (Amazon/eBay): niente più "Vedi prezzo", pulsante "Apri" con testo onesto. Prezzi Amazon/eBay in tabella, in ordine di costo totale, solo quando arrivano da feed/API (chiavi eBay mancanti). Nessun prezzo inventato.
+- Sfondo testata scheda/categorie (`.mesh.th-cat`) più chiaro: azzurro-viola con tocchi turchese e giallo.
+
 ## 16/12 mattina – richieste di Maurizio sugli screenshot Kimovil (chat "verifica")
 - Slider prezzo in home: quando si lascia il dito apre subito la lista telefoni con quel prezzo.
 - Filtri: KQ Qualità-Prezzo (barra colorata rosso→verde), ordinamenti come Kimovil (KQ Qualità-Prezzo, Uscita, Più cercati, Più economici, Più costosi, RAM, Memoria, Batteria, Schermo, Fotocamera, Ricarica), tolto "Tipo" nei telefoni. Lista sempre in ordine KQ qualità-prezzo, prima i prodotti con prezzo; badge KQ sulle schede.

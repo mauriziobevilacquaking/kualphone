@@ -365,7 +365,7 @@ function scheda(d, k) {
   for (const x of all) { if (pick.length >= 4) break; if (!pick.includes(x) && x[1].length < 28) pick.push(x) }
   const img = d.Image && (d.Image.Pic500x500 || d.Image.HighPic || d.Image.LowPic) || "";
   const thumb = d.Image && (d.Image.LowPic || d.Image.ThumbPic || d.Image.Pic500x500) || img;
-  const imgs = (d.Gallery || []).map(x => x.Pic500x500 || x.Pic || "").filter(Boolean).filter((u, i, a) => a.indexOf(u) === i).slice(0, 6);
+  const imgs = (d.Gallery || []).map(x => x.Pic500x500 || x.Pic || "").filter(Boolean).filter((u, i, a) => a.indexOf(u) === i).slice(0, 12);
   const bp = ((gi.BulletPoints && gi.BulletPoints.Values) || (gi.GeneratedBulletPoints && gi.GeneratedBulletPoints.Values) || []).map(String).filter(x => x.length < 200).slice(0, 8);
   const yr = (gi.ReleaseDate || "").match(/(\d{4})/);
   return {
