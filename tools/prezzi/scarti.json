@@ -1,12 +1,13 @@
 {
- "agg": "2026-12-16T18:30:39.838Z",
- "totale_scartati": 28822,
+ "agg": "2026-12-16T22:04:28.510Z",
+ "totale_scartati": 28595,
  "per_motivo": {
-  "eBay | controllo modello in cache: diverso": 8,
-  "eBay | nome: modello diverso": 1182,
-  "eBay | nome: marca assente": 88,
-  "eBay | nome: titolo da accessorio/usato": 148,
-  "eBay | codice a barre ma modello diverso": 7,
+  "eBay | nome: modello diverso": 918,
+  "eBay | nome: titolo da accessorio/usato": 175,
+  "eBay | nome: marca assente": 107,
+  "eBay | codice a barre ma modello diverso": 4,
+  "eBay | codice a barre ma marca assente": 1,
+  "eBay | codice a barre ma titolo da accessorio/usato": 1,
   "Xiaomi IT | non disponibile": 657,
   "Xiaomi IT | nessun prodotto del catalogo": 298,
   "Xiaomi IT | accessorio o ricambio": 147,
@@ -16,40 +17,38 @@
   "Xiaomi | controllo finale: non è il prodotto": 2
  },
  "esempi": {
-  "eBay | controllo modello in cache: diverso": [
-   "Motorola Edge 30 Pro Dual Sim 256GB ROM + 12GB  Cosmos Blue Global FU",
-   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Vibratore Premium Samsung Galaxy A41 A415/Galaxy A51 5G A516/Galaxy A31 A315",
-   "Honor Magic V3 512GB 12GB RAM Nero Black 5G aperto solo per testarlo ",
-   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA"
-  ],
   "eBay | nome: modello diverso": [
-   "TCL 305i smartphone android 2GB ram + 6GB muse Blue Dual SIM Quad-Core",
-   "Motorola Razr 70 Plus 12+512GB 6.9\" 5G Pantone Mountain View ITA",
-   "Motorola Razr 70 Plus 12+512GB 6.9\" 5G Pantone Mountain View ITA",
-   "Motorola razr 70 plus 17,5 cm (6.9\") Doppia SIM Android 16.0 5G USB tipo-C 12 GB",
-   "Motorola razr 70 plus 6.9\" SIM Android 16.0 5G USB tipo-C Smartphone PBCF0004SE"
-  ],
-  "eBay | nome: marca assente": [
-   "Smartphone 6,9\" 70 PRO NXTPAPER 5G Nebula gold ( 256GB Ram 8GB Batteria 5200mAh",
-   "Smartphone 6,9\" 70 PRO NXTPAPER 5G Nebula gold ( 512GB Ram 8GB Batteria 5200mAh",
-   "Smartphone 7,6\" GALAXY AI Z FOLD8 5G Cream ( 256GB Ram 12GB Batteria 4800mAh )",
-   "Smartphone 7,6\" GALAXY AI Z FOLD8 5G Lavender ( 256GB Ram 12GB Batteria 4800mAh",
-   "telefono cellulare android"
+   "Samsung Galaxy Tab A7 SM-T500 32GB, Wi-Fi, 10,4\" - Dark Gray",
+   "Samsung Galaxy Tab A7 SM-T500 32GB, Wi-Fi, 10,4\" - Dark Gray",
+   "Samsung Galaxy Tab A7 SM-T500 32GB, Wi-Fi, 10,4\" - Dark Gray",
+   "Samsung Galaxy Tab A7 SM-T500 32GB, Wi-Fi, 10,4\" - Dark Gray",
+   "Samsung Galaxy Tab A7 SM-T500 32GB, Wi-Fi, 10,4\" - Dark Gray"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Samsung Galaxy Z Fold8 Ultra 256GB Graphite 12GB RAM 5G Pari al Nuovo",
-   "Smartphone Oppo Reno 16 FS 5G purple black        Bundle Box con cover magnetic",
-   "Smartphone Oppo Reno 16 Pro 5G starlight black    Bundle Box con cover magnetic",
-   "Smartphone Oppo Reno 16 FS 5G pop white           Bundle Box con cover magnetic",
-   "Samsung Galaxy Z Flip 8 256GB Color Crema+Custodia magnetica trasparente"
+   "Lenovo TABLET IDEA TAB 10.1 + COVER WIFI 4/128GB AND14 GREY",
+   "Tablet Lenovo 10.1 FHD 4GB 128GB Android 14 WiFi 6 Clear Case Polar Blue",
+   "Lenovo Tab M10 HD 10,1\" 64GB Wi-Fi+4G (Sbloccato) Tablet - con Custodia",
+   "Lenovo Tab M10 FHD Plus 2.ª Gen 10,3\" 64GB Wi-Fi Tablet, custodia",
+   "Samsung Galaxy Tab S10 FE+ plus 5G 256 GB + Book cover keyboard Slim ITA"
+  ],
+  "eBay | nome: marca assente": [
+   "amsung Galaxy Tab S10 FE 10,9\" 128GB 8GB RAM Wi-Fi Grigio S Pen NUOVO SIGILLATO",
+   "Tablet 13,1\" GALAXY TAB S10 FE+ WiFi Gray ( 128GB Ram 8GB ) SM X620NZAREUE",
+   "Galaxy Tab a7 Lite",
+   "Tablet 11,5\" NXTPAPER 11 Plus Bundle WiFi Space gray ( 256GB Ram 16GB ) 9469X2",
+   "Tablet 11,5\" NXTPAPER 11 Plus WiFi Dark grey ( 256GB Ram 8GB ) 9469X2 2CLCA111"
   ],
   "eBay | codice a barre ma modello diverso": [
-   "Lenovo ThinkPad T14s 2-in-1 Gen 1 Notebook",
-   "HP Notebook EliteBook 8 G1i 14\" Intel Core Ultra 5 226V Argento 16GB RAM",
-   "HP Notebook EliteBook 8 G1a 14\" WUXGA AMD Ryzen AI 7 350 Argento",
-   "HP Elitebook 8 G1a AMD Ryzen AI 7 350 16GB AMD Radeon Graphics 512GB 14\" WUXGA W",
-   "HP HP EliteBook 8 G1a 14 Next Gen AI Wolf Pro Security Notebook"
+   "HP MONITOR CURVO 34 LED VA 21:9 WQHD 5MS 250 CDM, REG ALTEZZA, USB-C, DP/HDMI, M",
+   "HP MONITOR CURVO 34 LED VA 21:9 WQHD 5MS 250 CDM, REG ALTEZZA, USB-C, DP/HDMI, M",
+   "HP MONITOR CURVO 34 LED VA 21:9 WQHD 5MS 250 CDM, REG ALTEZZA, USB-C, DP/HDMI, M",
+   "Dell Monitor UltraSharp 49\" 5K Ultra HD Curvo Nero Argento"
+  ],
+  "eBay | codice a barre ma marca assente": [
+   "P34HC G4 MONITOR WQHD CURVO"
+  ],
+  "eBay | codice a barre ma titolo da accessorio/usato": [
+   "HP P34hc G4 Curved Monitor 34\" Schermo piatto (tft/lcd) 86,4 cm 21Y56AA#ABB"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -62,8 +61,8 @@
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Pearl White",
-   "Xiaomi Clip Graphite Black"
+   "Xiaomi Clip Frost Purple",
+   "Xiaomi Clip Sand Gold"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi Magnetic Remote Stand Silver",
@@ -76,8 +75,8 @@
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
    "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones White",
-   "Xiaomi Type-C Earphones Black"
+   "Xiaomi Type-C Earphones Black",
+   "Xiaomi Type-C Earphones White"
   ],
   "GSMnet IT | negozio di accessori": [
    "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 64Gb per Apple Lightning S",
