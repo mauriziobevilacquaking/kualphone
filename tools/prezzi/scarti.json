@@ -1,10 +1,11 @@
 {
- "agg": "2026-12-16T01:33:44.038Z",
- "totale_scartati": 27442,
+ "agg": "2026-12-16T02:29:32.897Z",
+ "totale_scartati": 27130,
  "per_motivo": {
   "Xiaomi IT | non disponibile": 650,
-  "Xiaomi IT | nessun prodotto del catalogo": 732,
+  "Xiaomi IT | nessun prodotto del catalogo": 411,
   "Xiaomi IT | accessorio o ricambio": 23,
+  "Xiaomi IT | prezzo troppo basso (accessorio?)": 9,
   "GSMnet IT | negozio di accessori": 26036,
   "Xiaomi | controllo finale: non è il prodotto": 1
  },
@@ -29,6 +30,13 @@
    "Xiaomi 18 Pro Silicone Magnetic Case",
    "Mijia Capsule Coffee Machine",
    "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover"
+  ],
+  "Xiaomi IT | prezzo troppo basso (accessorio?)": [
+   "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
+   "Xiaomi Smart Temperature and Humidity Monitor 3",
+   "Xiaomi Dust Mite Vacuum Cleaner",
+   "Xiaomi Type-C Earphones Black",
+   "Xiaomi Type-C Earphones White"
   ],
   "GSMnet IT | negozio di accessori": [
    "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 64Gb per Apple Lightning S",

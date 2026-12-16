@@ -40,6 +40,7 @@
 <url><loc>https://kualphone.com/marca/asus/</loc></url>
 <url><loc>https://kualphone.com/marca/indesit/</loc></url>
 <url><loc>https://kualphone.com/marca/dell/</loc></url>
+<url><loc>https://kualphone.com/marca/xiaomi/</loc></url>
 <url><loc>https://kualphone.com/marca/hp-poly/</loc></url>
 <url><loc>https://kualphone.com/marca/motorola/</loc></url>
 <url><loc>https://kualphone.com/marca/acer/</loc></url>
@@ -186,8 +187,14 @@
 <url><loc>https://kualphone.com/categoria/monitor--lg-32un650-4k/</loc></url>
 <url><loc>https://kualphone.com/categoria/monitor--samsung-odyssey-g5-27/</loc></url>
 <url><loc>https://kualphone.com/categoria/monitor--xiaomi-g27i/</loc></url>
+<url><loc>https://kualphone.com/offerte/tv/</loc></url>
+<url><loc>https://kualphone.com/offerte/tablet/</loc></url>
 <url><loc>https://kualphone.com/offerte/smartwatch/</loc></url>
+<url><loc>https://kualphone.com/offerte/cuffie/</loc></url>
+<url><loc>https://kualphone.com/offerte/monitor/</loc></url>
 <url><loc>https://kualphone.com/offerte/console/</loc></url>
+<url><loc>https://kualphone.com/offerte/aspirapolvere/</loc></url>
+<url><loc>https://kualphone.com/offerte/altoparlanti/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tv/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tablet/</loc></url>
 <url><loc>https://kualphone.com/catalogo/smartwatch/</loc></url>
@@ -208,6 +215,13 @@
 <url><loc>https://kualphone.com/catalogo/fotocamere/</loc></url>
 <url><loc>https://kualphone.com/catalogo/altoparlanti/</loc></url>
 <url><loc>https://kualphone.com/catalogo/telefoni--3/</loc></url>
+<url><loc>https://kualphone.com/migliori/tv/</loc></url>
+<url><loc>https://kualphone.com/migliori/tablet/</loc></url>
+<url><loc>https://kualphone.com/migliori/smartwatch/</loc></url>
+<url><loc>https://kualphone.com/migliori/cuffie/</loc></url>
+<url><loc>https://kualphone.com/migliori/monitor/</loc></url>
+<url><loc>https://kualphone.com/migliori/aspirapolvere/</loc></url>
+<url><loc>https://kualphone.com/migliori/altoparlanti/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tv--2/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tablet--2/</loc></url>
 <url><loc>https://kualphone.com/catalogo/smartwatch--2/</loc></url>
@@ -230,6 +244,7 @@
 <url><loc>https://kualphone.com/catalogo/telefoni--4/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tv--3/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tablet--3/</loc></url>
+<url><loc>https://kualphone.com/catalogo/smartwatch--3/</loc></url>
 <url><loc>https://kualphone.com/catalogo/cuffie--3/</loc></url>
 <url><loc>https://kualphone.com/catalogo/portatili--3/</loc></url>
 <url><loc>https://kualphone.com/catalogo/monitor--3/</loc></url>
@@ -304,6 +319,7 @@
 <url><loc>https://kualphone.com/catalogo/frigoriferi--8/</loc></url>
 <url><loc>https://kualphone.com/catalogo/telefoni--10/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tv--9/</loc></url>
+<url><loc>https://kualphone.com/catalogo/cuffie--9/</loc></url>
 <url><loc>https://kualphone.com/catalogo/portatili--9/</loc></url>
 <url><loc>https://kualphone.com/catalogo/lavatrici--9/</loc></url>
 <url><loc>https://kualphone.com/catalogo/frigoriferi--9/</loc></url>
@@ -317,6 +333,7 @@
 <url><loc>https://kualphone.com/catalogo/telefoni--13/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tv--12/</loc></url>
 <url><loc>https://kualphone.com/catalogo/portatili--12/</loc></url>
+<url><loc>https://kualphone.com/catalogo/telefoni--14/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tv--13/</loc></url>
 <url><loc>https://kualphone.com/catalogo/portatili--13/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tv--14/</loc></url>
@@ -330,4 +347,5 @@
 <url><loc>https://kualphone.com/catalogo/tv--19/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tv--20/</loc></url>
 <url><loc>https://kualphone.com/catalogo/tv--21/</loc></url>
+<url><loc>https://kualphone.com/catalogo/tv--22/</loc></url>
 </urlset>
