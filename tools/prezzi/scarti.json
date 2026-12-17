@@ -1,55 +1,16 @@
 {
- "agg": "2026-12-16T22:04:28.510Z",
- "totale_scartati": 28595,
+ "agg": "2026-12-17T01:23:35.609Z",
+ "totale_scartati": 27378,
  "per_motivo": {
-  "eBay | nome: modello diverso": 918,
-  "eBay | nome: titolo da accessorio/usato": 175,
-  "eBay | nome: marca assente": 107,
-  "eBay | codice a barre ma modello diverso": 4,
-  "eBay | codice a barre ma marca assente": 1,
-  "eBay | codice a barre ma titolo da accessorio/usato": 1,
   "Xiaomi IT | non disponibile": 657,
   "Xiaomi IT | nessun prodotto del catalogo": 298,
   "Xiaomi IT | accessorio o ricambio": 147,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 9,
   "GSMnet IT | negozio di accessori": 26249,
-  "eBay | controllo finale: non è il prodotto": 27,
+  "eBay | controllo finale: non è il prodotto": 16,
   "Xiaomi | controllo finale: non è il prodotto": 2
  },
  "esempi": {
-  "eBay | nome: modello diverso": [
-   "Samsung Galaxy Tab A7 SM-T500 32GB, Wi-Fi, 10,4\" - Dark Gray",
-   "Samsung Galaxy Tab A7 SM-T500 32GB, Wi-Fi, 10,4\" - Dark Gray",
-   "Samsung Galaxy Tab A7 SM-T500 32GB, Wi-Fi, 10,4\" - Dark Gray",
-   "Samsung Galaxy Tab A7 SM-T500 32GB, Wi-Fi, 10,4\" - Dark Gray",
-   "Samsung Galaxy Tab A7 SM-T500 32GB, Wi-Fi, 10,4\" - Dark Gray"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Lenovo TABLET IDEA TAB 10.1 + COVER WIFI 4/128GB AND14 GREY",
-   "Tablet Lenovo 10.1 FHD 4GB 128GB Android 14 WiFi 6 Clear Case Polar Blue",
-   "Lenovo Tab M10 HD 10,1\" 64GB Wi-Fi+4G (Sbloccato) Tablet - con Custodia",
-   "Lenovo Tab M10 FHD Plus 2.ª Gen 10,3\" 64GB Wi-Fi Tablet, custodia",
-   "Samsung Galaxy Tab S10 FE+ plus 5G 256 GB + Book cover keyboard Slim ITA"
-  ],
-  "eBay | nome: marca assente": [
-   "amsung Galaxy Tab S10 FE 10,9\" 128GB 8GB RAM Wi-Fi Grigio S Pen NUOVO SIGILLATO",
-   "Tablet 13,1\" GALAXY TAB S10 FE+ WiFi Gray ( 128GB Ram 8GB ) SM X620NZAREUE",
-   "Galaxy Tab a7 Lite",
-   "Tablet 11,5\" NXTPAPER 11 Plus Bundle WiFi Space gray ( 256GB Ram 16GB ) 9469X2",
-   "Tablet 11,5\" NXTPAPER 11 Plus WiFi Dark grey ( 256GB Ram 8GB ) 9469X2 2CLCA111"
-  ],
-  "eBay | codice a barre ma modello diverso": [
-   "HP MONITOR CURVO 34 LED VA 21:9 WQHD 5MS 250 CDM, REG ALTEZZA, USB-C, DP/HDMI, M",
-   "HP MONITOR CURVO 34 LED VA 21:9 WQHD 5MS 250 CDM, REG ALTEZZA, USB-C, DP/HDMI, M",
-   "HP MONITOR CURVO 34 LED VA 21:9 WQHD 5MS 250 CDM, REG ALTEZZA, USB-C, DP/HDMI, M",
-   "Dell Monitor UltraSharp 49\" 5K Ultra HD Curvo Nero Argento"
-  ],
-  "eBay | codice a barre ma marca assente": [
-   "P34HC G4 MONITOR WQHD CURVO"
-  ],
-  "eBay | codice a barre ma titolo da accessorio/usato": [
-   "HP P34hc G4 Curved Monitor 34\" Schermo piatto (tft/lcd) 86,4 cm 21Y56AA#ABB"
-  ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
    "Mijia Refrigerator Pro Multi-Door 546L Cross Door",
