@@ -67,3 +67,21 @@ html[data-kp=dark] .ccv i{background:#202838}
 .ftab{min-width:0;gap:5px;padding:10px 4px}.ftab i{flex:none;width:18px;text-align:center;line-height:1;overflow:hidden;font-size:15px}
 /* pulsante "Vai" nelle offerte: testo centrato e facile da toccare */
 .offer>.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+
+/* Ordina per: menu a tendina con icone */
+.osrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.oscnt{font-size:14px;color:var(--soft);min-width:0}.oscnt b{color:var(--ink)}
+.osort{position:relative;flex:none}
+.osb{display:flex;align-items:center;gap:9px;min-height:48px;padding:5px 12px 5px 6px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 4px 14px #1d223012}
+.osb[aria-expanded=true]{border-color:#19c37d;box-shadow:0 0 0 3px #19c37d33}
+.osb>span:not(.oic){display:flex;flex-direction:column;text-align:left;line-height:1.15;min-width:0}.osb small{font-size:11px;font-weight:700;color:var(--soft)}.osb b{font-size:14px;white-space:nowrap}.osv{flex:none;color:var(--soft)}
+.oic{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ic,#64748b) 16%,var(--card));color:var(--ic,#64748b)}.oic img{display:block;width:22px;height:auto}
+.osx{font:800 15px 'Plus Jakarta Sans',sans-serif;line-height:1}.osx i{font-style:normal;font-size:13px}
+.osbk{position:fixed;inset:0;z-index:30;background:#0a14281f}
+.osm{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(300px,88vw);max-height:62vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 48px #10231e40;padding:6px}
+.osi{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 10px;border:0;border-radius:14px;background:none;color:var(--ink);font:700 15px 'Plus Jakarta Sans',sans-serif;text-align:left;cursor:pointer}
+.osi>span:nth-child(2){flex:1;min-width:0}.osi.on{background:color-mix(in srgb,var(--good,#16a34a) 12%,var(--card))}.osi.on .oic{background:var(--ic);color:#fff}.osi.on .oic:has(img){background:color-mix(in srgb,var(--ic) 16%,var(--card))}.osok{flex:none;color:var(--good,#16a34a)}
+/* bollino KQ: cervello verde con il punteggio */
+.kqb{left:0!important;top:0!important;width:50px;height:42px;min-width:0!important;padding:0!important;display:block!important;background:none!important;clip-path:none!important}
+.kqb img{display:block;width:46px;height:auto;filter:drop-shadow(0 3px 4px #0003)}
+.kqb b{position:absolute;right:-3px;bottom:-1px;min-width:28px;height:23px;padding:0 6px;border-radius:99px;background:var(--c);color:#fff;font:800 14px/1 'Plus Jakarta Sans',sans-serif;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px #0003}
