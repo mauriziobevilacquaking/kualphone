@@ -50,3 +50,20 @@ html[data-kp=dark] .tgb{background:linear-gradient(135deg,#12293a,#231a38);borde
 .wsr b{width:18px;font-size:17px}.wsn{flex:1;min-width:0;font-weight:700;font-size:15px}.wsr em{font-style:normal;font-weight:800;color:#4a35d6;white-space:nowrap}
 .hxm{display:block;margin-top:10px;text-align:center;padding:12px;border-radius:999px;background:var(--card,#eef1f7);font-weight:800;text-decoration:none;color:inherit}
 html[data-kp=dark] .ccv i{background:#202838}
+
+/* righe prezzo dei negozi su telefono: testo a tutta larghezza, sotto prezzo e pulsante (prima il testo era schiacciato in una colonna stretta) */
+@media(max-width:560px){
+.offer{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info info" "v btn";row-gap:10px;column-gap:12px}
+.offer>span:first-child{grid-area:info;min-width:0}
+.offer .v{grid-area:v;font-size:24px}
+.offer>.btn{grid-area:btn;justify-self:end;min-width:104px;text-align:center}
+.offer.sto{grid-template-columns:42px minmax(0,1fr);grid-template-areas:"ic info" "btn btn"}
+.offer.sto>.sb{grid-area:ic}
+.offer.sto>span:nth-child(2){grid-area:info;min-width:0}
+.offer.sto>.btn{grid-area:btn;justify-self:stretch}
+}
+
+/* icone delle schede Preferiti/Visti/Confronto: larghezza fissa (il simbolo ⇄ si sovrapponeva alla scritta) */
+.ftab{min-width:0;gap:5px;padding:10px 4px}.ftab i{flex:none;width:18px;text-align:center;line-height:1;overflow:hidden;font-size:15px}
+/* pulsante "Vai" nelle offerte: testo centrato e facile da toccare */
+.offer>.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}

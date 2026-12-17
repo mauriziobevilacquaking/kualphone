@@ -1,6 +1,12 @@
 # Decisioni prese da Claude senza chiedere (regola zero, 16/12/2026)
 Si chiede a Maurizio solo per: login, password, codici, termini, soldi. Il resto si decide qui, con il motivo.
 
+## 17/12 – Prezzi giusti, eBay solo "Nuovo", schede lista (richiesta di Maurizio, chat "Modifica Kualphone")
+- **Divari di prezzo**: causa = offerte abbinate al modello vicino ("Honor 600 Smart 5G 128GB" preso per "Honor 600 5G"; "Redmi Watch 5" per "Xiaomi Watch 5"; "Redmi Buds 6 Play" per "Xiaomi Buds 6"; 128 GB contro 512 GB). `tools/prezzi/aggiorna.js`: nuova `varianteDiversa()` (parola prima/dopo il nome, 4G contro 5G, tablet con/senza SIM, memoria diversa dalla scheda) dentro `modelloIntero()` e `stessoModello()`; regola "prezzo sospetto" (offerta sotto il 55% della successiva = tolta). Modalità `node tools/prezzi/aggiorna.js --ricontrolla`: ripulisce `prezzi.js` senza chiamare i negozi.
+- **eBay "Aperto - mai usato"**: il filtro `NEW` di eBay include anche "nuovo altro" (1500). Ora `conditionIds:{1000}` + controllo `conditionId` su ogni annuncio + parole "aperto/mai usato" nei titoli scartati. Le offerte eBay vecchie senza verifica sono state tolte da `prezzi.js` (campo `cn:1` = condizione verificata); tornano da sole nei giri successivi (cache voci senza `cond` rifatta). Effetto temporaneo: meno prodotti con prezzo → alcune schede passano a livello B/C per qualche ora/giorno.
+- **Amazon senza prezzo**: non si può oggi. Il prezzo Amazon.it arriva solo dall'API Amazon (si sblocca dopo 3 vendite col tag kualphone-21) o da servizi a pagamento. Niente prezzi inventati né letti dal sito Amazon. Si riapre quando Maurizio ha le 3 vendite: servono le chiavi PA-API/Creators API e un modulo in `aggiorna.js`.
+- **Lista telefoni**: scheda ridisegnata (foto, nome, marca, 4 dati, e riga "Miglior prezzo" sempre in fondo e allineata; prima il prezzo si sovrapponeva alla marca). Righe offerta su telefono: testo a tutta larghezza, sotto prezzo e pulsante. Schede Preferiti/Visti/Confronto: icona a larghezza fissa. Nessuno sforamento orizzontale a 320/360/390 px su 34 pagine campione.
+
 ## Definizione di "fatto" (non scritta nel brief: la fisso io)
 Un turno è finito quando è tutto verde:
 1. Costruzione del sito senza errori e `tools/test.js` = "NESSUN PROBLEMA".

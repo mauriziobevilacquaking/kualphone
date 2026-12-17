@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto (17 dicembre 2026, mattina)
 
+## 17/12 mattina (2) – prezzi giusti e schede (chat "Modifica Kualphone")
+- Dettagli e motivi in `docs/DECISIONI.md` (sezione 17/12). In breve: controlli più severi sui modelli (`varianteDiversa`), eBay solo "Nuovo" vero, `--ricontrolla` per ripulire `prezzi.js`, scheda lista telefoni ridisegnata, righe offerta su telefono sistemate.
+- **Da guardare dopo i prossimi giri "Prezzi veri"**: quanti prodotti tornano con prezzo eBay (prima del 17/12: 282 offerte eBay, oggi 0 finché non si rifanno i controlli); livelli A/B/C in sitemap.
+- **Amazon**: prezzo non mostrabile finché non arrivano le 3 vendite (API Amazon).
+
 ## 17/12 mattina – SEO (chat "Crea Seo")
 - **Solo `tools/prerender.js`** (nessuna modifica a config.json, prezzi, chiavi o orari dei workflow). Il push fa partire da solo "Costruisci sito" (~15 min).
 - **Schede `/prodotto/…`**: descrizione per Google fatta con dati veri della scheda (2-3 caratteristiche in evidenza, numero di specifiche, "prezzi da X €" solo se c'è un'offerta vera; se due schede coincidono si aggiunge il codice modello). Prima: 2.017 pagine con descrizione < 60 caratteri e 129 identiche. Immagine social (`og:image`) = foto della scheda, `og:type=product`.
