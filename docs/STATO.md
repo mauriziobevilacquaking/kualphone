@@ -257,3 +257,8 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - **eBay attivo (16/12 13:36)**: mancava "Enable OAuth" sulla chiave Production (attivato da Maurizio). Primo giro: 93 offerte per nome + 27 per codice a barre → prodotti con prezzo vero da 152 a **242**. Aggiunto controllo "stesso modello" sulle offerte per codice a barre (i venditori a volte usano l'EAN sbagliato: A17 su A54, S23 Ultra su S22 Ultra, G75 su G52): 5 offerte su 27 tolte.
 - Resa per codice a barre ~6% a giro (eBay non ha tutti i modelli): a catalogo completo (2 giorni) si stimano 300–400 schede in più.
 - **Kelkoo (16/12 14:34)**: domanda sulla clausola 7.1 inviata dal modulo kelkoogroup.com/en/contact-us (conferma "Thank you for your submission"). Risposta attesa a info@kualphone.com. Se l'esclusiva vale solo per i negozi Kelkoo e le altre reti sono ammesse → firmare e collegare (`KELKOO_TOKEN` già previsto nel workflow). Se vieta altre reti → non firmare.
+
+## 17/12 pomeriggio – chat SITO
+- Scoperto il blocco GitHub (pagamenti): tutti i workflow falliscono dal mattino. Prezzi fermi a 341/6.780. Dettagli e cosa manca: `docs/RIPARTENZA.md`.
+- Codice: filtri eBay più severi + ripiego eBay Europa (DE/FR/ES); `prezzi.yml` con `--autostash`. Non ancora visto girare dal vivo.
+- Posta: nessuna risposta Kelkoo/Awin/eBay; Tradedoubler rifiutato. Awin: sessione scaduta, serve il login di Maurizio.

@@ -72,3 +72,10 @@ Azioni rimaste: 6 (1 già fatta, 3 bloccanti, 3 opzionali). Non delegabili: Awin
 
 ## 17/12 – GitHub Actions fermo (URGENTE)
 Dalle 04:54 (ora italiana) 17/12 tutti i compiti automatici (Prezzi veri, Vetrina Telegram, Costruisci sito) non partono: "pagamenti falliti o limite di spesa". Maurizio: GitHub → Settings → Billing and plans → controllare metodo di pagamento e limite di spesa (può essere che i minuti gratis del mese siano finiti). Nessuna spesa senza averlo guardato prima. Nel frattempo il sito si ricostruisce a mano da qui (`python3 tools/split.py && node tools/prerender.js`, poi commit di `public/`).
+
+## 17/12 – NUOVE (soldi e login)
+- **0. GitHub bloccato per pagamento** (priorità assoluta): Settings → Billing and plans → sistemare il metodo di pagamento e alzare il limite di spesa (oppure decidere di rendere il repo pubblico). Senza, prezzi e sito non si aggiornano.
+- **1e. Awin**: rifare il login (sessione scaduta) e iscriversi ad AliExpress IT (merchant 12251, aperto a tutti in Italia).
+- **1f. Admitad / Effiliation / Kwanko**: iscrizione come editore (dati e termini suoi).
+- **1g. Gmail bevilacquaking@gmail.com**: il browser cloud chiede il codice di sicurezza (g.co/sc); usare il browser integrato dell'app desktop (già collegato) oppure "Take control".
+- **1h. TikTok**: tre mail su @iolandasardisco5 (nuovo accesso, codice, cambio password): controllare se era lui.

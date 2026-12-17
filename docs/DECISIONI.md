@@ -49,3 +49,10 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - Candidature Awin: una per volta, perché ogni modulo chiede la spunta dei termini (di Maurizio). Pixmania IT è la prima (fa elettronica, ha feed).
 
 - 16/12 sera: Maurizio dice **no** a dati personali, nomi e a citare i dati dei produttori sul sito. Quindi: niente nome/foto/P.IVA/sede in "Chi siamo" e piè di pagina (restano solo quelli già nella Privacy, minimo di legge), testo "Come scegliamo" senza Icecat/produttori. Rischio noto per le reti (audit 16/12): senza dati aziendali visibili le reti selettive possono rifiutare.
+
+## 17/12 – chat SITO
+- Blocco GitHub (pagamenti): causa dei prezzi fermi. Non ho cambiato i cron; la scelta (pagare / repo pubblico / altro) è di Maurizio. Se paga: portare `prezzi.yml` a ogni 6 ore.
+- Passo "Pubblica" di prezzi.yml: `git pull --rebase --autostash` (prima falliva con "unstaged changes").
+- eBay Europa (DE/FR/ES) solo come ripiego quando l'Italia non dà 2 conferme; spedizione ≤15%; max 120 chiamate UE a giro; offerte marcate `eu`. Motivo: coprire più prodotti senza abbassare la precisione.
+- 100% dei prezzi non è un obiettivo onesto: restano senza prezzo i modelli senza offerte reali; quelle schede restano scheda tecnica (noindex).
+- Reti affiliate: iscrizione come editore è gratuita; la tabella ricevuta con "fee ~1.000 €" parla di costi per gli inserzionisti. Kelkoo/Twenga/Connexity/Trovaprezzi sono comparatori dove i negozi pagano a click: non sono reti per KualPhone.
