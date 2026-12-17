@@ -68,3 +68,7 @@ La sitemap ha lo stesso indirizzo di prima, Google la rilegge da solo. Solo se v
 
 ---
 Azioni rimaste: 6 (1 già fatta, 3 bloccanti, 3 opzionali). Non delegabili: Awin (candidature), Tradedoubler, eBay.
+
+
+## 17/12 – GitHub Actions fermo (URGENTE)
+Dalle 04:54 (ora italiana) 17/12 tutti i compiti automatici (Prezzi veri, Vetrina Telegram, Costruisci sito) non partono: "pagamenti falliti o limite di spesa". Maurizio: GitHub → Settings → Billing and plans → controllare metodo di pagamento e limite di spesa (può essere che i minuti gratis del mese siano finiti). Nessuna spesa senza averlo guardato prima. Nel frattempo il sito si ricostruisce a mano da qui (`python3 tools/split.py && node tools/prerender.js`, poi commit di `public/`).

@@ -6,6 +6,7 @@
 - **Titoli/descrizioni** riscritti con le parole che la gente cerca: `/telefono/`, `/tv/`, `/categoria/`, `/catalogo/` (+ pagina N), `/marca/`, `/migliori/`, `/offerte/`, `/migliori-sotto/`, `/confronto/`, `/guide/` (prima la descrizione era "Domanda 1 di 6"), `/sim/`. Funzione `seoPagina` in `prerender.js`.
 - **Home**: dati strutturati WebSite + Organization (nome, indirizzo del sito, logo, Instagram e Telegram; nessun dato personale).
 - **Controllo in costruzione**: riga "SEO: titoli uguali / descrizioni uguali / titoli >65 / descrizioni <60" nel registro; solo avviso, non blocca.
+- **SEO online** (17/12 ~08:20): sito ricostruito a mano da qui e pubblicato (7.221 pagine, 0 titoli e 0 descrizioni uguali, nessun errore JS; sitemap invariata: 2.054 schede). Verificato dal vivo (scheda Galaxy A56). ATTENZIONE: GitHub Actions fermo dalle 04:54 (vedi `docs/AZIONI-UTENTE.md`): prezzi e Telegram non girano finché Maurizio non sistema i pagamenti/limite. In locale `split.py` va lanciato PRIMA di `prerender.js` (rigenera `src/body.html`). `test.js` segnala "link # rimasti" su 2 schede (acer-aspire-a17-51m-70g1, honor-400): non legato alla SEO, da guardare.
 - **Da fare dopo**: guardare in Search Console (Pagine, Rendimento) tra 7-10 giorni; testi lunghi tipo guida ("come scegliere uno smartphone") non esistono ancora: le pagine `/guide/` sono test a domande, con poco testo.
 
 ## 16/12 sera – chat SITO (prezzi, affiliazioni, posta, Google)
