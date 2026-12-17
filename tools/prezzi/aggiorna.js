@@ -72,7 +72,7 @@ const lite = p => { const t = p.t.filter((w, i, a) => !/^\d+(gb|tb)$/.test(w) &&
 //  A) i ~144 prodotti con prezzo di listino, cercati per nome (come prima)
 //  B) tutto il catalogo con codice a barre, a fette di 400 per giro; i risultati restano in tools/prezzi/ebay-cache.json per 4 giorni
 // titoli da escludere sempre: usato mascherato, preordini, edizioni da collezione, esemplari difettosi
-const NO_EB = /ricondizionat|refurbish|usat[oa]\b|used|difettos|per ricambi|non funzionante|solo scatola|box only|dummy|vetrina|pari al nuov|come nuov|seminuov|semi nuov|open ?box|preorder|pre-order|preordine|pre ordine|collector|esposizione|grade [a-c]\b|exdemo|ex demo|b-?stock|eccellente|ottim[eo] condizioni|buone condizioni|scatola aperta|versione cina|versione globale|global version|us version|\bchina\b|\bcina\b|\b(sm-)?[a-z]\d{3,4}u1?\b|vibrat|digitizer|\blcd\b|touch frame|schermo (gl|lcd|di ricambio)|\bglass\b|testarlo|aperto solo|delivery in|\d+-\d+ days|\bglobal\b|ricambio|sostituzione/i;
+const NO_EB = /ricondizionat|refurbish|usat[oa]\b|used|difettos|per ricambi|non funzionante|solo scatola|box only|dummy|vetrina|pari al nuov|come nuov|seminuov|semi nuov|open ?box|preorder|pre-order|preordine|pre ordine|collector|esposizione|grade [a-c]\b|exdemo|ex demo|b-?stock|eccellente|ottim[eo] condizioni|buone condizioni|scatola aperta|versione cina|versione globale|global version|us version|\bchina\b|\bcina\b|\b(sm-)?[a-z]\d{3,4}u1?\b|gebraucht|generalüberholt|defekt|bastler|ersatzteil|occasion|reconditionn|d.occasion|pi[eè]ces d|reacondicionad|segunda mano|usado|repuesto|para piezas|vibrat|digitizer|\blcd\b|touch frame|schermo (gl|lcd|di ricambio)|\bglass\b|testarlo|aperto solo|delivery in|\d+-\d+ days|\bglobal\b|ricambio|sostituzione/i;
 const EBAY_CAT = { telefono: "9355", tv: "11071", tablet: "171485", laptop: "177", watch: "178893", buds: "112529", console: "139971", monitor: "80053" };
 const EBAY_CF = path.join(__dirname, "ebay-cache.json");
 async function ebay() {
@@ -88,9 +88,9 @@ async function ebay() {
     "X-EBAY-C-ENDUSERCTX": `affiliateCampaignId=${env.EBAY_CAMPAIGN_ID.trim()},affiliateReferenceId=kualphone` };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   let stop = false, err = 0;
-  const cerca = async q => {
+  const cerca = async (q, mp) => {
     for (let k = 0; k < 3; k++) {
-      const r = await fetch("https://api.ebay.com/buy/browse/v1/item_summary/search?" + q, { headers: H });
+      const r = await fetch("https://api.ebay.com/buy/browse/v1/item_summary/search?" + q, { headers: mp ? { ...H, "X-EBAY-C-MARKETPLACE-ID": mp } : H });
       if (r.status === 429) { stop = true; log("eBay: limite giornaliero raggiunto, mi fermo"); return null; }
       if (r.ok) return r.json();
       if (r.status >= 500) { await sleep(1500); continue; }
@@ -143,7 +143,8 @@ async function ebay() {
   // C) ricerca per NOME per telefoni, tablet, smartwatch, cuffie, console del catalogo (resa molto più alta del codice a barre)
   const LN = PROD.filter(p => p.ice && NAME_CATS[p.c]), NSLICE = 250;
   const MINN = { telefoni: 90, tablet: 90, smartwatch: 40, cuffie: 25, console: 150 };
-  let nf = 0, nn = 0;
+  let nf = 0, nn = 0, eub = 0;
+  const EUBUD = 120;
   for (let i = 0; i < Math.min(NSLICE, LN.length); i++) {
     if (stop) break;
     const p = lite(LN[((cache.cur2 || 0) + i) % LN.length]);
@@ -151,22 +152,32 @@ async function ebay() {
     const nomeQ = String(p.n).replace(/\b\d+\s?(gb|tb)\b/gi, "").replace(/\s+/g, " ").trim();
     const q = new URLSearchParams({ q: toks(nomeQ).includes(b0) ? nomeQ : (p.b || "") + " " + nomeQ, limit: "50", category_ids: NAME_CATS[p.c],
       filter: "buyingOptions:{FIXED_PRICE},conditions:{NEW},priceCurrency:EUR,deliveryCountry:IT,itemLocationCountry:IT" });
-    const j = await cerca(q); nf++;
+    let j = await cerca(q); nf++;
     if (!j) { await sleep(120); continue; }
-    let ok = [];
-    for (const it of j.itemSummaries || []) {
+    let ok = [], eu = "";
+    const prova = (jj) => { const r = [];
+    for (const it of jj.itemSummaries || []) {
       const v = +it.price?.value, sp = +(it.shippingOptions?.[0]?.shippingCost?.value || 0), ti = it.title || "";
       if (!(v >= (MINN[p.c] || 50))) continue;
       if (sp > v * 0.5) continue;
       if (ACC.test(" " + norm(ti) + " ") || NO_EB.test(ti)) { scarta("eBay", "nome: titolo da accessorio/usato", ti); continue; }
       if (b0 && !toks(ti).includes(b0)) { scarta("eBay", "nome: marca assente", ti); continue; }
       if (!modelloIntero(p, ti) || !stessoModello(p, ti)) { scarta("eBay", "nome: modello diverso", ti); continue; }
-      ok.push({ v, sp, ti, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: (it.itemLocation?.country || "IT") === "IT" });
+      r.push({ v, sp, ti, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: (it.itemLocation?.country || "IT") === "IT" });
+    }
+    return r; };
+    ok = prova(j);
+    // Europa: se in Italia non c'è conferma, provo eBay DE/FR/ES con spedizione verso l'Italia (stesso giro, 1 chiamata in più, max EUBUD per giro)
+    if (ok.length < 2 && eub < EUBUD && !stop) {
+      const mp = ["EBAY_DE", "EBAY_FR", "EBAY_ES"][(i + eub) % 3]; eub++;
+      const q2 = new URLSearchParams(q); q2.delete("category_ids"); q2.set("filter", "buyingOptions:{FIXED_PRICE},conditions:{NEW},priceCurrency:EUR,deliveryCountry:IT");
+      const j2 = await cerca(q2, mp);
+      if (j2) { const o2 = prova(j2).filter(o => o.sp <= o.v * 0.15); if (o2.length >= 2) { ok = o2; eu = mp; } }
     }
     // senza prezzo di listino servono almeno 2 annunci italiani dello stesso modello (conferma reciproca); il più economico non può stare sotto il 60% della mediana
     if (ok.length >= 2) { const vs = ok.map(o => o.v).sort((a, b) => a - b), med = vs[Math.floor((vs.length - 1) / 2)]; ok = ok.filter(o => o.v >= med * 0.6); } else ok = [];
     ok.sort((a, b) => (a.v + a.sp) - (b.v + b.sp));
-    if (ok[0]) { cache.o[p.k] = { ...ok[0], t: now, via: "nome", q: 2 }; nn++; }
+    if (ok[0]) { cache.o[p.k] = { ...ok[0], t: now, via: "nome", q: 2, ...(eu ? { eu } : {}) }; nn++; }
     await sleep(120);
   }
   cache.cur2 = ((cache.cur2 || 0) + nf) % Math.max(1, LN.length);
