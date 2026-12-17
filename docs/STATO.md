@@ -1,4 +1,12 @@
-# KualPhone – stato del progetto (16 dicembre 2026, sera)
+# KualPhone – stato del progetto (17 dicembre 2026, mattina)
+
+## 17/12 mattina – SEO (chat "Crea Seo")
+- **Solo `tools/prerender.js`** (nessuna modifica a config.json, prezzi, chiavi o orari dei workflow). Il push fa partire da solo "Costruisci sito" (~15 min).
+- **Schede `/prodotto/…`**: descrizione per Google fatta con dati veri della scheda (2-3 caratteristiche in evidenza, numero di specifiche, "prezzi da X €" solo se c'è un'offerta vera; se due schede coincidono si aggiunge il codice modello). Prima: 2.017 pagine con descrizione < 60 caratteri e 129 identiche. Immagine social (`og:image`) = foto della scheda, `og:type=product`.
+- **Titoli/descrizioni** riscritti con le parole che la gente cerca: `/telefono/`, `/tv/`, `/categoria/`, `/catalogo/` (+ pagina N), `/marca/`, `/migliori/`, `/offerte/`, `/migliori-sotto/`, `/confronto/`, `/guide/` (prima la descrizione era "Domanda 1 di 6"), `/sim/`. Funzione `seoPagina` in `prerender.js`.
+- **Home**: dati strutturati WebSite + Organization (nome, indirizzo del sito, logo, Instagram e Telegram; nessun dato personale).
+- **Controllo in costruzione**: riga "SEO: titoli uguali / descrizioni uguali / titoli >65 / descrizioni <60" nel registro; solo avviso, non blocca.
+- **Da fare dopo**: guardare in Search Console (Pagine, Rendimento) tra 7-10 giorni; testi lunghi tipo guida ("come scegliere uno smartphone") non esistono ancora: le pagine `/guide/` sono test a domande, con poco testo.
 
 ## 16/12 sera – chat SITO (prezzi, affiliazioni, posta, Google)
 - **eBay**: "Prezzi veri" gira bene (93 offerte per nome). Il codice a barre rendeva quasi zero (28 su 1.200 cercati): ora telefoni, tablet, smartwatch, cuffie e console del catalogo (~1.500 schede) si cercano **per nome** (250 a giro, solo venditori in Italia, almeno 2 annunci dello stesso modello, il più economico non sotto il 60% della mediana). Codice a barre: 150 a giro per le altre categorie. Totale ~544 ricerche a giro × 8 = sotto il limite eBay (~5.000/giorno). Primo giro di prova: prodotti con prezzo **243 → 399**; poi trovati errori (usato "Come Nuovo", preordine Switch 2 collector, versioni USA "…U", Cina, Smart Band 9 "Active") e stretti i controlli: `NO_EB` condiviso da tutte le strade eBay, finestra prezzo 60–150% del listino, "Active" è un modello diverso. Le offerte cache per nome vecchie sono svuotate (campo `q:2`).

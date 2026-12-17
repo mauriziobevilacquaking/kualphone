@@ -10,13 +10,13 @@ const BODY=fs.readFileSync(path.join(SRC,"body.html"),"utf8");
 const ver=f=>crypto.createHash("md5").update(fs.readFileSync(path.join(PUB,f))).digest("hex").slice(0,8);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const HREF=c=>(EN||process.env.KP_SITE_EN)?`\n<link rel="alternate" hreflang="${EN?"en-GB":"it"}" href="${CFG.site}${c}"><link rel="alternate" hreflang="${EN?"it":"en-GB"}" href="${EN?SITE_IT:process.env.KP_SITE_EN}${c}">`:"";
-function shell({title,desc,canon,noindex,app="",fab="",head=""}){
+function shell({title,desc,canon,noindex,app="",fab="",head="",ogimg="",ogtype="website"}){
  return `<!doctype html><html lang="${EN?"en":"it"}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta name="tdm-reservation" content="1">
 <link rel="canonical" href="${CFG.site}${canon}">${noindex?`\n<meta name="robots" content="${noindex===true?"noindex":noindex}">`:""}${head}
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${CFG.site}${canon}"><meta property="og:image" content="${CFG.site}/img/logo.jpg"><meta property="og:locale" content="${EN?"en_GB":"it_IT"}">${HREF(canon)}
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${CFG.site}${canon}"><meta property="og:type" content="${ogtype}"><meta property="og:image" content="${esc(ogimg||CFG.site+"/img/logo.jpg")}"><meta name="twitter:card" content="${ogimg?"summary_large_image":"summary"}"><meta property="og:locale" content="${EN?"en_GB":"it_IT"}">${HREF(canon)}
 <meta name="theme-color" content="#4a43b8"><link rel="icon" href="/img/logo.jpg"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://images.icecat.biz"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/app.css?v=${ver("app.css")}"></head><body>
@@ -27,7 +27,7 @@ ${BODY.replace('<div id="app"></div>',`<div id="app">${app}</div>`).replace('<di
 const TIT=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"tools/slug/titoli.json"),"utf8"))}catch(e){return{}}})();
 const PZ=(()=>{try{const s=fs.readFileSync(path.join(PUB,"data/prezzi.js"),"utf8");return JSON.parse(s.slice(s.indexOf("{"),s.lastIndexOf("}")+1))}catch(e){return{agg:"",p:{}}}})();
 const PD={};for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8")))){
- const n=(p.sp||[]).reduce((a,g)=>a+(Array.isArray(g[1])?g[1].length:1),0);PD[id]={n:p.n,code:p.code||"",c:p.c,full:n>=30&&!!p.img,A:!!(PZ.p["scheda:"+id]&&PZ.p["scheda:"+id].o.length)}}
+ const n=(p.sp||[]).reduce((a,g)=>a+(Array.isArray(g[1])?g[1].length:1),0);PD[id]={n:p.n,code:p.code||"",c:p.c,full:n>=30&&!!p.img,A:!!(PZ.p["scheda:"+id]&&PZ.p["scheda:"+id].o.length),b:p.b||"",y:p.y||0,hl:(p.hl||[]).filter(h=>Array.isArray(h)&&h[0]&&h[1]),ns:n,img:p.img||""}}
 const ACNT={};for(const x of Object.values(PD))if(x.A)ACNT[x.c]=(ACNT[x.c]||0)+1;
 const {nomeBreve}=require("./slug/normalizza");
 // titolo scheda: nome breve (+ codice modello se serve a distinguerla) + " — Prezzo e scheda tecnica | KualPhone", mai oltre 65 caratteri, taglio a fine parola
@@ -43,6 +43,52 @@ const TITOLI=(()=>{const T={},g={};for(const id in PD){T[id]=titolo(id);(g[T[id]
  const g2={};for(const id in T)(g2[T[id]]||=[]).push(id);for(const L of Object.values(g2))if(L.length>1)for(const id of L){const c=" "+id.slice(-14);T[id]=nomeBreve(PD[id].n,65-12-c.length)+c+" | KualPhone"}
  return T})();
 const livello=id=>{const x=PD[id];if(!x)return"C";if(x.A)return"A";if(x.full&&(ACNT[x.c]||0)>=20)return"B";return"C"};
+
+// ---- titoli e descrizioni per Google: le parole che la gente cerca, solo dati veri (nessun prezzo o voto inventato) ----
+const cap=(s,n)=>{s=String(s).replace(/\s+/g," ").trim();return s.length<=n?s:s.slice(0,n-1).replace(/\s\S*$/,"")+"…"};
+const TT=(...c)=>{for(const s of c)if(s.length<=65)return s;return cap(c[c.length-1],65)};
+const lw=s=>/^[A-Z][a-zà-ù]/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s;
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const prezzoMin=id=>{const pz=PZ.p["scheda:"+id],of=pz&&pz.o?pz.o.filter(o=>o.v>0):[];return of.length?Math.min(...of.map(o=>o.v)):0};
+function descScheda(id,extra=""){const x=PD[id];if(!x)return"";const nm=nomeBreve(x.n,extra?55:70)+extra,pr=prezzoMin(id);
+ const fine=pr?` Prezzi nei negozi da ${eur(pr)}.`:" Confrontala con altri modelli.";
+ let hl=x.hl.filter(h=>!/^(sì|si|no)$/i.test(String(h[1]).trim())).map(h=>`${h[0]}: ${h[1]}`).filter(t=>t.length<=40);
+ for(let k=Math.min(3,hl.length);k>=0;k--){const s=`${nm}: ${k?hl.slice(0,k).join(", ")+". ":""}Scheda tecnica con ${x.ns||"tutte le"} caratteristiche.${fine}`.replace(/\s+/g," ");if(s.length<=158||k===0)return cap(s,158)}}
+function seoPagina(x){
+ const u=x.u,t=x.title.replace(/ [–|] KualPhone$/,""),d=x.desc||"",n=x.h1||t;let m;
+ if(u==="/guide/"&&(m=d.match(/Domanda 1 di (\d+)/))){x.title=TT(`Quale smartphone scegliere? Test di ${m[1]} domande | KualPhone`);x.desc=`Rispondi a ${m[1]} domande e scopri lo smartphone giusto per te, con punteggio KQ qualità-prezzo. Gratis, senza registrarti.`}
+ else if(/^\/guide\/[^/]+\/$/.test(u)&&(m=d.match(/Domanda 1 di (\d+)/))){const c=t.replace(/^Ti aiutiamo a scegliere: /,"");
+  x.title=TT(`${c}: quale scegliere? Test di ${m[1]} domande | KualPhone`,`${c}: quale scegliere? Test | KualPhone`);
+  x.desc=cap(`Rispondi a ${m[1]} domande: ti consigliamo cosa scegliere tra ${lw(c)}, in base a come li usi. Gratis, senza registrarti.`,158)}
+ else if(/^\/(telefono|tv)\/[^/]+\/$/.test(u)||/^\/categoria\/[^/]+--[^/]+\/$/.test(u)){
+  x.title=TT(`${n}: prezzo, scheda tecnica e KQ | KualPhone`,`${n}: prezzo e scheda tecnica | KualPhone`,`${n} | KualPhone`);
+  x.desc=cap(`${n}: prezzi a confronto nei negozi italiani, punteggio KQ qualità-prezzo, caratteristiche, pro e contro e quanto vale nel tempo.`,158)}
+ else if(/^\/categoria\/[^/]+\/$/.test(u)&&(m=d.match(/^(\d+) modelli a confronto/))){
+  x.title=TT(`${t}: ${m[1]} modelli a confronto | KualPhone`,`${t}: modelli a confronto | KualPhone`);
+  x.desc=cap(`I ${m[1]} modelli di ${lw(t)} che confrontiamo, dal migliore per punteggio KQ qualità-prezzo, con caratteristiche e prezzi nei negozi italiani.`,158)}
+ else if(/^\/catalogo\/[^/]+\/$/.test(u)&&(m=d.match(/^(\d+) modelli con scheda/))){const pg=(t.match(/ – pagina (\d+)$/)||[])[1],c=t.replace(/ – pagina \d+$/,"");
+  x.title=pg?TT(`${c}: schede tecniche e prezzi, pagina ${pg} | KualPhone`,`${c}, pagina ${pg} | KualPhone`):TT(`${c}: ${m[1]} schede tecniche e prezzi | KualPhone`,`${c}: schede tecniche e prezzi | KualPhone`);
+  x.desc=cap(`${pg?`Pagina ${pg}. `:""}${m[1]} modelli di ${lw(c)} con scheda tecnica ufficiale: confronta caratteristiche e prezzi nei negozi italiani, dal miglior punteggio KQ.`,158)}
+ else if(/^\/marca\/[^/]+\/$/.test(u)&&(m=d.match(/^(\d+) modelli/))){const b=t.replace(/: modelli e prezzi$/,"");
+  x.title=TT(`${b}: tutti i modelli, prezzi e schede tecniche | KualPhone`,`${b}: modelli e prezzi | KualPhone`);
+  x.desc=cap(`${m[1]} modelli ${b} con scheda tecnica, punteggio KQ qualità-prezzo e prezzi nei negozi italiani.`,158)}
+ else if(/^\/migliori\/[^/]+\/$/.test(u)&&(m=d.match(/^I (\d+) più recenti/))){const c=t.replace(/: i modelli più recenti$/,"");
+  x.title=TT(`${c}: i ${m[1]} modelli più recenti | KualPhone`,`${c}: i modelli più recenti | KualPhone`);
+  x.desc=cap(`I ${m[1]} modelli più recenti di ${lw(c)}, con scheda tecnica completa, punteggio KQ e prezzi nei negozi italiani.`,158)}
+ else if(/^\/offerte\/[^/]+\/$/.test(u)&&(m=d.match(/^(\d+) prodotti/))){const c=t.replace(/^Offerte: /,"");
+  x.title=TT(`Offerte ${lw(c)}: prezzi di oggi | KualPhone`,`Offerte ${lw(c)} | KualPhone`);
+  x.desc=cap(`${c}: ${m[1]} prodotti con un prezzo vero oggi, in ordine di costo totale (spedizione compresa). Trova il più conveniente.`,158)}
+ else if(u==="/offerte/"){x.title="Offerte di oggi: telefoni, TV ed elettronica | KualPhone";
+  x.desc=cap(`${(d.match(/^(\d+) prodotti/)||[])[1]||"I"} prodotti con un prezzo vero oggi nei negozi italiani, in ordine di costo totale, spedizione compresa.`,158)}
+ else if(/^\/migliori-sotto\/\d+\/$/.test(u)){const dt=(d.match(/aggiornata il (.+?),/)||[])[1];
+  x.title=TT(`${t}: classifica KQ | KualPhone`,`${t} | KualPhone`);
+  x.desc=cap(`${t}: classifica per punteggio KQ qualità-prezzo con i prezzi di listino${dt?`, aggiornata il ${dt}`:""}.`,158)}
+ else if(/^\/confronto\/[^/]+\/$/.test(u)){x.title=TT(`${t}: confronto prezzi e caratteristiche | KualPhone`,`${t}: confronto | KualPhone`)}
+ else if(u==="/sim/"){x.title="Offerte SIM: confronta giga, 5G e prezzo | KualPhone"}
+}
+const DESCR=(()=>{const D={},g={};for(const id in PD){D[id]=descScheda(id);(g[D[id]]||=[]).push(id)}
+ for(const L of Object.values(g))if(L.length>1)for(const id of L){const x=PD[id],c=x.code&&x.code.length<=22?x.code:id.slice(-12);D[id]=descScheda(id,` (${c})`)}
+ return D})();
 const GD=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"src/guide-date.json"),"utf8"))}catch(e){return{}}})();
 const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html)};
 try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname,"liste.js")),{stdio:"inherit"})}catch(e){console.log("liste.js non riuscito:",e.message)}
@@ -83,9 +129,13 @@ try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname
  for(const x of pages){
   let head="",noindex=CFG.demo||x.u==="/profilo/";
   if(x.rt&&x.rt.startsWith("sc-")){x.id=x.rt.slice(3);x.liv=livello(x.id);if(x.liv==="C"&&!noindex)noindex="noindex,follow";
-   x.title=TITOLI[x.id]||x.title
+   x.title=TITOLI[x.id]||x.title;x.desc=DESCR[x.id]||x.desc;x.ogimg=PD[x.id]&&PD[x.id].img||"";
    head+=`\n<meta name="kp-id" content="${esc(x.id)}">`;(tdup[x.title]||=[]).push(x.u)}
   if(x.noidx&&!noindex){noindex="noindex,follow";x.liv="C"}
+  if(!x.id)seoPagina(x);
+  if(x.u==="/"){const j=o=>`\n<script type="application/ld+json">${JSON.stringify(o).replace(/</g,"\\u003c")}</script>`;
+   head+=j({"@context":"https://schema.org","@type":"WebSite",name:"KualPhone",url:CFG.site+"/",inLanguage:EN?"en":"it"});
+   head+=j({"@context":"https://schema.org","@type":"Organization",name:"KualPhone",url:CFG.site+"/",logo:CFG.site+"/img/logo.jpg",sameAs:["https://www.instagram.com/kualphone/","https://t.me/kualphoneofferte"]})}
   if(x.crumb&&x.crumb.length){const it=[...x.crumb,[x.h1||x.title,x.u]].map(([n,h],i)=>({"@type":"ListItem",position:i+1,name:n,item:CFG.site+h}));
    head+=`\n<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:it}).replace(/</g,"\\u003c")}</script>`}
   // Product + AggregateOffer solo per schede con prezzo vero (nessuna disponibilità, nessuna valutazione inventata)
@@ -94,7 +144,10 @@ try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname
     const pr={"@context":"https://schema.org","@type":"Product",name:x.h1||x.title,url:CFG.site+x.u,...(im?{image:[im]}:{}),
      offers:{"@type":"AggregateOffer",priceCurrency:"EUR",lowPrice:Math.min(...tot),highPrice:Math.max(...tot),offerCount:of.length,offers:of.map(o=>({"@type":"Offer",priceCurrency:"EUR",price:+(o.v+(o.sp||0)).toFixed(2),seller:{"@type":"Organization",name:o.s}}))}};
     head+=`\n<script type="application/ld+json">${JSON.stringify(pr).replace(/</g,"\\u003c")}</script>`}}
-  write(x.u,shell({title:x.title,desc:x.desc,canon:x.u,noindex,app:x.app,fab:x.fab,head}))}
+  write(x.u,shell({title:x.title,desc:x.desc,canon:x.u,noindex,app:x.app,fab:x.fab,head,ogimg:x.ogimg||"",ogtype:x.id?"product":"website"}))}
+ {const ix=pages.filter(x=>x.liv!=="C"&&!x.noidx&&x.u!=="/profilo/"),cnt=(k)=>{const g={};for(const x of ix)(g[x[k]]||=[]).push(x.u);return Object.entries(g).filter(([,v])=>v.length>1)};
+  const dt=cnt("title"),dd=cnt("desc");console.log("SEO: titoli uguali:",dt.length,"| descrizioni uguali:",dd.length,"| titoli >65:",ix.filter(x=>x.title.length>65).length,"| descrizioni <60:",ix.filter(x=>(x.desc||"").length<60).length);
+  for(const [k,v] of [...dt,...dd].slice(0,6))console.log("  uguale:",k.slice(0,70),"→",v.slice(0,3).join(" "))}
  const dup=Object.entries(tdup).filter(([,v])=>v.length>1);
  if(dup.length){console.error("BLOCCO: titoli uguali tra schede:",dup.slice(0,5));process.exitCode=1}
  // redirect semplici (le schede /scheda/* sono gestite da functions/scheda/[[path]].js)
