@@ -35,7 +35,7 @@ jobs:
           git add -A public tools/slug src/slug.js functions/_slug.js
           git commit -m "Sito ricostruito dopo modifica al codice" || exit 0
           for i in 1 2 3 4 5; do
-            git pull --rebase -X theirs && git push && exit 0
+            git pull --rebase --autostash -X theirs && git push && exit 0
             sleep $((i * 5))
           done
           exit 1
