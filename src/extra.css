@@ -113,4 +113,4 @@ body.pzon{overflow:hidden}
 .pzr.best .pzg{background:linear-gradient(135deg,#0fb36f,#0a8f9a);color:#fff}
 .pzg:focus-visible{outline:3px solid #0a8f9a;outline-offset:2px}
 .pzv{margin:10px 0;font-weight:700;color:light-dark(#0b7a54,#7be0b6)}
-@media(max-width:420px){.pzr{grid-template-columns:minmax(0,1fr)}.pzg{width:100%;flex-direction:row;justify-content:space-between}}
+@media(max-width:420px){.pzr{grid-template-columns:minmax(0,1fr) auto;align-items:start}.pzg{min-width:0;align-self:start}}
