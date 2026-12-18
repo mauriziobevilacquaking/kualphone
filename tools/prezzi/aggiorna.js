@@ -298,7 +298,10 @@ async function aliexpress() {
   // ---- tutto il catalogo Icecat (senza prezzo di listino): una fetta a ogni giro, risultati tenuti in cache ----
   const CF = path.join(__dirname, "ali-cache.json");
   let cache = { cur: 0, o: {} }; try { cache = JSON.parse(fs.readFileSync(CF, "utf8")); } catch (e) {}
-  const ICE = PROD.filter(p => p.ice && !p.pr && p.t.length >= 2 && (MINP[p.c] || 15) >= 20);
+  // solo marche che su AliExpress hanno negozi ufficiali o molti venditori seri: le altre (Whirlpool, HP, LG...) non ci sono e sprecavano le ricerche
+  const ALI_BR = /^(xiaomi|mi|redmi|poco|oppo|honor|amazfit|vivo|dreame|roborock|realme|oneplus|lenovo|motorola|tcl|huawei|nothing|ugreen|anker|soundcore|baseus|cosori|tecno|infinix|ulefone|doogee|blackview|oukitel|dji|hisense|cmf|xgimi|eufy|insta360)$/i;
+  const ALI_SAM = new Set(["telefoni", "tablet", "smartwatch", "cuffie"]);
+  const ICE = PROD.filter(p => p.ice && !p.pr && p.t.length >= 2 && (MINP[p.c] || 15) >= 20 && (ALI_BR.test(String(p.b || "").trim()) || (/^samsung$/i.test(String(p.b || "").trim()) && ALI_SAM.has(p.c))));
   const SLICE = 350, now = Date.now();
   for (const k of Object.keys(cache.o)) if (now - cache.o[k].t > 5 * 864e5) delete cache.o[k];
   const sub = []; for (let i = 0; i < Math.min(SLICE, ICE.length); i++) sub.push(ICE[(cache.cur + i) % ICE.length]);
@@ -308,7 +311,7 @@ async function aliexpress() {
   for (const p of sub) {
     const lo = Math.round((MINP[p.c] || 15) * 1.5);
     const prm = { method: "aliexpress.affiliate.product.query", app_key: env.ALI_APP_KEY, timestamp: String(Date.now()), sign_method: "sha256",
-      keywords: p.n, target_currency: "EUR", target_language: "IT", ship_to_country: "IT", tracking_id: env.ALI_TRACKING_ID,
+      keywords: toks(p.n).includes(norm(p.b || "").split(" ")[0]) ? p.n : (p.b || "") + " " + p.n, target_currency: "EUR", target_language: "IT", ship_to_country: "IT", tracking_id: env.ALI_TRACKING_ID,
       page_size: "40", sort: "SALE_PRICE_ASC", min_sale_price: String(lo * 100) };
     const base = Object.keys(prm).sort().map(k => k + prm[k]).join("");
     prm.sign = crypto.createHmac("sha256", env.ALI_APP_SECRET).update(base).digest("hex").toUpperCase();

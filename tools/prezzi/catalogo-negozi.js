@@ -90,3 +90,5 @@ for (const c of cats.cats) {
 }
 fs.writeFileSync(path.join(D, "catalogo.json"), JSON.stringify(cats));
 console.log("Schede dal negozio:", n, "da", Object.keys(M).length, "codici a barre in memoria");
+// filtri in più (es. TV: HDMI 2.1, eARC, larghezza...): riapplicati a ogni giro, così non si perdono mai
+try { const r = require("../icecat/filtri-extra.js").applica(); console.log("Filtri extra riapplicati:", JSON.stringify(r)); } catch (e) { console.log("filtri extra: errore", e.message); }
