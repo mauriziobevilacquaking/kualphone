@@ -1,25 +1,23 @@
 {
- "agg": "2026-12-18T20:18:12.230Z",
- "totale_scartati": 27924,
+ "agg": "2026-12-18T22:01:49.098Z",
+ "totale_scartati": 30083,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 45,
-  "eBay | annuncio: venditore con poche recensioni": 17,
-  "eBay | nome: modello diverso": 276,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 13,
-  "eBay | nome: marca assente": 22,
-  "eBay | nome: titolo da accessorio/usato": 6,
-  "eBay | codice a barre ma titolo da accessorio/usato": 8,
-  "eBay | codice a barre ma marca assente": 13,
-  "eBay | codice a barre ma modello diverso": 13,
-  "Xiaomi IT | non disponibile": 656,
-  "Xiaomi IT | nessun prodotto del catalogo": 302,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 363,
+  "eBay | annuncio: venditore con poche recensioni": 94,
+  "eBay | nome: marca assente": 52,
+  "eBay | nome: modello diverso": 1477,
+  "eBay | nome: titolo da accessorio/usato": 426,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 147,
+  "Xiaomi IT | non disponibile": 659,
+  "Xiaomi IT | nessun prodotto del catalogo": 299,
   "Xiaomi IT | accessorio o ricambio": 146,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "GSMnet IT | negozio di accessori": 26364,
-  "eBay | controllo finale: non è il prodotto": 24,
+  "eBay | controllo finale: non è il prodotto": 25,
   "Xiaomi | controllo finale: non è il prodotto": 2,
-  "eBay | verifica: spedito dall'estero": 6,
-  "eBay | verifica: venditore con feedback sotto il 98%": 1
+  "eBay | verifica: spedito dall'estero": 17,
+  "eBay | verifica: venditore con feedback sotto il 98%": 1,
+  "eBay | verifica: esaurito": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -36,54 +34,33 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Aspirapolvere a batteria Dyson V8 Advanced Argento/Nichel"
   ],
-  "eBay | nome: modello diverso": [
-   "Auriculares y auriculares Targus AEH102GL con cable pabellón música y llamadas USB",
-   "Auriculares y auriculares Targus AEH102GL con cable pabellón música y llamadas USB t",
-   "Jabra Perform 45 SE Auricolare Wireless A clip Business/Everyday USB tipo-C",
-   "Jabra Evolve2 50 Auricolare Cablato A Padiglione Ufficio USB / USB 25089-899-799",
-   "Jabra Evolve2 50 Auricolare Cablato A Padiglione Ufficio USB 25089-899-899"
-  ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Jabra Evolve2 50 Auricolare Cablato A Padiglione Ufficio USB tipo A Nero",
-   "Jabra Elite 10 Titanium Black Wireless Kopfhörer Noise Cancelling Bluetooth NEU",
-   "Jabra Engage 40 Auricolare Cablato A Padiglione Ufficio USB tipo-C Nero",
-   "Philips TAT1139BK/02 T1139 True Wireless In-Ear Bluetooth Mikro IPX4 Schwarz NEU",
-   "JBL Tune Flex Ghost 2 - kabellose Bluetooth Kopfhörer - In-Ear Ohrhörer - OVP"
-  ],
   "eBay | nome: marca assente": [
-   "Poly Headset Voyager Legend 30",
-   "Enco Free 2 W52 Auricolari True Wireless Bianchi Bluetooth 5.2 Cancellazione del",
-   "Poly Headset Voyager Legend 50",
-   "Switch 2 Console The Legend of Zelda 40TH Anniversary Edition",
-   "POCO X8 Pro, Smartphone 12+512GB, Verde, Dimensity 8500-Ultra Batteria 6500mAh"
+   "REDMI Note 17 Pro Max 5G, Smartphone 8+512GB, Black, Batteria 9210 mAh",
+   "Smartphone 6,83\" REDMI NOTE 17 PRO 5G Sky blue ( 256GB Ram 6GB Batteria 8340mAh",
+   "Smartphone 6,83\" REDMI NOTE 17 PRO 5G Black ( 256GB Ram 6GB Batteria 8340mAh )",
+   "REDMI Note 17 Pro Max 5G, Smartphone 8+512GB, Black, Batteria 9210 mAh",
+   "Smartphone 6,83\" REDMI NOTE 17 PRO MAX 5G Black ( 256GB Ram 8GB Batteria 9210mA"
+  ],
+  "eBay | nome: modello diverso": [
+   "XIAOMI REDMI NOTE 17 PRO MAX 5G 8GB RAM 256GB 6,83'DUAL SIM NERO GARANZIA ITALIA",
+   "XIAOMI REDMI NOTE 17 PRO MAX 5G 8GB RAM 256GB DUAL SIM CLOUD BLASH GARANZIA ITA",
+   "XIAOMI REDMI NOTE 17 PRO MAX 5G 8GB RAM 256GB DUAL SIM GREEN GARANZIA ITALIA",
+   "Xiaomi Redmi Note 17 Pro 6+256GB 6.83\" 5G Black DS",
+   "Xiaomi Redmi Note 17 Pro 6+256GB 5G Black Smartphone 8340 mAh"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Samsung Galaxy Buds4 Pro neri, auricolari true wireless con ANC e custodia",
-   "Estuche de carga ORIGINAL Samsung Galaxy Buds 4 Pro NUEVO repuesto individual - negro",
-   "Original Samsung Galaxy Buds 4 Pro derecho NUEVO repuesto individual - negro",
-   "Original Samsung Galaxy Buds 4 Pro izquierda NUEVO izquierda individual repuesto - negro",
-   "Auricular Samsung Galaxy Buds 4 (NO PRO) GENUINO repuesto derecho o izquierdo SOLO"
+   "XIAOMI REDMI 17C 5G DUAL SIM 4GB RAM 128GB PURPLE LCD 6,9'' 6000MAH GAR ITALIA",
+   "XIAOMI REDMI 17C 5G DUAL SIM 4GB RAM 128GB BLACK LCD 6,9'' 6000MAH GAR ITALIA",
+   "XIAOMI REDMI 17C 5G DUAL SIM 4GB RAM 128GB PURPLE LCD 6,9'' 6000MAH GAR ITALIA",
+   "XIAOMI REDMI 17C 5G DUAL SIM 4GB RAM 128GB BLACK LCD 6,9'' 6000MAH GAR ITALIA",
+   "XIAOMI REDMI 17C 5G DUAL SIM 4GB RAM 128GB PURPLE LCD 6,9'' 6000MAH GAR ITALIA"
   ],
-  "eBay | codice a barre ma titolo da accessorio/usato": [
-   "Lenovo ThinkVision T24t-20 60,5 cm 23,8 pollici monitor LCD 6 ms IPS ufficio business",
-   "Viewsonic TD2430 Monitor PC 59,9 cm (23.6\") 1920 x 1080 Pixel Full HD LCD Tou...",
-   "TD2430 Viewsonic TD2430 Monitor PC 59,9 cm (23.6\") 1920 x 1080 Pixel Full HD LCD",
-   "Viewsonic TD2430 Monitor PC 59,9 cm (23.6\") 1920 x 1080 Pixel Full HD LCD Touch",
-   "Viewsonic TD2430 Monitor PC 59,9 cm (23.6\") 1920 x 1080 Pixel Full HD LCD"
-  ],
-  "eBay | codice a barre ma marca assente": [
-   "T24T-20 23.8 FHD AIT 16:9 300CD/M L/T/P/S USB-C",
-   "T24T-20 23.8 FHD AIT 16:9 300CD/M L/T/P/S USB-C",
-   "Monitor touchsLEDn IPS professionale con USB-C THINKVISION-T24T-20 23,8\" FHD 60",
-   "Monitor touchsLEDn IPS professionale con USB-C THINKVISION-T24T-20 23,8\" FHD 60",
-   "Monitor profesional táctil IPS con USB-C THINKVISION-T24T-20 23,8\" FHD 60HZ"
-  ],
-  "eBay | codice a barre ma modello diverso": [
-   "Lenovo 62CBRAT6EU 27″ - 3840 × 2160 - IPS 60 Hz - HDMI, DisplayPort - Nero",
-   "Lenovo ThinkVision P27u-20 Monitor PC 68,6 cm (27\") 3840 x 2160 Pixel 4K Ultra",
-   "Lenovo ThinkVision P27u-20 Monitor PC 68,6 cm (27\") 3840 x 2160 Pixel 4K Ultra H",
-   "Lenovo Monitor 27\" ThinkVision P27u-20 4K Ultra HD LED Nero",
-   "Lenovo ThinkVision P27u-20 Monitor PC 686 cm (27\") 3840 x 2160 Pixel 4K Ultra HD"
+  "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "Xiaomi 17T 12+256 GB 6,59\" 5G viola DS",
+   "Xiaomi 17T Pro 12+512GB 6.83\" 5G Deep Blue DS ITA",
+   "Xiaomi 17T Pro 12+512GB 6.83\" 5G Deep Blue DS ITA",
+   "Xiaomi 17T Pro 12+512GB 6.83\" 5G Black DS TIM",
+   "Xiaomi 17T Pro 12+512GB 6.83\" 5G Black DS TIM"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -96,15 +73,15 @@
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Frost Purple",
-   "Xiaomi Clip Sand Gold"
+   "Xiaomi Clip Sand Gold",
+   "Xiaomi Clip Pearl White"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Max Silicone Magnetic Case",
    "Xiaomi 18 Pro Silicone Magnetic Case",
    "Mijia Capsule Coffee Machine",
    "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover",
-   "Protezione danno accidentale Xiaomi Care Xiaomi 17T"
+   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T"
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
    "Xiaomi TV Stick 4K (2nd Gen)",
@@ -140,6 +117,9 @@
   ],
   "eBay | verifica: venditore con feedback sotto il 98%": [
    "Lenovo ThinkVision P27u-20 Monitor"
+  ],
+  "eBay | verifica: esaurito": [
+   "Apple iPhone 17 256GB Nero Black 5G Nuovo Originale Sigillato Garanzia 24 Mesi"
   ]
  }
 }
