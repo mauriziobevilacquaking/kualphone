@@ -1,16 +1,64 @@
 {
- "agg": "2026-12-17T01:23:35.609Z",
- "totale_scartati": 27378,
+ "agg": "2026-12-18T19:22:50.814Z",
+ "totale_scartati": 27885,
  "per_motivo": {
-  "Xiaomi IT | non disponibile": 657,
-  "Xiaomi IT | nessun prodotto del catalogo": 298,
-  "Xiaomi IT | accessorio o ricambio": 147,
-  "Xiaomi IT | prezzo troppo basso (accessorio?)": 9,
-  "GSMnet IT | negozio di accessori": 26249,
-  "eBay | controllo finale: non è il prodotto": 16,
+  "eBay | nome: marca assente": 82,
+  "eBay | nome: modello diverso": 216,
+  "eBay | nome: titolo da accessorio/usato": 32,
+  "eBay | codice a barre ma modello diverso": 32,
+  "eBay | codice a barre ma titolo da accessorio/usato": 8,
+  "eBay | codice a barre ma marca assente": 6,
+  "Xiaomi IT | non disponibile": 656,
+  "Xiaomi IT | nessun prodotto del catalogo": 306,
+  "Xiaomi IT | accessorio o ricambio": 146,
+  "Xiaomi IT | prezzo troppo basso (accessorio?)": 8,
+  "GSMnet IT | negozio di accessori": 26364,
+  "eBay | controllo finale: non è il prodotto": 27,
   "Xiaomi | controllo finale: non è il prodotto": 2
  },
  "esempi": {
+  "eBay | nome: marca assente": [
+   "REDMI Buds 8 Lite Cuffie Bluetooth In ear Cancellazione rumore Nero ANC 42dB",
+   "Redmi Buds 8 Lite cuffie TWS in ear con cancellazione del rumore fino a 42 dB",
+   "REDMI Buds 8 Lite Cuffie Bluetooth in Ear Cancellazione Rumore Blu ANC 42dB",
+   "REDMI Buds 8 Lite, Cuffie Bluetooth in-Ear, Cancellazione Rumore, Blu ANC",
+   "REDMI Buds 8 Lite, Cuffie Bluetooth In-ear, Cancellazione rumore, Nero ANC 42dB"
+  ],
+  "eBay | nome: modello diverso": [
+   "Xiaomi Redmi Buds 3 Lite Auricolari/Cuffie Bluetooth 5.2, resistente all'acqua",
+   "XIAOMI Redmi Buds 6 Pro Auricolari Wireless Cancellazione Rumore",
+   "Xiaomi Redmi Buds 3 Pro Glacier Gray, auricolari TWS Bluetooth 5.2",
+   "XIAOMI REDMI BUDS 6 PRO NERO SPACE BLACK",
+   "XIAOMI REDMI BUDS 6 PRO VIOLA PURPLE"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "HP G2 Cuffie Stereo Cablate, Connessione USB-A, Comandi Integrati nel Cavo",
+   "POLY Cuffie Voyager 4320 UC stereo USB-A + adattatore USB-A BT700 + supporto",
+   "POLY Cuffie VOYAGER 4320-M certificate per Microsoft Teams con supporto di",
+   "POLY Cuffie VOYAGER 4320-M certificate per Microsoft Teams con supporto di",
+   "Poly Cuffie Voyager 4320 USB-C + dongle BT700 + supporto per ricarica HP 77Z31AA"
+  ],
+  "eBay | codice a barre ma modello diverso": [
+   "Monitor LED Lenovo ThinkCentre Tiny-in-One 27 68,5 cm (27 pollici)",
+   "Monitor Lenovo ThinkCentre Tiny-In-One 27 pollici QHD IPS nero",
+   "Lenovo ThinkCentre Tiny-In-One 27 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LED Ne",
+   "MONITOR LENOVO Tiny-in-One 3rd Gen 11JHRAT1EU 27\" IPS/QHD/3in1,HDMI,DP/Speakers/",
+   "Lenovo Monitor Quad HD 27IN 27 pollici Ips"
+  ],
+  "eBay | codice a barre ma titolo da accessorio/usato": [
+   "Lenovo ThinkVision M14d 14\" Schermo piatto (tft/lcd) 35,6 cm 63AAUAT6WL",
+   "HP MON Series 3 Pro 21.5 inch FHD Monitor - 322pf - Flachbildschirm (TFT/LCD) Mo",
+   "Lenovo ThinkVision T24i-2L Monitor LCD 23,8\" (62B0MAT2EU)",
+   "HP E27 G5 Monitor 27\" Full HD IPS Schermo piatto (tft/lcd) 68,6 cm 6N4E2AA#ABB",
+   "HP E27 G5 FHD Monitor PC 27\" 1920 x 1080 Pixel Full HD LCD Nero 6N4E2AA"
+  ],
+  "eBay | codice a barre ma marca assente": [
+   "Thinkvision M14D 14In 2240X1400 16:10 1500:1 8Ms Usb NUOVO",
+   "ThinkVision T24i-30",
+   "ThinkVision T24I-30",
+   "E27 G5 27IN FHD 1920X1080 250CD HDMI DP",
+   "Think Centre Tiny-In-One 24 Gen 5 - 24 pollici - Monitor LED IPS Full HD - 1920x"
+  ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
    "Mijia Refrigerator Pro Multi-Door 546L Cross Door",
@@ -26,32 +74,32 @@
    "Xiaomi Clip Sand Gold"
   ],
   "Xiaomi IT | accessorio o ricambio": [
-   "Xiaomi Magnetic Remote Stand Silver",
    "Xiaomi 18 Pro Max Silicone Magnetic Case",
    "Xiaomi 18 Pro Silicone Magnetic Case",
    "Mijia Capsule Coffee Machine",
-   "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover"
+   "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover",
+   "Protezione danno accidentale Xiaomi Care Xiaomi 17T"
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
-   "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
    "Xiaomi Type-C Earphones Black",
-   "Xiaomi Type-C Earphones White"
+   "Xiaomi Type-C Earphones White",
+   "Xiaomi Temperature and Humidity Monitor Clock White"
   ],
   "GSMnet IT | negozio di accessori": [
    "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 64Gb per Apple Lightning S",
    "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 128Gb per Apple Lightning ",
    "Scheda di Memoria SDXC Emtec SpeedIn Pro, 128Gb, Classe 10 / UHS-1 U3 ECMSD128GXC10SP",
    "Card Memoria CompactFlash SanDisk Extreme, 64Gb, UDMA 7 SDCFXSB-064G-G46",
-   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola"
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro"
   ],
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
    "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
    "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
-   "oneplus nord 5 8-256 Gb Nuovo",
-   "Philips LatteGo Macchina Caffè Automatica Espresso Nero EP3347/90 Serie 3300"
+   "Philips LatteGo Macchina Caffè Automatica Espresso Nero EP3347/90 Serie 3300",
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu"
   ],
   "Xiaomi | controllo finale: non è il prodotto": [
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
