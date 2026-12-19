@@ -1,5 +1,5 @@
 // Rotte con indirizzi veri (buoni per Google) al posto di #rotte.
-const PRE={sc:"prodotto",ct:"catalogo",p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"guide",mig:"migliori",off:"offerte",mq:"marca",top:"migliori-sotto",vai:"vai",info:"info"};
+const PRE={sc:"prodotto",ct:"catalogo",p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"guide",mig:"migliori",off:"offerte",mq:"marca",top:"migliori-sotto",mper:"migliori-per",vai:"vai",info:"info"};
 const PREK=Object.fromEntries(Object.entries(PRE).map(([k,v])=>[v,k]));
 // schede prodotto: indirizzo breve /prodotto/<slug>/ calcolato dall'id (src/slug.js); qui si ricorda il percorso inverso
 const SL2ID={};

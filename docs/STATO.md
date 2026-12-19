@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 19/12 pomeriggio – classifiche per tema (telefoni)
+- `topTema()` in `src/prototipo.html`, indirizzi `/migliori-per/<tema>/`: batteria, fotocamera, compatti, prestazioni, aggiornamenti, ricarica. Testo con dati veri, classifica dei primi 10, FAQ (dati strutturati), link tra i temi e dalle classifiche per prezzo (`temiLinks`). Provato in locale: 0 errori JS.
+- Già fatto prima: pagina "Come guadagniamo" c'è nel piè di pagina. Pinterest: bacheche e pin già creati (vedi `docs/SOCIAL.md`). Resta a Maurizio: Search Console (login), TikTok Business, termini Awin.
+- Prossimo: guide scritte lunghe con dati veri; classifiche per tema per TV/altre categorie.
+
 ## 19/12 pomeriggio – classifiche per prezzo anche per TV e altre categorie
 - `topCat()` in `src/prototipo.html`: indirizzi `/migliori-sotto/<categoria>-<prezzo>/` (es. `tv-500`, `robot-400`). 51 pagine nuove, solo fasce con almeno 3 prodotti diversi. Stessa struttura dei telefoni: testo con dati veri, tabella "In breve", consigli, classifica, FAQ (dati strutturati). Link dalle liste TV e categoria e blocco "Altre classifiche per prezzo" in fondo.
 - Titoli "<Categoria>: i migliori sotto N € (classifica) | KualPhone"; descrizione unica. Provato in locale: 0 errori JS, 0 titoli uguali.

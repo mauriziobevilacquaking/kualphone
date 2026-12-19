@@ -83,6 +83,7 @@ function seoPagina(x){
  else if(/^\/migliori-sotto\/([a-z]+-)?\d+\/$/.test(u)){const dt=(d.match(/aggiornata il (.+?),/)||[])[1];
   x.title=/^I migliori /.test(t)?TT(`${t}: classifica e prezzi | KualPhone`,`${t}: classifica KQ | KualPhone`,`${t} | KualPhone`):TT(`${t} (classifica) | KualPhone`,`${t} | KualPhone`);
   x.desc=x.meta?cap(x.meta,158):cap(`${t}: classifica per punteggio KQ qualità-prezzo con i prezzi di listino${dt?`, aggiornata il ${dt}`:""}.`,158)}
+ else if(/^\/migliori-per\/[^/]+\/$/.test(u)){x.title=TT(`${t}: classifica | KualPhone`,`${t} | KualPhone`);if(x.meta)x.desc=cap(x.meta,158)}
  else if(/^\/confronto\/[^/]+\/$/.test(u)){x.title=TT(`${t}: confronto prezzi e caratteristiche | KualPhone`,`${t}: confronto | KualPhone`)}
  else if(u==="/sim/"){x.title="Offerte SIM: confronta giga, 5G e prezzo | KualPhone"}
 }
