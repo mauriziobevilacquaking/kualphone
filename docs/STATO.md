@@ -292,3 +292,8 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Fuori vendita: dopo 4 ricerche eBay a vuoto in 7+ giorni (ricerche.json → public/data/fuori-vendita.json).
 - Al 19/12 07:31: 427 prodotti con prezzo (eBay 340, Xiaomi 132, AliExpress 36).
 - Da fare: verificare giro con AI; pagine guida SEO ("miglior telefono sotto 300 €"); Pinterest (serve bacheca "KualPhone"); Search Console (login Maurizio); email info@kualphone.com non collegata (la Gmail collegata è quella immobiliare); Awin 29 in attesa, Kelkoo senza token, Tradedoubler rifiutato 16/12 per traffico.
+
+## 19/12 10:30 – controllo giornaliero offerte
+- 373 offerte eBay/AliExpress controllate, 19 bloccate (tools/prezzi/bloccati.json): versioni 4G/5G scambiate, Plus/Lite/Gen 2/R50 V, ricambio scocca, iPhone senza segnale SIM, prezzi assurdi S22+/S20 Ultra, TV di misura diversa, accessorio radio Motorola su AliExpress.
+- Non bloccati perché lo stesso annuncio è giusto per altre schede (va corretto l'abbinamento nel codice): eBay 365930659880 (S22 abbinato anche a "S22+ 5G"), eBay 326975996270 (Tab S10 Lite Wi-Fi abbinato anche a "Tab S10 Lite 5G").
+- tools/prezzi/ai-stato.json non esiste ancora e ai-verdetti.json è vuoto: il controllo AI di GitHub non ha ancora girato con successo.
