@@ -31,7 +31,7 @@ Slug: brand + modello + variante chiave, troncato a confine di parola; in caso d
 ## Cose del brief che NON si adattano al sito attuale (serve una tua decisione)
 1. **Database relazionale, Meilisearch/Typesense, ISR, pannello admin, alert email, recensioni utente**: richiedono un server e quasi sempre un costo. Hai detto "niente spese né piani a pagamento". Alternativa gratuita: tenere file JSON versionati su GitHub (già così), ricerca nel browser (c'è già), D1/KV di Cloudflare nel piano gratuito per click, alert e recensioni. Da decidere quali parti fare e con cosa.
 2. **Storico prezzi append-only e `/offerte` da mediana 30 giorni**: servono più giri di prezzi veri; oggi ci sono 14 prodotti con prezzo. Si possono costruire, ma restano vuoti finché non arrivano eBay/Awin.
-3. **Integrazioni**: Kelkoo ha la clausola di esclusiva (non firmata); Amazon dà i prezzi automatici solo dopo 3 vendite; PcComponentes è "in attesa" su Awin; Miravia non l'ho trovato su Awin Italia.
+3. **Integrazioni**: Kelkoo ha la clausola di esclusiva (non firmata); Amazon dà i prezzi automatici solo con la Creators API: 10 vendite negli ultimi 30 giorni (dal 2026); PcComponentes è "in attesa" su Awin; Miravia non l'ho trovato su Awin Italia.
 4. **robots.txt** blocca già i crawler AI: lo lascio così salvo tua indicazione.
 
 ## Ordine di lavoro se confermi

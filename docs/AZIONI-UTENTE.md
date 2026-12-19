@@ -83,3 +83,8 @@ Dalle 04:54 (ora italiana) 17/12 tutti i compiti automatici (Prezzi veri, Vetrin
 ## 19/12 – Controllo AI degli annunci (OPZIONALE, soldi)
 Il servizio AI gratuito di GitHub non risponde (verificato 19/12). Fallback già attivo: filtri automatici più severi (4G/5G, Wi-Fi/5G, Plus/Lite mancanti, "Gen 2", "(a)", "V", "Play", difettosi) + controllo giornaliero di Claude. Solo se Maurizio vuole un controllo AI a ogni giro: chiave API a pagamento (stima pochi euro al mese per ~400 annunci, solo quelli nuovi) da mettere nei Secrets di GitHub; il codice è già pronto a usarla.
 - [ ] opzionale
+
+## 19/12 – Amazon (prezzi)
+- [ ] **Chiedere ad Amazon il permesso per storico prezzi e avvisi** (programma-affiliazione.amazon.it → Contattaci): "KualPhone è un comparatore; mostra uno storico prezzi e avvisi di calo per negozi non Amazon. Posso mantenerli? (Requisiti di partecipazione, punto 6(y))". Fallback se no o nessuna risposta: Claude li nasconde prima della richiesta delle chiavi API.
+- [ ] Quando Associates Central mostra **10 vendite negli ultimi 30 giorni**: Strumenti → Creators API → crea credenziali, metterle nei Secrets GitHub (`AMAZON_CREATORS_ID`, `AMAZON_CREATORS_SECRET`). Fallback: restano i link "Cerca su Amazon" senza prezzo.
+- Vietato: comprare tramite i propri link (anche per altri), offrire premi a chi compra.
