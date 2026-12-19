@@ -220,7 +220,7 @@ function leggi(sp, D) {
 }
 // schede che nessun negozio vende più (lista scritta da tools/prezzi/aggiorna.js dopo 4 ricerche a vuoto in 7+ giorni)
 let FUORI = new Set();
-const ANNO_MIN = 2023;   // vecchia produzione: anno di uscita 2023 o prima
+// 19/12: tolto il taglio per anno (ANNO_MIN): i telefoni ancora venduti e cercati restano; escono solo se in fuori-vendita.json
 let PZ = {}, VETRINA = false;
 const PREZZATO = id => { const e = PZ["scheda:" + id]; return !!(e && e.o && e.o.some(o => o.v > 0)); };
 function applica() {
@@ -239,7 +239,7 @@ function applica() {
     const MPf = path.join(__dirname, "cat-completo", c.k + ".json"); let M = []; try { M = rd(MPf); } catch (e) {}
     const mi = new Map(M.map(t => [t.id, t])); for (const t of L) mi.set(t.id, { ...(mi.get(t.id) || {}), ...t }); M = [...mi.values()];
     fs.mkdirSync(path.dirname(MPf), { recursive: true }); fs.writeFileSync(MPf, JSON.stringify(M));
-    const n0 = M.length; L = M.filter(t => !FUORI.has(t.id) && !(t.y && t.y <= ANNO_MIN) && (!VETRINA || t.neg || PREZZATO(t.id))); c.cnt = L.length; if (n0 > L.length) console.log("Fuori vetrina (senza prezzo o vecchi) tolti da", c.k + ":", n0 - L.length, "- restano", L.length);
+    const n0 = M.length; L = M.filter(t => !FUORI.has(t.id) && (!VETRINA || t.neg || PREZZATO(t.id))); c.cnt = L.length; if (n0 > L.length) console.log("Fuori vetrina (senza prezzo o vecchi) tolti da", c.k + ":", n0 - L.length, "- restano", L.length);
     for (const t of L) {
       const s = P[t.id]; if (!s || !s.sp) continue; t.f = t.f || {};
       for (const d of D) { const v = leggi(s.sp, d); if (v === undefined) delete t.f[d.k]; else { t.f[d.k] = v; got[d.k] = (got[d.k] || 0) + 1 } }

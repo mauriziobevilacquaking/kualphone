@@ -319,3 +319,5 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Negozi di usato/ricondizionato (Rehappy, Shopricondizionati…) sempre esclusi (commit f22a673).
 - 19/12 12:11: 776 prodotti con prezzo (Kelkoo collegato dall'altra chat: Unieuro, Euronics, MediaWorld, Comet, ePrice…), eBay 292, AliExpress 45, 20 iPhone.
 - GitHub collegato a Claude con add_repo (push diretto, senza Chrome).
+## 19/12 pomeriggio (3) – niente taglio per anno
+- Tolto `ANNO_MIN` (2023) in `filtri-extra.js` e il filtro `y <= 2023` in `aggiorna.js`. Prossimo giro "Prezzi veri" cerca anche i ~56 telefoni 2020-2023; la vetrina li mostra se hanno prezzo. Da verificare: Oppo Reno13 Pro ha un prezzo dopo il giro? (non è in prezzi.js, non è in fuori-vendita).

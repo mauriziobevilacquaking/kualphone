@@ -16,7 +16,7 @@ const CAT = (() => {
   const out = [...CAT0], dir = path.join(ROOT, "public", "data");
   try {
     const cats = JSON.parse(fs.readFileSync(path.join(dir, "catalogo.json"), "utf8")).cats || [];
-    for (const c of cats) for (const t of (() => { const m = path.join(ROOT, "tools", "icecat", "cat-completo", c.k + ".json"); return JSON.parse(fs.readFileSync(fs.existsSync(m) ? m : path.join(dir, "cat", c.k + ".json"), "utf8")); })().filter(t => !(t.y && t.y <= 2023))) out.push({ k: "scheda:" + t.id, n: t.n, b: t.b, c: c.k, ice: 1 });
+    for (const c of cats) for (const t of (() => { const m = path.join(ROOT, "tools", "icecat", "cat-completo", c.k + ".json"); return JSON.parse(fs.readFileSync(fs.existsSync(m) ? m : path.join(dir, "cat", c.k + ".json"), "utf8")); })()) out.push({ k: "scheda:" + t.id, n: t.n, b: t.b, c: c.k, ice: 1 });
     for (const f of fs.readdirSync(path.join(dir, "p"))) for (const [id, p] of Object.entries(JSON.parse(fs.readFileSync(path.join(dir, "p", f), "utf8")))) { for (const g of p.gtin || []) GTIN.set(String(g).replace(/^0+/, ""), "scheda:" + id); if (p.code && String(p.code).length >= 5) MPN.set(String(p.code).toLowerCase().replace(/[^a-z0-9]/g, ""), "scheda:" + id); }
   } catch (e) { console.log("catalogo Icecat non letto:", e.message); }
   return out;
