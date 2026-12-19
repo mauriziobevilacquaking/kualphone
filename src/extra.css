@@ -54,8 +54,7 @@ html[data-kp=dark] .ccv i{background:#202838}
 /* ---- scheda prodotto: sommario, barra "Prezzo migliore" e popup dei prezzi ---- */
 .kvt{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
 .kvt>div{min-width:0}
-.kvq{flex:none;position:relative;width:62px;height:58px;display:grid;place-items:center;align-content:center;color:#fff;background:var(--c);clip-path:polygon(50% 0,100% 36%,82% 100%,18% 100%,0 36%);padding-top:5px;line-height:1}
-.kvq b{font:800 22px 'Plus Jakarta Sans',sans-serif}.kvq small{font-size:10px;font-weight:800;letter-spacing:.06em;opacity:.9}
+.kvq{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1}.kvq img{width:72px;height:auto;filter:drop-shadow(0 4px 5px #0b4a2566)}.kvq b{font:800 22px 'Plus Jakarta Sans',sans-serif;color:#fff;text-shadow:0 2px 0 #0b4a25,0 0 8px #0b4a2588}
 .kvh2{font-size:22px;margin:4px 0 12px}
 .kvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .kvc{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--card);color:var(--ink);font-family:inherit}
