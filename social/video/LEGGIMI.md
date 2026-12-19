@@ -3,3 +3,4 @@
 - Immagini telefoni: ritagliate da `public/social/cards/*.jpg` (riquadro 110,130–970,770, poi bordo bianco tolto) → `ph-<id>.jpg` accanto a video.html, più `logo.jpg`.
 - Scene in `video.html` (sfondo della home `.mesh`, onde verde/rosa, una scritta per volta, sottotitoli). Anteprima: `node shot.js '[[0,2],[2,4.6]]'`. Video: `node render.js` (una scena = un file, poi concat) e audio con adelay 250 ms per scena.
 - Regole: niente prezzi in euro, niente "solo su KualPhone"/"tutti i prodotti", dicitura "voce generata con IA" nel post.
+- **Avatar presentatrice** (persona inventata creata da Maurizio con Gemini, 19/12): `avatar.png` (scontornata con rembg, modello u2net_human_seg da GitHub). Va in tutti i prossimi video; sempre la scritta "Presentatrice virtuale creata con IA". Non muove le labbra (immagine con leggero movimento). Esempio: `video-natale.html` + `say-natale.py`.
