@@ -1,5 +1,8 @@
 # KualPhone – stato del progetto
 
+## 19/12 ore 11:10 – simbolo KQ unico
+- Un solo simbolo KQ: il cervello 3D (`BRAIN`) nelle schede, nel Sommario e nella finestra punteggio; cervello piatto 2D (stessa sagoma, `ring()` in `src/prototipo.html`) nelle liste telefoni e carte piccole. Tolti esagono/pentagono (`.kvq`, `.kqb`). Il sito si ricostruisce da solo dopo il push (~15 min).
+
 ## 19/12 ore 10:45 – Kelkoo collegato
 - Kelkoo approvato il 17/12 (utente info@kualphone.com, referente Cédric Fontana; clausola 7.1 "obsoleta" secondo lui). Password scelta da Maurizio.
 - Token API "KualPhone" creato nel Publisher Center (Shopping + Reporting). Secret GitHub `KELKOO_TOKEN` aggiunto da Maurizio alle 10:40. Il codice `kelkoo()` in `tools/prezzi/aggiorna.js` era già pronto e il workflow "Prezzi veri" lo legge già.
