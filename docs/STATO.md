@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 19/12 pomeriggio – pagine "migliori sotto X €" con testo vero (SEO)
+- `src/prototipo.html` (`topPage`) e `tools/prerender.js`. Ogni pagina `/migliori-sotto/N/` ora ha: testo introduttivo con i dati veri della fascia, tabella "In breve" (miglior KQ, batteria, fotocamera, aggiornamenti, prezzo più basso), consigli su come scegliere, classifica, domande frequenti (con dati strutturati FAQPage per Google).
+- Fasce create solo se hanno almeno 3 telefoni diversi dalla fascia sotto: ora 300, 400, 500, 600, 800 (nuove: 400 e 600). La fascia 200 non ha telefoni: `/migliori-sotto/200/` rimanda a 300 (301) e la cartella viene ripulita a ogni build.
+- Titoli "…: classifica e prezzi | KualPhone"; descrizione unica con numero di modelli e primo in classifica.
+- Provato in locale: nessun errore JS, 0 titoli/descrizioni uguali. Nessun prezzo o dato inventato (solo catalogo, KQ e prezzi già sul sito).
+- Da fare dopo: stesse pagine per TV e altre categorie ("miglior TV sotto 500 €"), pagine per tema (batteria, fotocamera, compatti). Controllare in Search Console tra 7-10 giorni.
 ## 19/12 pomeriggio (2) – prezzi in finestra + foto iPhone
 - Schede vecchie (`/telefono/…`, TV, orologi…): niente più riquadro "Prezzi" nella pagina; c'è una carta "Da X €" + pulsante che apre la finestra (`pzCard`/`pzPop` in `src/prototipo.html`, stessa finestra `.pzs` delle schede `/prodotto/`). Il pulsante in basso "Prezzi" apre la stessa finestra.
 - iPhone: le 34 schede `manuali/iphone.json` avevano disegni SVG. Nuovo `tools/icecat/foto-iphone.js` (eBay, solo titolo con modello esatto) → `foto-iphone.json`, applicato da `manuali.js`; workflow "Foto vere" aggiornato (ordine: foto-iphone, manuali, foto-old, foto-ebay, foto-old). DA LANCIARE a mano dopo la costruzione (concurrency `prezzi`: due corse in coda si cancellano) e da verificare: quanti iPhone hanno la foto vera; per gli altri resta il disegno finché non si trova un annuncio.
