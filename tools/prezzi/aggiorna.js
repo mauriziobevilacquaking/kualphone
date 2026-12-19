@@ -29,7 +29,7 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 // ---------- riconoscimento del prodotto giusto ----------
 const norm = s => String(s || "").toLowerCase().replace(/(\d)\s*\+\s*(\d)/g, "$1 $2").replace(/\+/g, " plus ").replace(/["”″]/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 const toks = s => norm(s).split(" ").filter(Boolean);
-const MOD = new Set(["pro", "plus", "max", "ultra", "lite", "fe", "mini", "neo", "se", "fold", "flip", "edge", "air", "slim", "oled", "combo", "active"]);
+const MOD = new Set(["pro", "plus", "max", "ultra", "lite", "fe", "mini", "neo", "se", "fold", "flip", "edge", "air", "slim", "oled", "combo", "active", "smart", "power", "prime", "fusion"]);
 const NO = /\b(protezione|danno accidentale|danni accidentali|danno|xiaomi care|applecare|samsung care|assicurazion|garanzia estesa|estensione (di )?garanzia|furto|ventola|ventole|cooler|raffreddamento|dissipatore|gamepad|joystick|trigger|controller per|pellicola|tastiera per|cuffie per|ricambio|sostituzione|cover|custodia|custodie|pellicol|vetro temperato|case|cavo|caricatore|caricabatter|alimentatore|supporto|ricambi|compatibile|per iphone|per samsung|per xiaomi|staffa|telecomando|cinturino|skin|adesiv|batteria di ricambio|display lcd|scocca|guscio|portafoglio|stand|dock|filtro|sacchett|cialde|capsule|accessori)\b/;
 const PROD = CAT.map(p => {
   const t = toks(p.n).filter(w => w !== "5g" && w !== "4g");
@@ -82,10 +82,16 @@ const lite = p => { const t = p.t.filter((w, i, a) => !/^\d+(gb|tb)$/.test(w) &&
 //  A) i ~144 prodotti con prezzo di listino, cercati per nome (come prima)
 //  B) tutto il catalogo con codice a barre, a fette di 400 per giro; i risultati restano in tools/prezzi/ebay-cache.json per 4 giorni
 // titoli da escludere sempre: usato mascherato, preordini, edizioni da collezione, esemplari difettosi
+const RICAMBIO = /^\W*(display|schermo|lcd|oled|amoled|vetro|batteria|scocca|cover|cornice|flex|fotocamera|camera|connettore|altoparlante|tasto|cassa|back)\b|service ?pack|\bframe\b|touch ?screen (nero|bianco|originale|completo)|\bdigitizer\b|\bricambio\b|\bscheda madre\b/i;
 const NO_EB = /ricondizionat|refurbish|usat[oa]\b|used|difettos|per ricambi|non funzionante|solo scatola|box only|dummy|vetrina|pari al nuov|come nuov|seminuov|semi nuov|open ?box|preorder|pre-order|preordine|pre ordine|collector|esposizione|grade [a-c]\b|exdemo|ex demo|b-?stock|eccellente|ottim[eo] condizioni|buone condizioni|scatola aperta|versione cina|versione globale|global version|us version|\bchina\b|\bcina\b|\b(sm-)?[a-z]\d{3,4}u1?\b|gebraucht|generalüberholt|defekt|bastler|ersatzteil|occasion|reconditionn|d.occasion|pi[eè]ces d|reacondicionad|segunda mano|usado|repuesto|para piezas|vibrat|digitizer|\blcd\b|touch frame|schermo (gl|lcd|di ricambio)|\bglass\b|testarlo|aperto solo|delivery in|\d+-\d+ days|\bglobal\b|ricambio|sostituzione/i;
 const EBAY_CAT = { telefono: "9355", tv: "11071", tablet: "171485", laptop: "177", watch: "178893", buds: "112529", console: "139971", monitor: "80053" };
 const EBAY_CF = path.join(__dirname, "ebay-cache.json");
 let EBAY_H = null;
+// registro delle ricerche: per ogni scheda quante volte l'abbiamo cercata senza trovare nessun negozio (eBay, AliExpress)
+// dopo 4 ricerche a vuoto in almeno 7 giorni la scheda va in public/data/fuori-vendita.json e sparisce dal sito (filtri-extra.js)
+const RIC_F = path.join(__dirname, "ricerche.json");
+const RIC = (() => { try { return JSON.parse(fs.readFileSync(RIC_F, "utf8")); } catch (e) { return {}; } })();
+const cercato = (k, trovato) => { if (trovato) { delete RIC[k]; return; } const r = (RIC[k] ||= { n: 0, t: Date.now() }); r.n++; r.u = Date.now(); };
 async function ebay() {
   if (!env.EBAY_CLIENT_ID || !env.EBAY_CLIENT_SECRET || !env.EBAY_CAMPAIGN_ID) return log("eBay: chiavi mancanti, salto");
   const tr = await fetch("https://api.ebay.com/identity/v1/oauth2/token", {
@@ -193,6 +199,7 @@ async function ebay() {
     if (ok.length >= 2) { const vs = ok.map(o => o.v).sort((a, b) => a - b), med = vs[Math.floor((vs.length - 1) / 2)]; ok = ok.filter(o => o.v >= med * 0.6); } else ok = [];
     ok.sort((a, b) => (a.v + a.sp) - (b.v + b.sp));
     if (ok[0]) { cache.o[p.k] = { ...ok[0], t: now, via: "nome", q: 3, ...(eu ? { eu } : {}) }; nn++; }
+    cercato(p.k, !!ok[0] || (j.itemSummaries || []).some(it => modelloIntero(p, it.title || "") && !ACC.test(" " + norm(it.title) + " ")));
     await sleep(120);
   }
   cache.cur2 = ((cache.cur2 || 0) + nf) % Math.max(1, LN.length);
@@ -220,6 +227,7 @@ async function ebay() {
     if (ok.length >= 3) { const vs = ok.map(o => o.v).sort((a, b) => a - b), med = vs[Math.floor((vs.length - 1) / 2)]; ok = ok.filter(o => o.v >= med * 0.6); }
     ok.sort((a, b) => (a.v + a.sp) - (b.v + b.sp));
     if (ok[0]) { cache.o[p.k] = { ...ok[0], t: now, q: 3 }; n2++; } else delete cache.o[p.k];
+    if ((j.itemSummaries || []).length) cercato(p.k, true);   // codice a barre: un vuoto non prova niente (i venditori spesso non lo scrivono)
     await sleep(120);
   }
   cache.cur = (cache.cur + fatti) % Math.max(1, L.length);
@@ -327,11 +335,19 @@ async function aliexpress() {
     const ok = [];
     for (const it of j.aliexpress_affiliate_product_query_response?.resp_result?.result?.products?.product || []) {
       const v = +(it.target_sale_price || it.sale_price);
-      if (!(v >= lo) || match(it.product_title, v) !== p || ALI_NO.test(it.product_title) || ALI_ACC.test(it.product_title) || !aliTitoloOk(p, it.product_title)) continue;
+      const pl = lite(p), lt = new Set(toks(it.product_title).concat(toks(String(it.product_title).replace(/\+/g, " "))));
+      const b0 = norm(p.b || "").split(" ")[0];
+      if (!(v >= lo) || ALI_NO.test(it.product_title) || ALI_ACC.test(it.product_title)) continue;
+      if (b0 && !lt.has(b0) && !(b0 === "xiaomi" && /redmi|poco/i.test(it.product_title))) continue;
+      if (!pl.t.filter(w => w !== b0).every(w => lt.has(w)) || !aliTitoloOk(pl, it.product_title)) continue;
+      if (toks(it.product_title).some(w => MOD.has(w) && !pl.mods.has(w) && !/^(5g|4g)$/.test(w))) continue;
       ok.push({ v, it });
     }
     // servono almeno 2 annunci che si somigliano: si prende quello di mezzo, mai il più basso
     ok.sort((a, b) => a.v - b.v);
+    const uff = ok.filter(o => /official|ufficiale/i.test(String(o.it.shop_name || o.it.shop_url || "")));
+    if (ok.length < 2 && uff.length === 1) ok.push(uff[0]);
+    if (ok.length) cercato(p.k, true);   // AliExpress non vende tutto: un vuoto non conta
     if (ok.length >= 2 && ok[ok.length - 1].v <= ok[0].v * 1.7) {
       const m = ok[Math.floor((ok.length - 1) / 2)], pc = m.it.promo_code_info || {};
       const c = pc.promo_code && (!pc.code_mini_spend || +String(pc.code_mini_spend).replace(/[^0-9.]/g, "") <= m.v) ? String(pc.promo_code) : "";
@@ -469,8 +485,25 @@ async function verificaEbay() {
   let vf = {}; try { vf = JSON.parse(fs.readFileSync(EBAY_VF, "utf8")); } catch (e) {}
   const now = Date.now(); let ok = 0, ko = 0, nuovi = 0, errori = 0, stop = false;
   const motivi = {};
+  const PK = new Map(PROD.map(p => [p.k, p]));
+  // il titolo deve parlare proprio di quel modello: niente ricambi, niente "Smart"/"Pro" in più, niente sigle di altri modelli (G17 al posto di G67)
+  const coerente = (p, ti) => {
+    if (!p || !ti) return "";
+    if (RICAMBIO.test(ti)) return "ricambio, non il prodotto";
+    { const bb = norm(p.b || "").split(" ")[0], r = toks(p.n).filter(w => w !== bb); if (/^(motorola|oppo)$/.test(bb) && (!r.length || r.every(w => /^\d+$/.test(w) || w === "pro"))) return "nome della scheda troppo generico"; }
+    const pl = lite(p), b0 = norm(p.b || "").split(" ")[0], tt = toks(String(ti).replace(/\+/g, " ")).slice(0, 9), ts = new Set(toks(String(ti).replace(/\+/g, " ")));
+    const pt = new Set(pl.t.concat(toks(p.n)));
+    if (tt.some(w => MOD.has(w) && !pt.has(w))) return "altra versione (" + tt.find(w => MOD.has(w) && !pt.has(w)) + ")";
+    const sigla = w => /^[a-z]{1,2}\d{1,3}[a-z]?$/.test(w) && !/^(5g|4g|3g)$/.test(w);
+    const ps = [...pt].filter(sigla), tsg = tt.filter(sigla);
+    if (ps.length && !ps.some(w => ts.has(w))) return "sigla del modello assente";
+    for (const sub of ["redmi", "poco", "nord", "moto"]) if (ts.has(sub) && !pt.has(sub) && !(sub === "moto" && b0 === "motorola")) return "altra serie (" + sub + ")";
+    if (tsg.some(w => !pt.has(w) && !/^(sm|gb|tb)/.test(w) && /^[a-z]\d{2}[a-z]?$/.test(w) && ps.length)) return "altra sigla (" + tsg.find(w => !pt.has(w)) + ")";
+    return "";
+  };
   for (const [k, by] of Object.entries(found)) {
     const o = by.eBay; if (!o) continue;
+    { const why = coerente(PK.get(k) || PK.get(String(k).replace(/^scheda:/, "")), o.ti || ""); if (why) { scarta("eBay", "verifica: " + why, o.ti); motivi[why] = (motivi[why] || 0) + 1; delete by.eBay; ko++; if (!Object.keys(by).length) delete found[k]; continue; } }
     const id = (String(o.u).match(/\/itm\/(?:[^\/?]*\/)?(\d{9,14})/) || [])[1];
     if (!id) { scarta("eBay", "verifica: link senza numero annuncio", o.ti); delete by.eBay; ko++; continue; }
     let r = vf[id];
@@ -518,6 +551,70 @@ async function verificaEbay() {
   log("eBay verifica a tappeto: controllati", ok + ko, "- buoni", ok, "- tolti", ko, "- chiamate nuove", nuovi, "- errori", errori, JSON.stringify(motivi));
 }
 
+
+// ---------- controllo automatico finale (ogni giro, senza nessuno che guardi) ----------
+// 1) prezzo assurdo: un'offerta sotto il 55% delle altre offerte dello stesso prodotto, o sotto il 45% del listino, è quasi sempre un ricambio o un errore
+// 2) controllo con intelligenza artificiale gratuita di GitHub (GitHub Models, con il GITHUB_TOKEN del lavoro automatico):
+//    per ogni annuncio nuovo chiede "questo titolo è proprio QUEL prodotto, nuovo, intero?". Il giudizio resta 20 giorni in ai-verdetti.json.
+//    Se il servizio non risponde, il giro va avanti con le sole regole.
+const AI_F = path.join(__dirname, "ai-verdetti.json");
+async function controlloFinale() {
+  const PK = new Map(PROD.map(p => [p.k, p]));
+  const mot = {}; let tolti = 0;
+  const togli = (k, by, s, why) => { scarta(s, "controllo finale: " + why, by[s].ti); mot[why] = (mot[why] || 0) + 1; delete by[s]; tolti++; if (!Object.keys(by).length) delete found[k]; };
+  for (const [k, by] of Object.entries(found)) {
+    const p = PK.get(k);
+    for (const s of Object.keys(by)) {
+      if (!by[s]) continue;
+      const tot = by[s].v + (by[s].sp || 0);
+      const altri = Object.entries(by).filter(([x]) => x !== s).map(([, o]) => o.v + (o.sp || 0)).filter(v => v > 0).sort((a, b) => a - b);
+      if (altri.length && tot < altri[Math.floor(altri.length / 2)] * 0.55) { togli(k, by, s, "prezzo troppo basso rispetto agli altri negozi"); continue; }
+      if (p && p.pr && tot < p.pr * 0.45 && (s === "eBay" || s === "AliExpress")) { togli(k, by, s, "prezzo troppo basso rispetto al listino"); continue; }
+    }
+  }
+  const tok = env.GITHUB_TOKEN;
+  if (!tok) { log("Controllo finale: tolti", tolti, JSON.stringify(mot), "- controllo AI saltato (manca GITHUB_TOKEN)"); return; }
+  let V = {}; try { V = JSON.parse(fs.readFileSync(AI_F, "utf8")); } catch (e) {}
+  const now = Date.now(), daFare = [];
+  for (const [k, by] of Object.entries(found)) for (const s of ["eBay", "AliExpress"]) {
+    const o = by[s], p = PK.get(k); if (!o || !p || !o.ti) continue;
+    const id = s + "|" + (String(o.u).match(/(\d{9,19})/) || [, o.u])[1];
+    if (V[id] && now - V[id].t < 20 * 864e5) continue;
+    daFare.push({ k, s, id, nome: (p.b && !norm(p.n).startsWith(norm(p.b).split(" ")[0]) ? p.b + " " : "") + p.n, cat: p.c, ti: String(o.ti).slice(0, 160), prezzo: Math.round(o.v) });
+  }
+  let chiesti = 0, errore = "";
+  for (let i = 0; i < daFare.length && i < 600; i += 25) {
+    const lotto = daFare.slice(i, i + 25);
+    const testo = lotto.map((x, j) => `${j}. PRODOTTO: ${x.nome} (${x.cat}) | ANNUNCIO: ${x.ti} | ${x.prezzo} €`).join("\n");
+    const body = { model: "openai/gpt-4.1-mini", temperature: 0, messages: [
+      { role: "system", content: "Controlli annunci per un comparatore prezzi italiano. Per ogni riga rispondi se l'ANNUNCIO vende proprio il PRODOTTO indicato: stesso modello e stessa versione (es. 'Honor 400' NON è 'Honor 400 Smart'; 'Edge 50' NON è 'Edge 50 Fusion'; 'Xiaomi Buds' NON è 'Redmi Buds'), apparecchio intero e nuovo. Rispondi NO se è un ricambio (display, schermo, vetro, batteria, scocca, frame), un accessorio (cover, cavo, caricatore, pellicola, cinturino), un usato/ricondizionato, un modello diverso o un pacchetto di più prodotti diversi. Memoria o colore diversi vanno bene. Rispondi SOLO con JSON: {\"no\":[numeri delle righe da scartare],\"perche\":{\"numero\":\"motivo breve\"}}" },
+      { role: "user", content: testo }] };
+    let j = null;
+    for (let a = 0; a < 3 && !j; a++) {
+      try {
+        const r = await fetch("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+        if (r.status === 429) { errore = "limite richieste"; await new Promise(z => setTimeout(z, 20000)); continue; }
+        if (!r.ok) { errore = "HTTP " + r.status; break; }
+        const out = await r.json(); const t = String(out.choices?.[0]?.message?.content || "");
+        j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+      } catch (e) { errore = e.message; }
+    }
+    if (!j) break;
+    chiesti += lotto.length;
+    const no = new Set((j.no || []).map(Number));
+    lotto.forEach((x, n) => { V[x.id] = { t: now, ok: no.has(n) ? 0 : 1, why: no.has(n) ? String((j.perche || {})[n] || "non è il prodotto") : "" }; });
+    await new Promise(z => setTimeout(z, 4500));
+  }
+  for (const [k, by] of Object.entries(found)) for (const s of ["eBay", "AliExpress"]) {
+    const o = by[s]; if (!o) continue;
+    const id = s + "|" + (String(o.u).match(/(\d{9,19})/) || [, o.u])[1];
+    if (V[id] && V[id].ok === 0) togli(k, by, s, "AI: " + V[id].why.slice(0, 60));
+  }
+  for (const [id, r] of Object.entries(V)) if (now - r.t > 40 * 864e5) delete V[id];
+  fs.writeFileSync(AI_F, JSON.stringify(V));
+  log("Controllo finale: tolti", tolti, "- annunci controllati con l'AI ora", chiesti, "di", daFare.length, errore ? "- AI: " + errore : "", JSON.stringify(mot).slice(0, 900));
+}
+
 // ---------- salvataggio ----------
 (async () => {
   for (const f of [ebay, aliexpress, awin, feedExtra, kelkoo]) { try { await f(); } catch (e) { log(f.name + ": errore", e.message); } }
@@ -529,6 +626,7 @@ async function verificaEbay() {
       if (ACC_ALL.test(" " + norm(o.ti) + " ") || !modelloIntero(p.ice ? lite(p) : p, o.ti)) { scarta(sname, "controllo finale: non è il prodotto", o.ti); delete by[sname]; } }
     if (!Object.keys(by).length) delete found[k]; }
   try { await verificaEbay(); } catch (e) { log("verifica eBay: errore", e.message); }
+  try { await controlloFinale(); } catch (e) { log("controllo finale: errore", e.message); }
   // stessa offerta anche sulla scheda del catalogo dello stesso prodotto (nome uguale, oppure tools/prezzi/alias.json)
   const ALIAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "alias.json"), "utf8")); } catch (e) { return {}; } })();
   const ICEID = new Set(PROD.filter(p => p.ice).map(p => p.k));
@@ -564,6 +662,13 @@ async function verificaEbay() {
     out[k] = { o, h: hist, n: days.length, d: days[0], ...(cv ? { cv } : {}) };
   }
   fs.writeFileSync(STO_F, JSON.stringify(sto));
+  try {
+    for (const k of keys) delete RIC[k];
+    fs.writeFileSync(RIC_F, JSON.stringify(RIC));
+    const fuori = Object.entries(RIC).filter(([k, r]) => k.startsWith("scheda:") && r.n >= 4 && (r.u - r.t) >= 7 * 864e5).map(([k]) => k.slice(7)).sort();
+    fs.writeFileSync(path.join(ROOT, "public", "data", "fuori-vendita.json"), JSON.stringify(fuori));
+    log("Schede cercate a vuoto:", Object.keys(RIC).length, "- fuori vendita (4+ ricerche a vuoto in 7+ giorni):", fuori.length);
+  } catch (e) { log("registro ricerche: errore", e.message); }
   fs.writeFileSync(OUT_F, "window.KP_PREZZI=" + JSON.stringify({ agg: new Date().toISOString(), p: out }) + ";\n");
   log("Prodotti con prezzi veri:", keys.length, "su", CAT.length);
 })();

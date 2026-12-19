@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  models: read
 concurrency: prezzi
 jobs:
   aggiorna:
@@ -28,6 +29,7 @@ jobs:
           AWIN_PUBLISHER_ID: "3180851"
           FEED_EXTRA: ${{ secrets.FEED_EXTRA }}
           KELKOO_TOKEN: ${{ secrets.KELKOO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: node tools/prezzi/catalogo-negozi.js && node tools/prezzi/aggiorna.js && node tools/prezzi/catalogo-negozi.js
       - name: Ci sono novità?
         id: diff

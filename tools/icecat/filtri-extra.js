@@ -218,13 +218,17 @@ function leggi(sp, D) {
     case "t": { let s = x.split(/[,;]/)[0].trim(); if (D.map) s = D.map(x); if (!s || s.length > 30 || /^(No|S[iì]|Non disponibile|Non supportato)$/i.test(s)) return undefined; return s }
   }
 }
+// schede che nessun negozio vende più (lista scritta da tools/prezzi/aggiorna.js dopo 4 ricerche a vuoto in 7+ giorni)
+let FUORI = new Set();
 function applica() {
+  try { FUORI = new Set(rd(path.join(PUB, "fuori-vendita.json"))); } catch (e) { FUORI = new Set(); }
   const P = {};
   for (const f of fs.readdirSync(path.join(PUB, "p"))) Object.assign(P, rd(path.join(PUB, "p", f)));
   const cp = path.join(PUB, "catalogo.json"), cg = rd(cp), tot = {};
   for (const c of cg.cats) {
     const D = DEFS[c.k]; if (!D) continue;
-    const fp = path.join(PUB, "cat", c.k + ".json"), L = rd(fp), got = {};
+    const fp = path.join(PUB, "cat", c.k + ".json"), got = {};
+    let L = rd(fp); const n0 = L.length; L = L.filter(t => !FUORI.has(t.id)); c.cnt = L.length; if (n0 > L.length) console.log("Fuori vendita tolti da", c.k + ":", n0 - L.length);
     for (const t of L) {
       const s = P[t.id]; if (!s || !s.sp) continue; t.f = t.f || {};
       for (const d of D) { const v = leggi(s.sp, d); if (v === undefined) delete t.f[d.k]; else { t.f[d.k] = v; got[d.k] = (got[d.k] || 0) + 1 } }
