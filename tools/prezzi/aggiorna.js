@@ -593,10 +593,18 @@ async function controlloFinale() {
     let j = null;
     for (let a = 0; a < 3 && !j; a++) {
       try {
-        const r = await fetch("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
-        if (r.status === 429) { errore = "limite richieste"; await new Promise(z => setTimeout(z, 20000)); continue; }
-        if (!r.ok) { errore = "HTTP " + r.status + " " + (await r.text().catch(() => "")).slice(0, 300); break; }
-        const out = await r.json(); const t = String(out.choices?.[0]?.message?.content || "");
+        // due indirizzi del servizio gratuito: se il primo non risponde con JSON si prova il secondo
+        const PUNTI = [["https://models.github.ai/inference/chat/completions", "openai/gpt-4.1-mini"], ["https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"]];
+        let t = "", stato = "";
+        for (const [url, mod] of PUNTI) {
+          const r = await fetch(url, { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json", Accept: "application/json", "X-GitHub-Api-Version": "2022-11-28" }, body: JSON.stringify({ ...body, model: mod }) });
+          const txt = await r.text().catch(() => "");
+          if (r.status === 429) { stato = "limite richieste"; continue; }
+          let out = null; try { out = JSON.parse(txt); } catch (e) {}
+          if (r.ok && out && out.choices) { t = String(out.choices[0]?.message?.content || ""); break; }
+          stato += " [" + url.split("/")[2] + " " + r.status + ": " + txt.slice(0, 160).replace(/\s+/g, " ") + "]";
+        }
+        if (!t) { errore = stato || "nessuna risposta"; if (/limite/.test(stato)) { await new Promise(z => setTimeout(z, 20000)); continue; } break; }
         j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
       } catch (e) { errore = e.message; }
     }
