@@ -591,6 +591,8 @@ async function controlloFinale() {
       if (p && p.pr && tot < p.pr * 0.45 && (s === "eBay" || s === "AliExpress")) { togli(k, by, s, "prezzo troppo basso rispetto al listino"); continue; }
     }
   }
+  // negozi che vendono usato/ricondizionato: mai (Maurizio vuole solo nuovo)
+  for (const [k, by] of Object.entries(found)) for (const s of Object.keys(by)) if (/ricondizionat|rehappy|refurb|usato|second ?hand|trendevice|swappie|backmarket|back market/i.test(s + " " + (by[s] && by[s].ti || ""))) togli(k, by, s, "negozio o annuncio di usato/ricondizionato");
   // annunci bloccati a mano o dal controllo giornaliero di Claude: tools/prezzi/bloccati.json = { "eBay|123456789012": "motivo", ... }
   let BL = {}; try { BL = JSON.parse(fs.readFileSync(path.join(__dirname, "bloccati.json"), "utf8")); } catch (e) {}
   for (const [k, by] of Object.entries(found)) for (const s of Object.keys(by)) {
