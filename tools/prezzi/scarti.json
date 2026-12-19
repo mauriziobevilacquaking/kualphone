@@ -1,37 +1,58 @@
 {
- "agg": "2026-12-19T09:40:38.310Z",
- "totale_scartati": 28382,
+ "agg": "2026-12-19T12:02:09.427Z",
+ "totale_scartati": 29281,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 211,
-  "eBay | annuncio: venditore con poche recensioni": 14,
-  "eBay | controllo modello in cache: diverso": 7,
-  "eBay | nome: modello diverso": 554,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 8,
-  "eBay | nome: marca assente": 18,
-  "eBay | nome: titolo da accessorio/usato": 19,
-  "eBay | codice a barre ma modello diverso": 1,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 223,
+  "eBay | annuncio: venditore con poche recensioni": 85,
+  "eBay | controllo modello in cache: diverso": 3,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 48,
+  "eBay | nome: modello diverso": 1090,
+  "eBay | nome: marca assente": 102,
+  "eBay | nome: titolo da accessorio/usato": 131,
   "Xiaomi IT | non disponibile": 660,
   "Xiaomi IT | nessun prodotto del catalogo": 299,
   "Xiaomi IT | accessorio o ricambio": 146,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "GSMnet IT | negozio di accessori": 26364,
-  "eBay | controllo finale: non è il prodotto": 24,
+  "eBay | controllo finale: non è il prodotto": 23,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
-  "eBay | verifica: spedito dall'estero": 29,
+  "eBay | verifica: versione 4G, non 5G": 3,
+  "eBay | verifica: altra versione (v)": 1,
+  "eBay | verifica: altra versione (a)": 1,
+  "eBay | verifica: altra versione (gen)": 2,
+  "eBay | verifica: spedito dall'estero": 27,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: esaurito": 1,
-  "eBay | verifica: ricambio, non il prodotto": 5,
-  "eBay | verifica: nome della scheda troppo generico": 3
+  "eBay | verifica: ricambio, non il prodotto": 8,
+  "eBay | verifica: altra versione (plus)": 2,
+  "eBay | verifica: nome della scheda troppo generico": 3,
+  "eBay | verifica: versione 5G, non 4G": 1,
+  "eBay | verifica: versione Wi-Fi, non 5G": 2,
+  "eBay | verifica: altra versione (play)": 1,
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
+  "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
+  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
+  "eBay | controllo finale: bloccato: TV Samsung 43\" UE43U7000H, la scheda e' il 55\" UE55U7000F": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
    "Smartphone Honor Magic7 lite 8/512GB titanium black nero",
+   "HONOR 400 5G 8GB RAM 512GB Smartphone AMOLED 6,55\" 200MP AI 5300mAh 66W NFC IP65",
+   "honor 400 5g Black 512 gb 8 gb ram",
    "De'Longhi Magnifica S ECAM22.110.B, Macchina da caffè Automatica, Chicchi",
-   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W",
-   "Gaggia RI9481-14 Classic Evo Pro Macchina da caffe' Semiautomatica colore Nero",
-   "Gaggia Classic Evo Pro RI9481/12 red"
+   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
    "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
@@ -41,42 +62,37 @@
    "Aspirapolvere a batteria Dyson V8 Advanced Argento/Nichel"
   ],
   "eBay | controllo modello in cache: diverso": [
-   "MOTOROLA EDGE 50 FUSION 5G DUAL SIM 6.67\" 256GB RAM 8GB DS GREEN GARANZIA ITALIA",
-   "HONOR 600 SMART 5G 128GB ANDROID 4GB RAM DISPLAY 6,8\" EU METEOR SILVER",
-   "HONOR 400 SMART 128GB DUAL SIM 6GB RAM DISPLAY 6.77\" ANDROID ITA VELVET BLACK",
-   "HONOR 600 SMART 5G BLACK 4+128GB 4 GB",
-   "Motorola XT2605-1 Moto Edge 70 Fusion 5G 8+256GB Orient Blue - Nuovo"
-  ],
-  "eBay | nome: modello diverso": [
-   "(NEU) NEUE MAINBOARD UE55TU8502 BN94-15766R EX 15328P ORIGINAL SAMSUNG TV",
-   "Philips Ambilight TV 65PUS8010 4K UHD LED 164cm 65\" Smart TV Dolby Atmos Titan",
-   "LG Smart TV Full HD 32 Pollici Serie LQ6300 2022 32LQ63006LA Processore α5 Gen 5",
-   "TV LG 32LQ6300 6L Led 32\" Full HD Smart TV Wi-Fi  LG Netflix DVB-T2 S2 2024 NEW",
-   "LG 32LQ63006LA.API TV 81,3 cm (32\") Full HD Smart TV Wi-Fi Nero"
+   "Smartphone Samsung Galaxy S22 SM-S901B/DS 8/128GB  Black NUOVO GARANZIA ITALIA ",
+   "Tablet Samsung Galaxy Tab A11 64GB Memoria 4GB Ram Display 8.7\" Grigio SM-X130",
+   "Samsung Tab S10 SM-X400 256GB 10.9\" 8GB Wi-Fi 6 Corallo Tablet SM-X400NZRPEUB"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "PHILIPS 65PUS7800/12 65\"/164 cm QLED 4K Ultra HD Smart TV",
-   "Téléviseur LED LG 32LQ63006LA 32'' Full HD webOS 6.0 Dolby Digital DVB-T2 noir",
-   "Philips 55OLED849/12 139 cm (55 Zoll) Fernseher (4K UHD, OLED, HDR10+",
-   "Philips 55OLED849/12 139 cm (55 Zoll) Fernseher (4K UHD, OLED, HDR10+",
-   "Samsung GQ43LS03HEUXZG The Frame LS03HE Vision AI Smart TV"
+   "Samsung GQ43LS03HEUXZG The Frame LS03HE Vision AI Smart TV",
+   "Hisense 40A59S Fernseher 100 cm LED-Fernseher, 40 Zoll",
+   "Samsung GQ65Q7F5AUXZG QLED TV (65 Zoll (163 cm)",
+   "SAMSUNG GQ65QN95DAT 65\" 163cm Neo QLED Smart TV 4K Smart TV, EEK F AI Gen2",
+   "Samsung GQ65Q7F5AUXZG QLED TV (65 Zoll (163 cm)"
+  ],
+  "eBay | nome: modello diverso": [
+   "PROMOZIONE Hisense 40 A59S QLED FHD SMART VIDAA Cod. 40A59S",
+   "Smart TV Hisense 40 Pollici Full HD VIDAA Wi-Fi - 40A59S",
+   "Hisense Smart TV 40 Pollici Full HD Hi-QLED VIDAA Wi-Fi - 40A59S",
+   "Hisense 40A59S 101,6 cm (40\") Full HD Smart TV Wi-Fi Nero",
+   "Hisense Smart Tv 40\" 40A59S FULL HD Nero"
   ],
   "eBay | nome: marca assente": [
-   "32LQ63006LA Smart TV 32 Full HD TV LED 2022 con Processore α5 Gen 5 con AI webOS",
-   "TV 32 POLLICI FULL HD SMART TV BIANCA DIGITALE TERRESTRE SATELLITARE 4 CORE",
-   "TV Q-LED The Frame 32",
-   "Smart TV OLED Evo AI 48\" EVO AI G6S OLED48G66LS",
-   "Smart TV LED FHD 40\" 40PFS6050/12"
+   "40 A49S FHD SMART VIDAA",
+   "Mainboard TV Hisеnse 55E7Q 43E79Q РRО T550QVN10 RSAG7.820.52926/ROH 43Q70QEVS",
+   "Smart TV QNED AI MINILED 4K 65\" 65QNED70B6C",
+   "Smart TV QNED EVO AI MINILED 4K 65\" 65QNED86B6B",
+   "REDMI Pad 2 Pro 5G Tablet 8+256GB Graphite Gray Dolby Atmos Batteria da 120mAh"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Samsung 50\" TV LCD Neo QLED QN70H 4K Vision AI Smart TV (2026)",
-   "TV Trolly Stand with Shelf for Samsung QE55QN73F Neo QLED Mini LED Smart AI",
-   "TV Trolly Stand with Shelf for Samsung QE55LS03FA QLED Art Mode AI Smart",
-   "TV Trolly Stand with Shelf for Samsung QE50QN90F Neo QLED Mini LED AI Smart",
-   "TV Trolly Stand with Shelf for Samsung QE65QN70F Neo QLED Mini LED AI Smart"
-  ],
-  "eBay | codice a barre ma modello diverso": [
-   "JBL Grip, Altoparlante Bluetooth Compatto Pro Sound AI Boost IP68 Impermeabile 14h Riprodu"
+   "TCL C7L Series 65C7L 65 4K UHD 2160p Smart TV LCD-TV 165 1 cm ~D~",
+   "XIAOMI Redmi Pad 2 9.7 4 GB + 64 GB Tablet 9.7\" Nero (Caricatore Incluso)",
+   "XIAOMI Redmi Pad 2 4+64 GB Tablet 9.7\", Android 16, Nero (Caricatore",
+   "XIAOMI Redmi Pad 2 4+128 GB Tablet 9.7\", Android 16, Nero (Caricatore",
+   "Xiaomi REDMI Pad 2 Cover Tablet 8+256GB Gray Display 11 2.5K Redmi Pad 2 + Cover"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -128,12 +144,27 @@
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
    "Xiaomi Smart Band 8/9/10 Straps White"
   ],
+  "eBay | verifica: versione 4G, non 5G": [
+   "XIAOMI  Redmi Note 15 Pro 4G 8/256 Black",
+   "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' NERO GARANZIA ITALY",
+   "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
+  ],
+  "eBay | verifica: altra versione (v)": [
+   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
+  ],
+  "eBay | verifica: altra versione (a)": [
+   "Nothing Ear (a) Auricolare True Wireless Stereo (TWS) In-ear Musica e Chiamate"
+  ],
+  "eBay | verifica: altra versione (gen)": [
+   "dreame L10s Ultra Gen 2 Robot Aspirapolvere, Aspirazione 10.000 Pa MopExtend",
+   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
+  ],
   "eBay | verifica: spedito dall'estero": [
-   "HP E27q G4 Monitor IPS QHD 27\" USB Hub 60Hz Nero NEU OVP",
    "ASUS PA247CV Monitor Computer 60,5 cm (23,8\") 1920 x 1080 Pixel Full HD LED Bla",
    "Lenovo ThinkVision T27i-30 monitor 68,6 cm (27\"\") #Wi",
-   "HP E24d G4 FHD Advanced Docing Monitor NUOVO",
-   "HP 724pf Series 7 Pro Monitor LED 60.5 cm (23.8\") 8X530AA#ABB Argento"
+   "HP 724pf Series 7 Pro Monitor LED 60.5 cm (23.8\") 8X530AA#ABB Argento",
+   "Viewsonic VX3276-2K-MHD-2 81,3 cm (32\"\") design monitor WQHD 16:9 IPS",
+   "Original Samsung Galaxy S20 FE 5G G781B Amoled Display Rahmen Cloud Mint Grün"
   ],
   "eBay | verifica: venditore con feedback sotto il 98%": [
    "Lenovo ThinkVision P27u-20 Monitor"
@@ -148,16 +179,58 @@
    "Apple iPhone 17 256GB Nero Black 5G Nuovo Originale Sigillato Garanzia 24 Mesi"
   ],
   "eBay | verifica: ricambio, non il prodotto": [
+   "S313_NUOVO! SMARTPHONE APPLE IPHONE 12 128GB 5G NERO BLACK IOS (NO SEGNALE SIM)",
    "Pantalla Completa Original Samsung Galaxy A34 5G (Service Pack)",
+   "Originales Phantom Green Frontgehäuse für Samsung Galaxy Z Fold3 5G",
    "DISPLAY ESTERNO ORIGINALE SERVICE HUAWEI HONOR MAGIC V3 5G FCP-N49 TOUCH",
-   "DISPLAY ORIGINALE OPPO A77 5G CPH2339 TOUCH VETRO COMPLETO + FRAME SERVICE PACK",
-   "Pantalla Original Honor 70 + Batería. Service pack ( Verde)",
-   "DISPLAY FRAME ORIGINALE SAMSUNG GALAXY M53 5G SM-M536 SM-M536B TOUCH SCREEN NERO"
+   "DISPLAY ORIGINALE OPPO A77 5G CPH2339 TOUCH VETRO COMPLETO + FRAME SERVICE PACK"
+  ],
+  "eBay | verifica: altra versione (plus)": [
+   "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys",
+   "Samsung Galaxy Tab A11+ 6+128 GB 11\" 6 GB Wi-Fi 5 Grigio"
   ],
   "eBay | verifica: nome della scheda troppo generico": [
    "MOTOROLA MOTO G17 128GB ANDROID DUAL SIM 4GB RAM DISPLAY 6.72\" EU EVENING BLUE",
    "MOTOROLA G67 5G 4GB RAM 128GB PANTONE ARCTIC SEAL DUAL SIM DISPLAY 6,8' ITALIA",
    "OPPO RENO 8 PRO 5G 256GB ANDROID DUAL SIM DISPLAY 6.7\" 8GB RAM BLACK"
+  ],
+  "eBay | verifica: versione 5G, non 4G": [
+   "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia"
+  ],
+  "eBay | verifica: versione Wi-Fi, non 5G": [
+   "Samsung Galaxy Tab S10 Lite SM-X400NZSREUE, Wi-Fi 10,9″, 6/128 GB, argento con S",
+   "Lenovo Tab K11 Gen 2 MediaTek Dimensity 128GB 11\" 4GB Wi-Fi 5 Tablet ZAFS0025SE"
+  ],
+  "eBay | verifica: altra versione (play)": [
+   "Xiaomi Auricolari Wireless Redmi Buds 6 Play Black"
+  ],
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "REDMI 15 5G Ripple Green 4 GB + 128 GB"
+  ],
+  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Galaxy S23+ PLUS 5G 6,6”  256GB  BLACK SMARTPHONE NUOVO SIGILLATO ITALIA",
+   "Motorola RAZR 50 Ultra 5G 512GB - Midnight Bleu",
+   "Samsung Galaxy A16 6.7\" Super AMOLED 4GB 128GB 4G Dual SIM Blue Black Nero",
+   "Smartphone Motorola Moto G67 5G 4+128GB Pantone Artic Seal EU",
+   "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021"
+  ],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
+  ],
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": [
+   "Nuovo Sigillato Samsung Galaxy S20 Ultra 5G 128GB+12GB RAM Smartphone Sbloccato"
+  ],
+  "eBay | controllo finale: bloccato: TV Samsung 43\" UE43U7000H, la scheda e' il 55\" UE55U7000F": [
+   "PROMOZIONE Samsung TV 43  CRYSTAL UHD Cod. UE43U7000HUXZT"
   ]
  }
 }
