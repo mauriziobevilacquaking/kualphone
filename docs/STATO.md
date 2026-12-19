@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 19/12 16:15 – Awin: AliExpress IT richiesta inviata da Claude
+- Claude ha usato il browser integrato sul PC di Maurizio (Awin già con login). Richiesta a **AliExpress IT (12251)** inviata alle 16:15: stato "Approvazione in attesa". Messaggio breve e vero (comparatore prezzi per l'Italia, link di affiliazione da schede e classifiche), tipo promozione "Content".
+- Dati utili dalla scheda: commissioni 2,3%–6,9% (media 5%), cookie 3 giorni, tetto 40 € a vendita da Q4 2026, tempo medio di pagamento 246 giorni (lento).
+- Cruscotto Awin (18/12): 17 clic a dicembre, 0 transazioni, 0 € in attesa. Inviti ricevuti: EasyBrise, IB-Elektroniks (CH), Simbye. Nuovi negozi IT interessanti: Miele IT (feed prodotti: sì).
+- Il browser cloud di Claude non passa il controllo Cloudflare di Awin: per Awin usare il browser integrato sul PC di Maurizio (se l'app desktop è aperta).
+
 ## 19/12 16:05 – azioni di Maurizio fatte
 - Search Console: accesso fatto (vedi sopra). TikTok @kualphone.com collegato a Metricool (vedi `docs/SOCIAL.md`).
 - Awin: Maurizio dice di aver inviato la candidatura a **Pixmania Italia** con i termini (16:03, dal suo telefono; non verificata da Claude: il login Awin è bloccato dal controllo Cloudflare nel browser cloud). Da controllare la risposta nella posta info@kualphone.com. In attesa anche gli altri 29 negozi.
