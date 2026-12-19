@@ -46,3 +46,7 @@ Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post c
 - Per la chat SITO: prezzi eBay sospetti (Galaxy S24 873,70 €, Motorola signature 1218,99 €); aggiunta cartella public/social/.
 - Pinterest: account Business creato (KualPhone). 5 bacheche: Smartphone, Smartwatch, Cuffie e audio, Console e gaming, Tablet e PC. 10 pin programmati in Metricool (27/12–18/01, ore 10), ognuno con card e link scheda.
 - TikTok: da collegare a Metricool (https://app.metricool.com/brands/connections?blogId=8102838) dopo il passaggio a Business: serve login utente. Nessun video ancora.
+
+## 19/12 (dalla chat del controllo prezzi)
+- Aggiunto `tools/telegram/natale.js` + cron "45 15 * * *" in `vetrina.yml`: post "Idee regalo tech" ogni giorno alle 16:45 fino al 24/12, con ricerche Amazon filtrate per prezzo (nessun prezzo scritto). Dopo il 24/12 si ferma da solo; il cron si può togliere a gennaio.
+- Testi per 5 video avatar (HeyGen) in `docs/VIDEO-AVATAR.md`.
