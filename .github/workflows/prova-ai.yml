@@ -1,0 +1,23 @@
+name: Prova AI
+# Prova a mano il servizio AI gratuito di GitHub (Models) con il token del workflow: stampa risposta e codice.
+on: workflow_dispatch
+permissions:
+  contents: read
+  models: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Chiama GitHub Models
+        env:
+          TOK: ${{ github.token }}
+        run: |
+          B='{"model":"openai/gpt-4.1-mini","temperature":0,"messages":[{"role":"user","content":"Rispondi solo con JSON: {\"ok\":1}"}]}'
+          for U in https://models.github.ai/inference/chat/completions https://models.inference.ai.azure.com/chat/completions; do
+            echo "=== $U"
+            curl -sS -m 60 -i -X POST "$U" -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" -H "Accept: application/json" -H "X-GitHub-Api-Version: 2022-11-28" -d "$B" | head -c 1500 || true
+            echo
+          done
+          echo "=== modello gpt-4o-mini su azure"
+          curl -sS -m 60 -i -X POST https://models.inference.ai.azure.com/chat/completions -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" -d "${B/openai\/gpt-4.1-mini/gpt-4o-mini}" | head -c 1500 || true
