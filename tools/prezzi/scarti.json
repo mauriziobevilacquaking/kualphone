@@ -1,23 +1,29 @@
 {
- "agg": "2026-12-19T07:17:30.191Z",
- "totale_scartati": 28550,
+ "agg": "2026-12-19T09:40:38.310Z",
+ "totale_scartati": 28382,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 129,
-  "eBay | annuncio: venditore con poche recensioni": 64,
-  "eBay | nome: modello diverso": 676,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 30,
-  "eBay | nome: marca assente": 79,
-  "eBay | nome: titolo da accessorio/usato": 36,
-  "Xiaomi IT | non disponibile": 659,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 211,
+  "eBay | annuncio: venditore con poche recensioni": 14,
+  "eBay | controllo modello in cache: diverso": 7,
+  "eBay | nome: modello diverso": 554,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 8,
+  "eBay | nome: marca assente": 18,
+  "eBay | nome: titolo da accessorio/usato": 19,
+  "eBay | codice a barre ma modello diverso": 1,
+  "Xiaomi IT | non disponibile": 660,
   "Xiaomi IT | nessun prodotto del catalogo": 299,
   "Xiaomi IT | accessorio o ricambio": 146,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "GSMnet IT | negozio di accessori": 26364,
   "eBay | controllo finale: non è il prodotto": 24,
+  "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
-  "eBay | verifica: spedito dall'estero": 30,
+  "eBay | verifica: spedito dall'estero": 29,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
-  "eBay | verifica: esaurito": 1
+  "eBay | verifica: altra serie (redmi)": 4,
+  "eBay | verifica: esaurito": 1,
+  "eBay | verifica: ricambio, non il prodotto": 5,
+  "eBay | verifica: nome della scheda troppo generico": 3
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -34,33 +40,43 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Aspirapolvere a batteria Dyson V8 Advanced Argento/Nichel"
   ],
+  "eBay | controllo modello in cache: diverso": [
+   "MOTOROLA EDGE 50 FUSION 5G DUAL SIM 6.67\" 256GB RAM 8GB DS GREEN GARANZIA ITALIA",
+   "HONOR 600 SMART 5G 128GB ANDROID 4GB RAM DISPLAY 6,8\" EU METEOR SILVER",
+   "HONOR 400 SMART 128GB DUAL SIM 6GB RAM DISPLAY 6.77\" ANDROID ITA VELVET BLACK",
+   "HONOR 600 SMART 5G BLACK 4+128GB 4 GB",
+   "Motorola XT2605-1 Moto Edge 70 Fusion 5G 8+256GB Orient Blue - Nuovo"
+  ],
   "eBay | nome: modello diverso": [
-   "Lenovo Tab M10 HD (2nd Gen) Tablet Display 10.1 HD (Processore MediaTek Helio",
-   "Lenovo Tab M10 HD (2nd Gen) Tablet Display 10.1 HD Processore MediaTek Helio",
-   "Lenovo Tablet Tab M10 10.3\" Mediatek 64 GB Grigio 4 GB RAM",
-   "Tablet Lenovo Tab M10 HD TB-X306X 10.1 (2nd gen) 4+64GB ZA6V0123SE 4G LTE Androi",
-   "Lenovo Tab M10 2nd Grey 3+32gb ZA6V0225SE, Tablet M10 2nd Gen, Display 10.1\" HD,"
+   "(NEU) NEUE MAINBOARD UE55TU8502 BN94-15766R EX 15328P ORIGINAL SAMSUNG TV",
+   "Philips Ambilight TV 65PUS8010 4K UHD LED 164cm 65\" Smart TV Dolby Atmos Titan",
+   "LG Smart TV Full HD 32 Pollici Serie LQ6300 2022 32LQ63006LA Processore α5 Gen 5",
+   "TV LG 32LQ6300 6L Led 32\" Full HD Smart TV Wi-Fi  LG Netflix DVB-T2 S2 2024 NEW",
+   "LG 32LQ63006LA.API TV 81,3 cm (32\") Full HD Smart TV Wi-Fi Nero"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Lenovo Tab M10 32GB 25.6cm 10.1 Mediatek 3GB Wi-Fi 5 802.11ac Android 10 NEU OVP",
-   "Samsung Galaxy Tab S6 Lite Edition 2022 Grau 64GB Wifi Bluetooth Tablet",
-   "TCL NXTPAPER 11 Plus Mediatek 256 GB 11,5\" 8 GB Wi-Fi 5 Android 15 Grigio",
-   "Samsung Galaxy Tab S10 Lite 128 GB 27,7 cm (10,9\") 6 GB Wi-Fi 6 (802.11ax) grigio",
-   "Samsung Galaxy Tab S10 Lite SM-X400 128 GB 10,9\" 8 GB Wi-Fi 6 (802.11ax) grigio"
+   "PHILIPS 65PUS7800/12 65\"/164 cm QLED 4K Ultra HD Smart TV",
+   "Téléviseur LED LG 32LQ63006LA 32'' Full HD webOS 6.0 Dolby Digital DVB-T2 noir",
+   "Philips 55OLED849/12 139 cm (55 Zoll) Fernseher (4K UHD, OLED, HDR10+",
+   "Philips 55OLED849/12 139 cm (55 Zoll) Fernseher (4K UHD, OLED, HDR10+",
+   "Samsung GQ43LS03HEUXZG The Frame LS03HE Vision AI Smart TV"
   ],
   "eBay | nome: marca assente": [
-   "Tablet 13,1\" GALAXY TAB S10 FE+ WiFi Gray ( 128GB Ram 8GB ) SM X620NZAREUE",
-   "Tablet 13,1\" GALAXY TAB S10 FE+ WiFi Gray ( 256GB Ram 12GB ) SM X620NZAPEUE",
-   "Tablet 11,5\" NXTPAPER 11 Plus Bundle WiFi Space gray ( 256GB Ram 16GB ) 9469X2",
-   "Tablet 11,5\" NXTPAPER 11 Plus WiFi Dark grey ( 256GB Ram 8GB ) 9469X2 2CLCA111",
-   "TABELT ANDROID GALAXY TAB S10 LITE 128 GB WIFI 3 ANNI GARANZIA SOLO TABELT"
+   "32LQ63006LA Smart TV 32 Full HD TV LED 2022 con Processore α5 Gen 5 con AI webOS",
+   "TV 32 POLLICI FULL HD SMART TV BIANCA DIGITALE TERRESTRE SATELLITARE 4 CORE",
+   "TV Q-LED The Frame 32",
+   "Smart TV OLED Evo AI 48\" EVO AI G6S OLED48G66LS",
+   "Smart TV LED FHD 40\" 40PFS6050/12"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Original LCD Display Samsung Galaxy Tab A7 Lite 8.7\" 2021 (T220) (WiFi Schwarz",
-   "LCD Display Samsung Galaxy Tab A7 Lite 8 T220.7\" Rahmen Service Pack Weiß",
-   "IntelliSkin Hülle RAM-GDS-SKIN-SAM80-NG für Samsung Galaxy Tab A7 Lite 8.7",
-   "Sumsung EFDX930BBEGIT Galaxy Tab S11 Ultra Book Custodia con Tastiera",
-   "PROMOZIONE Samsung BOOK COVER KEYB SLIM S11ULT/S12ULT Cod. EF-DX930BBEGIT"
+   "Samsung 50\" TV LCD Neo QLED QN70H 4K Vision AI Smart TV (2026)",
+   "TV Trolly Stand with Shelf for Samsung QE55QN73F Neo QLED Mini LED Smart AI",
+   "TV Trolly Stand with Shelf for Samsung QE55LS03FA QLED Art Mode AI Smart",
+   "TV Trolly Stand with Shelf for Samsung QE50QN90F Neo QLED Mini LED AI Smart",
+   "TV Trolly Stand with Shelf for Samsung QE65QN70F Neo QLED Mini LED AI Smart"
+  ],
+  "eBay | codice a barre ma modello diverso": [
+   "JBL Grip, Altoparlante Bluetooth Compatto Pro Sound AI Boost IP68 Impermeabile 14h Riprodu"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -73,8 +89,8 @@
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Sand Gold",
-   "Xiaomi Clip Pearl White"
+   "Xiaomi Clip Frost Purple",
+   "Xiaomi Clip Sand Gold"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Max Silicone Magnetic Case",
@@ -104,6 +120,10 @@
    "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB",
    "Philips LatteGo Macchina Caffè Automatica Espresso Nero EP3347/90 Serie 3300"
   ],
+  "AliExpress | controllo finale: non è il prodotto": [
+   "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
+   "POCO F8 Ultra Snapdragon 8 Elite Gen 5 6500mAh 6.9\" 120Hz Display AMOLED POCO Hyper RGB co"
+  ],
   "Xiaomi | controllo finale: non è il prodotto": [
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
    "Xiaomi Smart Band 8/9/10 Straps White"
@@ -118,8 +138,26 @@
   "eBay | verifica: venditore con feedback sotto il 98%": [
    "Lenovo ThinkVision P27u-20 Monitor"
   ],
+  "eBay | verifica: altra serie (redmi)": [
+   "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
+   "XIAOMI REDMI WATCH 5 OBSIDIAN SMARTWATCH BLACK NERO BHR9389GL",
+   "Xiaomi Auricolari Wireless Redmi Buds 6 Play Black",
+   "XIAOMI Redmi Buds 5 Pro, In-ear Auricolari Wireless,10h+38h Batteria, viola"
+  ],
   "eBay | verifica: esaurito": [
    "Apple iPhone 17 256GB Nero Black 5G Nuovo Originale Sigillato Garanzia 24 Mesi"
+  ],
+  "eBay | verifica: ricambio, non il prodotto": [
+   "Pantalla Completa Original Samsung Galaxy A34 5G (Service Pack)",
+   "DISPLAY ESTERNO ORIGINALE SERVICE HUAWEI HONOR MAGIC V3 5G FCP-N49 TOUCH",
+   "DISPLAY ORIGINALE OPPO A77 5G CPH2339 TOUCH VETRO COMPLETO + FRAME SERVICE PACK",
+   "Pantalla Original Honor 70 + Batería. Service pack ( Verde)",
+   "DISPLAY FRAME ORIGINALE SAMSUNG GALAXY M53 5G SM-M536 SM-M536B TOUCH SCREEN NERO"
+  ],
+  "eBay | verifica: nome della scheda troppo generico": [
+   "MOTOROLA MOTO G17 128GB ANDROID DUAL SIM 4GB RAM DISPLAY 6.72\" EU EVENING BLUE",
+   "MOTOROLA G67 5G 4GB RAM 128GB PANTONE ARCTIC SEAL DUAL SIM DISPLAY 6,8' ITALIA",
+   "OPPO RENO 8 PRO 5G 256GB ANDROID DUAL SIM DISPLAY 6.7\" 8GB RAM BLACK"
   ]
  }
 }
