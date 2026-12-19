@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 19/12 pomeriggio – piano traffico (metodo Traffik)
+- Obiettivo: visite da Google verso schede e classifiche, poi clic sui negozi affiliati. Budget annunci 20 €/mese, per ora 0.
+- Canale principale: Google (SEO). Di supporto: Telegram @kualphoneofferte (già automatico).
+- Ordine di lavoro: 1) classifiche per prezzo (fatte per telefoni) → stesse per TV e altre categorie; 2) pagine per tema (batteria, fotocamera, compatti); 3) guide scritte con dati veri; 4) pagina "come guadagniamo" ben visibile (fiducia); 5) Search Console (serve login di Maurizio) per vedere cosa funziona; 6) link in entrata da guide e confronti citabili.
+- Ogni settimana: guardare Search Console (pagine, clic, posizione), tenere ciò che sale, migliorare ciò che sta tra 8 e 20.
+- Nessuna promessa: il traffico dipende da Google e dai concorrenti.
+
 ## 19/12 pomeriggio – pagine "migliori sotto X €" con testo vero (SEO)
 - `src/prototipo.html` (`topPage`) e `tools/prerender.js`. Ogni pagina `/migliori-sotto/N/` ora ha: testo introduttivo con i dati veri della fascia, tabella "In breve" (miglior KQ, batteria, fotocamera, aggiornamenti, prezzo più basso), consigli su come scegliere, classifica, domande frequenti (con dati strutturati FAQPage per Google).
 - Fasce create solo se hanno almeno 3 telefoni diversi dalla fascia sotto: ora 300, 400, 500, 600, 800 (nuove: 400 e 600). La fascia 200 non ha telefoni: `/migliori-sotto/200/` rimanda a 300 (301) e la cartella viene ripulita a ogni build.
