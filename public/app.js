@@ -1001,7 +1001,7 @@ function iceKQ(L,k){if(!L||L.kq)return L;const C=ICE.cats,c=C&&C.find(x=>x.k===k
  const Q=L.filter(t=>t.qk>=.5).map(t=>t.q).sort((a,b)=>a-b),qm=Q[Q.length>>1]||6;for(const t of L)if(t.qk<.5)t.q=Math.min(t.q,qm);
  return L}
 const kqCol=q=>`hsl(${Math.round(Math.max(0,Math.min(1,(q-4.5)/5))*135)} 78% ${q>=7?42:48}%)`;
-const kqBadge=(q,t)=>q&&(!t||t.qk>=.5)?`<span class="kqb" style="--c:${kqCol(q)}" title="KQ: punteggio qualità calcolato dalle caratteristiche ufficiali">${f1(q)}</span>`:"";
+const kqBadge=(q,t)=>q&&(!t||t.qk>=.5)?`<span class="kqb" title="KQ: punteggio qualità calcolato dalle caratteristiche ufficiali"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 4.5A3 3 0 0 0 9 20a2.5 2.5 0 0 0 3-2V6a2.5 2.5 0 0 0-3-2z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 4.5A3 3 0 0 1 15 20a2.5 2.5 0 0 1-3-2"/><path d="M9 10h1.5M15 10h-1.5M9 14.5h1.5M15 14.5h-1.5"/></svg><span>${f1(q)}</span></span>`:"";
 function icfSortL(FL,so,L){if(so==="pr")so="pa";if(so==="pop")return FL;
  if(!L.pm){const v=L.map(t=>t.f&&+t.f.pr).filter(Boolean).sort((a,b)=>a-b);L.pm=v[v.length>>1]||1}const pm=L.pm,pr=t=>t.f&&+t.f.pr||0;
  const key=!so?t=>pr(t)?100+(t.q||0)-Math.log2(pr(t)/pm):(t.q||0):so==="new"?t=>(t.y||0)*100+(t.q||0):so==="pa"?t=>pr(t)?1e6-pr(t):-1:so==="pd"?t=>pr(t)||-1:t=>t.f&&+t.f[so]||0;
