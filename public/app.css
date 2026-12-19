@@ -128,6 +128,7 @@ select{font:16px 'Plus Jakarta Sans',sans-serif;padding:9px;border-radius:10px;b
 .offer:last-of-type{border:0}
 .offer .v{font-size:21px;font-weight:800;white-space:nowrap}
 .offer.best .v{color:var(--pri)}
+.gphoto{flex:none;object-fit:contain;background:#fff;border-radius:14px;padding:3px;box-sizing:border-box}.iccb.icbig{align-self:auto;margin-top:12px;padding:10px 20px;font-size:15px;font-weight:700;background:#fff;color:#111827;border-color:#fff}.iccb.icbig.on{background:#16a34a;color:#fff;border-color:#16a34a}
 .ict{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.ict b{flex:1;min-width:0}.ict .icpr{flex:none;margin:0;white-space:nowrap}
 .offer:has(>.v){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"i v" "i b";align-items:start;justify-items:end;row-gap:8px}.offer:has(>.v)>:first-child{grid-area:i;justify-self:start}.offer:has(>.v)>.v{grid-area:v}.offer:has(>.v)>.btn{grid-area:b}
 
