@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 19/12 16:05 – azioni di Maurizio fatte
+- Search Console: accesso fatto (vedi sopra). TikTok @kualphone.com collegato a Metricool (vedi `docs/SOCIAL.md`).
+- Awin: Maurizio dice di aver inviato la candidatura a **Pixmania Italia** con i termini (16:03, dal suo telefono; non verificata da Claude: il login Awin è bloccato dal controllo Cloudflare nel browser cloud). Da controllare la risposta nella posta info@kualphone.com. In attesa anche gli altri 29 negozi.
+- Non restano azioni urgenti a Maurizio. Prossimo lavoro di Claude: 3 pagine bloccate da robots.txt e 1 pagina 404 in Search Console, guide scritte lunghe, classifiche per tema per TV/altre categorie.
+
 ## 19/12 pomeriggio – Search Console (letta da Claude, login di Maurizio fatto)
 - Account: bevilacquaking@gmail.com. Proprietà: `https://kualphone.com/` (prefisso URL; quella "dominio" non è accessibile da questo account). Link: https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fkualphone.com%2F
 - Rendimento (dati fino al 17/12): 64 clic, 3.520 impressioni, CTR 1,8%, posizione media 9,7. Le ricerche che portano visite sono soprattutto codici modello (es. "qe65q60aau", "lg oled55bx"): conferma che le schede prodotto con codice funzionano.
