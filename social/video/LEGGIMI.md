@@ -5,3 +5,10 @@
 - Regole: niente prezzi in euro, niente "solo su KualPhone"/"tutti i prodotti", dicitura "voce generata con IA" nel post.
 - **Avatar presentatrice** (persona inventata creata da Maurizio con Gemini, 19/12): `avatar.png` (scontornata con rembg, modello u2net_human_seg da GitHub). Va in tutti i prossimi video; sempre la scritta "Presentatrice virtuale creata con IA". Non muove le labbra (immagine con leggero movimento). Esempio: `video-natale.html` + `say-natale.py`.
 - **Avatar che parla (labiale)**: provato SadTalker (GitHub OpenTalker/SadTalker, pesi dalle release GitHub, Python 3.10 con uv, torch 2.0.1). Installazione riuscita, ma l'avvio su `avatar` è stato bloccato 2 volte dal controllo automatico della sessione programmata (19/12). Serve una chat normale in cui Maurizio approva il comando. In alternativa: HeyGen app → Foto avatar con il testo, poi Claude scontorna e monta.
+
+## 19/12 sera – labiale provato su CPU (SadTalker): NON abbastanza buono
+- SadTalker ora funziona (Python 3.13, solo CPU, con correzioni in `sadtalker.patch`; installazione con `sadtalker-setup.sh`, uso con `lipsync.sh` + `render-av.js`). Pagine pronte: `video-natale.html`, `video-top300.html`, `video-offerte.html` (maschera avatar incorporata, foto in `ph-*.jpg`).
+- Risultato: tempi e qualità non vanno. ~1,4 min di calcolo per ogni secondo di video (un fotogramma su due), bocca che si muove poco e a scatti, voce Kokoro robotica. Maurizio (19/12 16:14): "voce non allineata, lei non si muove, voce robotica". La misura dice che il tempo della bocca coincide con la voce (lag 0), ma il movimento è troppo debole e la voce non è naturale.
+- Rete della sessione: non raggiungibili Hugging Face, edge-tts (Microsoft), download.pytorch.org: niente voci migliori né modelli più grandi da qui.
+- Strada giusta: HeyGen app → Foto avatar con `avatar-originale.jpg` e i testi di `copioni.md` (voce italiana naturale + labiale vero). Poi Claude scontorna (rembg) e monta con le stesse pagine HTML.
+- Il video `public/social/video/regali-natale.mp4` resta quello con avatar fermo (la versione con labiale provata non è stata salvata).

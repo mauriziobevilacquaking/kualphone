@@ -1,5 +1,7 @@
 # KualPhone – stato del progetto
 
+## 19/12 sera – video con avatar (chat VIDEO)
+- Provato SadTalker su CPU: funziona ma bocca debole/a scatti e voce Kokoro robotica (feedback Maurizio). Nessun video nuovo pubblicato né programmato su Metricool. Pronti: copioni (`social/video/copioni.md`) e pagine di montaggio per 3 video (Regali di Natale, telefoni sotto 300, offerte della settimana). Serve HeyGen (Foto avatar, voce italiana) con login di Maurizio; poi Claude monta. Dettagli in `social/video/LEGGIMI.md`.
 ## 19/12 16:15 – Awin: AliExpress IT richiesta inviata da Claude
 - Claude ha usato il browser integrato sul PC di Maurizio (Awin già con login). Richiesta a **AliExpress IT (12251)** inviata alle 16:15: stato "Approvazione in attesa". Messaggio breve e vero (comparatore prezzi per l'Italia, link di affiliazione da schede e classifiche), tipo promozione "Content".
 - Dati utili dalla scheda: commissioni 2,3%–6,9% (media 5%), cookie 3 giorni, tetto 40 € a vendita da Q4 2026, tempo medio di pagamento 246 giorni (lento).
