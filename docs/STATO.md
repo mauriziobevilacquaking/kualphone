@@ -262,3 +262,14 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Scoperto il blocco GitHub (pagamenti): tutti i workflow falliscono dal mattino. Prezzi fermi a 341/6.780. Dettagli e cosa manca: `docs/RIPARTENZA.md`.
 - Codice: filtri eBay più severi + ripiego eBay Europa (DE/FR/ES); `prezzi.yml` con `--autostash`. Non ancora visto girare dal vivo.
 - Posta: nessuna risposta Kelkoo/Awin/eBay; Tradedoubler rifiutato. Awin: sessione scaduta, serve il login di Maurizio.
+
+## Aggiornamento 19/12/2026 mattina
+- Repo pubblico (temporaneo, per minuti Actions gratis): Maurizio vuole rimetterlo privato più avanti.
+- Scheda prodotto nuova (stile Sommario + barra verde "Prezzo migliore" + popup prezzi); scheda TV con 18 dati chiari; 10 filtri TV nuovi (riapplicati a ogni giro da catalogo-negozi.js → filtri-extra.js).
+- sito.yml: pull con --autostash (prima falliva la pubblicazione).
+- eBay: solo nuovo sigillato, venditori aziendali ≥50 recensioni ≥98%, spedizione dall'Italia, verifica a tappeto della scheda vera (ebay-verifica.json). iPhone: corretto scarto per "marca assente" → 21 iPhone con prezzo.
+- Controllo automatico finale (a8ea4f0): ricambi, altra versione/serie, prezzo assurdo, AI GitHub Models (da verificare nel primo giro: ai-verdetti.json).
+- AliExpress: solo marche presenti (~1.250 schede), nome pulito, 1 annuncio se negozio ufficiale.
+- Fuori vendita: dopo 4 ricerche eBay a vuoto in 7+ giorni (ricerche.json → public/data/fuori-vendita.json).
+- Al 19/12 07:31: 427 prodotti con prezzo (eBay 340, Xiaomi 132, AliExpress 36).
+- Da fare: verificare giro con AI; pagine guida SEO ("miglior telefono sotto 300 €"); Pinterest (serve bacheca "KualPhone"); Search Console (login Maurizio); email info@kualphone.com non collegata (la Gmail collegata è quella immobiliare); Awin 29 in attesa, Kelkoo senza token, Tradedoubler rifiutato 16/12 per traffico.
