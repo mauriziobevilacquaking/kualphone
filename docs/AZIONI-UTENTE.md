@@ -79,3 +79,7 @@ Dalle 04:54 (ora italiana) 17/12 tutti i compiti automatici (Prezzi veri, Vetrin
 - **1f. Admitad / Effiliation / Kwanko**: iscrizione come editore (dati e termini suoi).
 - **1g. Gmail bevilacquaking@gmail.com**: il browser cloud chiede il codice di sicurezza (g.co/sc); usare il browser integrato dell'app desktop (già collegato) oppure "Take control".
 - **1h. TikTok**: tre mail su @iolandasardisco5 (nuovo accesso, codice, cambio password): controllare se era lui.
+
+## 19/12 – Controllo AI degli annunci (OPZIONALE, soldi)
+Il servizio AI gratuito di GitHub non risponde (verificato 19/12). Fallback già attivo: filtri automatici più severi (4G/5G, Wi-Fi/5G, Plus/Lite mancanti, "Gen 2", "(a)", "V", "Play", difettosi) + controllo giornaliero di Claude. Solo se Maurizio vuole un controllo AI a ogni giro: chiave API a pagamento (stima pochi euro al mese per ~400 annunci, solo quelli nuovi) da mettere nei Secrets di GitHub; il codice è già pronto a usarla.
+- [ ] opzionale

@@ -27,7 +27,7 @@ const env = process.env;
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // ---------- riconoscimento del prodotto giusto ----------
-const norm = s => String(s || "").toLowerCase().replace(/(\d)\s*\+\s*(\d)/g, "$1 $2").replace(/\+/g, " plus ").replace(/["”″]/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+const norm = s => String(s || "").toLowerCase().replace(/(^|[^a-z0-9])(\d{1,2})\s*\+\s*(\d{2,4})(?!\d)/g, "$1$2 $3").replace(/\+/g, " plus ").replace(/["”″]/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 const toks = s => norm(s).split(" ").filter(Boolean);
 const MOD = new Set(["pro", "plus", "max", "ultra", "lite", "fe", "mini", "neo", "se", "fold", "flip", "edge", "air", "slim", "oled", "combo", "active", "smart", "power", "prime", "fusion"]);
 const NO = /\b(protezione|danno accidentale|danni accidentali|danno|xiaomi care|applecare|samsung care|assicurazion|garanzia estesa|estensione (di )?garanzia|furto|ventola|ventole|cooler|raffreddamento|dissipatore|gamepad|joystick|trigger|controller per|pellicola|tastiera per|cuffie per|ricambio|sostituzione|cover|custodia|custodie|pellicol|vetro temperato|case|cavo|caricatore|caricabatter|alimentatore|supporto|ricambi|compatibile|per iphone|per samsung|per xiaomi|staffa|telecomando|cinturino|skin|adesiv|batteria di ricambio|display lcd|scocca|guscio|portafoglio|stand|dock|filtro|sacchett|cialde|capsule|accessori)\b/;
@@ -82,7 +82,7 @@ const lite = p => { const t = p.t.filter((w, i, a) => !/^\d+(gb|tb)$/.test(w) &&
 //  A) i ~144 prodotti con prezzo di listino, cercati per nome (come prima)
 //  B) tutto il catalogo con codice a barre, a fette di 400 per giro; i risultati restano in tools/prezzi/ebay-cache.json per 4 giorni
 // titoli da escludere sempre: usato mascherato, preordini, edizioni da collezione, esemplari difettosi
-const RICAMBIO = /^\W*(display|schermo|lcd|oled|amoled|vetro|batteria|scocca|cover|cornice|flex|fotocamera|camera|connettore|altoparlante|tasto|cassa|back)\b|service ?pack|\bframe\b|touch ?screen (nero|bianco|originale|completo)|\bdigitizer\b|\bricambio\b|\bscheda madre\b/i;
+const RICAMBIO = /^\W*(display|schermo|lcd|oled|amoled|vetro|batteria|scocca|cover|cornice|flex|fotocamera|camera|connettore|altoparlante|tasto|cassa|back)\b|service ?pack|\bframe\b|touch ?screen (nero|bianco|originale|completo)|\bdigitizer\b|\bricambio\b|\bscheda madre\b|\b(no|senza) segnale\b|\bnon funzionant|\bdifettos|\bper pezzi\b|\bfor parts\b|\bicloud lock|\bbloccato icloud|\bfrontgeh|\bgeh(ä|a)use\b|\bcarcasa\b/i;
 const NO_EB = /ricondizionat|refurbish|usat[oa]\b|used|difettos|per ricambi|non funzionante|solo scatola|box only|dummy|vetrina|pari al nuov|come nuov|seminuov|semi nuov|open ?box|preorder|pre-order|preordine|pre ordine|collector|esposizione|grade [a-c]\b|exdemo|ex demo|b-?stock|eccellente|ottim[eo] condizioni|buone condizioni|scatola aperta|versione cina|versione globale|global version|us version|\bchina\b|\bcina\b|\b(sm-)?[a-z]\d{3,4}u1?\b|gebraucht|generalüberholt|defekt|bastler|ersatzteil|occasion|reconditionn|d.occasion|pi[eè]ces d|reacondicionad|segunda mano|usado|repuesto|para piezas|vibrat|digitizer|\blcd\b|touch frame|schermo (gl|lcd|di ricambio)|\bglass\b|testarlo|aperto solo|delivery in|\d+-\d+ days|\bglobal\b|ricambio|sostituzione/i;
 const EBAY_CAT = { telefono: "9355", tv: "11071", tablet: "171485", laptop: "177", watch: "178893", buds: "112529", console: "139971", monitor: "80053" };
 const EBAY_CF = path.join(__dirname, "ebay-cache.json");
@@ -477,6 +477,39 @@ async function kelkoo() {
 }
 
 
+// il titolo deve parlare proprio di quel modello: niente ricambi, niente "Smart"/"Pro" in più, niente sigle di altri modelli (G17 al posto di G67)
+function coerente(p, ti) {
+  // "+" vale "Plus" solo attaccato a una sigla di modello (S20+, A11+), non in "FHD+", "12GB+256GB", "+ Mario Kart"
+  const piu = x => String(x || "").replace(/\b([a-z]{1,3}\d{1,3}[a-z]?)\+/gi, "$1 plus ").replace(/\+/g, " ");
+  ti = piu(ti); p = { ...p, n: piu(p.n) };
+    if (!p || !ti) return "";
+    if (RICAMBIO.test(ti)) return "ricambio, non il prodotto";
+    { const bb = norm(p.b || "").split(" ")[0], r = toks(p.n).filter(w => w !== bb); if (/^(motorola|oppo)$/.test(bb) && (!r.length || r.every(w => /^\d+$/.test(w) || w === "pro"))) return "nome della scheda troppo generico"; }
+    const pl = lite(p), b0 = norm(p.b || "").split(" ")[0], tt = toks(String(ti)).slice(0, 9), ts = new Set(toks(String(ti)));
+    const pt = new Set(pl.t.concat(toks(p.n)));
+    if (tt.some(w => MOD.has(w) && !pt.has(w))) return "altra versione (" + tt.find(w => MOD.has(w) && !pt.has(w)) + ")";
+    const sigla = w => /^[a-z]{1,2}\d{1,3}[a-z]?$/.test(w) && !/^(5g|4g|3g)$/.test(w);
+    const ps = [...pt].filter(sigla), tsg = tt.filter(sigla);
+    if (ps.length && !ps.some(w => ts.has(w))) return "sigla del modello assente";
+    for (const sub of ["redmi", "poco", "nord", "moto"]) if (ts.has(sub) && !pt.has(sub) && !(sub === "moto" && b0 === "motorola")) return "altra serie (" + sub + ")";
+    if (tsg.some(w => !pt.has(w) && !/^(sm|gb|tb)/.test(w) && /^[a-z]\d{2}[a-z]?$/.test(w) && ps.length)) return "altra sigla (" + tsg.find(w => !pt.has(w)) + ")";
+    // rete: 4G/LTE contro 5G, Wi-Fi contro 5G (es. "Redmi Note 17 4G" sulla scheda 5G, "Tab K11 Wi-Fi" sulla scheda 5G)
+    { const pn = new Set(toks(p.n)), g5 = ts.has("5g"), g4 = ts.has("4g") || ts.has("lte"), wf = /\bwi ?fi\b/.test(norm(ti));
+      if (pn.has("5g") && !g5 && g4) return "versione 4G, non 5G";
+      if (pn.has("5g") && !g5 && !g4 && wf && p.c === "tablet") return "versione Wi-Fi, non 5G";
+      if ((pn.has("4g") || pn.has("lte")) && g5 && !g4) return "versione 5G, non 4G"; }
+    // la scheda ha "Plus/Pro/Lite/FE/..." ma il titolo no (es. scheda "Galaxy S22+" con annuncio "Galaxy S22")
+    { const manca = [...new Set(toks(p.n))].find(w => MOD.has(w) && !ts.has(w) && !(w === "plus" && /\+/.test(ti)));
+      if (manca) return "manca la versione (" + manca + ")"; }
+    // subito dopo il nome del modello c'è una sigla di versione (es. "EOS R50 V", "Ear (a)", "L10s Ultra Gen 2", "Buds 6 Play")
+    { const all = toks(ti), m = toks(p.n).filter(w => w !== b0 && !/^(5g|4g|lte)$/.test(w) && !/^\d+(gb|tb)$/.test(w));
+      for (let k = 0; m.length && k + m.length <= all.length; k++) if (m.every((w, j) => all[k + j] === w)) {
+        const nx = all[k + m.length] || "";
+        if ((/^[av]$/.test(nx) || /^(gen|play|go|ii|iii)$/.test(nx)) && !pt.has(nx)) return "altra versione (" + nx + ")";
+        break; } }
+    return "";
+}
+
 // ---------- controllo a tappeto di OGNI offerta eBay prima di pubblicarla ----------
 // Per ogni annuncio rileggo la scheda vera (item): nuovo sigillato, venditore aziendale con >=50 recensioni e >=98% positive,
 // spedizione presente (no ritiro in zona), disponibile, prezzo uguale a quello dell'annuncio. Il risultato resta 2 giorni in tools/prezzi/ebay-verifica.json.
@@ -487,21 +520,6 @@ async function verificaEbay() {
   const now = Date.now(); let ok = 0, ko = 0, nuovi = 0, errori = 0, stop = false;
   const motivi = {};
   const PK = new Map(PROD.map(p => [p.k, p]));
-  // il titolo deve parlare proprio di quel modello: niente ricambi, niente "Smart"/"Pro" in più, niente sigle di altri modelli (G17 al posto di G67)
-  const coerente = (p, ti) => {
-    if (!p || !ti) return "";
-    if (RICAMBIO.test(ti)) return "ricambio, non il prodotto";
-    { const bb = norm(p.b || "").split(" ")[0], r = toks(p.n).filter(w => w !== bb); if (/^(motorola|oppo)$/.test(bb) && (!r.length || r.every(w => /^\d+$/.test(w) || w === "pro"))) return "nome della scheda troppo generico"; }
-    const pl = lite(p), b0 = norm(p.b || "").split(" ")[0], tt = toks(String(ti).replace(/\+/g, " ")).slice(0, 9), ts = new Set(toks(String(ti).replace(/\+/g, " ")));
-    const pt = new Set(pl.t.concat(toks(p.n)));
-    if (tt.some(w => MOD.has(w) && !pt.has(w))) return "altra versione (" + tt.find(w => MOD.has(w) && !pt.has(w)) + ")";
-    const sigla = w => /^[a-z]{1,2}\d{1,3}[a-z]?$/.test(w) && !/^(5g|4g|3g)$/.test(w);
-    const ps = [...pt].filter(sigla), tsg = tt.filter(sigla);
-    if (ps.length && !ps.some(w => ts.has(w))) return "sigla del modello assente";
-    for (const sub of ["redmi", "poco", "nord", "moto"]) if (ts.has(sub) && !pt.has(sub) && !(sub === "moto" && b0 === "motorola")) return "altra serie (" + sub + ")";
-    if (tsg.some(w => !pt.has(w) && !/^(sm|gb|tb)/.test(w) && /^[a-z]\d{2}[a-z]?$/.test(w) && ps.length)) return "altra sigla (" + tsg.find(w => !pt.has(w)) + ")";
-    return "";
-  };
   for (const [k, by] of Object.entries(found)) {
     const o = by.eBay; if (!o) continue;
     { const why = coerente(PK.get(k) || PK.get(String(k).replace(/^scheda:/, "")), o.ti || ""); if (why) { scarta("eBay", "verifica: " + why, o.ti); motivi[why] = (motivi[why] || 0) + 1; delete by.eBay; ko++; if (!Object.keys(by).length) delete found[k]; continue; } }
@@ -578,7 +596,9 @@ async function controlloFinale() {
   for (const [k, by] of Object.entries(found)) for (const s of Object.keys(by)) {
     const o = by[s]; if (!o) continue;
     const id = s + "|" + (String(o.u).match(/(\d{9,19})/) || [, o.u])[1];
-    if (BL[id]) togli(k, by, s, "bloccato: " + String(BL[id]).slice(0, 60));
+    if (BL[id]) { togli(k, by, s, "bloccato: " + String(BL[id]).slice(0, 60)); continue; }
+    if (BL[id + "|" + k]) { togli(k, by, s, "bloccato su questa scheda: " + String(BL[id + "|" + k]).slice(0, 50)); continue; }
+    if (s === "AliExpress") { const why = coerente(PK.get(k) || PK.get(String(k).replace(/^scheda:/, "")), o.ti || ""); if (why) togli(k, by, s, why); }
   }
   const tok = env.GITHUB_TOKEN;
   if (!tok) { fs.writeFileSync(path.join(__dirname, "ai-stato.json"), JSON.stringify({ quando: new Date().toISOString(), errore: "manca GITHUB_TOKEN" })); log("Controllo finale: tolti", tolti, JSON.stringify(mot), "- controllo AI saltato (manca GITHUB_TOKEN)"); return; }
