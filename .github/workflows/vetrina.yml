@@ -7,6 +7,7 @@ on:
     - cron: "30 11 * * *"
     - cron: "0 18 * * *"
     - cron: "30 20 * * *"
+    - cron: "45 15 * * *"   # 16:45: post Regali di Natale (fino al 24/12)
   workflow_dispatch:
     inputs:
       quanti:
@@ -32,11 +33,16 @@ jobs:
       - name: Strumento per le foto
         run: npm i --no-save sharp
       - name: Pubblica sul canale
-        if: ${{ inputs.cards != '1' }}
+        if: ${{ inputs.cards != '1' && github.event.schedule != '45 15 * * *' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           VETRINA_N: ${{ inputs.quanti }}
         run: node tools/telegram/vetrina.js
+      - name: Regali di Natale
+        if: ${{ github.event.schedule == '45 15 * * *' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: node tools/telegram/natale.js
       - name: Immagini per Instagram, Facebook e Pinterest
         if: ${{ inputs.cards == '1' }}
         run: node social/cards.js
