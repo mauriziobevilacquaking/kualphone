@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-18T22:01:49.098Z",
- "totale_scartati": 30083,
+ "agg": "2026-12-19T01:28:25.892Z",
+ "totale_scartati": 29208,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 363,
-  "eBay | annuncio: venditore con poche recensioni": 94,
-  "eBay | nome: marca assente": 52,
-  "eBay | nome: modello diverso": 1477,
-  "eBay | nome: titolo da accessorio/usato": 426,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 147,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 234,
+  "eBay | annuncio: venditore con poche recensioni": 70,
+  "eBay | nome: modello diverso": 1109,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 95,
+  "eBay | nome: titolo da accessorio/usato": 119,
+  "eBay | nome: marca assente": 53,
   "Xiaomi IT | non disponibile": 659,
   "Xiaomi IT | nessun prodotto del catalogo": 299,
   "Xiaomi IT | accessorio o ricambio": 146,
@@ -15,7 +15,7 @@
   "GSMnet IT | negozio di accessori": 26364,
   "eBay | controllo finale: non è il prodotto": 25,
   "Xiaomi | controllo finale: non è il prodotto": 2,
-  "eBay | verifica: spedito dall'estero": 17,
+  "eBay | verifica: spedito dall'estero": 21,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: esaurito": 1
  },
@@ -25,7 +25,7 @@
    "De'Longhi Magnifica S ECAM22.110.B, Macchina da caffè Automatica, Chicchi",
    "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W",
    "Gaggia RI9481-14 Classic Evo Pro Macchina da caffe' Semiautomatica colore Nero",
-   "Gaggia Classic Evo Pro Orange RI9481/19"
+   "Gaggia Classic Evo Pro RI9481/12 red"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
    "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
@@ -34,33 +34,33 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Aspirapolvere a batteria Dyson V8 Advanced Argento/Nichel"
   ],
-  "eBay | nome: marca assente": [
-   "REDMI Note 17 Pro Max 5G, Smartphone 8+512GB, Black, Batteria 9210 mAh",
-   "Smartphone 6,83\" REDMI NOTE 17 PRO 5G Sky blue ( 256GB Ram 6GB Batteria 8340mAh",
-   "Smartphone 6,83\" REDMI NOTE 17 PRO 5G Black ( 256GB Ram 6GB Batteria 8340mAh )",
-   "REDMI Note 17 Pro Max 5G, Smartphone 8+512GB, Black, Batteria 9210 mAh",
-   "Smartphone 6,83\" REDMI NOTE 17 PRO MAX 5G Black ( 256GB Ram 8GB Batteria 9210mA"
-  ],
   "eBay | nome: modello diverso": [
-   "XIAOMI REDMI NOTE 17 PRO MAX 5G 8GB RAM 256GB 6,83'DUAL SIM NERO GARANZIA ITALIA",
-   "XIAOMI REDMI NOTE 17 PRO MAX 5G 8GB RAM 256GB DUAL SIM CLOUD BLASH GARANZIA ITA",
-   "XIAOMI REDMI NOTE 17 PRO MAX 5G 8GB RAM 256GB DUAL SIM GREEN GARANZIA ITALIA",
-   "Xiaomi Redmi Note 17 Pro 6+256GB 6.83\" 5G Black DS",
-   "Xiaomi Redmi Note 17 Pro 6+256GB 5G Black Smartphone 8340 mAh"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "XIAOMI REDMI 17C 5G DUAL SIM 4GB RAM 128GB PURPLE LCD 6,9'' 6000MAH GAR ITALIA",
-   "XIAOMI REDMI 17C 5G DUAL SIM 4GB RAM 128GB BLACK LCD 6,9'' 6000MAH GAR ITALIA",
-   "XIAOMI REDMI 17C 5G DUAL SIM 4GB RAM 128GB PURPLE LCD 6,9'' 6000MAH GAR ITALIA",
-   "XIAOMI REDMI 17C 5G DUAL SIM 4GB RAM 128GB BLACK LCD 6,9'' 6000MAH GAR ITALIA",
-   "XIAOMI REDMI 17C 5G DUAL SIM 4GB RAM 128GB PURPLE LCD 6,9'' 6000MAH GAR ITALIA"
+   "Samsung Galaxy A03S 32GB Smartphone Android Display 6.5 pollici nero",
+   "Samsung Galaxy A037 A03S 3+32GB Nero Italia, Rete mobile 4G Lte, Display 6.5 pol",
+   "Aglow.it Samsung Galaxy A037 A03S Tim 3+32GB Awesome Blue Italia, Rete mobile 5G",
+   "Motorola MOTO SIGNATURE 16, 512 PANTONE OLIVE",
+   "Motorola signature 17,2 cm [6.78] Doppia SIM Android 16.0 5G USB tipo-C 16 GB 51"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Xiaomi 17T 12+256 GB 6,59\" 5G viola DS",
-   "Xiaomi 17T Pro 12+512GB 6.83\" 5G Deep Blue DS ITA",
-   "Xiaomi 17T Pro 12+512GB 6.83\" 5G Deep Blue DS ITA",
-   "Xiaomi 17T Pro 12+512GB 6.83\" 5G Black DS TIM",
-   "Xiaomi 17T Pro 12+512GB 6.83\" 5G Black DS TIM"
+   "OPPO A6x 6,75\" Dual SIM Android 15 4G USB Type-C 4 GB 128 GB 6100 mAh Viola",
+   "Motorola Signature 27 | 256 Go | 12 Go de RAM Coal Smoke version mondiale...",
+   "Motorola Signature 27 | 512 Go | 16 Go de RAM | Fumée de charbon | Version...",
+   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
+   "Neu Samsung Galaxy S20 Ultra 5G 128GB Smartphone Ohne Vertrag Handy Smartphone"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Neu Samsung Galaxy S20 5G 128GB G981U Smartphone Handys Ohne Vertrag Alle Farben",
+   "Neu Samsung Galaxy S20+ Plus (5G) SM-G986U 12GB+128GB Smartphone Ohne Vertrag",
+   "Neu Samsung Galaxy S20+ Plus 5G 8GB+128GB SM-G986U Ohne Vertrag Smartphone Handy",
+   "Neu Samsung Galaxy S20+ PLUS (5G) SM-G986U 12+128GB 5G Ohne Simlock Smartphone",
+   "Neu Samsung Galaxy S20 Ultra (5G) SM-G998U 12GB+128GB Ohne Simlock Android 6.9\""
+  ],
+  "eBay | nome: marca assente": [
+   "Smartphone 6,6\" GALAXY XCOVER7 PRO 5G Black ( 128GB Ram 6GB Batteria 4350mAh )",
+   "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
+   "Smartphone 6,78\" EDGE 70 FUSION 5G Pantone silhouette ( 512GB Ram 8GB Batteria",
+   "Smartphone 6,7\" EDGE 70 5G Pantone bronze green ( 256GB Ram 8GB Batteria 4800mA",
+   "Smartphone 6,57\" 600 PRO 5G Black ( 512GB Ram 12GB Batteria 6400mAh ) 5109CHFF"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
