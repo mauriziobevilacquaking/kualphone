@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(60% 45% at 10% 0,#6f66e8 0,transparent 65%),radial-gradient(55% 40% at 100% 100%,#7a68e099 0,transparent 60%),radial-gradient(45% 35% at 90% 0,#ff7aa840 0,transparent 60%),#4a43b8}
+#waves{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.layer{position:absolute;inset:0}
+.title{position:absolute;left:90px;right:90px;top:250px;text-align:center;font-weight:700;font-size:84px;line-height:1.12;letter-spacing:-1px;text-shadow:0 6px 30px #2a2470aa}
+.title em{font-style:normal;background:linear-gradient(135deg,#e23d78,#ff4d8d);padding:0 18px;border-radius:22px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.card{position:absolute;background:#fff;border-radius:44px;box-shadow:0 30px 70px #1b165a66;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:contain}
+.row{position:absolute;left:110px;right:110px;height:170px;background:#fff;border-radius:36px;box-shadow:0 20px 50px #1b165a55;display:flex;align-items:center;gap:26px;padding:0 30px;color:#10231e}
+.row img{width:130px;height:130px;object-fit:contain}
+.row .n{flex:1;font-weight:600;font-size:40px;line-height:1.15}
+.row .n small{display:block;font-weight:500;font-size:28px;color:#58685f}
+.pill{border-radius:99px;padding:12px 26px;font-weight:700;font-size:30px;color:#fff;white-space:nowrap}
+.best{background:#12b886}
+.bad{background:#f1f2f8;color:#9aa0b5}
+.x{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:52px;font-weight:700;color:#fff;background:linear-gradient(135deg,#e23d78,#ff4d8d)}
+.ok{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:50px;font-weight:700;color:#fff;background:#12b886}
+.sub{position:absolute;left:80px;right:80px;top:1480px;text-align:center}
+.sub span{display:inline;background:#ffffffee;color:#1d1a4f;font-weight:600;font-size:44px;line-height:1.5;padding:6px 18px;border-radius:16px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cta{position:absolute;left:190px;right:190px;height:150px;border-radius:99px;background:linear-gradient(135deg,#e23d78,#ff4d8d);display:grid;place-items:center;font-weight:700;font-size:56px;box-shadow:0 24px 60px #e23d7866}
+.logo{position:absolute;left:170px;right:170px;height:280px;background:#fff;border-radius:50px;display:grid;place-items:center;box-shadow:0 30px 70px #1b165a66}
+.logo img{width:640px}
+.url{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:88px}
+.tg{position:absolute;left:0;right:0;text-align:center;font-weight:500;font-size:38px;opacity:.9}
+</style></head><body>
+<div id="bg"></div>
+<svg id="waves" viewBox="0 0 1080 1920"><path id="w1" fill="none" stroke="#12b886" stroke-width="9" stroke-linecap="round" opacity=".85"/><path id="w2" fill="none" stroke="#e23d78" stroke-width="9" stroke-linecap="round" opacity=".85"/></svg>
+<div id="stage" class="layer"></div>
+<script>
+const P=n=>"ph-"+n+".jpg";
+const S=[
+ {d:3.2,t:"Stai per comprare <em>un telefono?</em>",s:"Stai per comprare un telefono? Fermati un secondo!",
+  b:`<div class="card" data-a="pop" data-at=".25" style="left:240px;top:620px;width:600px;height:760px;padding:40px"><img src="${P('samsung-galaxy-s25')}"></div>`},
+ {d:4.3,t:"Il prezzo più basso, <em>subito</em>",s:"Su KualPhone confronti tanti negozi e vedi subito il prezzo più basso.",
+  b:`<div class="row" data-a="right" data-at=".2" style="top:640px"><img src="${P('samsung-galaxy-a56-5g')}"><div class="n">Negozio A<small>Galaxy A56 5G</small></div><div class="pill bad">più caro</div></div>
+     <div class="row" data-a="right" data-at=".45" style="top:850px"><img src="${P('samsung-galaxy-a56-5g')}"><div class="n">Negozio B<small>Galaxy A56 5G</small></div><div class="pill bad">più caro</div></div>
+     <div class="row" data-a="pop" data-at="1.2" style="top:1060px;outline:8px solid #12b886"><img src="${P('samsung-galaxy-a56-5g')}"><div class="n">Negozio C<small>Galaxy A56 5G</small></div><div class="pill best">Prezzo migliore</div></div>`},
+ {d:5.6,t:"Offerte verificate, <em>una per una</em>",s:"Ogni offerta è controllata una per una: niente ricambi, niente usati, niente modelli sbagliati.",
+  b:`<div class="row" data-a="right" data-at="1.3" style="top:640px"><div class="x">✕</div><div class="n">Ricambi</div></div>
+     <div class="row" data-a="right" data-at="2.1" style="top:840px"><div class="x">✕</div><div class="n">Usati</div></div>
+     <div class="row" data-a="right" data-at="2.8" style="top:1040px"><div class="x">✕</div><div class="n">Modelli sbagliati</div></div>
+     <div class="row" data-a="pop" data-at="3.9" style="top:1240px;height:150px;background:#12b886;color:#fff"><div class="ok" style="background:#fff;color:#12b886">✓</div><div class="n" style="color:#fff">Offerta verificata</div></div>`},
+ {d:4.1,t:"Venditore e data, <em>sempre</em>",s:"Accanto a ogni prezzo vedi chi lo vende e quando l'abbiamo verificato.",
+  b:`<div class="card" data-a="pop" data-at=".2" style="left:290px;top:600px;width:500px;height:460px;padding:30px"><img src="${P('motorola-edge-60-fusion')}"></div>
+     <div class="row" data-a="right" data-at="1.0" style="top:1110px"><div class="ok">★</div><div class="n">Venditore<small>negozio partner con garanzia</small></div></div>
+     <div class="row" data-a="right" data-at="1.9" style="top:1300px;height:150px"><div class="ok">✓</div><div class="n">Controllato oggi<small>con data e ora</small></div></div>`},
+ {d:3.7,t:"Schede <em>chiare</em>",s:"E le schede sono chiarissime: schermo, batteria, fotocamera.",
+  b:`<div class="card" data-a="pop" data-at=".15" style="left:290px;top:470px;width:500px;height:500px;padding:30px"><img src="${P('honor-magic8-lite-5g')}"></div>
+     <div class="row" data-a="right" data-at=".9" style="top:1010px;height:140px"><div class="n">Schermo</div><div class="ok">✓</div></div>
+     <div class="row" data-a="right" data-at="1.5" style="top:1170px;height:140px"><div class="n">Batteria</div><div class="ok">✓</div></div>
+     <div class="row" data-a="right" data-at="2.1" style="top:1330px;height:140px"><div class="n">Fotocamera</div><div class="ok">✓</div></div>`},
+ {d:5.0,t:"",s:"KualPhone: confronta, risparmia, scegli sicuro. Vai su kualphone.com!",
+  b:`<div class="logo" data-a="pop" data-at=".1" style="top:420px"><img src="logo.jpg"></div>
+     <div class="url" data-a="up" data-at=".6" style="top:780px">kualphone.com</div>
+     <div class="tg" data-a="up" data-at="1.0" style="top:910px">Confronta · Risparmia · Scegli sicuro</div>
+     <div class="cta" data-a="pop" data-at="1.6" style="top:1080px">Confronta ora</div>
+     <div class="tg" data-a="up" data-at="2.2" style="top:1290px;font-size:34px">Offerte ogni giorno su Telegram: KualPhone Offerte</div>`},
+];
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const back=x=>{x=Math.min(Math.max(x,0),1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let cur=-1;
+function build(i){const s=S[i];document.getElementById("stage").innerHTML=(s.t?`<div class="title" data-a="up" data-at="0">${s.t}</div>`:"")+s.b+`<div class="sub" data-a="fade" data-at=".1"><span>${s.s}</span></div>`;cur=i}
+function wave(T){const mk=(a,f,ph,y)=>{let d="";for(let x=-20;x<=1100;x+=20){const yy=y+a*Math.sin(x/1080*Math.PI*2*f+ph);d+=(x<0?"M":"L")+x+" "+yy.toFixed(1)}return d};
+ document.getElementById("w1").setAttribute("d",mk(90,1.2,T*1.6,1700));document.getElementById("w2").setAttribute("d",mk(110,1,-T*1.3+2,1720))}
+window.frame=(i,t,T)=>{if(cur!==i)build(i);wave(T);const d=S[i].d,out=ease((t-(d-.35))/.35);
+ for(const el of document.querySelectorAll("[data-a]")){const at=+el.dataset.at,k=(t-at)/.5,a=el.dataset.a;let o=ease(k),tr="";
+  if(a==="pop"){const b=back(k);tr=`scale(${.6+.4*b})`}else if(a==="right")tr=`translateX(${(1-ease(k))*700}px)`;else if(a==="up")tr=`translateY(${(1-ease(k))*80}px)`;
+  if(a==="pop"&&i===0&&t>at+.5)tr+=` translateY(${Math.sin((t-at)*2.2)*10}px)`;
+  el.style.opacity=Math.max(0,o*(1-out));el.style.transform=tr}}
+window.SCENES=S.map(s=>s.d);
+</script></body></html>
