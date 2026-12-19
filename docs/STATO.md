@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 19/12 pomeriggio – Search Console (letta da Claude, login di Maurizio fatto)
+- Account: bevilacquaking@gmail.com. Proprietà: `https://kualphone.com/` (prefisso URL; quella "dominio" non è accessibile da questo account). Link: https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fkualphone.com%2F
+- Rendimento (dati fino al 17/12): 64 clic, 3.520 impressioni, CTR 1,8%, posizione media 9,7. Le ricerche che portano visite sono soprattutto codici modello (es. "qe65q60aau", "lg oled55bx"): conferma che le schede prodotto con codice funzionano.
+- Pagine (aggiornato 14/12): 6.782 indicizzate; 435 non indicizzate: 162 noindex voluto, 138 "rilevate ma non indicizzate", 89 "scansionate ma non indicizzate", 36 duplicate (Google sceglie un'altra canonica), 6 alternative con canonical, 3 bloccate da robots.txt, 1 non trovata (404).
+- Da fare: controllare quali sono le 3 bloccate e la 404; guardare le 36 duplicate; ricontrollare tra 7-10 giorni l'effetto delle classifiche nuove (`/migliori-sotto/…`, `/migliori-per/…`). Ogni settimana: pagine con posizione 8-20 da migliorare.
+
 ## 19/12 pomeriggio – classifiche per tema (telefoni)
 - `topTema()` in `src/prototipo.html`, indirizzi `/migliori-per/<tema>/`: batteria, fotocamera, compatti, prestazioni, aggiornamenti, ricarica. Testo con dati veri, classifica dei primi 10, FAQ (dati strutturati), link tra i temi e dalle classifiche per prezzo (`temiLinks`). Provato in locale: 0 errori JS.
 - Già fatto prima: pagina "Come guadagniamo" c'è nel piè di pagina. Pinterest: bacheche e pin già creati (vedi `docs/SOCIAL.md`). Resta a Maurizio: Search Console (login), TikTok Business, termini Awin.
