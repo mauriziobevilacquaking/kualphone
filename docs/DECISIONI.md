@@ -61,3 +61,9 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - Ogni giro di "Prezzi veri", prima di pubblicare: (1) verifica eBay a tappeto sulla scheda vera dell'annuncio (nuovo sigillato, venditore aziendale ≥50 recensioni e ≥98%, spedizione, dall'Italia); (2) titolo coerente: niente ricambi (display/frame/vetro/batteria…), niente altra versione (Smart, Fusion, Lite, Pro…), niente altra serie (Redmi/POCO al posto di Xiaomi); (3) prezzo assurdo: sotto il 55% degli altri negozi o sotto il 45% del listino = tolto; (4) controllo AI gratuito (GitHub Models, GITHUB_TOKEN, permesso models: read) su ogni annuncio nuovo eBay/AliExpress, giudizio tenuto 20 giorni in tools/prezzi/ai-verdetti.json. Se l'AI non risponde, restano le regole.
 - Modelli fuori vendita: tolti dal sito solo dopo 4 ricerche eBay a vuoto in 7+ giorni (tools/prezzi/ricerche.json → public/data/fuori-vendita.json, applicato da filtri-extra.js). Niente cancellazione per anno: avrebbe tolto PS5, Switch, iPhone 14, friggitrici ancora in vendita.
 - AliExpress: cerca solo marche presenti su AliExpress (~1.250 schede), nome pulito, 1 annuncio basta se negozio ufficiale.
+
+## 19/12 – Lingue per chi vive in Italia (richiesta di Maurizio)
+- Decisione: sì, selettore lingua sul sito attuale (kualphone.com), stessi negozi italiani, prezzi in €, stessa SIM italiane. Prima INGLESE (riusa `tools/lang/build-en.py` + `en.json`, ~870 frasi), pubblicata come sezione `/en/` con `hreflang`, non come progetto separato per il Regno Unito.
+- Il Regno Unito (sterline, `.co.uk`, SIM UK) resta rimandato: prima prezzi italiani veri (Kelkoo, Awin).
+- Altre lingue dopo l'inglese, nell'ordine: spagnolo, rumeno, francese, arabo, cinese (da confermare con i dati di Search Console quando ci sono visite).
+- Da fare per l'inglese: nomi caratteristiche Icecat in inglese, testi legali, selettore in testata, `hreflang` e sitemap per lingua.
