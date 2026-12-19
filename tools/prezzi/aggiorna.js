@@ -573,6 +573,13 @@ async function controlloFinale() {
       if (p && p.pr && tot < p.pr * 0.45 && (s === "eBay" || s === "AliExpress")) { togli(k, by, s, "prezzo troppo basso rispetto al listino"); continue; }
     }
   }
+  // annunci bloccati a mano o dal controllo giornaliero di Claude: tools/prezzi/bloccati.json = { "eBay|123456789012": "motivo", ... }
+  let BL = {}; try { BL = JSON.parse(fs.readFileSync(path.join(__dirname, "bloccati.json"), "utf8")); } catch (e) {}
+  for (const [k, by] of Object.entries(found)) for (const s of Object.keys(by)) {
+    const o = by[s]; if (!o) continue;
+    const id = s + "|" + (String(o.u).match(/(\d{9,19})/) || [, o.u])[1];
+    if (BL[id]) togli(k, by, s, "bloccato: " + String(BL[id]).slice(0, 60));
+  }
   const tok = env.GITHUB_TOKEN;
   if (!tok) { fs.writeFileSync(path.join(__dirname, "ai-stato.json"), JSON.stringify({ quando: new Date().toISOString(), errore: "manca GITHUB_TOKEN" })); log("Controllo finale: tolti", tolti, JSON.stringify(mot), "- controllo AI saltato (manca GITHUB_TOKEN)"); return; }
   let V = {}; try { V = JSON.parse(fs.readFileSync(AI_F, "utf8")); } catch (e) {}
