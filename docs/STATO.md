@@ -1,5 +1,9 @@
 # KualPhone – stato del progetto
 
+## 19/12 pomeriggio (2) – prezzi in finestra + foto iPhone
+- Schede vecchie (`/telefono/…`, TV, orologi…): niente più riquadro "Prezzi" nella pagina; c'è una carta "Da X €" + pulsante che apre la finestra (`pzCard`/`pzPop` in `src/prototipo.html`, stessa finestra `.pzs` delle schede `/prodotto/`). Il pulsante in basso "Prezzi" apre la stessa finestra.
+- iPhone: le 34 schede `manuali/iphone.json` avevano disegni SVG. Nuovo `tools/icecat/foto-iphone.js` (eBay, solo titolo con modello esatto) → `foto-iphone.json`, applicato da `manuali.js`; workflow "Foto vere" aggiornato (ordine: foto-iphone, manuali, foto-old, foto-ebay, foto-old). DA LANCIARE a mano dopo la costruzione (concurrency `prezzi`: due corse in coda si cancellano) e da verificare: quanti iPhone hanno la foto vera; per gli altri resta il disegno finché non si trova un annuncio.
+
 ## 19/12 ore 11:10 – simbolo KQ unico
 - Un solo simbolo KQ: il cervello 3D (`BRAIN`) nelle schede, nel Sommario e nella finestra punteggio; cervello piatto 2D (stessa sagoma, `ring()` in `src/prototipo.html`) nelle liste telefoni e carte piccole. Tolti esagono/pentagono (`.kvq`, `.kqb`). Il sito si ricostruisce da solo dopo il push (~15 min).
 
