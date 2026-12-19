@@ -385,3 +385,4 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Foto ufficiali Apple (gallery) per iPhone Air e 16e. Foto finte/render tolte (lista vuota = resta il disegno, l'eBay notturno non le rimette): 18 Pro, 18 Pro Max, Duo, 17e, 17, 11 Pro. Il 17 ufficiale Apple mostrava un telefono in stile 16: non usato.
 - Ancora da guardare: SE 2/3, iPhone 12 (4), 11, 11 Pro Max. Il browser cloud non trova i nomi immagine Apple per i vecchi: provare altre fonti.
 - SIM/fibra: sul sito solo Lyca (26 offerte, Awin). TIM da richiedere (clic di Maurizio). Fibra: nessuna pagina né affiliazione.
+- (notte, 3) Foto ufficiali Apple aggiunte: SE 2, SE 3, 12, 12 mini, 11 Pro, 11 Pro Max. Senza foto (resta il disegno): 12 Pro, 12 Pro Max, 11, 17, 17e, 18 Pro, 18 Pro Max, Duo. Nomi immagini Apple non trovati per questi.
