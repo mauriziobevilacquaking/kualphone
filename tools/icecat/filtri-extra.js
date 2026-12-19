@@ -220,7 +220,12 @@ function leggi(sp, D) {
 }
 // schede che nessun negozio vende più (lista scritta da tools/prezzi/aggiorna.js dopo 4 ricerche a vuoto in 7+ giorni)
 let FUORI = new Set();
+const ANNO_MIN = 2023;   // vecchia produzione: anno di uscita 2023 o prima
+let PZ = {}, VETRINA = false;
+const PREZZATO = id => { const e = PZ["scheda:" + id]; return !!(e && e.o && e.o.some(o => o.v > 0)); };
 function applica() {
+  try { const s = fs.readFileSync(path.join(PUB, "prezzi.js"), "utf8"); PZ = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1)).p || {}; } catch (e) { PZ = {}; }
+  VETRINA = Object.keys(PZ).filter(k => k.startsWith("scheda:")).length >= 100;   // se i prezzi non sono arrivati (errore, blocco) non nascondo niente
   try { FUORI = new Set(rd(path.join(PUB, "fuori-vendita.json"))); } catch (e) { FUORI = new Set(); }
   const P = {};
   for (const f of fs.readdirSync(path.join(PUB, "p"))) Object.assign(P, rd(path.join(PUB, "p", f)));
@@ -228,7 +233,13 @@ function applica() {
   for (const c of cg.cats) {
     const D = DEFS[c.k]; if (!D) continue;
     const fp = path.join(PUB, "cat", c.k + ".json"), got = {};
-    let L = rd(fp); const n0 = L.length; L = L.filter(t => !FUORI.has(t.id)); c.cnt = L.length; if (n0 > L.length) console.log("Fuori vendita tolti da", c.k + ":", n0 - L.length);
+    let L = rd(fp);
+    // Vetrina: sul sito restano solo prodotti con un prezzo vero e non di vecchia produzione. L'elenco completo resta in tools/icecat/cat-completo
+    // (così un prodotto torna da solo appena ha di nuovo un prezzo, e ricompare dopo ogni importazione Icecat).
+    const MPf = path.join(__dirname, "cat-completo", c.k + ".json"); let M = []; try { M = rd(MPf); } catch (e) {}
+    const mi = new Map(M.map(t => [t.id, t])); for (const t of L) mi.set(t.id, { ...(mi.get(t.id) || {}), ...t }); M = [...mi.values()];
+    fs.mkdirSync(path.dirname(MPf), { recursive: true }); fs.writeFileSync(MPf, JSON.stringify(M));
+    const n0 = M.length; L = M.filter(t => !FUORI.has(t.id) && !(t.y && t.y <= ANNO_MIN) && (!VETRINA || t.neg || PREZZATO(t.id))); c.cnt = L.length; if (n0 > L.length) console.log("Fuori vetrina (senza prezzo o vecchi) tolti da", c.k + ":", n0 - L.length, "- restano", L.length);
     for (const t of L) {
       const s = P[t.id]; if (!s || !s.sp) continue; t.f = t.f || {};
       for (const d of D) { const v = leggi(s.sp, d); if (v === undefined) delete t.f[d.k]; else { t.f[d.k] = v; got[d.k] = (got[d.k] || 0) + 1 } }

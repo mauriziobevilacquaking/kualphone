@@ -16,7 +16,7 @@ const CAT = (() => {
   const out = [...CAT0], dir = path.join(ROOT, "public", "data");
   try {
     const cats = JSON.parse(fs.readFileSync(path.join(dir, "catalogo.json"), "utf8")).cats || [];
-    for (const c of cats) for (const t of JSON.parse(fs.readFileSync(path.join(dir, "cat", c.k + ".json"), "utf8"))) out.push({ k: "scheda:" + t.id, n: t.n, b: t.b, c: c.k, ice: 1 });
+    for (const c of cats) for (const t of (() => { const m = path.join(ROOT, "tools", "icecat", "cat-completo", c.k + ".json"); return JSON.parse(fs.readFileSync(fs.existsSync(m) ? m : path.join(dir, "cat", c.k + ".json"), "utf8")); })().filter(t => !(t.y && t.y <= 2023))) out.push({ k: "scheda:" + t.id, n: t.n, b: t.b, c: c.k, ice: 1 });
     for (const f of fs.readdirSync(path.join(dir, "p"))) for (const [id, p] of Object.entries(JSON.parse(fs.readFileSync(path.join(dir, "p", f), "utf8")))) { for (const g of p.gtin || []) GTIN.set(String(g).replace(/^0+/, ""), "scheda:" + id); if (p.code && String(p.code).length >= 5) MPN.set(String(p.code).toLowerCase().replace(/[^a-z0-9]/g, ""), "scheda:" + id); }
   } catch (e) { console.log("catalogo Icecat non letto:", e.message); }
   return out;
@@ -141,8 +141,8 @@ async function ebay() {
   let cache = { cur: 0, o: {} }; try { cache = JSON.parse(fs.readFileSync(EBAY_CF, "utf8")); } catch (e) {}
   const now = Date.now();
   for (const k of Object.keys(cache.o)) if (now - cache.o[k].t > 5 * 864e5 || !BYK.has(k) || cache.o[k].q !== 3) delete cache.o[k];   // q:2 = versione con controlli più severi (16/12 sera)
-  const NAME_CATS = { telefoni: "9355", tablet: "171485", smartwatch: "178893", cuffie: "112529", console: "139971", portatili: "177", monitor: "80053", tv: "11071" };   // categorie dove la ricerca per nome è affidabile
-  const L = PROD.filter(p => p.ice && KG.has(p.k) && !NAME_CATS[p.c]), SLICE = 70;
+  const NAME_CATS = { telefoni: "9355", tablet: "171485", smartwatch: "178893", cuffie: "112529", console: "139971", portatili: "177", monitor: "80053", tv: "11071", lavatrici: "", asciugatrici: "", frigoriferi: "", lavastoviglie: "", aspirapolvere: "", caffe: "", friggitrici: "", forni: "", rasoi: "", spazzolini: "", fotocamere: "", altoparlanti: "" };   // categorie dove la ricerca per nome è affidabile
+  const L = PROD.filter(p => p.ice && KG.has(p.k) && !(p.c in NAME_CATS)), SLICE = 20;
   const sub = []; for (let i = 0; i < Math.min(SLICE, L.length); i++) sub.push(L[(cache.cur + i) % L.length]);
   const ACC = new RegExp(NO.source + "|" + ALI_ACC_SRC, "i");
   // il codice a barre dei venditori a volte è sbagliato: il titolo deve avere lo stesso modello (es. "s22", "a54", "50" di "Razr 50")
@@ -161,8 +161,8 @@ async function ebay() {
   };
   for (const [k, o] of Object.entries(cache.o)) if (NO_EB.test(o.ti || "") || !stessoModello(lite(BYK.get(k)), o.ti)) { scarta("eBay", "controllo modello in cache: diverso", o.ti); delete cache.o[k]; }
   // C) ricerca per NOME per telefoni, tablet, smartwatch, cuffie, console del catalogo (resa molto più alta del codice a barre)
-  const LN = PROD.filter(p => p.ice && NAME_CATS[p.c]), NSLICE = 330;
-  const MINN = { telefoni: 90, tablet: 90, smartwatch: 40, cuffie: 25, console: 150, portatili: 180, monitor: 70, tv: 90 };
+  const LN = PROD.filter(p => p.ice && (p.c in NAME_CATS)), NSLICE = 450;
+  const MINN = { telefoni: 90, tablet: 90, smartwatch: 40, cuffie: 25, console: 150, portatili: 180, monitor: 70, tv: 90, lavatrici: 180, asciugatrici: 200, frigoriferi: 150, lavastoviglie: 180, aspirapolvere: 40, caffe: 40, friggitrici: 25, forni: 40, rasoi: 20, spazzolini: 10, fotocamere: 80, altoparlanti: 15 };
   let nf = 0, nn = 0, eub = 0;
   const EUBUD = 120;
   for (let i = 0; i < Math.min(NSLICE, LN.length); i++) {
@@ -170,8 +170,8 @@ async function ebay() {
     const p = lite(LN[((cache.cur2 || 0) + i) % LN.length]);
     const b0 = norm(p.b || "").split(" ")[0];
     const nomeQ = String(p.n).replace(/\([^)]*\)/g, " ").replace(/[®™|]/g, " ").replace(/\b\d+\s?(gb|tb)\b/gi, "").replace(/\b(intel|core|amd|ryzen|windows \d+( pro| home)?)\b/gi, " ").replace(/\s+/g, " ").trim().split(" ").filter((w, i, a) => a.indexOf(w) === i).slice(0, 9).join(" ");
-    if (/^(portatili|monitor|tv)$/.test(p.c)) { p.t = toks(nomeQ); p.mods = new Set(); }   // nomi lunghi del catalogo: contano solo le parole pulite (senza Intel/Core/Windows…)
-    const q = new URLSearchParams({ q: toks(nomeQ).includes(b0) ? nomeQ : (p.b || "") + " " + nomeQ, limit: "50", category_ids: NAME_CATS[p.c],
+    if (/^(portatili|monitor|tv|lavatrici|asciugatrici|frigoriferi|lavastoviglie|aspirapolvere|caffe|friggitrici|forni|rasoi|spazzolini|fotocamere|altoparlanti)$/.test(p.c)) { p.t = toks(nomeQ); p.mods = new Set(); }   // nomi lunghi del catalogo: contano solo le parole pulite (senza Intel/Core/Windows…)
+    const q = new URLSearchParams({ q: toks(nomeQ).includes(b0) ? nomeQ : (p.b || "") + " " + nomeQ, limit: "50", ...(NAME_CATS[p.c] ? { category_ids: NAME_CATS[p.c] } : {}),
       filter: "buyingOptions:{FIXED_PRICE},conditionIds:{1000},sellerAccountTypes:{BUSINESS},priceCurrency:EUR,deliveryCountry:IT,itemLocationCountry:IT" });
     let j = await cerca(q); nf++;
     if (!j) { await sleep(120); continue; }
