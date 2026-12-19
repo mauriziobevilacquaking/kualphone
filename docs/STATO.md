@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 19/12 sera (3): filtri unici, popup prezzi, storico
+- Un solo pannello filtri in tutto il sito: `/tv/` e `/categoria/<nome>/` (caffe, friggitrice, lavatrice, frigo, lavastoviglie, foto, casse, watch, buds, tablet, laptop, console, monitor, robot, scopa) ora aprono il catalogo con i filtri nuovi ("Filtri"). Alias in `src/router.js` (`ICEALIAS`/`iceAlias`) + redirect 301 in `tools/prerender.js`. Tolti i tasti "Fino a 49" / "50-59" / "60 e oltre" e il vecchio "Filtra e ordina". Restano col vecchio filtro solo `clima` e `stampa` (non hanno catalogo).
+- Filtri numerici (pollici, Hz, ecc.): i modelli senza il dato NON compaiono più quando il filtro è attivo (prima restavano: con 83"-100" si vedevano i 55"). I pollici mancanti dei TV si leggono dal nome (`icDeriveSc` in `src/prototipo.html`).
+- Popup prezzi: i quadretti prezzo hanno tutti la stessa misura (148x66, 140 su telefono).
+- Storico prezzi: via il testo "in costruzione" (popup e schede TV/telefono); il grafico compare solo con dati veri.
+- Foto iPhone (eBay) controllate a vista: molte sono render inventati, banner di venditori o scatole. Da sostituire con foto ufficiali.
+
 ## 19/12/2026 sera (2): Search Console, cause trovate
 - 36 "duplicate": sono vecchi indirizzi `/scheda/<nome>/` (prima il sito usava /scheda/, ora /prodotto/). Aggiunto redirect 301 `/scheda/:k/` -> `/prodotto/:k/` in `_redirects`.
 - 1 "404": `/cdn-cgi/email-protection` (Cloudflare nasconde l'email). Aggiunto `Disallow: /cdn-cgi/` in robots.txt.
