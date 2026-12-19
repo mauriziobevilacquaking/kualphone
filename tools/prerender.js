@@ -22,7 +22,7 @@ function shell({title,desc,canon,noindex,app="",fab="",head="",ogimg="",ogtype="
 <link rel="stylesheet" href="/app.css?v=${ver("app.css")}"></head><body>
 ${CFG.demo?`<div class="demo">${esc(CFG.demoText)}</div>`:""}
 ${BODY.replace('<div id="app"></div>',`<div id="app">${app}</div>`).replace('<div class="fab" id="fab"></div>',`<div class="fab" id="fab">${fab}</div>`)}
-<script src="/data/prezzi.js"></script><script src="/data/sim.js"></script><script src="/app.js?v=${ver("app.js")}"></script></body></html>`}
+<script src="/data/prezzi.js"></script><script src="/data/sim.js"></script><script src="/data/foto.js"></script><script src="/app.js?v=${ver("app.js")}"></script></body></html>`}
 // ---- schede prodotto: livelli A/B/C (sitemap e indicizzazione), titoli unici ----
 const TIT=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"tools/slug/titoli.json"),"utf8"))}catch(e){return{}}})();
 const PZ=(()=>{try{const s=fs.readFileSync(path.join(PUB,"data/prezzi.js"),"utf8");return JSON.parse(s.slice(s.indexOf("{"),s.lastIndexOf("}")+1))}catch(e){return{agg:"",p:{}}}})();

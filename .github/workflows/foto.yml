@@ -1,0 +1,41 @@
+name: Foto vere
+# Ogni notte trova foto vere (Icecat o negozio) per i prodotti del catalogo base, ricostruisce le pagine e pubblica.
+on:
+  schedule:
+    - cron: "31 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: prezzi
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Foto Icecat, poi eBay per quelle che mancano
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID || 'MAURIZIO-KualPhon-PRD-c76b53db0-143fbad2' }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+        run: python3 tools/icecat/foto-old.py && node tools/icecat/foto-ebay.js && python3 tools/icecat/foto-old.py
+      - name: Ci sono novità?
+        id: diff
+        run: git diff --quiet public/data/foto.js || echo "si=1" >> "$GITHUB_OUTPUT"
+      - name: Ricostruisci le pagine
+        if: steps.diff.outputs.si
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+          python3 tools/split.py && node tools/prerender.js && node tools/test.js
+      - name: Pubblica
+        if: steps.diff.outputs.si
+        run: |
+          git config user.name "KualPhone bot"
+          git config user.email "info@kualphone.com"
+          git add -A public tools/icecat
+          git commit -m "Foto vere aggiornate $(date -u +'%d/%m %H:%M')" || exit 0
+          git pull --rebase --autostash -X theirs || (git rebase --abort || true; git fetch origin main && git reset --soft origin/main && git commit -qm "Foto vere aggiornate (ricostruito)")
+          git push

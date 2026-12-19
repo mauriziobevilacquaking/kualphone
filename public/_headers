@@ -25,3 +25,5 @@
   Cache-Control: public, max-age=600
 /data/sim.js
   Cache-Control: public, max-age=600
+/data/foto.js
+  Cache-Control: public, max-age=600

@@ -1,4 +1,12 @@
-# KualPhone – stato del progetto (17 dicembre 2026, mattina)
+# KualPhone – stato del progetto
+
+## 19/12 mattina – richieste di Maurizio (grafica, foto, confronta, prezzi)
+- Badge KQ: forma verde con cervello (al posto dell'esagono). Menu in alto più squadrato e vicino; sotto, riga di quadranti con le categorie (foto Icecat).
+- Prezzo in alto a destra su ogni scheda; tolta la data "Prezzo controllato il".
+- Tasto "+ Confronta" grande e visibile in cima a ogni scheda `/prodotto/…`.
+- Foto vere per i 144 prodotti del catalogo base (prima disegnati): `tools/icecat/foto-old.py` → `public/data/foto.js` (`window.KP_FOTO`, chiave `categoria:id`); prima foto Icecat con lo stesso modello, poi foto annuncio eBay (`tools/icecat/foto-ebay.js` → `foto-extra.json`). Workflow nuovo "Foto vere" (ogni notte). L'app usa `KP_FOTO` in `phSrc`, `tvIll`, `gIll`.
+- Prezzi: solo ~378 schede su 6.641 hanno un prezzo vero (eBay/Awin/AliExpress). `aggiorna.js`: la ricerca per nome ora copre anche portatili, monitor e TV (330 a giro, 70 per codice a barre). Dopo 4 ricerche a vuoto la scheda va in fuori-vendita (regola esistente). Nessun prezzo inventato.
+
 
 ## 17/12 mattina – SEO (chat "Crea Seo")
 - **Solo `tools/prerender.js`** (nessuna modifica a config.json, prezzi, chiavi o orari dei workflow). Il push fa partire da solo "Costruisci sito" (~15 min).
