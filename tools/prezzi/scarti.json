@@ -1,21 +1,21 @@
 {
- "agg": "2026-12-19T01:28:25.892Z",
- "totale_scartati": 29208,
+ "agg": "2026-12-19T04:06:40.950Z",
+ "totale_scartati": 28932,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 234,
-  "eBay | annuncio: venditore con poche recensioni": 70,
-  "eBay | nome: modello diverso": 1109,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 95,
-  "eBay | nome: titolo da accessorio/usato": 119,
-  "eBay | nome: marca assente": 53,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 204,
+  "eBay | annuncio: venditore con poche recensioni": 72,
+  "eBay | nome: modello diverso": 843,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 54,
+  "eBay | nome: titolo da accessorio/usato": 164,
+  "eBay | nome: marca assente": 61,
   "Xiaomi IT | non disponibile": 659,
   "Xiaomi IT | nessun prodotto del catalogo": 299,
   "Xiaomi IT | accessorio o ricambio": 146,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "GSMnet IT | negozio di accessori": 26364,
-  "eBay | controllo finale: non è il prodotto": 25,
+  "eBay | controllo finale: non è il prodotto": 24,
   "Xiaomi | controllo finale: non è il prodotto": 2,
-  "eBay | verifica: spedito dall'estero": 21,
+  "eBay | verifica: spedito dall'estero": 28,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: esaurito": 1
  },
@@ -35,32 +35,32 @@
    "Aspirapolvere a batteria Dyson V8 Advanced Argento/Nichel"
   ],
   "eBay | nome: modello diverso": [
-   "Samsung Galaxy A03S 32GB Smartphone Android Display 6.5 pollici nero",
-   "Samsung Galaxy A037 A03S 3+32GB Nero Italia, Rete mobile 4G Lte, Display 6.5 pol",
-   "Aglow.it Samsung Galaxy A037 A03S Tim 3+32GB Awesome Blue Italia, Rete mobile 5G",
-   "Motorola MOTO SIGNATURE 16, 512 PANTONE OLIVE",
-   "Motorola signature 17,2 cm [6.78] Doppia SIM Android 16.0 5G USB tipo-C 16 GB 51"
+   "TCL 305i smartphone android 2GB ram + 6GB muse Blue Dual SIM Quad-Core",
+   "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
+   "Samsung Galaxy S26 Ultra Enterprise Edition 17,5 cm (6.9\") Doppia SIM Android 16",
+   "Samsung Galaxy S26 Enterprise Edition 16 cm (6.3\") Doppia SIM Android 16.0 5G US",
+   "Samsung Galaxy S26 Enterprise Edition 16 cm (6.3\") Doppia SIM Android 16.0 5G"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "OPPO A6x 6,75\" Dual SIM Android 15 4G USB Type-C 4 GB 128 GB 6100 mAh Viola",
-   "Motorola Signature 27 | 256 Go | 12 Go de RAM Coal Smoke version mondiale...",
-   "Motorola Signature 27 | 512 Go | 16 Go de RAM | Fumée de charbon | Version...",
-   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Neu Samsung Galaxy S20 Ultra 5G 128GB Smartphone Ohne Vertrag Handy Smartphone"
+   "Motorola moto g85 5G 6,67\" Dual SIM Android 14 USB-C 8 GB 256 GB 5000 mAh Grigio",
+   "8806099108762 Smartphone Galaxy S26 5G 12/256GB DualSIM Enterprise Edition black",
+   "8806099108700 Smartphone Galaxy S26 Ultra 5G 12/512GB DualSIM Enterprise Edition",
+   "8806099108724 Smartphone Galaxy S26 Ultra 5G 12/256GB DualSIM Enterprise Edition",
+   "Motorola moto g85 5G 6,67\" Dual SIM Android 14 USB-C 8 GB 256 GB 5000 mAh Grigio"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Neu Samsung Galaxy S20 5G 128GB G981U Smartphone Handys Ohne Vertrag Alle Farben",
-   "Neu Samsung Galaxy S20+ Plus (5G) SM-G986U 12GB+128GB Smartphone Ohne Vertrag",
-   "Neu Samsung Galaxy S20+ Plus 5G 8GB+128GB SM-G986U Ohne Vertrag Smartphone Handy",
-   "Neu Samsung Galaxy S20+ PLUS (5G) SM-G986U 12+128GB 5G Ohne Simlock Smartphone",
-   "Neu Samsung Galaxy S20 Ultra (5G) SM-G998U 12GB+128GB Ohne Simlock Android 6.9\""
+   "Original Motorola G85 XT2427-3 LCD Bildschirm Display Touch Moto G85 5G XT2427 UK",
+   "Smartphone Oppo Reno 16 FS 5G purple black        Bundle Box con cover magnetic",
+   "Smartphone Oppo Reno 16 Pro 5G starlight black    Bundle Box con cover magnetic",
+   "Ecran LCD & Vitre tactile Noir Sans Châssis Pour Asus Zenfone 9",
+   "Smartphone Oppo Reno 16 FS 5G pop white           Bundle Box con cover magnetic"
   ],
   "eBay | nome: marca assente": [
-   "Smartphone 6,6\" GALAXY XCOVER7 PRO 5G Black ( 128GB Ram 6GB Batteria 4350mAh )",
-   "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
-   "Smartphone 6,78\" EDGE 70 FUSION 5G Pantone silhouette ( 512GB Ram 8GB Batteria",
-   "Smartphone 6,7\" EDGE 70 5G Pantone bronze green ( 256GB Ram 8GB Batteria 4800mA",
-   "Smartphone 6,57\" 600 PRO 5G Black ( 512GB Ram 12GB Batteria 6400mAh ) 5109CHFF"
+   "Tim Galaxy A16 Smartphone 6.7\" 128GB Ram 4GB Grigio chiaro",
+   "Tim Galaxy A16 Smartphone 128GB 6.7\" Light Green",
+   "TIM Galaxy A16 17 cm 6.7 pollici Dual SIM ibrida 4G Grigio chiaro",
+   "Smartphone Moto G06 Power 4/256GB tapestry",
+   "Smartphone 6,75\" K70 4G Lte Stardust blue ( 128GB Ram 4GB Batteria 5200mAh ) T5"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -99,10 +99,10 @@
   ],
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
-   "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
    "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
    "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
-   "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB"
+   "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB",
+   "Philips LatteGo Macchina Caffè Automatica Espresso Nero EP3347/90 Serie 3300"
   ],
   "Xiaomi | controllo finale: non è il prodotto": [
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
