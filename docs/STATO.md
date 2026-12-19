@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 19/12 pomeriggio – classifiche per prezzo anche per TV e altre categorie
+- `topCat()` in `src/prototipo.html`: indirizzi `/migliori-sotto/<categoria>-<prezzo>/` (es. `tv-500`, `robot-400`). 51 pagine nuove, solo fasce con almeno 3 prodotti diversi. Stessa struttura dei telefoni: testo con dati veri, tabella "In breve", consigli, classifica, FAQ (dati strutturati). Link dalle liste TV e categoria e blocco "Altre classifiche per prezzo" in fondo.
+- Titoli "<Categoria>: i migliori sotto N € (classifica) | KualPhone"; descrizione unica. Provato in locale: 0 errori JS, 0 titoli uguali.
+- Prossimo: pagine per tema (batteria, fotocamera, compatti), guide scritte, Search Console (login di Maurizio).
+
 ## 19/12 pomeriggio – piano traffico (metodo Traffik)
 - Obiettivo: visite da Google verso schede e classifiche, poi clic sui negozi affiliati. Budget annunci 20 €/mese, per ora 0.
 - Canale principale: Google (SEO). Di supporto: Telegram @kualphoneofferte (già automatico).

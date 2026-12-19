@@ -80,8 +80,8 @@ function seoPagina(x){
   x.desc=cap(`${c}: ${m[1]} prodotti con un prezzo vero oggi, in ordine di costo totale (spedizione compresa). Trova il più conveniente.`,158)}
  else if(u==="/offerte/"){x.title="Offerte di oggi: telefoni, TV ed elettronica | KualPhone";
   x.desc=cap(`${(d.match(/^(\d+) prodotti/)||[])[1]||"I"} prodotti con un prezzo vero oggi nei negozi italiani, in ordine di costo totale, spedizione compresa.`,158)}
- else if(/^\/migliori-sotto\/\d+\/$/.test(u)){const dt=(d.match(/aggiornata il (.+?),/)||[])[1];
-  x.title=TT(`${t}: classifica e prezzi | KualPhone`,`${t}: classifica KQ | KualPhone`,`${t} | KualPhone`);
+ else if(/^\/migliori-sotto\/([a-z]+-)?\d+\/$/.test(u)){const dt=(d.match(/aggiornata il (.+?),/)||[])[1];
+  x.title=/^I migliori /.test(t)?TT(`${t}: classifica e prezzi | KualPhone`,`${t}: classifica KQ | KualPhone`,`${t} | KualPhone`):TT(`${t} (classifica) | KualPhone`,`${t} | KualPhone`);
   x.desc=x.meta?cap(x.meta,158):cap(`${t}: classifica per punteggio KQ qualità-prezzo con i prezzi di listino${dt?`, aggiornata il ${dt}`:""}.`,158)}
  else if(/^\/confronto\/[^/]+\/$/.test(u)){x.title=TT(`${t}: confronto prezzi e caratteristiche | KualPhone`,`${t}: confronto | KualPhone`)}
  else if(u==="/sim/"){x.title="Offerte SIM: confronta giga, 5G e prezzo | KualPhone"}
