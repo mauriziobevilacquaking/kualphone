@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-19T04:06:40.950Z",
- "totale_scartati": 28932,
+ "agg": "2026-12-19T07:17:30.191Z",
+ "totale_scartati": 28550,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 204,
-  "eBay | annuncio: venditore con poche recensioni": 72,
-  "eBay | nome: modello diverso": 843,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 54,
-  "eBay | nome: titolo da accessorio/usato": 164,
-  "eBay | nome: marca assente": 61,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 129,
+  "eBay | annuncio: venditore con poche recensioni": 64,
+  "eBay | nome: modello diverso": 676,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 30,
+  "eBay | nome: marca assente": 79,
+  "eBay | nome: titolo da accessorio/usato": 36,
   "Xiaomi IT | non disponibile": 659,
   "Xiaomi IT | nessun prodotto del catalogo": 299,
   "Xiaomi IT | accessorio o ricambio": 146,
@@ -15,7 +15,7 @@
   "GSMnet IT | negozio di accessori": 26364,
   "eBay | controllo finale: non è il prodotto": 24,
   "Xiaomi | controllo finale: non è il prodotto": 2,
-  "eBay | verifica: spedito dall'estero": 28,
+  "eBay | verifica: spedito dall'estero": 30,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: esaurito": 1
  },
@@ -35,32 +35,32 @@
    "Aspirapolvere a batteria Dyson V8 Advanced Argento/Nichel"
   ],
   "eBay | nome: modello diverso": [
-   "TCL 305i smartphone android 2GB ram + 6GB muse Blue Dual SIM Quad-Core",
-   "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
-   "Samsung Galaxy S26 Ultra Enterprise Edition 17,5 cm (6.9\") Doppia SIM Android 16",
-   "Samsung Galaxy S26 Enterprise Edition 16 cm (6.3\") Doppia SIM Android 16.0 5G US",
-   "Samsung Galaxy S26 Enterprise Edition 16 cm (6.3\") Doppia SIM Android 16.0 5G"
+   "Lenovo Tab M10 HD (2nd Gen) Tablet Display 10.1 HD (Processore MediaTek Helio",
+   "Lenovo Tab M10 HD (2nd Gen) Tablet Display 10.1 HD Processore MediaTek Helio",
+   "Lenovo Tablet Tab M10 10.3\" Mediatek 64 GB Grigio 4 GB RAM",
+   "Tablet Lenovo Tab M10 HD TB-X306X 10.1 (2nd gen) 4+64GB ZA6V0123SE 4G LTE Androi",
+   "Lenovo Tab M10 2nd Grey 3+32gb ZA6V0225SE, Tablet M10 2nd Gen, Display 10.1\" HD,"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Motorola moto g85 5G 6,67\" Dual SIM Android 14 USB-C 8 GB 256 GB 5000 mAh Grigio",
-   "8806099108762 Smartphone Galaxy S26 5G 12/256GB DualSIM Enterprise Edition black",
-   "8806099108700 Smartphone Galaxy S26 Ultra 5G 12/512GB DualSIM Enterprise Edition",
-   "8806099108724 Smartphone Galaxy S26 Ultra 5G 12/256GB DualSIM Enterprise Edition",
-   "Motorola moto g85 5G 6,67\" Dual SIM Android 14 USB-C 8 GB 256 GB 5000 mAh Grigio"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Original Motorola G85 XT2427-3 LCD Bildschirm Display Touch Moto G85 5G XT2427 UK",
-   "Smartphone Oppo Reno 16 FS 5G purple black        Bundle Box con cover magnetic",
-   "Smartphone Oppo Reno 16 Pro 5G starlight black    Bundle Box con cover magnetic",
-   "Ecran LCD & Vitre tactile Noir Sans Châssis Pour Asus Zenfone 9",
-   "Smartphone Oppo Reno 16 FS 5G pop white           Bundle Box con cover magnetic"
+   "Lenovo Tab M10 32GB 25.6cm 10.1 Mediatek 3GB Wi-Fi 5 802.11ac Android 10 NEU OVP",
+   "Samsung Galaxy Tab S6 Lite Edition 2022 Grau 64GB Wifi Bluetooth Tablet",
+   "TCL NXTPAPER 11 Plus Mediatek 256 GB 11,5\" 8 GB Wi-Fi 5 Android 15 Grigio",
+   "Samsung Galaxy Tab S10 Lite 128 GB 27,7 cm (10,9\") 6 GB Wi-Fi 6 (802.11ax) grigio",
+   "Samsung Galaxy Tab S10 Lite SM-X400 128 GB 10,9\" 8 GB Wi-Fi 6 (802.11ax) grigio"
   ],
   "eBay | nome: marca assente": [
-   "Tim Galaxy A16 Smartphone 6.7\" 128GB Ram 4GB Grigio chiaro",
-   "Tim Galaxy A16 Smartphone 128GB 6.7\" Light Green",
-   "TIM Galaxy A16 17 cm 6.7 pollici Dual SIM ibrida 4G Grigio chiaro",
-   "Smartphone Moto G06 Power 4/256GB tapestry",
-   "Smartphone 6,75\" K70 4G Lte Stardust blue ( 128GB Ram 4GB Batteria 5200mAh ) T5"
+   "Tablet 13,1\" GALAXY TAB S10 FE+ WiFi Gray ( 128GB Ram 8GB ) SM X620NZAREUE",
+   "Tablet 13,1\" GALAXY TAB S10 FE+ WiFi Gray ( 256GB Ram 12GB ) SM X620NZAPEUE",
+   "Tablet 11,5\" NXTPAPER 11 Plus Bundle WiFi Space gray ( 256GB Ram 16GB ) 9469X2",
+   "Tablet 11,5\" NXTPAPER 11 Plus WiFi Dark grey ( 256GB Ram 8GB ) 9469X2 2CLCA111",
+   "TABELT ANDROID GALAXY TAB S10 LITE 128 GB WIFI 3 ANNI GARANZIA SOLO TABELT"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Original LCD Display Samsung Galaxy Tab A7 Lite 8.7\" 2021 (T220) (WiFi Schwarz",
+   "LCD Display Samsung Galaxy Tab A7 Lite 8 T220.7\" Rahmen Service Pack Weiß",
+   "IntelliSkin Hülle RAM-GDS-SKIN-SAM80-NG für Samsung Galaxy Tab A7 Lite 8.7",
+   "Sumsung EFDX930BBEGIT Galaxy Tab S11 Ultra Book Custodia con Tastiera",
+   "PROMOZIONE Samsung BOOK COVER KEYB SLIM S11ULT/S12ULT Cod. EF-DX930BBEGIT"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
