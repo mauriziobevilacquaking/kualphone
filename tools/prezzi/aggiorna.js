@@ -601,7 +601,7 @@ async function controlloFinale() {
     for (let a = 0; a < 3 && !j; a++) {
       try {
         // due indirizzi del servizio gratuito: se il primo non risponde con JSON si prova il secondo
-        const PUNTI = [["https://models.github.ai/inference/chat/completions", "openai/gpt-4.1-mini"], ["https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"]];
+        const PUNTI = [["https://models.github.ai/inference/chat/completions", "openai/gpt-4.1-mini"]];   // il vecchio indirizzo azure non esiste più (19/12)
         let t = "", stato = "";
         for (const [url, mod] of PUNTI) {
           const r = await fetch(url, { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json", Accept: "application/json", "X-GitHub-Api-Version": "2022-11-28" }, body: JSON.stringify({ ...body, model: mod }) });
@@ -609,6 +609,7 @@ async function controlloFinale() {
           if (r.status === 429) { stato = "limite richieste"; continue; }
           let out = null; try { out = JSON.parse(txt); } catch (e) {}
           if (r.ok && out && out.choices) { t = String(out.choices[0]?.message?.content || ""); break; }
+          if (r.ok && /^\s*OK\s*$/.test(txt)) { stato = "servizio AI di GitHub non disponibile: risponde solo \"OK\" a qualsiasi richiesta (verificato 19/12 con il workflow Prova AI)"; break; }
           stato += " [" + url.split("/")[2] + " " + r.status + ": " + txt.slice(0, 160).replace(/\s+/g, " ") + "]";
         }
         if (!t) { errore = stato || "nessuna risposta"; if (/limite/.test(stato)) { await new Promise(z => setTimeout(z, 20000)); continue; } break; }

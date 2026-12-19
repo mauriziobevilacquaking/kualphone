@@ -68,3 +68,4 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - Altre lingue dopo l'inglese, nell'ordine: spagnolo, rumeno, francese, arabo, cinese (da confermare con i dati di Search Console quando ci sono visite).
 - Da fare per l'inglese: nomi caratteristiche Icecat in inglese, testi legali, selettore in testata, `hreflang` e sitemap per lingua.
 - 19/12: nel controllo giornaliero non blocco un annuncio se è corretto per almeno un'altra scheda (il blocco vale per annuncio, non per scheda); annoto il caso in STATO.md.
+- 19/12: il servizio AI gratuito di GitHub (Models) non risponde (solo "OK"); non si cercano AI a pagamento senza il consenso di Maurizio (costi). Il controllo resta: filtri automatici + controllo giornaliero di Claude. Il codice AI resta pronto e ripartirà da solo se il servizio torna.
