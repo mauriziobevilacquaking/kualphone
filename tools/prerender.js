@@ -154,7 +154,7 @@ try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname
  const dup=Object.entries(tdup).filter(([,v])=>v.length>1);
  if(dup.length){console.error("BLOCCO: titoli uguali tra schede:",dup.slice(0,5));process.exitCode=1}
  // redirect semplici (le schede /scheda/* sono gestite da functions/scheda/[[path]].js)
- fs.writeFileSync(path.join(PUB,"_redirects"),"/guida /guide/ 301\n/guida/ /guide/ 301\n/aiuto/:k/ /guide/:k/ 301\n/aiuto/:k /guide/:k/ 301\n/migliori-sotto/200 /migliori-sotto/300/ 301\n/migliori-sotto/200/ /migliori-sotto/300/ 301\n");
+ fs.writeFileSync(path.join(PUB,"_redirects"),"/guida /guide/ 301\n/guida/ /guide/ 301\n/aiuto/:k/ /guide/:k/ 301\n/aiuto/:k /guide/:k/ 301\n/migliori-sotto/200 /migliori-sotto/300/ 301\n/migliori-sotto/200/ /migliori-sotto/300/ 301\n/scheda/:k/ /prodotto/:k/ 301\n/scheda/:k /prodotto/:k/ 301\n");
  const today=new Date().toISOString().slice(0,10);
  // sitemap divise per tipo; lastmod solo quando è una data vera (prezzi per le schede A, modifica per le guide)
  const pagg=(PZ.agg||"").slice(0,10),U=x=>{const lm=x.liv==="A"?pagg:/^\/guide\//.test(x.u)?(GD[x.u==="/guide/"?"_test":x.u.split("/")[2]]||""):"";return `<url><loc>${CFG.site}${x.u}</loc>${lm?`<lastmod>${lm}</lastmod>`:""}${x.liv==="A"?"<priority>0.9</priority>":""}</url>`};
@@ -168,6 +168,6 @@ try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname
  const lv={A:0,B:0,C:0};for(const x of pages)if(x.liv)lv[x.liv]++;console.log("schede per livello:",JSON.stringify(lv),"| sitemap:",Object.entries(grp).map(([k,L])=>k+" "+L.length).join(", "));
  const AIB=["GPTBot","ChatGPT-User","CCBot","ClaudeBot","anthropic-ai","Google-Extended","PerplexityBot","Bytespider","Amazonbot","Applebot-Extended","meta-externalagent","Diffbot","Omgilibot","ImagesiftBot","Claude-Web","cohere-ai","cohere-training-data-crawler","FacebookBot","Meta-ExternalFetcher","PetalBot","Timpibot","AI2Bot","Ai2Bot-Dolma","img2dataset","DuckAssistBot","MistralAI-User","YouBot","GoogleOther","Google-CloudVertexBot","Scrapy","Webzio-Extended","PanguBot","Kangaroo Bot"];
  fs.mkdirSync(path.join(PUB,".well-known"),{recursive:true});fs.writeFileSync(path.join(PUB,".well-known","tdmrep.json"),JSON.stringify([{location:"/*","tdm-reservation":1}]));
- fs.writeFileSync(path.join(PUB,"robots.txt"),`User-agent: *\nDisallow: /vai/\nDisallow: /api/\n\n${AIB.map(b=>`User-agent: ${b}\nDisallow: /`).join("\n\n")}\n\nSitemap: ${CFG.site}/sitemap.xml\n`);
+ fs.writeFileSync(path.join(PUB,"robots.txt"),`User-agent: *\nDisallow: /vai/\nDisallow: /api/\nDisallow: /cdn-cgi/\n\n${AIB.map(b=>`User-agent: ${b}\nDisallow: /`).join("\n\n")}\n\nSitemap: ${CFG.site}/sitemap.xml\n`);
  console.log("pagine:",pages.length,"errori JS:",errs.length?errs.slice(0,5):"nessuno");
 })();

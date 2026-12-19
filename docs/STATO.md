@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 19/12/2026 sera (2): Search Console, cause trovate
+- 36 "duplicate": sono vecchi indirizzi `/scheda/<nome>/` (prima il sito usava /scheda/, ora /prodotto/). Aggiunto redirect 301 `/scheda/:k/` -> `/prodotto/:k/` in `_redirects`.
+- 1 "404": `/cdn-cgi/email-protection` (Cloudflare nasconde l'email). Aggiunto `Disallow: /cdn-cgi/` in robots.txt.
+- 3 "bloccate": `/vai/...` di proposito.
+- Da guardare ancora: 138 "rilevate" e 89 "scansionate ma non indicizzate".
+
+
 ## 19/12 sera – video con avatar (chat VIDEO)
 - Provato SadTalker su CPU: funziona ma bocca debole/a scatti e voce Kokoro robotica (feedback Maurizio). Nessun video nuovo pubblicato né programmato su Metricool. Pronti: copioni (`social/video/copioni.md`) e pagine di montaggio per 3 video (Regali di Natale, telefoni sotto 300, offerte della settimana). Serve HeyGen (Foto avatar, voce italiana) con login di Maurizio; poi Claude monta. Dettagli in `social/video/LEGGIMI.md`.
 
