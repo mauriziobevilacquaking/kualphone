@@ -1,27 +1,26 @@
 {
- "agg": "2026-12-19T12:02:09.427Z",
- "totale_scartati": 29281,
+ "agg": "2026-12-19T13:53:21.005Z",
+ "totale_scartati": 28221,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 223,
-  "eBay | annuncio: venditore con poche recensioni": 85,
-  "eBay | controllo modello in cache: diverso": 3,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 48,
-  "eBay | nome: modello diverso": 1090,
-  "eBay | nome: marca assente": 102,
-  "eBay | nome: titolo da accessorio/usato": 131,
-  "Xiaomi IT | non disponibile": 660,
-  "Xiaomi IT | nessun prodotto del catalogo": 299,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 37,
+  "eBay | annuncio: venditore con poche recensioni": 43,
+  "eBay | nome: modello diverso": 459,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 20,
+  "eBay | nome: titolo da accessorio/usato": 11,
+  "eBay | nome: marca assente": 28,
+  "Xiaomi IT | non disponibile": 661,
+  "Xiaomi IT | nessun prodotto del catalogo": 298,
   "Xiaomi IT | accessorio o ricambio": 146,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "GSMnet IT | negozio di accessori": 26364,
-  "eBay | controllo finale: non è il prodotto": 23,
+  "eBay | controllo finale: non è il prodotto": 24,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "eBay | verifica: versione 4G, non 5G": 3,
   "eBay | verifica: altra versione (v)": 1,
   "eBay | verifica: altra versione (a)": 1,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: spedito dall'estero": 27,
+  "eBay | verifica: spedito dall'estero": 29,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: esaurito": 1,
@@ -33,16 +32,19 @@
   "eBay | verifica: altra versione (play)": 1,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
-  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 10,
+  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 11,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
   "eBay | controllo finale: bloccato: TV Samsung 43\" UE43U7000H, la scheda e' il 55\" UE55U7000F": 1
  },
@@ -61,38 +63,33 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Aspirapolvere a batteria Dyson V8 Advanced Argento/Nichel"
   ],
-  "eBay | controllo modello in cache: diverso": [
-   "Smartphone Samsung Galaxy S22 SM-S901B/DS 8/128GB  Black NUOVO GARANZIA ITALIA ",
-   "Tablet Samsung Galaxy Tab A11 64GB Memoria 4GB Ram Display 8.7\" Grigio SM-X130",
-   "Samsung Tab S10 SM-X400 256GB 10.9\" 8GB Wi-Fi 6 Corallo Tablet SM-X400NZRPEUB"
+  "eBay | nome: modello diverso": [
+   "ASUS ROG Delta S Core Auricolare Cablato A Padiglione Gaming 90YH03JC-B1UA00",
+   "Auriculares con cable para juegos ASUS ROG Delta S Core 90YH03JC-B1UA00",
+   "Auriculares de pabellón con cable Trust GXT 415SM Zirox azul, rojo",
+   "Auriculares y auriculares inalámbricos Philips serie 4000 TAH4205WT/00 pabellón de música",
+   "Coque Samsung Galaxy Buds2 Pro Live FE Pokemon Edition Super Ball BLEU"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Samsung GQ43LS03HEUXZG The Frame LS03HE Vision AI Smart TV",
-   "Hisense 40A59S Fernseher 100 cm LED-Fernseher, 40 Zoll",
-   "Samsung GQ65Q7F5AUXZG QLED TV (65 Zoll (163 cm)",
-   "SAMSUNG GQ65QN95DAT 65\" 163cm Neo QLED Smart TV 4K Smart TV, EEK F AI Gen2",
-   "Samsung GQ65Q7F5AUXZG QLED TV (65 Zoll (163 cm)"
-  ],
-  "eBay | nome: modello diverso": [
-   "PROMOZIONE Hisense 40 A59S QLED FHD SMART VIDAA Cod. 40A59S",
-   "Smart TV Hisense 40 Pollici Full HD VIDAA Wi-Fi - 40A59S",
-   "Hisense Smart TV 40 Pollici Full HD Hi-QLED VIDAA Wi-Fi - 40A59S",
-   "Hisense 40A59S 101,6 cm (40\") Full HD Smart TV Wi-Fi Nero",
-   "Hisense Smart Tv 40\" 40A59S FULL HD Nero"
-  ],
-  "eBay | nome: marca assente": [
-   "40 A49S FHD SMART VIDAA",
-   "Mainboard TV Hisеnse 55E7Q 43E79Q РRО T550QVN10 RSAG7.820.52926/ROH 43Q70QEVS",
-   "Smart TV QNED AI MINILED 4K 65\" 65QNED70B6C",
-   "Smart TV QNED EVO AI MINILED 4K 65\" 65QNED86B6B",
-   "REDMI Pad 2 Pro 5G Tablet 8+256GB Graphite Gray Dolby Atmos Batteria da 120mAh"
+   "Cuffie POLY Voyager Legend 50-M UC",
+   "Samsung Galaxy Buds4 Pro SM-R640 True Wireless Bluetooth ANC Earbuds White",
+   "Poly Voyager Legend 30 Headset",
+   "HP Poly Voyager Legend 50 Headset Mono Bluetooth USB-C Schwarz UC 10 h",
+   "HyperX Cloud III S Wireless - Gaming Headset (Black-Red)"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "TCL C7L Series 65C7L 65 4K UHD 2160p Smart TV LCD-TV 165 1 cm ~D~",
-   "XIAOMI Redmi Pad 2 9.7 4 GB + 64 GB Tablet 9.7\" Nero (Caricatore Incluso)",
-   "XIAOMI Redmi Pad 2 4+64 GB Tablet 9.7\", Android 16, Nero (Caricatore",
-   "XIAOMI Redmi Pad 2 4+128 GB Tablet 9.7\", Android 16, Nero (Caricatore",
-   "Xiaomi REDMI Pad 2 Cover Tablet 8+256GB Gray Display 11 2.5K Redmi Pad 2 + Cover"
+   "Jabra Evolve 65 TE Auricolare Con cavo e senza cavo A Padiglione Ufficio USB",
+   "Jabra Evolve 65 TE Auricolare Con cavo e senza cavo A Padiglione Ufficio USB",
+   "Jabra Evolve 65 TE Auricolare Con cavo e senza cavo A Padiglione Ufficio USB",
+   "Jabra Evolve 65 TE Auricolare Con cavo e senza cavo A Padiglione Ufficio USB tip",
+   "Jabra Evolve 65 TE Auricolare Con cavo e senza cavo A Padiglione Ufficio USB tip"
+  ],
+  "eBay | nome: marca assente": [
+   "Poly Headset Voyager Legend 30",
+   "Poly Voyager Legend 30 Bluetooth Headset",
+   "Poly Voyager Legend 30 Bluetooth Headset",
+   "Poly AV4P5AA Voyager Legend 30 Headset",
+   "Poly Voyager Legend 30 Noise Cancelling Headset AV4P5AA#ABB Bluetooth Technologie"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -209,23 +206,26 @@
    "REDMI 15 5G Ripple Green 4 GB + 128 GB"
   ],
   "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Galaxy S23+ PLUS 5G 6,6”  256GB  BLACK SMARTPHONE NUOVO SIGILLATO ITALIA",
    "Motorola RAZR 50 Ultra 5G 512GB - Midnight Bleu",
-   "Samsung Galaxy A16 6.7\" Super AMOLED 4GB 128GB 4G Dual SIM Blue Black Nero",
    "Smartphone Motorola Moto G67 5G 4+128GB Pantone Artic Seal EU",
-   "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021"
+   "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021",
+   "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol"
   ],
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
   ],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
+  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": [
    "Nuovo Sigillato Samsung Galaxy S20 Ultra 5G 128GB+12GB RAM Smartphone Sbloccato"
   ],
