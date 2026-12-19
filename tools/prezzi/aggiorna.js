@@ -574,7 +574,7 @@ async function controlloFinale() {
     }
   }
   const tok = env.GITHUB_TOKEN;
-  if (!tok) { log("Controllo finale: tolti", tolti, JSON.stringify(mot), "- controllo AI saltato (manca GITHUB_TOKEN)"); return; }
+  if (!tok) { fs.writeFileSync(path.join(__dirname, "ai-stato.json"), JSON.stringify({ quando: new Date().toISOString(), errore: "manca GITHUB_TOKEN" })); log("Controllo finale: tolti", tolti, JSON.stringify(mot), "- controllo AI saltato (manca GITHUB_TOKEN)"); return; }
   let V = {}; try { V = JSON.parse(fs.readFileSync(AI_F, "utf8")); } catch (e) {}
   const now = Date.now(), daFare = [];
   for (const [k, by] of Object.entries(found)) for (const s of ["eBay", "AliExpress"]) {
@@ -595,7 +595,7 @@ async function controlloFinale() {
       try {
         const r = await fetch("https://models.github.ai/inference/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
         if (r.status === 429) { errore = "limite richieste"; await new Promise(z => setTimeout(z, 20000)); continue; }
-        if (!r.ok) { errore = "HTTP " + r.status; break; }
+        if (!r.ok) { errore = "HTTP " + r.status + " " + (await r.text().catch(() => "")).slice(0, 300); break; }
         const out = await r.json(); const t = String(out.choices?.[0]?.message?.content || "");
         j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
       } catch (e) { errore = e.message; }
@@ -613,6 +613,7 @@ async function controlloFinale() {
   }
   for (const [id, r] of Object.entries(V)) if (now - r.t > 40 * 864e5) delete V[id];
   fs.writeFileSync(AI_F, JSON.stringify(V));
+  fs.writeFileSync(path.join(__dirname, "ai-stato.json"), JSON.stringify({ quando: new Date().toISOString(), daControllare: daFare.length, controllati: chiesti, errore }, null, 1));
   log("Controllo finale: tolti", tolti, "- annunci controllati con l'AI ora", chiesti, "di", daFare.length, errore ? "- AI: " + errore : "", JSON.stringify(mot).slice(0, 900));
 }
 
