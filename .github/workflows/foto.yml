@@ -20,10 +20,10 @@ jobs:
         env:
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID || 'MAURIZIO-KualPhon-PRD-c76b53db0-143fbad2' }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
-        run: python3 tools/icecat/foto-old.py && node tools/icecat/foto-ebay.js && python3 tools/icecat/foto-old.py
+        run: node tools/icecat/foto-iphone.js && node tools/icecat/manuali.js && python3 tools/icecat/foto-old.py && node tools/icecat/foto-ebay.js && python3 tools/icecat/foto-old.py
       - name: Ci sono novità?
         id: diff
-        run: git diff --quiet public/data/foto.js || echo "si=1" >> "$GITHUB_OUTPUT"
+        run: test -z "$(git status --porcelain public tools/icecat)" || echo "si=1" >> "$GITHUB_OUTPUT"
       - name: Ricostruisci le pagine
         if: steps.diff.outputs.si
         run: |

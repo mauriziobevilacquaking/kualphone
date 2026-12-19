@@ -10,6 +10,9 @@ function applica() {
   if (!fs.existsSync(DIR)) return 0;
   const schede = fs.readdirSync(DIR).filter(f => f.endsWith(".json")).sort().flatMap(f => rd(path.join(DIR, f)));
   if (!schede.length) return 0;
+  // foto vere degli iPhone (da foto-iphone.js, via eBay): al posto dei disegni
+  let FI = {}; try { FI = rd(path.join(__dirname, "foto-iphone.json")); } catch (e) {}
+  for (const s of schede) if (FI[s.id] && FI[s.id][0]) { s.img = FI[s.id][0]; s.th = FI[s.id][0]; s.imgs = FI[s.id].slice(); }
   const ids = new Set(schede.map(s => s.id));
   // 1) schede complete
   const per = {}; for (const s of schede) (per[bucket(s.id)] = per[bucket(s.id)] || []).push(s);
