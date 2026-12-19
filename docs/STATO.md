@@ -1,5 +1,13 @@
 # KualPhone – stato del progetto
 
+## 19/12 ore 10:45 – Kelkoo collegato
+- Kelkoo approvato il 17/12 (utente info@kualphone.com, referente Cédric Fontana; clausola 7.1 "obsoleta" secondo lui). Password scelta da Maurizio.
+- Token API "KualPhone" creato nel Publisher Center (Shopping + Reporting). Secret GitHub `KELKOO_TOKEN` aggiunto da Maurizio alle 10:40. Il codice `kelkoo()` in `tools/prezzi/aggiorna.js` era già pronto e il workflow "Prezzi veri" lo legge già.
+- DA VERIFICARE al prossimo giro prezzi (run #106 partito alle ~10:40): nel registro deve comparire "Kelkoo: offerte abbinate N". I nomi dei campi dell'API non sono mai stati provati (da qui `api.kelkoogroup.net` è bloccato): se N=0 guardare i campi della risposta.
+- Posta info@kualphone.com: arriva in bevilacquaking@gmail.com. Novità: Awin HONOR Italia chiede media kit + scheda confronto con negozi italiani; EasyBrise ha invitato a iscriversi; rifiutati PcComponentes ES e RED by SFR FR. Search Console segnala pagine "bloccate da robots.txt" e "404" (17/12): da controllare.
+- Le email GitHub vanno a maurizio.bevilacqua@kwitalia.com.
+
+
 ## 19/12 mattina – richieste di Maurizio (grafica, foto, confronta, prezzi)
 - Badge KQ: forma verde con cervello (al posto dell'esagono). Menu in alto più squadrato e vicino; sotto, riga di quadranti con le categorie (foto Icecat).
 - Prezzo in alto a destra su ogni scheda; tolta la data "Prezzo controllato il".
