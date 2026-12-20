@@ -11,7 +11,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: prezzi
+# Gruppo proprio (20/12): nel gruppo "prezzi" una ricostruzione chiesta da pubblica.sh annullava il giro prezzi o foto in attesa.
+# Ora è sicuro anche in parallelo: tools/pubblica.sh non ripubblica mai file vecchi.
+concurrency:
+  group: sito
+  cancel-in-progress: false
 jobs:
   costruisci:
     runs-on: ubuntu-latest
