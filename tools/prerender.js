@@ -30,8 +30,11 @@ const PD={};for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id
  const n=(p.sp||[]).reduce((a,g)=>a+(Array.isArray(g[1])?g[1].length:1),0);PD[id]={n:p.n,code:p.code||"",c:p.c,full:n>=30&&!!p.img,A:!!(PZ.p["scheda:"+id]&&PZ.p["scheda:"+id].o.length),b:p.b||"",y:p.y||0,hl:(p.hl||[]).filter(h=>Array.isArray(h)&&h[0]&&h[1]),ns:n,img:p.img||""}}
 const ACNT={};for(const x of Object.values(PD))if(x.A)ACNT[x.c]=(ACNT[x.c]||0)+1;
 const {nomeBreve}=require("./slug/normalizza");
+// codice modello del costruttore (es. RH7937WE): la gente cerca quello. Lo aggiungiamo solo se il nome non ha già un modello e il codice è leggibile.
+const modelWord=w=>/[A-Za-z]/.test(w)&&/\d/.test(w)&&w.length>=4;
+const codeUsa=x=>{const c=String(x.code||"").trim();return c.length>=5&&c.length<=16&&/[A-Za-z]/.test(c)&&/\d/.test(c)&&!/\s/.test(c)&&!String(x.n).split(/\s+/).slice(0,8).some(modelWord)?c:""};
 // titolo scheda: nome breve (+ codice modello se serve a distinguerla) + " — Prezzo e scheda tecnica | KualPhone", mai oltre 65 caratteri, taglio a fine parola
-function titolo(id){const x=PD[id];if(!x)return null;let code=TIT[id]&&x.code?" "+x.code:"";if(code.length>22)code=" "+id.slice(-12);
+function titolo(id){const x=PD[id];if(!x)return null;let code=TIT[id]&&x.code?" "+x.code:(codeUsa(x)?" "+codeUsa(x):"");if(code.length>22)code=" "+id.slice(-12);
  const dd=nb=>{const w=nb.split(" ");for(let k=1;k<w.length;k++)for(let L=Math.floor(w.length/2);L>=2;L--)if(k>=L&&w.slice(k-L,k).join(" ")===w.slice(k,k+L).join(" ")){w.splice(k,L);break}return w.join(" ")};
  const SUF=[" — Prezzo e scheda tecnica | KualPhone"," — Prezzo e scheda | KualPhone"," — Prezzo | KualPhone"," | KualPhone"];
  for(const suf of SUF){const room=65-suf.length-code.length;if(room<12&&suf!==" | KualPhone")continue;
@@ -50,7 +53,7 @@ const TT=(...c)=>{for(const s of c)if(s.length<=65)return s;return cap(c[c.lengt
 const lw=s=>/^[A-Z][a-zà-ù]/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s;
 const eur=v=>v.toFixed(2).replace(".",",")+" €";
 const prezzoMin=id=>{const pz=PZ.p["scheda:"+id],of=pz&&pz.o?pz.o.filter(o=>o.v>0):[];return of.length?Math.min(...of.map(o=>o.v)):0};
-function descScheda(id,extra=""){const x=PD[id];if(!x)return"";const nm=nomeBreve(x.n,extra?55:70)+extra,pr=prezzoMin(id);
+function descScheda(id,extra=""){const x=PD[id];if(!x)return"";const cu=codeUsa(x),nm=nomeBreve(x.n,extra?55:70)+(cu&&!extra?" "+cu:"")+extra,pr=prezzoMin(id);
  const fine=pr?` Prezzi nei negozi da ${eur(pr)}.`:" Confrontala con altri modelli.";
  let hl=x.hl.filter(h=>!/^(sì|si|no)$/i.test(String(h[1]).trim())).map(h=>`${h[0]}: ${h[1]}`).filter(t=>t.length<=40);
  for(let k=Math.min(3,hl.length);k>=0;k--){const s=`${nm}: ${k?hl.slice(0,k).join(", ")+". ":""}Scheda tecnica con ${x.ns||"tutte le"} caratteristiche.${fine}`.replace(/\s+/g," ");if(s.length<=158||k===0)return cap(s,158)}}

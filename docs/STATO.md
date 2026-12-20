@@ -403,3 +403,7 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 
 ## 20/12 pomeriggio: guida Saldi invernali 2027
 - Nuova guida `/come-scegliere/saldi/` (voce in GUIDE_LIST, ramo `saldi` in `guidaTesto`). Date verificate sul web il 20/12: inizio martedì 5 gennaio 2027 quasi ovunque, Valle d'Aosta 2 gennaio; regola dei 30 giorni sul prezzo più basso. Online e in sitemap-pagine. Da aggiornare a gennaio con i prezzi che calano davvero.
+
+## 20/12 pomeriggio: codice modello nei titoli (SEO)
+- `tools/prerender.js`: le schede il cui nome non ha un modello (es. "Rowenta Powerline Cyclonic Senza Sacco") ora hanno il codice del costruttore nel titolo e nella descrizione ("… RH7937WE — Prezzo e scheda | KualPhone"). Sono 1.352 schede su 6.641. Motivo: da Search Console le ricerche sono soprattutto codici modello. Provato: nessun titolo oltre 65 caratteri, nessun doppione, nessuna descrizione oltre 158. Codici solo se leggibili (5-16 caratteri, lettere e cifre, senza spazi).
+- Europa/inglese: la versione UK è a metà (circa 95 blocchi ancora italiani, nessuna SIM/bande/legali UK, nessun negozio UK approvato). Non lanciare finché non ci sono almeno Amazon UK + un negozio Awin approvato. Prima azione di Maurizio quando vuole partire: creare il progetto Cloudflare Pages `kualphone-en`.
