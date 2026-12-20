@@ -407,3 +407,7 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 ## 20/12 pomeriggio: codice modello nei titoli (SEO)
 - `tools/prerender.js`: le schede il cui nome non ha un modello (es. "Rowenta Powerline Cyclonic Senza Sacco") ora hanno il codice del costruttore nel titolo e nella descrizione ("… RH7937WE — Prezzo e scheda | KualPhone"). Sono 1.352 schede su 6.641. Motivo: da Search Console le ricerche sono soprattutto codici modello. Provato: nessun titolo oltre 65 caratteri, nessun doppione, nessuna descrizione oltre 158. Codici solo se leggibili (5-16 caratteri, lettere e cifre, senza spazi).
 - Europa/inglese: la versione UK è a metà (circa 95 blocchi ancora italiani, nessuna SIM/bande/legali UK, nessun negozio UK approvato). Non lanciare finché non ci sono almeno Amazon UK + un negozio Awin approvato. Prima azione di Maurizio quando vuole partire: creare il progetto Cloudflare Pages `kualphone-en`.
+
+## 20/12 sera: guida San Valentino
+- Nuova guida `/come-scegliere/sanvalentino/` ("Regali di San Valentino hi-tech: idee per budget"): link alle fasce 50/100/300 €, telefono da regalare, ordinare con anticipo (14/2/2027 è domenica), prezzo vero. Nessun prezzo inventato. Provata in locale (nessun errore JS); la costruzione completa la fa CI.
+- Prossime guide stagionali possibili: Festa del papà (19/3), ritorno a scuola (settembre), Black Friday.
