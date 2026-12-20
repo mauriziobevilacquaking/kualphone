@@ -392,3 +392,8 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Ancora da guardare: SE 2/3, iPhone 12 (4), 11, 11 Pro Max. Il browser cloud non trova i nomi immagine Apple per i vecchi: provare altre fonti.
 - SIM/fibra: sul sito solo Lyca (26 offerte, Awin). TIM da richiedere (clic di Maurizio). Fibra: nessuna pagina né affiliazione.
 - (notte, 3) Foto ufficiali Apple aggiunte: SE 2, SE 3, 12, 12 mini, 11 Pro, 11 Pro Max. Senza foto (resta il disegno): 12 Pro, 12 Pro Max, 11, 17, 17e, 18 Pro, 18 Pro Max, Duo. Nomi immagini Apple non trovati per questi.
+
+## 20/12 mattina: iPhone e home
+- Schede telefono (es. iPhone 16): se manca `telefono:<id>` usano i prezzi di `scheda:<marca-nome>` (prima mostravano solo listino/Amazon/eBay senza prezzo).
+- Foto Apple "select": zoom sul telefono con CSS `object-view-box` e risoluzione 1600 (prima telefono piccolo in fascia grigia).
+- Home: tolta la fila categorie con foto sotto il menu principale; tolto il riquadro "Tutti i N telefoni"; riquadro Telegram spostato in fondo alla pagina.
