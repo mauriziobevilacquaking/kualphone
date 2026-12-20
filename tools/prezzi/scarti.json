@@ -1,19 +1,18 @@
 {
- "agg": "2026-12-20T13:28:34.258Z",
- "totale_scartati": 28177,
+ "agg": "2026-12-20T16:15:59.972Z",
+ "totale_scartati": 27718,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 128,
-  "eBay | annuncio: venditore con poche recensioni": 8,
-  "eBay | nome: marca assente": 14,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 31,
-  "eBay | nome: modello diverso": 379,
-  "eBay | nome: titolo da accessorio/usato": 181,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 41,
+  "eBay | annuncio: venditore con poche recensioni": 12,
+  "eBay | nome: modello diverso": 218,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 2,
+  "eBay | nome: marca assente": 6,
   "Xiaomi IT | non disponibile": 665,
-  "Xiaomi IT | nessun prodotto del catalogo": 296,
+  "Xiaomi IT | nessun prodotto del catalogo": 295,
   "Xiaomi IT | accessorio o ricambio": 145,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "GSMnet IT | negozio di accessori": 26153,
-  "eBay | controllo finale: non è il prodotto": 24,
+  "eBay | controllo finale: non è il prodotto": 25,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "eBay | verifica: versione 4G, non 5G": 3,
@@ -37,9 +36,9 @@
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 14,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 16,
   "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 25,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
@@ -61,33 +60,23 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
-  "eBay | nome: marca assente": [
-   "Notebook 18\" STEALTH 18 HX AI A2XWHG 047IT ( Intel Core Ultra 9 275HX 32GB 2TB",
-   "Monitor 21,5\" ( LED 1920x1080 FULL HD 60Hz ) B LINE SmoothTouch Black 222B9TA 0",
-   "Monitor 17\" ( LED 1280x1024 SXGA 75Hz ) B LINE Smoothtouch Black 172B9TL 00",
-   "Monitor 42,5\" ( LED 3840x2160 UHD 4K 60Hz ) P LINE Multiview Black 439P1 00",
-   "Monitor 27\" ( IPS 3840x2160 UHD 4K 60Hz ) P LINE Brilliance Black 279P1 00"
+  "eBay | nome: modello diverso": [
+   "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
+   "Nintendo Switch 2 + Mario Kart World console da gioco portatile 20,1 cm (7.9\")",
+   "Nintendo Switch Lite console da gioco portatile 14 cm (5.5\") 32 GB Touch screen",
+   "Nintendo Switch Lite & Tomodachi Life console da gioco portatile 14 cm (5.5\") 32",
+   "Nintendo Switch 2 & Switch Sports Resort console da gioco portatile 20,1 cm (7.9"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "6941948709133 Monitor 27 inch A27Qi 2026 2K XIAOMI",
-   "Xiaomi G24i 2026 monitor computer 23,8\" 1920 x 1080 pixel Full HD LCD nero",
-   "Xiaomi G24i 2026 monitor computer 23,8\" 1920 x 1080 pixel Full HD LCD nero",
-   "6941948707979 Gaming Monitor G24i 2026 OM4FE-EU XIAOMI",
-   "Xiaomi 27 Zoll 2K Gaming-Monitor 180Hz 1440p IPS-LCD 16:9 Schwarz G27Qi EU"
+   "Haier Frontlader Waschmaschine 8kg I I-PRO SERIE 1 HW80-BP14929 I Washing Machin",
+   "Lavatrice Smart WiFi LG Direct Drive 9 Kg Classe A 1400 Giri TOP RIMOVIBILE"
   ],
-  "eBay | nome: modello diverso": [
-   "6941948709072 2K Gaming Monitor G27Qi 2026 XIAOMI",
-   "Monitor 27\" Xiaomi Gaming Monitor G27i 2026 XIAOMI",
-   "Xiaomi G27i 2026 27-Zoll-Gaming-Monitor",
-   "Monitor Display Schermo XIAOMI G24I 24\" FHD IPS 180Hz 1ms Gaming ELA5625EU",
-   "Xiaomi Gaming Monitor G24i 2026 OM4FE-EU XIAOMI"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "DELL P Series Monitor USB-C Hub 24 - P2422HE senza supporto (24 USB-C HUB MNTR P",
-   "Philips B Line Business Monitor Monitor LCD dal consumo energetico minimo",
-   "Philips B Line Monitor LCD 241B8QJEB/00",
-   "Philips B Line Monitor LCD FHD con dock USB-C 241B7QUPBEB/00",
-   "Philips B Line Monitor LCD 241B8QJEB/00"
+  "eBay | nome: marca assente": [
+   "Lavatrice 9 Kg AI CONTROL WW90DG6U85LKU3 Ecodosatore White e Black classe A 140",
+   "Teléfono Móvil Infinix Smart 20e 6GB+128GB PLATEADO BAILARÍN Doble SIM Desbloqueado Androi",
+   "Lavatrice 13 Kg SERIE R3 F4R3013NSWB AI DD White e Black classe A 1400giri/min",
+   "Lavatrice AI DD R3 F4R3013NSWB 13kg Classe A",
+   "Lavatrice AI DD R3 F4R3010NSWW 10kg Classe A"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -125,7 +114,7 @@
    "Custodia per Xiaomi Poco M8 Pro / Redmi Note 15 Pro+ 5G, Techsuit, eFold, Nera"
   ],
   "eBay | controllo finale: non è il prodotto": [
-   "SMARTPHONE XIAOMI 15T 12/256GB TITAN GRAY",
+   "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
    "Samsung Galaxy S25 FE 6,7″ – 256 GB – Jetblack – 5G",
    "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
    "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
