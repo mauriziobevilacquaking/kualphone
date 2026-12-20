@@ -1,19 +1,19 @@
 {
- "agg": "2026-12-20T09:46:28.169Z",
- "totale_scartati": 27812,
+ "agg": "2026-12-20T13:28:34.258Z",
+ "totale_scartati": 28177,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 33,
-  "eBay | annuncio: venditore con poche recensioni": 70,
-  "eBay | nome: modello diverso": 198,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 5,
-  "eBay | nome: titolo da accessorio/usato": 9,
-  "eBay | nome: marca assente": 5,
-  "Xiaomi IT | non disponibile": 666,
-  "Xiaomi IT | nessun prodotto del catalogo": 295,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 128,
+  "eBay | annuncio: venditore con poche recensioni": 8,
+  "eBay | nome: marca assente": 14,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 31,
+  "eBay | nome: modello diverso": 379,
+  "eBay | nome: titolo da accessorio/usato": 181,
+  "Xiaomi IT | non disponibile": 665,
+  "Xiaomi IT | nessun prodotto del catalogo": 296,
   "Xiaomi IT | accessorio o ricambio": 145,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
-  "GSMnet IT | negozio di accessori": 26220,
-  "eBay | controllo finale: non è il prodotto": 23,
+  "GSMnet IT | negozio di accessori": 26153,
+  "eBay | controllo finale: non è il prodotto": 24,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "eBay | verifica: versione 4G, non 5G": 3,
@@ -21,7 +21,7 @@
   "eBay | verifica: altra versione (a)": 1,
   "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: spedito dall'estero": 29,
-  "eBay | verifica: venditore con feedback sotto il 98%": 1,
+  "eBay | verifica: venditore con feedback sotto il 98%": 13,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: esaurito": 1,
   "eBay | verifica: ricambio, non il prodotto": 8,
@@ -30,19 +30,17 @@
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra versione (play)": 1,
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
-  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "eBay | verifica: altra sigla (g53f)": 1,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
+  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 15,
-  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 24,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 14,
+  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 25,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
   "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": 1,
@@ -63,33 +61,33 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
-  "eBay | nome: modello diverso": [
-   "Samsung Galaxy Book4 Intel i7-1355U 16GB Intel Iris Xe Graphics 512GB 15.6\" Full",
-   "Notebook 15.6\" Full HD Intel Core 7 16/512 GB W11 Grigio Galaxy Book4  Samsung",
-   "Samsung Galaxy Book4 NP750XGK-KG1IT 15,6″ Core 7 150U, RAM 16 GB, SSD 512 GB",
-   "Samsung Laptop Galaxy Book4 Edge Display 16\" WQXGA+ AMOLED Touch Screen Snapdrag",
-   "Samsung Notebook 15.6\" Full HD Intel Core 7 16/512 GB W11 Grigio Galaxy Book4"
+  "eBay | nome: marca assente": [
+   "Notebook 18\" STEALTH 18 HX AI A2XWHG 047IT ( Intel Core Ultra 9 275HX 32GB 2TB",
+   "Monitor 21,5\" ( LED 1920x1080 FULL HD 60Hz ) B LINE SmoothTouch Black 222B9TA 0",
+   "Monitor 17\" ( LED 1280x1024 SXGA 75Hz ) B LINE Smoothtouch Black 172B9TL 00",
+   "Monitor 42,5\" ( LED 3840x2160 UHD 4K 60Hz ) P LINE Multiview Black 439P1 00",
+   "Monitor 27\" ( IPS 3840x2160 UHD 4K 60Hz ) P LINE Brilliance Black 279P1 00"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "SAMSUNG Galaxy Book6 16 Zoll Laptop Intel Core Ultra 5 325 16 GB RAM 512 GB S...",
-   "Samsung Galaxy Book6 14\" Notebook Intel Core 5 315 8GB RAM 256GB SSD Win11 Grau",
-   "Lenovo ThinkPad X13 Yoga Gen1",
-   "ASUS Vivobook 17 X1704V 17\" 43,9cm IPS FHD Notebook silber Intel® 3 100U Win11",
-   "ASUS Vivobook 17 X1704VA 17,3\" Notebook 512GB SSD 16GB Ram Win11"
+   "6941948709133 Monitor 27 inch A27Qi 2026 2K XIAOMI",
+   "Xiaomi G24i 2026 monitor computer 23,8\" 1920 x 1080 pixel Full HD LCD nero",
+   "Xiaomi G24i 2026 monitor computer 23,8\" 1920 x 1080 pixel Full HD LCD nero",
+   "6941948707979 Gaming Monitor G24i 2026 OM4FE-EU XIAOMI",
+   "Xiaomi 27 Zoll 2K Gaming-Monitor 180Hz 1440p IPS-LCD 16:9 Schwarz G27Qi EU"
+  ],
+  "eBay | nome: modello diverso": [
+   "6941948709072 2K Gaming Monitor G27Qi 2026 XIAOMI",
+   "Monitor 27\" Xiaomi Gaming Monitor G27i 2026 XIAOMI",
+   "Xiaomi G27i 2026 27-Zoll-Gaming-Monitor",
+   "Monitor Display Schermo XIAOMI G24I 24\" FHD IPS 180Hz 1ms Gaming ELA5625EU",
+   "Xiaomi Gaming Monitor G24i 2026 OM4FE-EU XIAOMI"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Samsung Galaxy Book 5 Pro NP940XHA 2.8K Touch Screen LCD Montage Ersatz",
-   "16\"LCD Display Touch Screen Assembly Samsung Galaxy Book3 Pro 360 NP965QFG-KA1SE",
-   "Samsung Galaxy Book 5 Pro NP940XHA-KG1ES 2880×1800 Touch Anzeige LCD Baugruppe",
-   "Samsung Galaxy Book 5 Pro NP940XHA-KG3FR Touch Screen LCD Baugruppe Ersatz",
-   "OLED Für Samsung Galaxy Book Pro 360 NP950QDB FHD LCD Display Komplett Aufbau"
-  ],
-  "eBay | nome: marca assente": [
-   "Notebook YOGA SLIM 7 14IPH11 83QM0071IX 16/512GB",
-   "Yoga Slim 7x Copilot+ PC il primo Next Gen AI PC Notebook 14.5 16GB 1TB Nero",
-   "Notebook IdeaPad Slim 5 NB 16'' IPS55 16IMH10",
-   "Notebook 15,3\" IDEAPAD SLIM 3 15IWC11 ( Intel Core 5 315 8GB 512GB ) Cosmic blu",
-   "Notebook 15,6\" CHROMEBOOK 315 CB315 3H C510 ( Intel Celeron N4020 4GB 128GB ) S"
+   "DELL P Series Monitor USB-C Hub 24 - P2422HE senza supporto (24 USB-C HUB MNTR P",
+   "Philips B Line Business Monitor Monitor LCD dal consumo energetico minimo",
+   "Philips B Line Monitor LCD 241B8QJEB/00",
+   "Philips B Line Monitor LCD FHD con dock USB-C 241B7QUPBEB/00",
+   "Philips B Line Monitor LCD 241B8QJEB/00"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -102,8 +100,8 @@
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Frost Purple",
-   "Xiaomi Clip Sand Gold"
+   "Xiaomi Clip Pearl White",
+   "Xiaomi Clip Graphite Black"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
@@ -122,16 +120,16 @@
   "GSMnet IT | negozio di accessori": [
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro",
-   "Caricabatterie Wireless UGREEN W713 2in1, 25W, Blu",
-   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Rossa",
-   "Custodia per Honor Magic8 Lite, Techsuit, Magic Shield, Rossa"
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Verde Scuro",
+   "Custodia per Oppo Reno15 FS / Reno15 F, Techsuit, Magskin Book, Nera",
+   "Custodia per Xiaomi Poco M8 Pro / Redmi Note 15 Pro+ 5G, Techsuit, eFold, Nera"
   ],
   "eBay | controllo finale: non è il prodotto": [
-   "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
+   "SMARTPHONE XIAOMI 15T 12/256GB TITAN GRAY",
+   "Samsung Galaxy S25 FE 6,7″ – 256 GB – Jetblack – 5G",
    "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
    "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
-   "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB",
-   "Philips LatteGo Macchina Caffè Automatica Espresso Nero EP3347/90 Serie 3300"
+   "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB"
   ],
   "AliExpress | controllo finale: non è il prodotto": [
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
@@ -164,7 +162,11 @@
    "Original Samsung Galaxy S20 FE 5G G781B Amoled Display Rahmen Cloud Mint Grün"
   ],
   "eBay | verifica: venditore con feedback sotto il 98%": [
-   "Lenovo ThinkVision P27u-20 Monitor"
+   "Lenovo ThinkVision P27u-20 Monitor",
+   "HP P34hc G4 WQHD USB-C Curved Monitor",
+   "Philips E Line 325E1C/00 Monitor PC 80 cm (31.5\") 2560 x 1440 Pixel Quad HD L...",
+   "DELL P Series Monitor 27 Hub 4K USB-C: P2723QE",
+   "Philips B Line 345B1C/00 Monitor PC 86,4 cm (34\") 3440 x 1440 Pixel Quad HD L..."
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -201,23 +203,23 @@
   "eBay | verifica: altra versione (play)": [
    "Xiaomi Auricolari Wireless Redmi Buds 6 Play Black"
   ],
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "eBay | verifica: altra sigla (g53f)": [
+   "Samsung Monitor Gaming Odyssey G5 - G53F da 27\" QHD Flat"
+  ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung Galaxy S23+ PLUS 5G 6,6”  256GB  BLACK SMARTPHONE NUOVO SIGILLATO ITALIA",
+   "Macchina da caffè VERTUO POP ENV90.A Nespresso",
    "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021",
    "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol"
   ],
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
   ],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": [
