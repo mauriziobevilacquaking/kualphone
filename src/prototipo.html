@@ -216,6 +216,7 @@ s{color:var(--soft);font-size:15px;font-weight:600}
 .helpb i{margin-left:auto;font-style:normal;font-size:24px;color:var(--hot)}
 .helpb .tic{flex:none;margin:0}
 .fpill.xx{padding:8px 16px;font-size:22px;line-height:1}
+.scanb{display:grid;gap:12px;margin-top:14px}.scanbig{font-size:18px;padding:16px 22px;background:linear-gradient(135deg,#37d6a0,#17a07a)}.scanph{text-align:center;background:#ffffff22;color:#fff;border:1px solid #ffffff66}.scanf{display:flex;gap:8px}.scanf input{flex:1;min-width:0;border-radius:999px;border:1px solid #ffffff66;background:#ffffff22;color:#fff;padding:12px 16px;font:600 15px 'Plus Jakarta Sans',sans-serif}.scanf input::placeholder{color:#ffffffcc}#scanV video{width:100%;max-height:46vh;border-radius:18px;background:#000;object-fit:cover}#scanV .btn{margin-top:8px}#scanRes{color:#fff}
 .fpill{background:linear-gradient(135deg,#e9e1ffee,#e3f1ffee 55%,#ddf6ecee);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffffcc;box-shadow:0 8px 26px #5b3fd038,0 1px 0 #fff inset}.fpill .b{background:linear-gradient(135deg,#7b61ff,#a77bff);color:#fff;box-shadow:0 4px 12px #7b61ff55}.fpill small{color:#6b6b86}
 .big-ui h2{font-size:28px}
 .big-ui .opt{font-size:20px;padding:18px 20px}
@@ -1288,6 +1289,7 @@ function hPage(k){if(HT.k!==k)HT={k,step:0,a:{}};const Q=hQs(k),nm=catName(k),ac
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" data-hrestart>Ricomincia</button><a class="btn ghost" href="${k==="tv"?"#tv":"#c-"+k}">Vedi tutti</a></div></div></main>`}
 
 const CI={
+ scan:'<svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
  phone:'<svg viewBox="0 0 24 24" width="26" height="26"><rect x="6" y="1.5" width="12" height="21" rx="3.2" fill="#fff" opacity=".45"/><rect x="7.6" y="4.6" width="8.8" height="14.6" rx="1.4" fill="#fff"/><rect x="10" y="2.6" width="4" height="1" rx=".5" fill="#fff"/><path d="M7.6 14.5c2.8-2.6 5.6 1.8 8.8-1.5v4.8c0 .8-.6 1.4-1.4 1.4H9c-.8 0-1.4-.6-1.4-1.4z" fill="currentColor" opacity=".35"/></svg>',
  tv:'<svg viewBox="0 0 24 24" width="26" height="26"><rect x="1.5" y="3.5" width="21" height="14" rx="2.6" fill="#fff"/><rect x="3.4" y="5.4" width="17.2" height="10.2" rx="1.4" fill="currentColor" opacity=".3"/><path d="M5 13.5l4-4 3 3 2-2 5 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><rect x="7" y="19.2" width="10" height="2.4" rx="1.2" fill="#fff" opacity=".6"/></svg>',
  deal:'<svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 4.6V11c0 .6.2 1.1.7 1.5l8.6 8.6c.8.8 2 .8 2.8 0l6-6c.8-.8.8-2 0-2.8l-8.6-8.6c-.4-.4-1-.7-1.5-.7H4.6C3.7 3 3 3.7 3 4.6z" fill="#fff"/><circle cx="7.5" cy="7.5" r="1.7" fill="currentColor" opacity=".45"/><path d="M10.5 15.5l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".7"/><circle cx="11" cy="11" r="1.1" fill="currentColor" opacity=".7"/><circle cx="15" cy="15" r="1.1" fill="currentColor" opacity=".7"/></svg>',
@@ -1297,7 +1299,7 @@ const CI={
  gift:'<svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="10" width="18" height="12" rx="2" fill="#fff"/><rect x="2" y="6.5" width="20" height="4.5" rx="1.6" fill="#fff" opacity=".7"/><rect x="10.6" y="6.5" width="2.8" height="15.5" fill="currentColor" opacity=".35"/><path d="M12 6.5C10 2 5.5 2.5 6.6 5.2 7.4 7 12 6.5 12 6.5zm0 0c2-4.5 6.5-4 5.4-1.3C16.6 7 12 6.5 12 6.5z" fill="#fff"/></svg>',
  grid:'<svg viewBox="0 0 24 24" width="26" height="26"><rect x="2.5" y="2.5" width="8.5" height="8.5" rx="2.6" fill="#fff"/><rect x="13" y="2.5" width="8.5" height="8.5" rx="4.25" fill="#fff" opacity=".6"/><rect x="2.5" y="13" width="8.5" height="8.5" rx="2.6" fill="#fff" opacity=".6"/><rect x="13" y="13" width="8.5" height="8.5" rx="2.6" fill="#fff"/></svg>',
  more:'<svg viewBox="0 0 24 24" width="26" height="26"><circle cx="5" cy="12" r="2.6" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#fff" opacity=".75"/><circle cx="19" cy="12" r="2.6" fill="#fff" opacity=".5"/></svg>'};
-const CIC={home:["#ff4d8d","#a03cff"],tv:["#2fa8ff","#3b4cff"],offerte:["#ff9b3d","#ff3d5a"],guida:["#b07bff","#5b3cff"],aste:["#1fd1c1","#1f7fd6"],sim:["#3ddc84","#0fa58f"],invita:["#ffcc4d","#ff6aa8"],categorie:["#ffd43d","#ff8a3d"],"":["#ffffff55","#ffffff22"]};
+const CIC={home:["#ff4d8d","#a03cff"],tv:["#2fa8ff","#3b4cff"],offerte:["#ff9b3d","#ff3d5a"],guida:["#b07bff","#5b3cff"],aste:["#1fd1c1","#1f7fd6"],sim:["#3ddc84","#0fa58f"],invita:["#ffcc4d","#ff6aa8"],categorie:["#ffd43d","#ff8a3d"],scan:["#37d6a0","#17a07a"],"":["#ffffff55","#ffffff22"]};
 
 const CATN={phone:"Telefoni",tv:"TV"};Object.entries(GC).forEach(([k,c])=>CATN[k]=c.n);
 const CATC={phone:["#ff4d8d","#a03cff"],tv:["#2fa8ff","#3b4cff"],watch:["#3ddc84","#0fa58f"],buds:["#ffb03d","#ff4d8d"],tablet:["#b07bff","#5b3cff"],laptop:["#1fd1c1","#1f7fd6"],console:["#ff6a3d","#ff3d5a"],robot:["#7ee0b8","#12b886"],monitor:["#5b8cff","#19c3b3"],caffe:["#c98a5a","#7a4a2a"],friggitrice:["#ff9b3d","#ff5a3d"],scopa:["#b07bff","#5b3cff"],lavatrice:["#2fa8ff","#19c3b3"],frigo:["#7ee0ff","#3f7bff"],lavastoviglie:["#19c3b3","#3f7bff"],clima:["#7ee0ff","#1f7fd6"],stampa:["#ffb03d","#ff4d8d"],foto:["#5b5bff","#1f1f2a"],casse:["#ff4d8d","#b06dff"]};
@@ -1413,7 +1415,7 @@ const ext=(s,n,u)=>{if(u)return `href="${esc(u)}" target="_blank" rel="noopener 
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
 
 function top(active,title,sub,extra=""){
- const cats=[["home","Telefoni",CI.phone],["tv","TV",CI.tv],["categorie","Categorie",CI.grid],["guida","Test",CI.quiz],["sim","SIM",CI.sim],["","Più",CI.more,2]];
+ const cats=[["home","Telefoni",CI.phone],["tv","TV",CI.tv],["categorie","Categorie",CI.grid],["guida","Test",CI.quiz],["sim","SIM",CI.sim],["scan","Scansiona",CI.scan],["","Più",CI.more,2]];
  const cico=(h,ic)=>{const c=CIC[h]||CIC[""];return `<span class="cico" style="--c1:${c[0]};--c2:${c[1]};color:${c[1]}">${ic}</span>`};
  return `<header class="mesh g th-${({home:"home",tv:"tv",offerte:"offerte",aste:"aste",guida:"guida",sim:"sim",invita:"invita",profilo:"invita",categorie:"cat"})[active]||"home"}"><svg class="wave" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg1" gradientUnits="userSpaceOnUse" x1="0" x2="800"><stop offset="0" stop-color="#3ddc84"/><stop offset=".5" stop-color="#19c3b3"/><stop offset="1" stop-color="#3ddc84"/></linearGradient><linearGradient id="wg2" gradientUnits="userSpaceOnUse" x1="0" x2="800"><stop offset="0" stop-color="#ff4d8d"/><stop offset=".5" stop-color="#ffb03d"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs><g class="wl wl1"><path class="wglow" d="M0 300 Q 200 190 400 300 T 800 300 T 1200 300 T 1600 300" stroke="url(#wg1)"/><path d="M0 300 Q 200 190 400 300 T 800 300 T 1200 300 T 1600 300" stroke="url(#wg1)" stroke-width="6"/></g><g class="wl wl2"><path class="wglow" d="M0 350 Q 200 420 400 350 T 800 350 T 1200 350 T 1600 350" stroke="url(#wg2)"/><path d="M0 350 Q 200 420 400 350 T 800 350 T 1200 350 T 1600 350" stroke="url(#wg2)" stroke-width="5"/></g><g class="wl wl3"><path d="M0 250 Q 200 150 400 250 T 800 250 T 1200 250 T 1600 250" stroke="#fff" stroke-width="2" opacity=".45"/></g></svg><div class="wrap"><div class="hd"><a class="logo" href="#home" aria-label="KualPhone"><img class="lk" src="/img/logo-k-s.webp" alt="" width="40" height="40"><span class="lw">Kual<b>Phone</b></span></a>
  <label class="search">${I.search}<input id="q" type="search" placeholder="Cerca" value="${esc(F.q)}" aria-label="Cerca"></label>
@@ -1920,6 +1922,7 @@ function render(keep){
  if(h.startsWith("p-")&&byId[h.slice(2)])html=sheet(byId[h.slice(2)]);
  else if(h.startsWith("cmp-"))html=compare(h.slice(4).split("-vs-"));
  else if(h==="guida")html=test();
+ else if(h==="scan")html=scanPage();
  else if(h==="offerte")html=listaOfferte("");
  else if(h==="aste"||h==="ricond")html=home();
  else if(h.startsWith("mig-"))html=listaMigliori(h.slice(4));
@@ -1959,6 +1962,42 @@ function render(keep){
  document.querySelectorAll(".kqnum[data-v]").forEach(el=>{const v=+el.dataset.v,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=f1(v*e);if(k<1)requestAnimationFrame(st)};el.textContent="0,0";setTimeout(()=>requestAnimationFrame(st),250)});
  if(keep)scrollTo(0,y);if(qf){const q=$("q");q.focus();q.setSelectionRange(q.value.length,q.value.length)}
 }
+
+/* ---- Scansiona: controlla il prezzo in negozio col codice a barre (EAN) ---- */
+let EANM=null,SCN=null;
+const eanKey=c=>String(c).replace(/\D/g,"").replace(/^0+/,"");
+function scanPage(){
+ return top("scan","Controlla il prezzo in negozio","Inquadra il codice a barre del prodotto: ti diciamo subito dove costa meno online.",`<div class="scanb">
+ <button class="btn scanbig" data-scango type="button">📷 Inquadra il codice a barre</button>
+ <div id="scanV" hidden><video id="scanVid" playsinline muted></video><button class="btn ghost" data-scanstop type="button">Chiudi fotocamera</button></div>
+ <label class="btn ghost scanph">Scatta una foto del codice<input type="file" accept="image/*" capture="environment" id="scanFile" hidden></label>
+ <form id="scanForm" class="scanf"><input id="scanEan" inputmode="numeric" autocomplete="off" placeholder="Oppure scrivi il codice (13 numeri)" aria-label="Codice a barre EAN"><button class="btn" type="submit">Cerca</button></form>
+ <form id="scanName" class="scanf"><input id="scanNm" autocomplete="off" placeholder="Oppure scrivi il modello (es. Galaxy S25)" aria-label="Nome del prodotto"><button class="btn" type="submit">Cerca</button></form>
+ <p class="st" id="scanRes" aria-live="polite">Il codice a barre è sulla scatola o sull'etichetta del prodotto. Non salviamo nessuna foto.</p></div>`)+`<main class="g"><div class="wrap"><p class="st">Come funziona: leggiamo i numeri del codice a barre, li cerchiamo nel catalogo e ti portiamo alla scheda con il prezzo più basso trovato nei negozi online.</p></div></main>`}
+function scanMsg(m){const r=$("scanRes");if(r)r.textContent=m}
+function scanLoadZx(){return window.ZXing?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement("script");s.src="/vendor/zxing.min.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+function scanReader(){const Z=window.ZXing,h=new Map();h.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]);h.set(Z.DecodeHintType.TRY_HARDER,true);return new Z.BrowserMultiFormatReader(h)}
+function scanStop(){if(SCN){try{SCN.reset()}catch(x){}SCN=null}const v=$("scanV");if(v)v.hidden=true}
+async function scanFind(code){
+ const k=eanKey(code);if(k.length<8){scanMsg("Il codice deve avere almeno 8 numeri.");return}
+ scanMsg("Cerco "+code+"…");
+ try{if(!EANM)EANM=await fetch("/data/ean.json").then(r=>r.json())}catch(x){scanMsg("Non riesco a caricare il catalogo. Riprova.");return}
+ const id=EANM[k];
+ if(id){toast("Trovato!");go("sc-"+id)}
+ else scanMsg("Il codice "+code+" non è ancora nel nostro catalogo. Prova a scrivere il modello qui sotto.")}
+document.addEventListener("click",async e=>{
+ if(e.target.closest&&e.target.closest("[data-scanstop]")){scanStop();return}
+ if(!(e.target.closest&&e.target.closest("[data-scango]")))return;
+ try{await scanLoadZx();scanStop();SCN=scanReader();$("scanV").hidden=false;scanMsg("Avvicina il codice a barre, ben illuminato e fermo.");
+  SCN.decodeFromConstraints({video:{facingMode:"environment"}},"scanVid",(r,er)=>{if(r){const c=r.getText();scanStop();scanFind(c)}}).catch(()=>{scanStop();scanMsg("Fotocamera non disponibile: consenti l'accesso alla fotocamera, oppure usa «Scatta una foto» o scrivi il codice.")})}
+ catch(x){scanMsg("Scanner non disponibile ora. Scrivi il codice a mano.")}});
+document.addEventListener("change",async e=>{const t=e.target;if(t.id!=="scanFile"||!t.files[0])return;
+ try{scanMsg("Leggo la foto…");await scanLoadZx();const url=URL.createObjectURL(t.files[0]);const r=await scanReader().decodeFromImageUrl(url);URL.revokeObjectURL(url);scanFind(r.getText())}
+ catch(x){scanMsg("Non riesco a leggere il codice dalla foto. Riprova da più vicino e con più luce, oppure scrivilo a mano.")}t.value=""});
+document.addEventListener("submit",e=>{const f=e.target;
+ if(f.id==="scanForm"){e.preventDefault();scanFind($("scanEan").value)}
+ else if(f.id==="scanName"){e.preventDefault();const v=$("scanNm").value.trim().toLowerCase();if(v){F.q=v;go("home")}}});
+window.addEventListener("hashchange",scanStop);
 window.addEventListener("hashchange",()=>{ICE.pre=0;SHEET=null;revOpen=false;render();scrollTo(0,0)});
 document.addEventListener("input",e=>{const t=e.target;
  if(t.classList&&t.classList.contains("bsrch")){BQ=t.value;const q=BQ.trim().toLowerCase(),box=t.nextElementSibling;let n=0;

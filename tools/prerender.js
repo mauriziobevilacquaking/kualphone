@@ -28,6 +28,8 @@ const TIT=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"tools/slug
 const PZ=(()=>{try{const s=fs.readFileSync(path.join(PUB,"data/prezzi.js"),"utf8");return JSON.parse(s.slice(s.indexOf("{"),s.lastIndexOf("}")+1))}catch(e){return{agg:"",p:{}}}})();
 const PD={};for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8")))){
  const n=(p.sp||[]).reduce((a,g)=>a+(Array.isArray(g[1])?g[1].length:1),0);PD[id]={n:p.n,code:p.code||"",c:p.c,full:n>=30&&!!p.img,A:!!(PZ.p["scheda:"+id]&&PZ.p["scheda:"+id].o.length),b:p.b||"",y:p.y||0,hl:(p.hl||[]).filter(h=>Array.isArray(h)&&h[0]&&h[1]),ns:n,img:p.img||""}}
+{const E={};for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8"))))for(const g of [].concat(p.gtin||[])){const k=String(g).replace(/\D/g,"").replace(/^0+/,"");if(k.length>=8&&!E[k])E[k]=id}
+ fs.writeFileSync(path.join(PUB,"data/ean.json"),JSON.stringify(E))}   // codice a barre -> scheda, per la pagina Scansiona
 const ACNT={};for(const x of Object.values(PD))if(x.A)ACNT[x.c]=(ACNT[x.c]||0)+1;
 const {nomeBreve}=require("./slug/normalizza");
 // codice modello del costruttore (es. RH7937WE): la gente cerca quello. Lo aggiungiamo solo se il nome non ha già un modello e il codice è leggibile.
@@ -132,7 +134,7 @@ try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname
  for(const d of ["scheda","catalogo","prodotto","aiuto","guida","guide","migliori-sotto"])fs.rmSync(path.join(PUB,d),{recursive:true,force:true});
  const tdup={};
  for(const x of pages){
-  let head="",noindex=CFG.demo||x.u==="/profilo/";
+  let head="",noindex=CFG.demo||/^\/(profilo|scan)\/$/.test(x.u);
   if(x.rt&&x.rt.startsWith("sc-")){x.id=x.rt.slice(3);x.liv=livello(x.id);if(x.liv==="C"&&!noindex)noindex="noindex,follow";
    x.title=TITOLI[x.id]||x.title;x.desc=DESCR[x.id]||x.desc;x.ogimg=PD[x.id]&&PD[x.id].img||"";
    head+=`\n<meta name="kp-id" content="${esc(x.id)}">`;(tdup[x.title]||=[]).push(x.u)}
@@ -151,7 +153,7 @@ try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname
      offers:{"@type":"AggregateOffer",priceCurrency:"EUR",lowPrice:Math.min(...tot),highPrice:Math.max(...tot),offerCount:of.length,offers:of.map(o=>({"@type":"Offer",priceCurrency:"EUR",price:+(o.v+(o.sp||0)).toFixed(2),seller:{"@type":"Organization",name:o.s}}))}};
     head+=`\n<script type="application/ld+json">${JSON.stringify(pr).replace(/</g,"\\u003c")}</script>`}}
   write(x.u,shell({title:x.title,desc:x.desc,canon:x.u,noindex,app:x.app,fab:x.fab,head,ogimg:x.ogimg||"",ogtype:x.id?"product":"website"}))}
- {const ix=pages.filter(x=>x.liv!=="C"&&!x.noidx&&x.u!=="/profilo/"),cnt=(k)=>{const g={};for(const x of ix)(g[x[k]]||=[]).push(x.u);return Object.entries(g).filter(([,v])=>v.length>1)};
+ {const ix=pages.filter(x=>x.liv!=="C"&&!x.noidx&&!/^\/(profilo|scan)\/$/.test(x.u)),cnt=(k)=>{const g={};for(const x of ix)(g[x[k]]||=[]).push(x.u);return Object.entries(g).filter(([,v])=>v.length>1)};
   const dt=cnt("title"),dd=cnt("desc");console.log("SEO: titoli uguali:",dt.length,"| descrizioni uguali:",dd.length,"| titoli >65:",ix.filter(x=>x.title.length>65).length,"| descrizioni <60:",ix.filter(x=>(x.desc||"").length<60).length);
   for(const [k,v] of [...dt,...dd].slice(0,6))console.log("  uguale:",k.slice(0,70),"→",v.slice(0,3).join(" "))}
  const dup=Object.entries(tdup).filter(([,v])=>v.length>1);
@@ -161,7 +163,7 @@ try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname
  const today=new Date().toISOString().slice(0,10);
  // sitemap divise per tipo; lastmod solo quando è una data vera (prezzi per le schede A, modifica per le guide)
  const pagg=(PZ.agg||"").slice(0,10),U=x=>{const lm=x.liv==="A"?pagg:/^\/guide\//.test(x.u)?(GD[x.u==="/guide/"?"_test":x.u.split("/")[2]]||""):"";return `<url><loc>${CFG.site}${x.u}</loc>${lm?`<lastmod>${lm}</lastmod>`:""}${x.liv==="A"?"<priority>0.9</priority>":""}</url>`};
- const ok=pages.filter(x=>x.u!=="/profilo/"&&x.liv!=="C"),grp={prodotti:ok.filter(x=>x.id),categorie:ok.filter(x=>/^\/(catalogo|categoria|categorie|marche|marca|migliori|offerte|confronti-popolari)\//.test(x.u)),guide:ok.filter(x=>/^\/guide\//.test(x.u))};
+ const ok=pages.filter(x=>!/^\/(profilo|scan)\/$/.test(x.u)&&x.liv!=="C"),grp={prodotti:ok.filter(x=>x.id),categorie:ok.filter(x=>/^\/(catalogo|categoria|categorie|marche|marca|migliori|offerte|confronti-popolari)\//.test(x.u)),guide:ok.filter(x=>/^\/guide\//.test(x.u))};
  grp.pagine=ok.filter(x=>!grp.prodotti.includes(x)&&!grp.categorie.includes(x)&&!grp.guide.includes(x));
  for(const f of fs.readdirSync(PUB))if(/^sitemap.*\.xml$/.test(f))fs.rmSync(path.join(PUB,f));
  for(const [k,L] of Object.entries(grp))fs.writeFileSync(path.join(PUB,`sitemap-${k}.xml`),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${L.map(U).join("\n")}\n</urlset>\n`);

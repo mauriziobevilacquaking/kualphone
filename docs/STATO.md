@@ -411,3 +411,7 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 ## 20/12 sera: guida San Valentino
 - Nuova guida `/come-scegliere/sanvalentino/` ("Regali di San Valentino hi-tech: idee per budget"): link alle fasce 50/100/300 €, telefono da regalare, ordinare con anticipo (14/2/2027 è domenica), prezzo vero. Nessun prezzo inventato. Provata in locale (nessun errore JS); la costruzione completa la fa CI.
 - Prossime guide stagionali possibili: Festa del papà (19/3), ritorno a scuola (settembre), Black Friday.
+
+## 20/12 sera: Scansiona (prezzo in negozio)
+- Nuova pagina /scan/ (tab "Scansiona"): fotocamera che legge il codice a barre (libreria ZXing in public/vendor, caricata solo lì), foto del codice, codice a mano, ricerca per modello. `public/data/ean.json` (9.351 codici -> scheda) generato da prerender.js. `_headers`: camera=(self).
+- Non fatto: riconoscere il prodotto da una foto qualsiasi (serve IA a pagamento). I telefoni senza EAN in catalogo (es. iPhone) si cercano per modello.
