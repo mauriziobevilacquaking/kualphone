@@ -1,12 +1,13 @@
 {
- "agg": "2026-12-20T19:23:49.574Z",
- "totale_scartati": 27617,
+ "agg": "2026-12-20T22:23:11.813Z",
+ "totale_scartati": 27592,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 57,
-  "eBay | annuncio: venditore con poche recensioni": 11,
-  "eBay | nome: modello diverso": 102,
-  "eBay | nome: marca assente": 5,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 1,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 39,
+  "eBay | annuncio: venditore con poche recensioni": 15,
+  "eBay | controllo modello in cache: diverso": 1,
+  "eBay | nome: modello diverso": 82,
+  "eBay | nome: marca assente": 8,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 2,
   "Xiaomi IT | non disponibile": 666,
   "Xiaomi IT | nessun prodotto del catalogo": 295,
   "Xiaomi IT | accessorio o ricambio": 145,
@@ -21,8 +22,8 @@
   "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: spedito dall'estero": 29,
   "eBay | verifica: venditore con feedback sotto il 98%": 13,
+  "eBay | verifica: esaurito": 5,
   "eBay | verifica: altra serie (redmi)": 4,
-  "eBay | verifica: esaurito": 1,
   "eBay | verifica: ricambio, non il prodotto": 8,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: nome della scheda troppo generico": 3,
@@ -32,15 +33,14 @@
   "eBay | verifica: altra sigla (g53f)": 1,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
-  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 13,
-  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 24,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 14,
+  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 25,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
   "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": 1,
@@ -61,22 +61,26 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
+  "eBay | controllo modello in cache: diverso": [
+   "WHIRLPOOL WHSP70T132 FRIGORIFERO COMBINATO DA INCASSO 70CM TOTAL NO FROST 394LT"
+  ],
   "eBay | nome: modello diverso": [
-   "Whirlpool C WD 83M WBS IT Asciugatrice slim 8 kg pompa di calore 6° SENSO classe",
-   "Whirlpool Asciugatrice a Pompa di Calore 8 Kg Classe D 55 cm Vapore CWD83MWBSIT",
-   "Asciugatrice a Pompa di Calore 8 Kg Classe D 55 cm Vapore CWD83MWBSIT WHIRLPOOL",
-   "Hotpoint Ariston Asciugatrice slim a pompa di calore , 8 kg - HPT 83D BS IT -...",
-   "Hotpoint Ariston Asciugatrice slim a pompa di calore , 8 kg - HPT 83D BS IT - Dé"
+   "Whirlpool Frigorifero da Incasso Doppia Porta 239 Litri Cl. E Statico ART3672",
+   "Whirlpool Frigorifero doppia porta da incasso ART3672 239 L",
+   "Frigorifero da Incasso Doppia Porta 239 Litri Cl. E Statico ART3672 Whirlpool",
+   "Whirlpool WHIRLPOOL FRIGO COMBINATO 355LTC TOT.NOFROST 60CM INOX WHK 26403 XP6E1",
+   "Whirlpool Frigo Combinato 355ltc Tot.nofrost 60cm Inox Whk 26403 Xp6e1"
   ],
   "eBay | nome: marca assente": [
-   "Lavatrice 10 Kg SERIE 5 I Pro HW100BP14959SEIT Antracite classe A 1400giri/min",
-   "Lavasciuga 8 + 5 Kg SERIE 3 HWD80 B14939S8 S I Pro Antracite classe AD 1400giri",
-   "Lavatrice 10 Kg SERIE 5 I Pro Antracite classe A 1400giri/min (60x54,9x85cm)",
-   "Lavasciuga 8 + 5 Kg SERIE 3 I Pro Antracite classe AD 1400giri/min (60x53x85cm)",
-   "Frigorifero e congelatore Doppia porta RDSO206K40WN Statico White classe E (54,"
+   "Frigorifero e congelatore Combinato WHK 26403 XP6E1 Total No Frost Pearl inox c",
+   "HOTPOIN ARISTON HABUL011 FRIGO DA INCASSO SOTTOTAVOLO 82CM CE.E 144LT",
+   "HOTPOIN ARISTON HABUL011 FRIGO DA INCASSO SOTTOTAVOLO 82CM 144LT CE.E",
+   "LAVASTOVIGLIE BRAVA DA INCASSO - 9 COPERTI (CDIH 1L949)",
+   "AEG Lavastoviglie Incasso 60 Cm - Int. Totale 14 Coperti Classe B 44 Dba GI62..."
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Frigorifero Frigo Doppia Porta Beko RDSO206K40WN 250 Lt Bianco Classe E"
+   "Frigorifero Frigo Combinato 185 cm BEKO Grigio 290 Litri con Freezer OFFERTA",
+   "Lavastoviglie Lavapiatti 13 Coperti a Incasso Scomparsa Totale BEKO Classe D"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -115,7 +119,7 @@
   ],
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
-   "Samsung Galaxy S25 FE 6,7″ – 256 GB – Jetblack – 5G",
+   "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
    "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
    "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
    "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB"
@@ -158,14 +162,18 @@
    "DELL P Series Monitor 27 Hub 4K USB-C: P2723QE",
    "Philips B Line 345B1C/00 Monitor PC 86,4 cm (34\") 3440 x 1440 Pixel Quad HD L..."
   ],
+  "eBay | verifica: esaurito": [
+   "XIAOMI REDMI NOTE 17 PRO 5G blu  6+256GB 6.83\" Amoled Sky Blue Cellulare",
+   "APPLE IPHONE 18 PRO MAX 256GB BURGUNDY EU SMARTPHONE NUOVO",
+   "Apple iPhone 17 256GB Nero Black 5G Nuovo Originale Sigillato Garanzia 24 Mesi",
+   "Apple iPhone 16e 128 GB",
+   "Samsung Galaxy A16 6.7\" Super AMOLED 4GB 128GB 4G Dual SIM Blue Black Nero"
+  ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
    "XIAOMI REDMI WATCH 5 OBSIDIAN SMARTWATCH BLACK NERO BHR9389GL",
    "Xiaomi Auricolari Wireless Redmi Buds 6 Play Black",
    "XIAOMI Redmi Buds 5 Pro, In-ear Auricolari Wireless,10h+38h Batteria, viola"
-  ],
-  "eBay | verifica: esaurito": [
-   "Apple iPhone 17 256GB Nero Black 5G Nuovo Originale Sigillato Garanzia 24 Mesi"
   ],
   "eBay | verifica: ricambio, non il prodotto": [
    "S313_NUOVO! SMARTPHONE APPLE IPHONE 12 128GB 5G NERO BLACK IOS (NO SEGNALE SIM)",
@@ -203,7 +211,6 @@
   ],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
