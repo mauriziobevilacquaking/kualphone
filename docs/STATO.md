@@ -1,5 +1,8 @@
 # KualPhone – stato del progetto
 
+## 20/12 mezzogiorno: IndexNow
+- Nuovo workflow `indexnow.yml` (ogni giorno 06:17 UTC): manda le ~1.370 pagine delle sitemap a IndexNow (Bing, Yandex, DuckDuckGo, Ecosia). Chiave in `public/11c61cd4807073b106e5cfcf4e780061.txt` (online, verificata). Primo giro: success. Google non usa IndexNow.
+
 ## 20/12 mattina: prezzi fermi, cause trovate e corrette
 - I prezzi sul sito erano quelli del 19/12 16:49: il giro delle 04:59 li aveva aggiornati, ma "Foto vere" (partito con una versione vecchia) li ha ripubblicati vecchi alle 05:09. Corretto con `tools/pubblica.sh` + `ref: main` in prezzi/foto/icecat/sito (dettagli in DECISIONI 20/12).
 - Giri prezzi annullati per tempo: Kelkoo ora 4 ricerche insieme (max 30 min), tempo massimo 120 min.
