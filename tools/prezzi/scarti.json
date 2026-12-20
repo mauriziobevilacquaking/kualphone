@@ -1,25 +1,16 @@
 {
- "agg": "2026-12-19T16:49:06.948Z",
- "totale_scartati": 28242,
+ "agg": "2026-12-20T04:53:27.205Z",
+ "totale_scartati": 27467,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 28,
-  "eBay | annuncio: venditore con poche recensioni": 41,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 20,
-  "eBay | nome: modello diverso": 486,
-  "eBay | nome: titolo da accessorio/usato": 9,
-  "eBay | nome: marca assente": 20,
-  "Xiaomi IT | non disponibile": 661,
-  "Xiaomi IT | nessun prodotto del catalogo": 298,
-  "Xiaomi IT | accessorio o ricambio": 146,
+  "Xiaomi IT | non disponibile": 666,
+  "Xiaomi IT | nessun prodotto del catalogo": 295,
+  "Xiaomi IT | accessorio o ricambio": 145,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
-  "GSMnet IT | negozio di accessori": 26364,
-  "eBay | controllo finale: non è il prodotto": 24,
+  "GSMnet IT | negozio di accessori": 26220,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
-  "eBay | verifica: versione 4G, non 5G": 3,
-  "eBay | verifica: altra versione (v)": 1,
-  "eBay | verifica: altra versione (a)": 1,
-  "eBay | verifica: altra versione (gen)": 2,
+  "eBay | controllo finale: non è il prodotto": 1,
+  "eBay | verifica: versione 4G, non 5G": 2,
   "eBay | verifica: spedito dall'estero": 29,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: altra serie (redmi)": 4,
@@ -28,65 +19,26 @@
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
+  "eBay | verifica: altra versione (gen)": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra versione (play)": 1,
+  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Ecoportatil | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
-  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 16,
-  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 25,
+  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 24,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
   "eBay | controllo finale: bloccato: TV Samsung 43\" UE43U7000H, la scheda e' il 55\" UE55U7000F": 1
  },
  "esempi": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": [
-   "Smartphone Honor Magic7 lite 8/512GB titanium black nero",
-   "HONOR 400 5G 8GB RAM 512GB Smartphone AMOLED 6,55\" 200MP AI 5300mAh 66W NFC IP65",
-   "honor 400 5g Black 512 gb 8 gb ram",
-   "De'Longhi Magnifica S ECAM22.110.B, Macchina da caffè Automatica, Chicchi",
-   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W"
-  ],
-  "eBay | annuncio: venditore con poche recensioni": [
-   "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Aspirapolvere a batteria Dyson V8 Advanced Argento/Nichel"
-  ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Samsung Galaxy Buds4 Pro SM-R640 True Wireless Bluetooth ANC Earbuds White",
-   "Oppo Enco W51 Bluetooth Headset (Weiß) Ovp",
-   "ASUS ROG Cetra True Wireless Speednova Cuffie True Wireless Stereo (TWS)",
-   "ASUS ROG Cetra True Wireless Speednova Headset True Wireless Stereo (TWS)",
-   "Jabra Evolve2 50 Auricolare Cablato A Padiglione Ufficio USB tipo A Nero"
-  ],
-  "eBay | nome: modello diverso": [
-   "Samsung Galaxy Buds3 Pro SM-R630 Auriculares In-Ear Bluetooth Blanco NUEVO EMBALAJE ORIGIN",
-   "Samsung Galaxy Buds 3 FE Gris NUEVO Y PRECINTADO✅",
-   "Samsung Galaxy Buds Core con cancelación activa de ruido (ANC), batería de larga duración",
-   "*NUEVO* Auriculares inalámbricos Bluetooth Samsung Galaxy Buds 3 PRO",
-   "Samsung Galaxy Buds4 Pro - Negro SM-R640NZKAEUB"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Auricular Samsung Galaxy Buds 4 (NO PRO) GENUINO repuesto derecho o izquierdo SOLO",
-   "Jabra Evolve 65 TE Auricolare Con cavo e senza cavo A Padiglione Ufficio USB",
-   "Jabra Evolve 65 TE Auricolare Con cavo e senza cavo A Padiglione Ufficio USB",
-   "Jabra Evolve 65 TE Auricolare Con cavo e senza cavo A Padiglione Ufficio USB",
-   "Poly Cuffie binaurali H261N Supraplus + custodia TAA HP 7S444AA"
-  ],
-  "eBay | nome: marca assente": [
-   "Poly Headset Voyager Legend 30",
-   "Enco Free 2 W52 Auricolari True Wireless Bianchi Bluetooth 5.2 Cancellazione del",
-   "Poly Headset Voyager Legend 50",
-   "Notebook 15,3\" IDEAPAD SLIM 3 15IWC11 ( Intel Core 5 315 8GB 512GB ) Cosmic blu",
-   "Notebook 14\" IDEAPAD SLIM 3 14IWC11 ( Intel Core 3 304 8GB 256GB ) Cosmic blue"
-  ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
    "Mijia Refrigerator Pro Multi-Door 546L Cross Door",
@@ -98,15 +50,15 @@
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Frost Purple",
-   "Xiaomi Clip Sand Gold"
+   "Xiaomi Clip Graphite Black",
+   "Xiaomi Clip Frost Purple"
   ],
   "Xiaomi IT | accessorio o ricambio": [
-   "Xiaomi 18 Pro Max Silicone Magnetic Case",
    "Xiaomi 18 Pro Silicone Magnetic Case",
    "Mijia Capsule Coffee Machine",
    "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover",
-   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T"
+   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T",
+   "Protezione danno accidentale Xiaomi Care Xiaomi 17T"
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
    "Xiaomi TV Stick 4K (2nd Gen)",
@@ -116,18 +68,11 @@
    "Xiaomi Type-C Earphones White"
   ],
   "GSMnet IT | negozio di accessori": [
-   "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 64Gb per Apple Lightning S",
-   "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 128Gb per Apple Lightning ",
-   "Scheda di Memoria SDXC Emtec SpeedIn Pro, 128Gb, Classe 10 / UHS-1 U3 ECMSD128GXC10SP",
-   "Card Memoria CompactFlash SanDisk Extreme, 64Gb, UDMA 7 SDCFXSB-064G-G46",
-   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro"
-  ],
-  "eBay | controllo finale: non è il prodotto": [
-   "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
-   "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
-   "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
-   "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB",
-   "Philips LatteGo Macchina Caffè Automatica Espresso Nero EP3347/90 Serie 3300"
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola",
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro",
+   "Caricabatterie Wireless UGREEN W713 2in1, 25W, Blu",
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Rossa",
+   "Custodia per Honor Magic8 Lite, Techsuit, Magic Shield, Rossa"
   ],
   "AliExpress | controllo finale: non è il prodotto": [
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
@@ -137,20 +82,12 @@
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
    "Xiaomi Smart Band 8/9/10 Straps White"
   ],
+  "eBay | controllo finale: non è il prodotto": [
+   "Original 5B21J06394 Lenovo Thinkpad Mainboard  Intel i7-12700H P15v Gen 3 "
+  ],
   "eBay | verifica: versione 4G, non 5G": [
-   "XIAOMI  Redmi Note 15 Pro 4G 8/256 Black",
    "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' NERO GARANZIA ITALY",
    "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
-  ],
-  "eBay | verifica: altra versione (v)": [
-   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
-  ],
-  "eBay | verifica: altra versione (a)": [
-   "Nothing Ear (a) Auricolare True Wireless Stereo (TWS) In-ear Musica e Chiamate"
-  ],
-  "eBay | verifica: altra versione (gen)": [
-   "dreame L10s Ultra Gen 2 Robot Aspirapolvere, Aspirazione 10.000 Pa MopExtend",
-   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
   ],
   "eBay | verifica: spedito dall'estero": [
    "ASUS PA247CV Monitor Computer 60,5 cm (23,8\") 1920 x 1080 Pixel Full HD LED Bla",
@@ -190,6 +127,9 @@
   "eBay | verifica: versione 5G, non 4G": [
    "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia"
   ],
+  "eBay | verifica: altra versione (gen)": [
+   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
+  ],
   "eBay | verifica: versione Wi-Fi, non 5G": [
    "Samsung Galaxy Tab S10 Lite SM-X400NZSREUE, Wi-Fi 10,9″, 6/128 GB, argento con S",
    "Lenovo Tab K11 Gen 2 MediaTek Dimensity 128GB 11\" 4GB Wi-Fi 5 Tablet ZAFS0025SE"
@@ -197,12 +137,12 @@
   "eBay | verifica: altra versione (play)": [
    "Xiaomi Auricolari Wireless Redmi Buds 6 Play Black"
   ],
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Ecoportatil | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Galaxy S23+ PLUS 5G 6,6”  256GB  BLACK SMARTPHONE NUOVO SIGILLATO ITALIA",
-   "Motorola RAZR 50 Ultra 5G 512GB - Midnight Bleu",
-   "Smartphone Motorola Moto G67 5G 4+128GB Pantone Artic Seal EU",
    "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021",
    "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol"
   ],
