@@ -6,14 +6,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  models: read
+  actions: write   # per chiedere la ricostruzione del sito dopo un conflitto
 concurrency: prezzi
 jobs:
   aggiorna:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # la versione più nuova al momento della partenza, non quella di quando il giro è stato messo in coda
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -47,13 +49,9 @@ jobs:
         run: node tools/telegram/posta.js
       - name: Pubblica
         if: steps.diff.outputs.si
-        run: |
-          git config user.name "KualPhone bot"
-          git config user.email "info@kualphone.com"
-          git add -A public tools/prezzi tools/icecat/cat-completo tools/telegram tools/slug src/slug.js functions/_slug.js
-          git commit -m "Prezzi aggiornati $(date -u +'%d/%m %H:%M')"
-          git pull --rebase --autostash -X theirs || (git rebase --abort || true; git stash -q || true; git fetch origin main && git reset --soft origin/main && git commit -qm "Prezzi aggiornati (ricostruito)")
-          git push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/pubblica.sh "Prezzi aggiornati $(date -u +'%d/%m %H:%M')" public tools/prezzi tools/icecat/cat-completo tools/telegram tools/slug src/slug.js functions/_slug.js
       - name: Storico su D1 (dopo la pubblicazione, così il sito ha i prezzi nuovi)
         if: always()
         run: sleep 120 && node tools/prezzi/storico-d1.js || true

@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 20/12 mattina: prezzi fermi, cause trovate e corrette
+- I prezzi sul sito erano quelli del 19/12 16:49: il giro delle 04:59 li aveva aggiornati, ma "Foto vere" (partito con una versione vecchia) li ha ripubblicati vecchi alle 05:09. Corretto con `tools/pubblica.sh` + `ref: main` in prezzi/foto/icecat/sito (dettagli in DECISIONI 20/12).
+- Giri prezzi annullati per tempo: Kelkoo ora 4 ricerche insieme (max 30 min), tempo massimo 120 min.
+- Controllo AI: GitHub Models chiuso da GitHub il 30/07/2026; resta il controllo giornaliero di Claude.
+- Lanciato a mano un giro "Prezzi veri" dopo la correzione: controllare che finisca con "success" e che `prezzi.js` abbia la data di oggi.
+
 ## 19/12 sera (3): filtri unici, popup prezzi, storico
 - Un solo pannello filtri in tutto il sito: `/tv/` e `/categoria/<nome>/` (caffe, friggitrice, lavatrice, frigo, lavastoviglie, foto, casse, watch, buds, tablet, laptop, console, monitor, robot, scopa) ora aprono il catalogo con i filtri nuovi ("Filtri"). Alias in `src/router.js` (`ICEALIAS`/`iceAlias`) + redirect 301 in `tools/prerender.js`. Tolti i tasti "Fino a 49" / "50-59" / "60 e oltre" e il vecchio "Filtra e ordina". Restano col vecchio filtro solo `clima` e `stampa` (non hanno catalogo).
 - Filtri numerici (pollici, Hz, ecc.): i modelli senza il dato NON compaiono più quando il filtro è attivo (prima restavano: con 83"-100" si vedevano i 55"). I pollici mancanti dei TV si leggono dal nome (`icDeriveSc` in `src/prototipo.html`).

@@ -458,21 +458,35 @@ async function awin() {
 async function kelkoo() {
   const tok = env.KELKOO_TOKEN;
   if (!tok) return log("Kelkoo: token mancante, salto");
-  let n = 0;
-  for (const p of PROD) {
-    const q = new URLSearchParams({ country: "it", query: p.n, pageSize: "30", fieldsAlias: "all" });
-    const r = await fetch("https://api.kelkoogroup.net/publisher/shopping/v2/search/offers?" + q, { headers: { Authorization: "Bearer " + tok, "Accept-Encoding": "gzip" } });
-    if (r.status === 401 || r.status === 403) return log("Kelkoo: token non valido", r.status);
-    if (!r.ok) { log("Kelkoo:", p.n, r.status); continue; }
-    const j = await r.json();
-    for (const it of j.offers || []) {
-      const v = +(it.price ?? it.priceWithoutRebate), sp = +(it.deliveryCost || 0);
-      if (match(it.title, v) !== p) continue;
-      const shop = it.merchant?.name || "Negozio";
-      add(p, { s: shopName(shop), v, sp, u: it.goUrl || it.offerUrl, it: !/cn|hk/i.test(it.merchant?.country || "") }); n++;
+  // 20/12: una richiesta alla volta ci metteva 52 minuti e il giro superava il tempo massimo (annullato).
+  // Ora 4 richieste insieme e al massimo 30 minuti: se il tempo finisce, i prodotti restanti aspettano il giro dopo.
+  const FINE = Date.now() + 30 * 60e3, LAV = 4;
+  let n = 0, fatti = 0, stop = false, attesa = 120;
+  const coda = PROD.slice();
+  async function lavoratore() {
+    while (coda.length && !stop) {
+      if (Date.now() > FINE) { stop = true; log("Kelkoo: tempo finito, prodotti rimasti", coda.length); break; }
+      const p = coda.shift();
+      const q = new URLSearchParams({ country: "it", query: p.n, pageSize: "30", fieldsAlias: "all" });
+      let r;
+      try { r = await fetch("https://api.kelkoogroup.net/publisher/shopping/v2/search/offers?" + q, { headers: { Authorization: "Bearer " + tok, "Accept-Encoding": "gzip" }, signal: AbortSignal.timeout(30000) }); }
+      catch (e) { continue; }
+      if (r.status === 401 || r.status === 403) { stop = true; return log("Kelkoo: token non valido", r.status); }
+      if (r.status === 429) { coda.push(p); attesa = Math.min(attesa * 2, 5000); await new Promise(z => setTimeout(z, attesa)); continue; }
+      fatti++;
+      if (!r.ok) { log("Kelkoo:", p.n, r.status); continue; }
+      const j = await r.json().catch(() => ({}));
+      for (const it of j.offers || []) {
+        const v = +(it.price ?? it.priceWithoutRebate), sp = +(it.deliveryCost || 0);
+        if (match(it.title, v) !== p) continue;
+        const shop = it.merchant?.name || "Negozio";
+        add(p, { s: shopName(shop), v, sp, u: it.goUrl || it.offerUrl, it: !/cn|hk/i.test(it.merchant?.country || "") }); n++;
+      }
+      await new Promise(z => setTimeout(z, attesa));
     }
-    await new Promise(r => setTimeout(r, 120));
   }
+  await Promise.all(Array.from({ length: LAV }, lavoratore));
+  log("Kelkoo: prodotti cercati", fatti, "di", PROD.length);
   log("Kelkoo: offerte abbinate", n);
 }
 
@@ -631,7 +645,7 @@ async function controlloFinale() {
           if (r.status === 429) { stato = "limite richieste"; continue; }
           let out = null; try { out = JSON.parse(txt); } catch (e) {}
           if (r.ok && out && out.choices) { t = String(out.choices[0]?.message?.content || ""); break; }
-          if (r.ok && /^\s*OK\s*$/.test(txt)) { stato = "servizio AI di GitHub non disponibile: risponde solo \"OK\" a qualsiasi richiesta (verificato 19/12 con il workflow Prova AI)"; break; }
+          if (r.ok && /^\s*OK\s*$/.test(txt)) { stato = "servizio AI di GitHub chiuso da GitHub il 30/07/2026 (GitHub Models ritirato): risponde solo \"OK\". Il controllo lo fa il giro giornaliero di Claude (bloccati.json)"; break; }
           stato += " [" + url.split("/")[2] + " " + r.status + ": " + txt.slice(0, 160).replace(/\s+/g, " ") + "]";
         }
         if (!t) { errore = stato || "nessuna risposta"; if (/limite/.test(stato)) { await new Promise(z => setTimeout(z, 20000)); continue; } break; }

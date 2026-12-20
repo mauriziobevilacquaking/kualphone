@@ -29,13 +29,4 @@ jobs:
           npx playwright install --with-deps chromium
           python3 tools/split.py && node tools/prerender.js
       - name: Pubblica
-        run: |
-          git config user.name "KualPhone bot"
-          git config user.email "info@kualphone.com"
-          git add -A public tools/slug src/slug.js functions/_slug.js
-          git commit -m "Sito ricostruito dopo modifica al codice" || exit 0
-          for i in 1 2 3 4 5; do
-            git pull --rebase --autostash -X theirs && git push && exit 0
-            sleep $((i * 5))
-          done
-          exit 1
+        run: tools/pubblica.sh "Sito ricostruito dopo modifica al codice" public tools/slug src/slug.js functions/_slug.js
