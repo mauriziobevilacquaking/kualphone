@@ -1,19 +1,19 @@
 {
- "agg": "2026-12-19T16:49:06.948Z",
- "totale_scartati": 28242,
+ "agg": "2026-12-20T09:46:28.169Z",
+ "totale_scartati": 27812,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 28,
-  "eBay | annuncio: venditore con poche recensioni": 41,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 20,
-  "eBay | nome: modello diverso": 486,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 33,
+  "eBay | annuncio: venditore con poche recensioni": 70,
+  "eBay | nome: modello diverso": 198,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 5,
   "eBay | nome: titolo da accessorio/usato": 9,
-  "eBay | nome: marca assente": 20,
-  "Xiaomi IT | non disponibile": 661,
-  "Xiaomi IT | nessun prodotto del catalogo": 298,
-  "Xiaomi IT | accessorio o ricambio": 146,
+  "eBay | nome: marca assente": 5,
+  "Xiaomi IT | non disponibile": 666,
+  "Xiaomi IT | nessun prodotto del catalogo": 295,
+  "Xiaomi IT | accessorio o ricambio": 145,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
-  "GSMnet IT | negozio di accessori": 26364,
-  "eBay | controllo finale: non è il prodotto": 24,
+  "GSMnet IT | negozio di accessori": 26220,
+  "eBay | controllo finale: non è il prodotto": 23,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "eBay | verifica: versione 4G, non 5G": 3,
@@ -30,18 +30,22 @@
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra versione (play)": 1,
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
-  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
+  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 16,
-  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 25,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 15,
+  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 24,
+  "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
+  "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": 1,
   "eBay | controllo finale: bloccato: TV Samsung 43\" UE43U7000H, la scheda e' il 55\" UE55U7000F": 1
  },
  "esempi": {
@@ -57,35 +61,35 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Aspirapolvere a batteria Dyson V8 Advanced Argento/Nichel"
-  ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Samsung Galaxy Buds4 Pro SM-R640 True Wireless Bluetooth ANC Earbuds White",
-   "Oppo Enco W51 Bluetooth Headset (Weiß) Ovp",
-   "ASUS ROG Cetra True Wireless Speednova Cuffie True Wireless Stereo (TWS)",
-   "ASUS ROG Cetra True Wireless Speednova Headset True Wireless Stereo (TWS)",
-   "Jabra Evolve2 50 Auricolare Cablato A Padiglione Ufficio USB tipo A Nero"
+   "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
   "eBay | nome: modello diverso": [
-   "Samsung Galaxy Buds3 Pro SM-R630 Auriculares In-Ear Bluetooth Blanco NUEVO EMBALAJE ORIGIN",
-   "Samsung Galaxy Buds 3 FE Gris NUEVO Y PRECINTADO✅",
-   "Samsung Galaxy Buds Core con cancelación activa de ruido (ANC), batería de larga duración",
-   "*NUEVO* Auriculares inalámbricos Bluetooth Samsung Galaxy Buds 3 PRO",
-   "Samsung Galaxy Buds4 Pro - Negro SM-R640NZKAEUB"
+   "Samsung Galaxy Book4 Intel i7-1355U 16GB Intel Iris Xe Graphics 512GB 15.6\" Full",
+   "Notebook 15.6\" Full HD Intel Core 7 16/512 GB W11 Grigio Galaxy Book4  Samsung",
+   "Samsung Galaxy Book4 NP750XGK-KG1IT 15,6″ Core 7 150U, RAM 16 GB, SSD 512 GB",
+   "Samsung Laptop Galaxy Book4 Edge Display 16\" WQXGA+ AMOLED Touch Screen Snapdrag",
+   "Samsung Notebook 15.6\" Full HD Intel Core 7 16/512 GB W11 Grigio Galaxy Book4"
+  ],
+  "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "SAMSUNG Galaxy Book6 16 Zoll Laptop Intel Core Ultra 5 325 16 GB RAM 512 GB S...",
+   "Samsung Galaxy Book6 14\" Notebook Intel Core 5 315 8GB RAM 256GB SSD Win11 Grau",
+   "Lenovo ThinkPad X13 Yoga Gen1",
+   "ASUS Vivobook 17 X1704V 17\" 43,9cm IPS FHD Notebook silber Intel® 3 100U Win11",
+   "ASUS Vivobook 17 X1704VA 17,3\" Notebook 512GB SSD 16GB Ram Win11"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Auricular Samsung Galaxy Buds 4 (NO PRO) GENUINO repuesto derecho o izquierdo SOLO",
-   "Jabra Evolve 65 TE Auricolare Con cavo e senza cavo A Padiglione Ufficio USB",
-   "Jabra Evolve 65 TE Auricolare Con cavo e senza cavo A Padiglione Ufficio USB",
-   "Jabra Evolve 65 TE Auricolare Con cavo e senza cavo A Padiglione Ufficio USB",
-   "Poly Cuffie binaurali H261N Supraplus + custodia TAA HP 7S444AA"
+   "Samsung Galaxy Book 5 Pro NP940XHA 2.8K Touch Screen LCD Montage Ersatz",
+   "16\"LCD Display Touch Screen Assembly Samsung Galaxy Book3 Pro 360 NP965QFG-KA1SE",
+   "Samsung Galaxy Book 5 Pro NP940XHA-KG1ES 2880×1800 Touch Anzeige LCD Baugruppe",
+   "Samsung Galaxy Book 5 Pro NP940XHA-KG3FR Touch Screen LCD Baugruppe Ersatz",
+   "OLED Für Samsung Galaxy Book Pro 360 NP950QDB FHD LCD Display Komplett Aufbau"
   ],
   "eBay | nome: marca assente": [
-   "Poly Headset Voyager Legend 30",
-   "Enco Free 2 W52 Auricolari True Wireless Bianchi Bluetooth 5.2 Cancellazione del",
-   "Poly Headset Voyager Legend 50",
+   "Notebook YOGA SLIM 7 14IPH11 83QM0071IX 16/512GB",
+   "Yoga Slim 7x Copilot+ PC il primo Next Gen AI PC Notebook 14.5 16GB 1TB Nero",
+   "Notebook IdeaPad Slim 5 NB 16'' IPS55 16IMH10",
    "Notebook 15,3\" IDEAPAD SLIM 3 15IWC11 ( Intel Core 5 315 8GB 512GB ) Cosmic blu",
-   "Notebook 14\" IDEAPAD SLIM 3 14IWC11 ( Intel Core 3 304 8GB 256GB ) Cosmic blue"
+   "Notebook 15,6\" CHROMEBOOK 315 CB315 3H C510 ( Intel Celeron N4020 4GB 128GB ) S"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -102,11 +106,11 @@
    "Xiaomi Clip Sand Gold"
   ],
   "Xiaomi IT | accessorio o ricambio": [
-   "Xiaomi 18 Pro Max Silicone Magnetic Case",
    "Xiaomi 18 Pro Silicone Magnetic Case",
    "Mijia Capsule Coffee Machine",
    "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover",
-   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T"
+   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T",
+   "Protezione danno accidentale Xiaomi Care Xiaomi 17T"
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
    "Xiaomi TV Stick 4K (2nd Gen)",
@@ -116,11 +120,11 @@
    "Xiaomi Type-C Earphones White"
   ],
   "GSMnet IT | negozio di accessori": [
-   "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 64Gb per Apple Lightning S",
-   "Memoria Esterna Lightning (Carica, Backup) SanDisk iXpand Base, 128Gb per Apple Lightning ",
-   "Scheda di Memoria SDXC Emtec SpeedIn Pro, 128Gb, Classe 10 / UHS-1 U3 ECMSD128GXC10SP",
-   "Card Memoria CompactFlash SanDisk Extreme, 64Gb, UDMA 7 SDCFXSB-064G-G46",
-   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro"
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola",
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro",
+   "Caricabatterie Wireless UGREEN W713 2in1, 25W, Blu",
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Rossa",
+   "Custodia per Honor Magic8 Lite, Techsuit, Magic Shield, Rossa"
   ],
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
@@ -199,10 +203,9 @@
   ],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Galaxy S23+ PLUS 5G 6,6”  256GB  BLACK SMARTPHONE NUOVO SIGILLATO ITALIA",
-   "Motorola RAZR 50 Ultra 5G 512GB - Midnight Bleu",
-   "Smartphone Motorola Moto G67 5G 4+128GB Pantone Artic Seal EU",
    "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021",
    "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol"
   ],
@@ -212,12 +215,19 @@
   ],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": [],
+  "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": [
+   "NUOVO! SMARTPHONE APPLE IPHONE 11 PRO 64GB 256GB 512GB IOS ORIGINALE GAR. ITALIA"
+  ],
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": [
    "Nuovo Sigillato Samsung Galaxy S20 Ultra 5G 128GB+12GB RAM Smartphone Sbloccato"
+  ],
+  "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": [
+   "Lenovo Tab One Mediatek 64 GB 8.7\" 4 GB Wi-Fi 5 (802.11ac) Android 14 Grigio"
   ],
   "eBay | controllo finale: bloccato: TV Samsung 43\" UE43U7000H, la scheda e' il 55\" UE55U7000F": [
    "PROMOZIONE Samsung TV 43  CRYSTAL UHD Cod. UE43U7000HUXZT"
