@@ -400,3 +400,6 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Schede telefono (es. iPhone 16): se manca `telefono:<id>` usano i prezzi di `scheda:<marca-nome>` (prima mostravano solo listino/Amazon/eBay senza prezzo).
 - Foto Apple "select": zoom sul telefono con CSS `object-view-box` e risoluzione 1600 (prima telefono piccolo in fascia grigia).
 - Home: tolta la fila categorie con foto sotto il menu principale; tolto il riquadro "Tutti i N telefoni"; riquadro Telegram spostato in fondo alla pagina.
+
+## 20/12 pomeriggio: guida Saldi invernali 2027
+- Nuova guida `/come-scegliere/saldi/` (voce in GUIDE_LIST, ramo `saldi` in `guidaTesto`). Date verificate sul web il 20/12: inizio martedì 5 gennaio 2027 quasi ovunque, Valle d'Aosta 2 gennaio; regola dei 30 giorni sul prezzo più basso. Online e in sitemap-pagine. Da aggiornare a gennaio con i prezzi che calano davvero.
