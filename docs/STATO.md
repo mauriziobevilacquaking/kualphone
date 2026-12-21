@@ -415,3 +415,10 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 ## 20/12 sera: Scansiona (prezzo in negozio)
 - Nuova pagina /scan/ (tab "Scansiona"): fotocamera che legge il codice a barre (libreria ZXing in public/vendor, caricata solo lì), foto del codice, codice a mano, ricerca per modello. `public/data/ean.json` (9.351 codici -> scheda) generato da prerender.js. `_headers`: camera=(self).
 - Non fatto: riconoscere il prodotto da una foto qualsiasi (serve IA a pagamento). I telefoni senza EAN in catalogo (es. iPhone) si cercano per modello.
+
+## 21/12 07:33 – controllo giornaliero offerte
+- 501 offerte eBay/AliExpress controllate (450 + 51), 16 bloccate: batteria di ricambio Rowenta X-Pert 3.60, LG Velvet per operatori americani, le altre sono abbinamenti a una scheda sbagliata (misura, versione o modello diverso).
+- 14 blocchi valgono solo per una scheda (chiave `"Negozio|numero|scheda:<id>"`, già prevista da `aggiorna.js`), così l'annuncio resta dove è giusto. Per AliExpress il link non ha numero: la chiave usa il link intero, quindi se il link cambia il blocco va rifatto.
+- Dubbi, NON bloccati (annunci eBay Spagna con più varianti, nessuna prova che siano sbagliati): 960104947447 (Galaxy A42 5G a 162 €), 900061118008 (Xiaomi 14T Pro, il titolo dice "Snapdragon" ma il telefono è MediaTek), 920228000507 (Honor 90 5G).
+- Causa ricorrente: schede con nome generico ("Philips 4 bevande", "Philips P Line", "LG NanoCell", "Candy RapidÓ") prendono annunci di modelli diversi: andrebbe corretto l'abbinamento nel codice.
+- Controllo AI di GitHub: sempre fermo (servizio chiuso, 0 controllati su 496). 910 prodotti con prezzo.
