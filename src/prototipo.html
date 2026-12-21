@@ -438,6 +438,10 @@ button.kcard{border:0;font:inherit;cursor:pointer;width:100%}
 .rate input{display:block;width:100%;font:16px 'Plus Jakarta Sans',sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:4px}
 .rres{margin:10px 0}
 .bad{color:var(--hot)}
+.simtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.simtop div{border:1px solid var(--good);background:light-dark(#effbf6,#12352a);border-radius:16px;padding:12px}
+.simtop span,.simtop b{display:block}
+.simtop b{font-size:18px}
 .simc{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;margin-top:10px}
 .simc.top{border-color:var(--good);background:light-dark(#effbf6,#12352a)}
 .simc span{display:block}
@@ -550,6 +554,9 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 .simp{text-align:right}.simp b{font-size:24px;font-weight:800}
 .simf{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start}.sp2{background:#ffffff2e;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600}
 .simk .btn{background:#fff;color:var(--c2);border:0}
+.simi{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--c1);display:grid!important;place-items:center;font-size:22px!important;font-weight:800;opacity:1!important;flex:none}
+.simw{font-size:12.5px;line-height:1.7;margin:12px 0 0;background:#00000026;border-radius:12px;padding:8px 10px}
+.simbar .chips{flex-wrap:nowrap;overflow-x:auto}.simbar .chip{flex:none}
 .pc{position:relative;cursor:pointer;transition:transform .15s,box-shadow .15s;background:linear-gradient(135deg,color-mix(in srgb,var(--a,transparent) 20%,var(--card)) 0%,color-mix(in srgb,var(--a,transparent) 6%,var(--card)) 50%,color-mix(in srgb,var(--b,transparent) 18%,var(--card)) 100%);border-color:color-mix(in srgb,var(--a,var(--line)) 25%,var(--line))}
 .pc:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px var(--b,#0004)}
 .pc a.nm::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
@@ -1350,9 +1357,36 @@ function updRate(){const o=$("rres");if(!o)return;const r=+$("rR").value||0,m=+$
 function realBox(p){const h=Math.round((p.bat/880+(p.perf>8?-.4:.3))*60),hh=Math.floor(h/60),mm=h%60;
  return `<span class="tag" style="background:var(--deal);color:#fff">Anteprima</span><div class="opr"><span>Schermo acceso, media al giorno</span><b>${hh} h ${mm} min</b></div><div class="opr"><span>Batteria dopo 1 anno</span><b>${p.bat>5500?93:90}%</b></div><div class="opr"><span>Si scalda giocando</span><b>${p.perf>=9?"Un po'":"Poco"}</b></div><div class="opr"><span>Ricarica 0-100%</span><b>${Math.round(5800/p.ch+22)} min</b></div>
  <p class="st" style="margin:10px 0 0">Dati di esempio. Con l'app KualPhone, chi ha questo telefono li condividerà in modo anonimo, se lo autorizza: misure vere degli utenti italiani, non di laboratorio.</p>`}
-let CAP="";
-const OPS=[["Iliad","150 GB","9,99"],["ho. Mobile","200 GB","9,99"],["Very Mobile","220 GB","6,99"],["WindTre","200 GB","12,99"],["Vodafone","150 GB","13,99"],["TIM","150 GB","14,99"]];
 let SIMF="all",SIMS="price";
+// Offerte degli altri operatori, controllate a mano (SIMV = giorno del controllo). Dopo "fino", o dopo 45 giorni dal controllo, spariscono da sole.
+// gb 9999 = illimitati. Nessun link di affiliazione: porta al sito ufficiale.
+const SIMV="2026-12-21";
+const SIMU={Iliad:"https://www.iliad.it/",Fastweb:"https://www.fastweb.it/adsl-fibra-ottica/fastweb-mobile/",Vodafone:"https://www.vodafone.it/",TIM:"https://www.tim.it/",WindTre:"https://www.windtre.it/","Very Mobile":"https://verymobile.it/","ho. Mobile":"https://www.ho-mobile.it/","Kena Mobile":"https://www.kenamobile.it/",PosteMobile:"https://www.postemobile.it/",CoopVoce:"https://www.coopvoce.it/",Optima:"https://shop.optimaitalia.com/"};
+const SIMC={Iliad:["#e3172f","#8e0f1f"],Fastweb:["#e0a800","#b35c00"],Vodafone:["#e60000","#9c0d38"],TIM:["#0b4ea2","#1b86d1"],WindTre:["#f26522","#6a2c91"],"Very Mobile":["#0f9d58","#0b6e8a"],"ho. Mobile":["#6d2bd9","#b5179e"],"Kena Mobile":["#e85d04","#c9184a"],PosteMobile:["#1f3c88","#3a6ea5"],CoopVoce:["#d00000","#e85d04"],Optima:["#00897b","#1565c0"],"Lyca Mobile":["#1d4e89","#00a6a6"]};
+const SIMX=[
+{op:"Iliad",n:"Top 250",v:9.99,gb:250,g5:1,sms:"ill",att:"SIM 9,99 €",chi:"Per tutti",fino:"2027-01-21"},
+{op:"Iliad",n:"Giga 150",v:7.99,gb:150,sms:"ill",att:"Attivazione 9,99 €",chi:"Per tutti"},
+{op:"Fastweb",n:"Mobile Start",v:9.95,gb:150,g5:1,sms:200,att:"SIM 10 €",chi:"Vedi condizioni sul sito"},
+{op:"Fastweb",n:"Mobile Pro",v:11.95,gb:250,g5:1,chi:"Vedi condizioni sul sito"},
+{op:"Fastweb",n:"Mobile Ultra",v:19.95,gb:9999,g5:1,chi:"Vedi condizioni sul sito"},
+{op:"Vodafone",n:"Mobile Start",v:9.95,gb:150,g5:1,sms:200,att:"Attivazione 10 €",chi:"Nuovo numero o portabilità"},
+{op:"Vodafone",n:"Mobile Pro",v:11.95,gb:250,g5:1,sms:200,chi:"Nuovo numero o portabilità"},
+{op:"TIM",n:"Supreme GPRO",v:5.99,gb:300,g5:1,sms:200,att:"Online primo mese e attivazione gratis",chi:"Se arrivi da Iliad, Sky, Coop e altri virtuali"},
+{op:"TIM",n:"Power Supreme",v:7.99,gb:300,g5:1,sms:200,att:"Online primo mese e attivazione gratis",chi:"Se arrivi da Vodafone, ho., Fastweb, WindTre o Very"},
+{op:"WindTre",n:"GO 200 XS 5G Digital",v:5.99,gb:200,g5:1,chi:"Se porti il numero da Iliad, PosteMobile, CoopVoce e pochi altri"},
+{op:"Very Mobile",n:"Very 4,99",v:4.99,gb:100,g5:1,sms:200,att:"Attivazione 0,99 €",chi:"Se porti il numero da Iliad, CoopVoce, PosteMobile e altri virtuali",fino:"2027-01-14"},
+{op:"Very Mobile",n:"Very 6,99",v:6.99,gb:200,g5:1,att:"Attivazione 0,99 €. Giga illimitati per 3 mesi",chi:"Se porti il numero da un altro operatore",fino:"2027-01-14"},
+{op:"ho. Mobile",n:"ho. 150 GB",v:6.95,gb:150,g5:1,sms:200,att:"Costo iniziale da 2,99 €",chi:"Se porti il numero; il prezzo iniziale cambia per operatore",fino:"2026-12-31"},
+{op:"Kena Mobile",n:"200 GB Limited",v:4.99,gb:200,g5:1,sms:200,att:"SIM e attivazione gratis",chi:"Se porti il numero da Iliad, CoopVoce, Sky e altri virtuali",fino:"2026-12-28"},
+{op:"Kena Mobile",n:"200 GB Promo",v:5.99,gb:200,g5:1,sms:200,att:"SIM e attivazione gratis. 300 GB con ricarica automatica",chi:"Nuovo numero o portabilità (non da TIM, Vodafone, WindTre, Very)",fino:"2026-12-28"},
+{op:"PosteMobile",n:"Creami Extra WOW 160",v:4.99,gb:160,sms:"ill",att:"5G: controlla le condizioni",chi:"Se porti il numero da operatori selezionati",fino:"2026-12-30"},
+{op:"CoopVoce",n:"Smart 30",v:4.90,gb:30,sms:200,chi:"Vedi condizioni sul sito"},
+{op:"CoopVoce",n:"Smart 100",v:5.90,gb:100,sms:200,chi:"Vedi condizioni sul sito"},
+{op:"CoopVoce",n:"Turbo 200",v:7.90,gb:200,g5:1,sms:200,chi:"Vedi condizioni sul sito"},
+{op:"Optima",n:"Super Mobile Smart",v:4.95,gb:100,sms:200,att:"SIM 9,90 € online",chi:"Per tutti"}];
+function simExtra(){const oggi=new Date().toISOString().slice(0,10);if((Date.now()-new Date(SIMV))/864e5>45)return[];
+ return SIMX.filter(o=>!o.fino||o.fino>=oggi).map(o=>({...o,mese:o.v,mesi:1,minIll:true,smsIll:o.sms==="ill",u:SIMU[o.op],uff:1,port:/porti il numero|arrivi da/i.test(o.chi),intl:false,ro:0,imin:0,esim:false}))}
+let SIMOP="all";
 // Legge cosa offre ogni tariffa dalla descrizione dell'operatore (feed Awin).
 function simParse(x){const d=String(x.d||""),lo=d.toLowerCase(),num=r=>{const m=d.match(r);return m?+m[1].replace(",","."):0};
  const gb=num(/(\d+)\s*GB(?! di dati in roaming)(?:\s+in\s+5G)?\s+a\s/i)||num(/\+\s*(\d+)\s*GB/i),ro=num(/(\d+)\s*GB di dati in roaming/i),mesi=/per\s*3\s*mesi/i.test(d)?3:1;
@@ -1361,27 +1395,38 @@ function simParse(x){const d=String(x.d||""),lo=d.toLowerCase(),num=r=>{const m=
  const im=d.match(/(\d+)\s*Minuti\s*(?:Internazionali|verso paesi|verso la Cina|verso Turchia)/i);
  return {...x,gb,ro,mesi,mese:Math.round(x.v/mesi*100)/100,minIll,smsIll,intl,port,g5,esim,imin:im?+im[1]:0}}
 const SIMFIL=[["all","Tutte"],["giga","Tanti giga (200+)"],["g5","5G"],["new","Nuovo numero"],["port","Porto il mio numero"],["intl","Chiamate all'estero"]];
-function simReal(){const A=((window.KP_SIM&&window.KP_SIM.o)||[]).map(simParse);if(!A.length)return"";
- let L=A.filter(o=>SIMF==="all"||(SIMF==="giga"&&o.gb>=200)||(SIMF==="g5"&&o.g5)||(SIMF==="new"&&!o.port)||(SIMF==="port"&&o.port)||(SIMF==="intl"&&o.intl));
+function simReal(){const A=((window.KP_SIM&&window.KP_SIM.o)||[]).map(simParse).concat(simExtra());if(!A.length)return"";
+ const ops=[...Object.keys(SIMU),"Lyca Mobile"].filter(n=>A.some(o=>o.op===n));
+ let L=A.filter(o=>(SIMOP==="all"||o.op===SIMOP)&&(SIMF==="all"||(SIMF==="giga"&&o.gb>=200)||(SIMF==="g5"&&o.g5)||(SIMF==="new"&&!o.port)||(SIMF==="port"&&o.port)||(SIMF==="intl"&&o.intl)));
  L=L.slice().sort((a,b)=>SIMS==="gb"?b.gb-a.gb||a.mese-b.mese:SIMS==="eur"?((a.gb?a.mese/a.gb:99)-(b.gb?b.mese/b.gb:99)):a.mese-b.mese);
- const best=A.filter(o=>o.gb).sort((a,b)=>a.mese/a.gb-b.mese/b.gb)[0];
- const pal=o=>o.intl?["#ff7a3d","#ff4d8d"]:o.g5?["#7b4dff","#2fa8ff"]:o.gb>=300?["#12b886","#19a3c3"]:["#3ddc84","#19c3b3"];
- const pill=(ic,t)=>`<span class="sp2">${ic} ${t}</span>`;
- const agg=window.KP_SIM.agg?new Date(window.KP_SIM.agg):null;
- return `<div class="simbar"><div class="chips" role="group" aria-label="Filtra le offerte">${SIMFIL.map(([k,l])=>`<button class="chip" data-simf="${k}" aria-pressed="${SIMF===k}">${l}</button>`).join("")}</div>
- <div class="chips" role="group" aria-label="Ordina" style="margin-top:8px"><span class="st" style="align-self:center">Ordina:</span>${[["price","Prezzo"],["gb","Più giga"],["eur","€ per giga"]].map(([k,l])=>`<button class="chip" data-sims="${k}" aria-pressed="${SIMS===k}">${l}</button>`).join("")}</div></div>
- <p class="st" style="margin:10px 0 14px">${L.length} offerte${agg?` · aggiornate alle ${String(agg.getHours()).padStart(2,"0")}:${String(agg.getMinutes()).padStart(2,"0")} del ${agg.toLocaleDateString("it-IT")}`:""} · prezzi presi direttamente dall'operatore</p>
- <div class="simg">${L.map(o=>{const [c1,c2]=pal(o);return `<article class="simk" style="--c1:${c1};--c2:${c2}">
- <div class="simh">${o.img?`<img src="${esc(o.img)}" alt="${esc(o.op)}" loading="lazy" width="54" height="54">`:""}<div><b>${esc(o.op)}</b><span>${esc(o.n)}</span></div>${best&&o===best?'<em class="simb">Miglior € per giga</em>':""}</div>
- <div class="simm"><div class="simgb">${o.gb?`<b>${o.gb}</b><small>GB${o.g5?" in 5G":""}</small>`:`<b style="font-size:26px">Chiamate</b><small>all'estero</small>`}</div><div class="simp"><b>${String(o.mese.toFixed(2)).replace(".",",")} €</b><small>al mese${o.mesi>1?` (${String(o.v).replace(".",",")} € ogni ${o.mesi} mesi)`:""}</small></div></div>
- <div class="simf">${[o.g5&&pill("📶","5G"),o.minIll&&pill("📞","Minuti illimitati"),o.smsIll&&pill("✉️","SMS illimitati"),o.ro&&pill("🇪🇺",o.ro+" GB in UE"),o.imin&&pill("🌍",o.imin+" min estero"),o.esim&&pill("📲","Anche eSIM"),o.port&&pill("🔁","Solo se porti il numero")].filter(Boolean).join("")}</div>
- <a class="btn" href="${esc(o.u)}" target="_blank" rel="noopener sponsored nofollow" style="width:100%;margin-top:12px">Vedi l'offerta</a></article>`}).join("")||`<p class="empty">Nessuna offerta con questo filtro.</p>`}</div>
- <p class="note">Altri operatori in arrivo. Controlla sempre condizioni e costi di attivazione sul sito dell'operatore prima di attivare.</p>`}
-function simPage(){let res="";
- if(/^\d{5}$/.test(CAP)){let s=+CAP;const r=OPS.map(o=>{s=s*16807%2147483647;return{o,c:78+s%21}}).sort((a,b)=>b.c-a.c);
-  res=`<h2>Zona ${CAP}: le migliori</h2>${r.slice(0,4).map((x,i)=>`<div class="simc${i?"":" top"}"><div><b>${i+1}. ${x.o[0]}</b><span class="st">Copertura 4G/5G in zona: ${x.c}%</span></div><div style="text-align:right"><b>${x.o[2]} €/mese</b><span class="st">${x.o[1]}</span></div><button class="btn${i?" ghost":""}" data-soon="Attivazione ${x.o[0]}" style="padding:9px 14px">Attiva</button></div>`).join("")}
-  <p class="st">Esempio: nel sito vero copertura dalle mappe ufficiali degli operatori e offerte aggiornate ogni giorno.</p>`}
- return top("sim","Offerte SIM","Filtra per giga, 5G, portabilità ed estero: vedi subito cosa include ogni tariffa.")+`<main class="g"><div class="wrap">${simReal()||`<p class="empty">Offerte in aggiornamento, torna tra poco.</p>`}</div></main>`}
+ // nella vista "Tutti" un operatore con decine di tariffe non deve coprire gli altri
+ if(SIMOP==="all"&&SIMF!=="intl"){let n=0;L=L.filter(o=>o.op!=="Lyca Mobile"||++n<=3)}
+ const d=v=>v.split("-").reverse().join("/"),eur=v=>v.toFixed(2).replace(".",",");
+ const pill=(ic,t)=>`<span class="sp2">${ic} ${t}</span>`,chip=(k,l,cur,v)=>`<button class="chip" data-${k}="${v}" aria-pressed="${cur===v}">${l}</button>`;
+ return `<div class="simbar"><div class="chips" role="group" aria-label="Operatore">${chip("simop","Tutti gli operatori",SIMOP,"all")}${ops.map(n=>chip("simop",n,SIMOP,n)).join("")}</div>
+ <div class="chips" role="group" aria-label="Filtra le offerte" style="margin-top:8px">${SIMFIL.map(([k,l])=>chip("simf",l,SIMF,k)).join("")}</div>
+ <div class="chips" role="group" aria-label="Ordina" style="margin-top:8px"><span class="st" style="align-self:center">Ordina:</span>${[["price","Prezzo"],["gb","Più giga"],["eur","€ per giga"]].map(([k,l])=>chip("sims",l,SIMS,k)).join("")}</div></div>
+ <p class="st" style="margin:10px 0 14px">${L.length} offerte di ${new Set(L.map(o=>o.op)).size} operatori · controllate il ${d(SIMV)}</p>
+ <div class="simg">${L.map(o=>{const [c1,c2]=SIMC[o.op]||["#7b4dff","#2fa8ff"];return `<article class="simk" style="--c1:${c1};--c2:${c2}">
+ <div class="simh"><span class="simi" aria-hidden="true">${esc(o.op[0].toUpperCase())}</span><div><b>${esc(o.op)}</b><span>${esc(o.n)}</span></div></div>
+ <div class="simm"><div class="simgb">${o.gb===9999?`<b style="font-size:28px">Illimitati</b><small>Giga${o.g5?" in 5G":""}</small>`:o.gb?`<b>${o.gb}</b><small>GB${o.g5?" in 5G":""}</small>`:`<b style="font-size:26px">Chiamate</b><small>all'estero</small>`}</div><div class="simp"><b>${eur(o.mese)} €</b><small>al mese${o.mesi>1?` (${eur(o.v)} € ogni ${o.mesi} mesi)`:""}</small></div></div>
+ <div class="simf">${[o.minIll&&pill("📞","Minuti illimitati"),o.smsIll?pill("✉️","SMS illimitati"):o.sms&&pill("✉️",o.sms+" SMS"),o.ro&&pill("🇪🇺",o.ro+" GB in UE"),o.imin&&pill("🌍",o.imin+" min estero"),o.esim&&pill("📲","Anche eSIM")].filter(Boolean).join("")}</div>
+ ${o.chi||o.port?`<p class="simw">👤 ${esc(o.chi||"Solo se porti il tuo numero")}${o.att?`<br>💳 ${esc(o.att)}`:""}${o.fino?`<br>⏳ Fino al ${d(o.fino)}`:""}</p>`:""}
+ <a class="btn" href="${esc(o.u)}" target="_blank" rel="noopener nofollow${o.uff?"":" sponsored"}" style="width:100%;margin-top:12px">${o.uff?"Vai al sito ufficiale":"Vedi l'offerta"}</a></article>`}).join("")||`<p class="empty">Nessuna offerta con questo filtro.</p>`}</div>
+ <p class="note">Prezzi e condizioni possono cambiare: controlla sul sito dell'operatore prima di attivare.</p>`}
+// riassunto e domande frequenti: calcolati sulle offerte mostrate, mai scritti a mano
+function simTop(){const A=((window.KP_SIM&&window.KP_SIM.o)||[]).map(simParse).concat(simExtra()).filter(o=>o.gb);if(!A.length)return["",""];
+ const eur=v=>v.toFixed(2).replace(".",",")+" €",gb=o=>o.gb===9999?"giga illimitati":o.gb+" GB",min=f=>A.filter(f).sort((a,b)=>a.mese-b.mese||b.gb-a.gb)[0];
+ const P=[["Sotto i 6 €, più giga",A.filter(o=>o.mese<6).sort((a,b)=>b.gb-a.gb||a.mese-b.mese)[0]],["Senza cambiare da un operatore preciso",min(o=>!o.port&&o.gb>=100)],["La meno cara con almeno 200 GB",min(o=>o.gb>=200)]].filter(x=>x[1]);
+ const frase=o=>`${o.op} ${o.n}: ${gb(o)} a ${eur(o.mese)} al mese`;
+ const box=`<div class="simtop">${P.map(([t,o])=>`<div><span class="st">${t}</span><b>${esc(o.op)} · ${eur(o.mese)}</b><span>${esc(o.n)}, ${gb(o)}</span></div>`).join("")}</div>`;
+ const faq=[["Qual è la SIM più economica con almeno 100 GB?",frase(min(o=>o.gb>=100))+". "+(min(o=>o.gb>=100).chi||"")],
+  ["Cosa serve per cambiare operatore tenendo il numero?","Un documento, il codice fiscale, il numero da trasferire e la SIM attuale con il suo codice seriale (ICCID). La richiesta si fa al nuovo operatore, non a quello vecchio."],
+  ["Il credito rimasto si perde?","Con la portabilità puoi chiedere il trasferimento del credito residuo: di solito c'è un piccolo costo e non valgono i bonus in omaggio."],
+  ["Perché alcune offerte non sono per tutti?","Molti prezzi bassi valgono solo se arrivi da certi operatori: sotto ogni offerta c'è scritto chi può attivarla."]];
+ return[box,`<h2 style="margin-top:24px">Domande sulle SIM</h2>${faqH(faq)}`]}
+function simPage(){const [box,faq]=simTop();
+ return top("sim","Offerte SIM","Iliad, Fastweb, TIM, Vodafone, WindTre, Very, ho., Kena, PosteMobile, CoopVoce, Optima e Lyca: giga, prezzo e chi può averle.")+`<main class="g"><div class="wrap">${box}${simReal()||`<p class="empty">Offerte in aggiornamento, torna tra poco.</p>`}${faq}</div></main>`}
 
 const ILL={test:`<svg viewBox="0 0 64 64" width="62" height="62"><rect x="16" y="6" width="30" height="52" rx="7" fill="#fff"/><rect x="19" y="11" width="24" height="40" rx="4" fill="#efe7ff"/><circle cx="31" cy="31" r="10" fill="#7b4dff"/><path d="M26 31l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffe066"/><circle cx="10" cy="46" r="3" fill="#ffe066"/></svg>`,
 bolt:`<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="30" cy="32" r="23" fill="#fff" opacity=".22"/><path d="M34 5L15 36h13l-4 23 21-33H33z" fill="#ffe066" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(41 38) rotate(-12)"><rect width="19" height="15" rx="4" fill="#fff"/><text x="9.5" y="11.5" text-anchor="middle" font-size="11" font-weight="800" fill="#ff4d8d" font-family="sans-serif">%</text></g></svg>`,
@@ -2126,6 +2171,7 @@ document.addEventListener("click",e=>{const ca=e.target.closest("a[data-cp]");if
  else if(d.back!==undefined)T.step=Math.max(0,T.step-1);
  else if(d.ac)AF=d.ac;
  else if(d.ofk)OFK=d.ofk;
+ else if(d.simop)SIMOP=d.simop;
  else if(d.simf)SIMF=d.simf;
  else if(d.sims)SIMS=d.sims;
  else return;
@@ -2138,7 +2184,7 @@ document.addEventListener("pointerdown",e=>{const el=e.target.closest("[data-dra
 document.addEventListener("pointermove",e=>{if(!DRG)return;const w=$("wst").getBoundingClientRect();DRG.el.style.left=(e.clientX-w.left-DRG.dx)+"px";DRG.el.style.top=(e.clientY-w.top-DRG.dy)+"px"});
 document.addEventListener("pointerup",()=>{DRG=null});
 document.addEventListener("submit",e=>{e.preventDefault();
- if(e.target.id==="capf"){CAP=$("cap").value.trim();render(true);return}
+
  if(e.target.id==="rvf"){const c=e.target.querySelector("input[name=s]:checked"),s=c?+c.value:5,tx=$("rvt").value.trim();if(tx.length<10){toast("Scrivi almeno 10 caratteri");return}const id=location.hash.slice(3);
   api("opinioni",{method:"POST",body:JSON.stringify({k:fk(id),s,t:tx})}).then(j=>{if(j.__s!==200){toast("Opinione non pubblicata, riprova");return}REV[id]=(REV[id]||[]).filter(r=>r.u!==USER);REV[id].unshift({s,t:tx,u:USER});revOpen=false;toast("Opinione pubblicata");render(true)});return}
  if(e.target.id!=="al")return;const v=Math.round(+$("alv").value),k=e.target.dataset.k;if(!(v>0))return;
