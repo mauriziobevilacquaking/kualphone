@@ -1,0 +1,5 @@
+17:22:37 elenchi Kelkoo: 38075 offerte - buone: 25541 - categorie non lette: 0
+17:22:38 codici a barre nuovi: 8603 - già in catalogo: 960
+17:25:34 Icecat: cercati 8603 - trovati 4021 - schede complete 4019 - errori di rete 0
+17:25:34 codici a barre aggiunti a schede esistenti: 511 - senza marca: 14 - prodotti: 7718
+17:25:36 schede dei negozi: 7715 - nuove 7715 - spente 0 - tolte 0 - negli elenchi 7715 {"caffe":333,"aspirapolvere":601,"altoparlanti":712,"cuffie":1367,"fotocamere":190,"telefoni":235,"portatili":104,"tablet":105,"smartwatch":233,"monitor":671,"rasoi":195,"friggitrici":200,"forni":166,"frigoriferi":835,"lavastoviglie":318,"lavatrici":659,"asciugatrici":182,"tv":551,"spazzolini":58}
