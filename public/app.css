@@ -434,6 +434,7 @@ button.kcard{border:0;font:inherit;cursor:pointer;width:100%}
 .rate input{display:block;width:100%;font:16px 'Plus Jakarta Sans',sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:4px}
 .rres{margin:10px 0}
 .bad{color:var(--hot)}
+.gt{width:100%;border-collapse:collapse;font-size:14px}.gt th,.gt td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .simtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
 .simtop div{border:1px solid var(--good);background:light-dark(#effbf6,#12352a);border-radius:16px;padding:12px}
 .simtop span,.simtop b{display:block}
