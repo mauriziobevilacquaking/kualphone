@@ -754,3 +754,6 @@ body.pzon{overflow:hidden}
 .pzcard{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
 .pzcard small{display:block;font-weight:700;color:light-dark(#0b7a54,#7be0b6)}.pzcard b{display:block;font-size:28px;line-height:1.1}.pzcard em{font-style:normal;font-size:13px;opacity:.7}
 .pzcard .go{flex:none;background:linear-gradient(135deg,#0fb36f,#0a8f9a);color:#fff;font-weight:800;border-radius:999px;padding:13px 18px;white-space:nowrap}
+
+/* 21/12: codici e parole lunghissime non devono allargare la pagina sul telefono */
+.icsp td,.phero h1,.kvg b,.pzn{overflow-wrap:anywhere}
