@@ -429,3 +429,11 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Dubbi, NON bloccati (annunci eBay Spagna con più varianti, nessuna prova che siano sbagliati): 960104947447 (Galaxy A42 5G a 162 €), 900061118008 (Xiaomi 14T Pro, il titolo dice "Snapdragon" ma il telefono è MediaTek), 920228000507 (Honor 90 5G).
 - Causa ricorrente: schede con nome generico ("Philips 4 bevande", "Philips P Line", "LG NanoCell", "Candy RapidÓ") prendono annunci di modelli diversi: andrebbe corretto l'abbinamento nel codice.
 - Controllo AI di GitHub: sempre fermo (servizio chiuso, 0 controllati su 496). 910 prodotti con prezzo.
+
+## 21/12 pomeriggio – "pochi prodotti": Kelkoo ora cerca per codice a barre
+- Maurizio: pochi prodotti in tutte le categorie. Causa: archivio 6.642 schede ma il sito mostra solo quelle con un prezzo vero (903). Kelkoo si interrogava solo per nome, spesso oltre i 50 caratteri ammessi.
+- `kelkoo()` in `aggiorna.js`: prima `filterBy=codeEan:` (20 schede per richiesta, 9.353 codici, 468 richieste, ~2 minuti), poi per nome. Prova sul ramo `prova-kelkoo`: 1.108 prodotti dalla sola Kelkoo, unione con gli altri ~1.350 (prima 961). Lette le 385 schede nuove: quasi tutte giuste; aggiunto controllo Pro/Plus/Max/Lite nel titolo.
+- Ora si scartano anche le offerte Kelkoo usate/ricondizionate o non disponibili (~450 a giro: prima non si guardava).
+- `SOLO=kelkoo node tools/prezzi/aggiorna.js` prova una sola fonte. Ricerca per codice modello provata e tolta (12 prodotti in 5 minuti).
+- `icecat.yml`: il giro del 21/12 notte era fallito ("Scheda non trovata" su 57+ schede Xiaomi del negozio); ora dopo l'importazione gira anche `catalogo-negozi.js`.
+- Da fare: creare schede per i prodotti nuovi che i negozi vendono e che non sono in archivio (feed Kelkoo per categoria); altri negozi Awin quando approvano.
