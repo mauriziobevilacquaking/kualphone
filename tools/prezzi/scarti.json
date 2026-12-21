@@ -1,23 +1,23 @@
 {
- "agg": "2026-12-21T10:38:23.768Z",
- "totale_scartati": 27924,
+ "agg": "2026-12-21T13:44:09.586Z",
+ "totale_scartati": 28309,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 75,
-  "eBay | annuncio: venditore con poche recensioni": 70,
-  "eBay | nome: titolo da accessorio/usato": 40,
-  "eBay | nome: marca assente": 16,
-  "eBay | nome: modello diverso": 212,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 10,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 129,
+  "eBay | annuncio: venditore con poche recensioni": 33,
+  "eBay | nome: modello diverso": 521,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 47,
+  "eBay | nome: titolo da accessorio/usato": 47,
+  "eBay | nome: marca assente": 23,
   "Xiaomi IT | non disponibile": 670,
-  "Xiaomi IT | nessun prodotto del catalogo": 294,
+  "Xiaomi IT | nessun prodotto del catalogo": 297,
   "Xiaomi IT | accessorio o ricambio": 144,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "GSMnet IT | negozio di accessori": 26153,
-  "eBay | controllo finale: non è il prodotto": 37,
+  "eBay | controllo finale: non è il prodotto": 40,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "eBay | verifica: versione 4G, non 5G": 3,
-  "eBay | verifica: altra versione (v)": 1,
+  "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: spedito dall'estero": 29,
@@ -26,7 +26,7 @@
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 8,
   "eBay | verifica: altra versione (plus)": 2,
-  "eBay | verifica: annuncio non trovato (404)": 6,
+  "eBay | verifica: annuncio non trovato (404)": 7,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
@@ -34,19 +34,15 @@
   "eBay | verifica: altra sigla (g53f)": 1,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 10,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
-  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
-  "Ecoportatil | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 13,
-  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 23,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 15,
+  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 25,
   "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": 1,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
@@ -82,33 +78,33 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Ariete 1380 macchina per espresso in metallo, caffè macinato e cialde ESE, argen",
-   "Ariete Macchina Caffè 1380 Polvere Cialde ESE Cappuccino 1-2 Tazze 1300W Silver",
-   "CAFFE ESPRESSO ARIETE 1380 MACCHINA SLIM IN METALO CIALDE ESE E MACINATO ",
-   "ARIETE METAL MACCHINA PER CAFFE' ESPRESSO POLVERE E CIALDE CAPPUCCINATORE 15 BAR",
-   "Macchina da caffè Ariete 1380 15 bar, polvere e cialde ESE, cappuccinatore"
-  ],
-  "eBay | nome: marca assente": [
-   "MACCHINA PER CAFFE' ESPRESSO METAL 1380/10",
-   "AIRFRYER SERIE 3000 FRIGGITRICE AD ARIA DOPPIO CESTELLO 9L RAPID NERO",
-   "FRIGGITRICE AIRY FRYER OVEN 11 LT (ARI4619) NERO",
-   "Easy Fry Mega, Friggitrice Ad Aria Versatile 7,5L/2Kg per 8 Persone, 1700-2020W,",
-   "2 Contenitori con Manico per Airy Fryer Dual 4624"
-  ],
   "eBay | nome: modello diverso": [
-   "Ariete macchina da caffè espresso manuale 1300W 1,1L argento",
-   "Ariete Macchina per caffè espresso Metal 1380 Espresso",
-   "Diffusore completo originale krups dolcegusto mini me kp120/kp123",
-   "Macchina caffè Krups KP123BK DOLCE GUSTO Mini Me Grey e Black Grey e B",
-   "De’Longhi Magnifica Start - Macchina Automatica per Caffè in Chicchi, 4 bevan..."
+   "INDESIT MWI120GX MICROONDE DA INCASSO 25 LT GRILL ACCIAIO INOX",
+   "INDESIT MWI120GX FORNO MICROONDE DA INCASSO GRILL 800 W INOX",
+   "INDESIT MWI120GX FORNO A MICROONDE CON GRILL DA INCASSO 800 W INOX 60 CM",
+   "Philips OneBlade Pro 360 Face + Body QP6552/15 Rade, Regola e Rifinisce la Barba",
+   "Philips HC5630/15 Hairclipper series 5000 Regolacapelli rete/ricaricabile"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Cafetera Magnifica Start ECAM220.60.B | Reacondicionada",
-   "Metallfettfilter Bauknecht 481248058402 505x178mm für Mikrowelle mit Dunstabzug",
-   "Philips Airfryer XL 6,2L Heißluftfritteuse 1700W 12 Programme Rapid Air",
-   "Philips 2000 series NA231/00 Airfryer 6.2 L (Silver)",
-   "Moule Silicone Air Fryer Pour Philips Airfryer Série 3000 XL Hd9270/90 De 6,2L,"
+   "Philips OneBlade 360 Face+Body Set Trimmer,QP2830/20, Li-ion 100% OVP",
+   "Ersatzklingen für Philips OneBlade Rasier Kopf Klinge QP2520/QP2530/QP2630 1-6x",
+   "Ersatzklingen für Philips OneBlade Rasier Kopf Klinge QP2520/QP2530/QP2630 1-6x",
+   "Philips Bodygroom 3000er-Serie – Herrentrimmer mit Dreifachschutz-Rasiersystem",
+   "Philips OneBlade Pro 360 QP6542/15 Viso e Corpo"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Philips Shaver 5000X Series Rasoio elettrico Wet and Dry tecnologia Skin Protect",
+   "Philips Shaver 5000X Series Rasoio elettrico Wet and Dry con tecnologia Skin",
+   "Philips Shaver 5000X Series Rasoio elettrico Wet and Dry tecnologia Skin Protect",
+   "Philips Shaver Series 7000 S7886/35 Rasoio Elettrico Wet&Dry Tecnologia Skin",
+   "Philips Shaver Series 7000 S7886/35 Rasoio Elettrico Wet&Dry Tecnologia Skin"
+  ],
+  "eBay | nome: marca assente": [
+   "Shaver Serie 5000 Rasoio Elettrico Wet & Dry (modello S5898/50)",
+   "Nose Trimmer Serie 3000 Rifinitore per Peli di Naso, Orecchie e",
+   "Nose Trimmer Serie 3000 Rifinitore per Peli Del Naso, Orecchie E Sopracciglia",
+   "Nose Trimmer Serie 3000 Rifinitore per Peli Del Naso, Orecchie E Sopracciglia",
+   "Nose Trimmer Serie 3000 Rifinitore per Peli di Naso Orecchie e Sopracciglia"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -121,8 +117,8 @@
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Frost Purple",
-   "Xiaomi Clip Sand Gold"
+   "Xiaomi Clip Pearl White",
+   "Xiaomi Clip Graphite Black"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
@@ -166,6 +162,7 @@
    "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
   ],
   "eBay | verifica: altra versione (v)": [
+   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon",
    "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
   ],
   "eBay | verifica: altra versione (a)": [
@@ -248,8 +245,6 @@
   ],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Ecoportatil | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
@@ -258,9 +253,7 @@
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Xiaomi Smart Band 10 Pearl White"
   ],
-  "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": [],
