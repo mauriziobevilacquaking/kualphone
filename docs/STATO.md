@@ -461,3 +461,7 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Una scheda senza offerte esce dagli elenchi subito e si cancella dopo 14 giorni; se torna in vendita riprende lo stesso indirizzo (`tools/icecat/feed-cache.json`).
 - Ordine delle liste: chi ha pochi dati o è un cellulare a tasti non passa più davanti solo perché costa poco.
 - Attenzione: il repo pesa ~615 MB e cresce a ogni giro (pagine .html rifatte 8 volte al giorno).
+
+## 21/12 notte: filtri e loghi SIM
+- Filtri SIM in tre tendine (Operatore, Mostra, Ordina per). Loghi: icona ufficiale del sito di ogni operatore (PosteMobile: poste.it; Kena non ha un'icona leggibile, resta la lettera K).
+- TikTok: vedi docs/SOCIAL.md.

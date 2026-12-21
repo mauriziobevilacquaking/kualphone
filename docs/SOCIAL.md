@@ -66,3 +66,8 @@ Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post c
 - DA FARE prima del 1/1: i post di gennaio hanno prezzi "visti il 16/12" (anche dentro le immagini): sostituirli con contenuti senza prezzo o aggiornati, massimo 20 al mese, prima i video.
 - 21/12 sera: nuovo Reel/TikTok `public/social/video/quale-prenderesti.mp4` (12 s, senza voce, musica da aggiungere nell'app; sorgente `social/video/reel-quale.py`). Da pubblicare a mano.
 - 21/12: Maurizio trova la voce Kokoro troppo robotica: video senza voce, con musica originale (`social/video/musica.py`). Versioni: `*-musica.mp4`.
+
+## 21/12 notte – TikTok (chiesto da Maurizio: sistema profilo e pubblica)
+- Profilo @kualphone.com senza foto, bio e video. Nel browser del computer è collegato l'account personale (Chrome: nessuno); il riquadro password non funziona sulla pagina di accesso di TikTok.
+- A mano (Maurizio): foto `social/immagine-profilo.png`, bio (max 80): "📱 Il telefono giusto al prezzo giusto / Confronta i negozi su kualphone.com"; primo video `quale-prenderesti-musica.mp4`.
+- Metricool: il TikTok del 22/12 (limite gratuito) spostato al 2/1 ore 19:30 con `presentazione-musica.mp4`.
