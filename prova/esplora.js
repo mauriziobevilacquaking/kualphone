@@ -1,7 +1,0 @@
-const fs=require("fs"),zlib=require("zlib");const T=process.env.KELKOO_TOKEN,B="https://api.kelkoogroup.net/publisher/shopping/v2/feeds/offers?country=it&format=json&fieldsAlias=all&categoryId=";
-const C={telefoni:[100020213],tv:[100311823],smartwatch:[100570713],cuffie:[120901,100216423],portatili:[113501],monitor:[114401],lavatrici:[146601,100283423],asciugatrici:[145401],frigoriferi:[145801,146401],lavastoviglie:[145101],aspirapolvere:[146501],caffe:[147101],friggitrici:[147201],forni:[146201],rasoi:[147401],spazzolini:[147501],fotocamere:[124901],altoparlanti:[122301]};
-(async()=>{const out=[];let camp=[];
-for(const [k,ids] of Object.entries(C))for(const id of ids){const r=await fetch(B+id,{headers:{Authorization:"Bearer "+T,"Accept-Encoding":"gzip"}});if(!r.ok){console.log(k,id,r.status,(await r.text()).slice(0,200));continue}
-const L=await r.json();console.log(k,id,L.length,r.headers.get("x-quota-remaining"));camp.push(...L.slice(0,2));
-for(const o of L)out.push([k,id,o.title,o.price,o.deliveryCost,o.condition,o.availabilityStatus,o.brand&&o.brand.name,(o.code&&(o.code.ean||o.code.gtin))||"",(o.code&&o.code.mpn)||"",o.merchant&&o.merchant.name,(o.images||[]).length,(o.description||"").length,Object.keys(o.features||{}).join(","),o.merchantProvidedCategory||"",o.sellerName||""])}
-fs.writeFileSync("prova/feed.json.gz",zlib.gzipSync(JSON.stringify(out)));fs.writeFileSync("prova/campione.json",JSON.stringify(camp,null,1))})()

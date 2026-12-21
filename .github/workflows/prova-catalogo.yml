@@ -8,7 +8,7 @@ permissions:
 jobs:
   prova:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,7 +16,7 @@ jobs:
           node-version: 22
       - env:
           KELKOO_TOKEN: ${{ secrets.KELKOO_TOKEN }}
-        run: node prova/esplora.js
+        run: node tools/prezzi/feed-kelkoo.js --subito 2>&1 | tee prova/registro.txt
       - run: |
           git config user.name "KualPhone bot"; git config user.email "bot@kualphone.com"
-          git add prova && git commit -m "Risultato prova" && git push
+          git add -A prova public/data tools/prezzi tools/icecat && git commit -m "Risultato prova" && git push

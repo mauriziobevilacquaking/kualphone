@@ -18,6 +18,8 @@ const CAT = (() => {
     const cats = JSON.parse(fs.readFileSync(path.join(dir, "catalogo.json"), "utf8")).cats || [];
     for (const c of cats) for (const t of (() => { const m = path.join(ROOT, "tools", "icecat", "cat-completo", c.k + ".json"); return JSON.parse(fs.readFileSync(fs.existsSync(m) ? m : path.join(dir, "cat", c.k + ".json"), "utf8")); })()) out.push({ k: "scheda:" + t.id, n: t.n, b: t.b, c: c.k, ice: 1 });
     for (const f of fs.readdirSync(path.join(dir, "p"))) for (const [id, p] of Object.entries(JSON.parse(fs.readFileSync(path.join(dir, "p", f), "utf8")))) { for (const g of p.gtin || []) GTIN.set(String(g).replace(/^0+/, ""), "scheda:" + id); if (p.code && String(p.code).length >= 5) MPN.set(String(p.code).toLowerCase().replace(/[^a-z0-9]/g, ""), "scheda:" + id); }
+    // codici a barre di altri colori/memorie dello stesso modello (li trova feed-kelkoo.js)
+    try { for (const [g, id] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, "gtin-extra.json"), "utf8")))) if (!GTIN.has(g)) GTIN.set(g, "scheda:" + id); } catch (e) {}
   } catch (e) { console.log("catalogo Icecat non letto:", e.message); }
   return out;
 })();

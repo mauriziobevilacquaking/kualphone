@@ -234,24 +234,25 @@ function applica() {
     const D = DEFS[c.k]; if (!D) continue;
     const fp = path.join(PUB, "cat", c.k + ".json"), got = {};
     let L = rd(fp);
+    const FD = L.filter(t => t.fd); L = L.filter(t => !t.fd);   // schede nate dai negozi (feed-kelkoo.js): hanno già prezzo e filtri, non vanno nell'archivio
     // Vetrina: sul sito restano solo prodotti con un prezzo vero e non di vecchia produzione. L'elenco completo resta in tools/icecat/cat-completo
     // (così un prodotto torna da solo appena ha di nuovo un prezzo, e ricompare dopo ogni importazione Icecat).
     const MPf = path.join(__dirname, "cat-completo", c.k + ".json"); let M = []; try { M = rd(MPf); } catch (e) {}
-    const mi = new Map(M.map(t => [t.id, t])); for (const t of L) mi.set(t.id, { ...(mi.get(t.id) || {}), ...t }); M = [...mi.values()];
+    const mi = new Map(M.map(t => [t.id, t])); for (const t of L) mi.set(t.id, { ...(mi.get(t.id) || {}), ...t }); M = [...mi.values()].filter(t => !t.fd);
     fs.mkdirSync(path.dirname(MPf), { recursive: true }); fs.writeFileSync(MPf, JSON.stringify(M));
     const n0 = M.length; L = M.filter(t => !FUORI.has(t.id) && (!VETRINA || t.neg || PREZZATO(t.id))); c.cnt = L.length; if (n0 > L.length) console.log("Fuori vetrina (senza prezzo o vecchi) tolti da", c.k + ":", n0 - L.length, "- restano", L.length);
     for (const t of L) {
       const s = P[t.id]; if (!s || !s.sp) continue; t.f = t.f || {};
       for (const d of D) { const v = leggi(s.sp, d); if (v === undefined) delete t.f[d.k]; else { t.f[d.k] = v; got[d.k] = (got[d.k] || 0) + 1 } }
     }
-    fs.writeFileSync(fp, JSON.stringify(L));
+    L = L.concat(FD); c.cnt = L.length; fs.writeFileSync(fp, JSON.stringify(L));
     const mio = new Set(D.map(d => d.k));
     c.fil = c.fil.filter(F => !mio.has(F.k));
     for (const d of D) {
-      if ((got[d.k] || 0) < Math.max(3, L.length * 0.15)) continue;
+      if ((got[d.k] || 0) < Math.max(3, (L.length - FD.length) * 0.15)) continue;
       c.fil.push({ k: d.k, l: d.l, u: d.u, o: d.o, un: d.un });
     }
-    tot[c.k] = D.filter(d => (got[d.k] || 0) >= Math.max(3, L.length * 0.15)).length;
+    tot[c.k] = D.filter(d => (got[d.k] || 0) >= Math.max(3, (L.length - FD.length) * 0.15)).length;
   }
   fs.writeFileSync(cp, JSON.stringify(cg));
   return tot;
