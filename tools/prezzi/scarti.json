@@ -1,26 +1,26 @@
 {
- "agg": "2026-12-21T02:08:05.405Z",
- "totale_scartati": 28147,
+ "agg": "2026-12-21T04:28:33.277Z",
+ "totale_scartati": 27543,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 104,
-  "eBay | annuncio: venditore con poche recensioni": 42,
-  "eBay | nome: modello diverso": 379,
-  "eBay | nome: titolo da accessorio/usato": 89,
-  "eBay | nome: marca assente": 50,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 21,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 17,
+  "eBay | annuncio: venditore con poche recensioni": 9,
+  "eBay | controllo modello in cache: diverso": 1,
+  "eBay | nome: modello diverso": 37,
+  "eBay | nome: titolo da accessorio/usato": 22,
+  "eBay | nome: marca assente": 1,
   "Xiaomi IT | non disponibile": 666,
   "Xiaomi IT | nessun prodotto del catalogo": 295,
   "Xiaomi IT | accessorio o ricambio": 145,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "GSMnet IT | negozio di accessori": 26153,
-  "eBay | controllo finale: non è il prodotto": 31,
+  "eBay | controllo finale: non è il prodotto": 30,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "eBay | verifica: versione 4G, non 5G": 3,
   "eBay | verifica: altra versione (v)": 1,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: spedito dall'estero": 29,
+  "eBay | verifica: spedito dall'estero": 24,
   "eBay | verifica: venditore con feedback sotto il 98%": 13,
   "eBay | verifica: esaurito": 6,
   "eBay | verifica: altra serie (redmi)": 4,
@@ -37,17 +37,16 @@
   "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 13,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 15,
   "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 25,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
-  "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": 1,
   "eBay | controllo finale: bloccato: TV Samsung 43\" UE43U7000H, la scheda e' il 55\" UE55U7000F": 1
  },
  "esempi": {
@@ -65,33 +64,25 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
+  "eBay | controllo modello in cache: diverso": [
+   "Ariete 2757 22V Lithium scopa elettrica senza fili 2 in 1 rossa e grigia"
+  ],
   "eBay | nome: modello diverso": [
-   "Candy Brava CDPH 2L1049W-01 Lavastoviglie SLIM Libera installazione 10 coperti",
-   "Candy Brava CDPH 2L1049W-01 Lavastoviglie SLIM Libera installazione 10 coperti",
-   "Akku für Xiaomi Mijia Sweeping Vacuum Cleaner 2C Saugroboter 14,4v 2600mAh/37Wh ",
-   "Für Xiaomi für Mijia G9 kompatible waschbare Staubsaugerfilter 6 Stück Set",
-   "Waschbarer Staubsauger Zubeh?r f��r Xiaomi f��r Mijia G9 4er Pack Set"
+   "De’Longhi Magnifica S Smart Automatica/Manuale Macchina per espresso 1,8 L",
+   "Ariete 1342 Macchina Caffè Americano 12 tazze a 24 ore 00M134205AR0",
+   "Philips 7000 Food processor 3.4l machine 4 in 1 setup Robot da cucina HR7778/00",
+   "Philips Series 2300 LatteGo EP2334/10 Macchina da caffè automatica, 4 bevande, 1",
+   "Macchina da caffè Philips EP2334/10 automatica, LatteGo, 4 bevande, 1,8 L"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Robot aspirador de repuesto para Xiaomi 6MAX",
-   "Per Xiaomi 6MAX Robot Aspirapolvere Pattumiera Lavabile Riutilizzabile per",
-   "Robot aspirador de repuesto desmontable y",
-   "BekabA Kit di 17 ricambi per Xiaomi Robot H50/H50 Pro Vacuum – 2 spazzole",
-   "BekabA Kit di 17 ricambi per Xiaomi Robot H50/H50 Pro Vacuum – 2 spazzole"
+   "Philips Eco Conscious Edition HD5120/00 Macchina da caffè con filtro, 1,2 l",
+   "Philips Eco Conscious Edition HD5120/00 Macchina da caffè con filtro, 1,2 l",
+   "Krups KM4689 Macchina da caffè con filtro 1,25 L 850 W",
+   "Krups KM4689 Macchina da caffè con filtro 1,25 L",
+   "Ariete 1342 Macchina per Caffè Americano - 12 tazze - Caraffa in vetro temperato"
   ],
   "eBay | nome: marca assente": [
-   "H50 Pro Saugroboter Wischfunktion, 15000Pa Saugkraft Ausziehbare Seitenbürste Heißluft",
-   "Función de fregona robot aspirador H50 Pro, cepillo lateral extensible de succión de 15000",
-   "ASPIRAPOLVERE SENZA FILO VACUUM CLEANER MI HANDHELD CORDLESS P30 - BIANCO (49387",
-   "ASPIRAPOLVERE SENZA FILO VACUUM CLEANER MI HANDHELD CORDLESS P30 - BIANCO (49387",
-   "ASPIRAPOLVERE SENZA FILO VACUUM CLEANER MI HANDHELD CORDLESS P30 - BIANCO (49387"
-  ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Vacuum Cleaner G30 Max EU XIAOMI",
-   "Xiaomi Robot Aspirapolvere S40 Pro Bianco",
-   "Xiaomi Robot Vacuum X20 Max (BHR9220EU) Saugroboter schwarz - duales Moppsystem",
-   "Xiaomi Robot Vacuum X20 Max EU Xiaomi Roboterstaubsauger X20 Max Staubsauger",
-   "Xiaomi Robot Vacuum X20 Max (BHR9220EU) Saugroboter schwarz - duales Moppsystem"
+   "Ecam220.22.gb delonghi macchina da caffè automatica magnifica start con pannello"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -233,12 +224,12 @@
   "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
   ],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
@@ -248,9 +239,6 @@
   ],
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": [
    "Nuovo Sigillato Samsung Galaxy S20 Ultra 5G 128GB+12GB RAM Smartphone Sbloccato"
-  ],
-  "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": [
-   "Lenovo Tab One Mediatek 64 GB 8.7\" 4 GB Wi-Fi 5 (802.11ac) Android 14 Grigio"
   ],
   "eBay | controllo finale: bloccato: TV Samsung 43\" UE43U7000H, la scheda e' il 55\" UE55U7000F": [
    "PROMOZIONE Samsung TV 43  CRYSTAL UHD Cod. UE43U7000HUXZT"
