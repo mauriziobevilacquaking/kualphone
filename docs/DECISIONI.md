@@ -90,3 +90,7 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 ## 21/12 – SIM di tutti gli operatori (richiesta di Maurizio)
 - Mostrate subito senza aspettare Awin, con link al sito ufficiale senza affiliazione. Prezzi da pagine ufficiali e, dove non leggibili, da siti di confronto/notizie: la pagina invita a controllare sul sito dell'operatore.
 - Niente pagine separate "migliori SIM": riassunto per fascia in cima a /sim/ e guida costo-sim (evitano doppioni).
+
+## 21/12 notte
+- Post programmati in anticipo senza prezzi (i prezzi cambiano prima dell'uscita).
+- Il repo resta pubblico: da privato i minuti GitHub non bastano. Rivedere se si sposta il giro prezzi fuori da GitHub.

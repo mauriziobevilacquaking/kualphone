@@ -71,3 +71,9 @@ Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post c
 - Profilo @kualphone.com senza foto, bio e video. Nel browser del computer è collegato l'account personale (Chrome: nessuno); il riquadro password non funziona sulla pagina di accesso di TikTok.
 - A mano (Maurizio): foto `social/immagine-profilo.png`, bio (max 80): "📱 Il telefono giusto al prezzo giusto / Confronta i negozi su kualphone.com"; primo video `quale-prenderesti-musica.mp4`.
 - Metricool: il TikTok del 22/12 (limite gratuito) spostato al 2/1 ore 19:30 con `presentazione-musica.mp4`.
+
+## 21/12 notte – gennaio rifatto (Traffik)
+- Obiettivo: clic sul sito. Google è il canale principale, i social fanno da supporto. Niente prezzi nei post programmati in anticipo.
+- In uscita a gennaio (20): TikTok 2/1 e 9/1; Reel IG+FB 3/1 e 6/1; IG 8, 13, 19, 25/1; FB 10, 15, 20, 24/1; Pinterest 1, 4, 7, 12, 18, 22/1.
+- 22 vecchi post con prezzi: in bozza (testo "Bozza: prezzo vecchio"). Non riattivarli.
+- `social/genera-piano.js` mette i prezzi nei testi: non usarlo più per post programmati settimane prima.

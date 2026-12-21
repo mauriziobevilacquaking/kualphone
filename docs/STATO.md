@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 21/12 notte: post di gennaio e controlli (Traffik)
+- Metricool: i 41 post di gennaio con prezzi del 16/12 sono stati sostituiti (19, senza prezzo) o messi in bozza (22). Con il TikTok del 2/1 sono 20 post in uscita a gennaio: video, immagini e 6 pin verso guide e classifiche (`src/social/pin.py`). Dal 27 al 31/12 restano in coda i vecchi: non escono per il limite del piano.
+- SIM online: logo PosteMobile ok. Vodafone 9,95 e 11,95 confermate sulla pagina ufficiale. Kena 4,99 ora apre la sua pagina. Very 4,99 confermata da fonti di settore (il sito rifiuta il browser di Claude).
+- HONOR: testo di risposta ridato a Maurizio, da inviare lui (la sua casella non è collegata).
+- Repo: resta pubblico (da privato i lavori automatici si bloccano). Cercate chiavi scritte nei file (fuori da public/): solo riferimenti ai secrets nei workflow; la cronologia non è stata controllata.
+
 ## 21/12 sera: link SIM (segnalati da Maurizio)
 - Causa: tutti i tasti portavano alla home dell'operatore (`SIMU`). Ora ogni voce di `SIMX` ha il suo `u` (pagina ufficiale dell'offerta o del cambio operatore).
 - TIM Power Supreme 7,99: dal 20/12 non vale per Vodafone, ho., Fastweb (fonte MondoMobileWeb): resta "da WindTre o Very".
