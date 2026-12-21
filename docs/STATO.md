@@ -437,3 +437,5 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - `SOLO=kelkoo node tools/prezzi/aggiorna.js` prova una sola fonte. Ricerca per codice modello provata e tolta (12 prodotti in 5 minuti).
 - `icecat.yml`: il giro del 21/12 notte era fallito ("Scheda non trovata" su 57+ schede Xiaomi del negozio); ora dopo l'importazione gira anche `catalogo-negozi.js`.
 - Da fare: creare schede per i prodotti nuovi che i negozi vendono e che non sono in archivio (feed Kelkoo per categoria); altri negozi Awin quando approvano.
+- **Risultato (21/12 15:20)**: giro prezzi 50813600028 riuscito, 1.354 prodotti con prezzo e 1.299 visibili sul sito (prima 961 / 903). Telefoni 234, TV 111, smartwatch 54. "Controllo sito vero" verde.
+- Icecat riuscito (50827855691): seconda causa del blocco = schede già pubblicate che Icecat non ridà (86) restavano negli elenchi senza pagina. Ora `importa.js` le tiene, con lo stesso indirizzo. Archivio 6.706.
