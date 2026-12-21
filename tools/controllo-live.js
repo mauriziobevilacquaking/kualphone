@@ -8,7 +8,7 @@ const fs = require("fs"), path = require("path");
 const N = +process.argv[2] || 50;
 const UA = { "user-agent": "Mozilla/5.0 (Linux; Android 14; CPH2629) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36", "accept": "text/html,application/xhtml+xml,*/*;q=0.8", "accept-language": "it-IT,it;q=0.9" };
 const D = path.join(__dirname, "..", "public", "data");
-const ids = []; for (const c of JSON.parse(fs.readFileSync(path.join(D, "catalogo.json"), "utf8")).cats) for (const t of JSON.parse(fs.readFileSync(path.join(D, "cat", c.k + ".json"), "utf8"))) ids.push(t.id);
+const ids = [], negozi = []; for (const c of JSON.parse(fs.readFileSync(path.join(D, "catalogo.json"), "utf8")).cats) for (const t of JSON.parse(fs.readFileSync(path.join(D, "cat", c.k + ".json"), "utf8"))) if (t.fd) negozi.push(t.id); else ids.push(t.id);
 const mappa = JSON.parse(fs.readFileSync(path.join(__dirname, "slug", "mappa-completa.json"), "utf8"));
 const step = Math.max(1, Math.floor(ids.length / N)), campione = ids.filter((_, i) => i % step === 0).slice(0, N);
 const sm = fs.readdirSync(path.join(__dirname, "..", "public")).filter(f => /^sitemap-.*\.xml$/.test(f)).flatMap(f => (fs.readFileSync(path.join(__dirname, "..", "public", f), "utf8").match(/<loc>[^<]+/g) || []).map(x => new URL(x.slice(5)).pathname));
@@ -29,9 +29,17 @@ async function prova(base) {
     const h = r.status === 200 ? await r.text() : "";
     if (r.status !== 200) err.push(`${u} → ${r.status}`); else if (/<meta name="robots" content="[^"]*noindex/.test(h)) err.push(`${u} in sitemap ma noindex`);
   }
+  // schede nate dai negozi: la pagina la prepara functions/prodotto/[[path]].js, deve avere il suo codice, il titolo e almeno un prezzo
+  const neg = negozi.filter((_, i) => i % Math.max(1, Math.floor(negozi.length / 30)) === 0).slice(0, 30);
+  for (const id of neg) {
+    const r = await fetch(`${base}/prodotto/${id}/`, { redirect: "manual", headers: UA });
+    if (r.status === 403) { f403++; continue; }
+    const h = r.status === 200 ? await r.text() : "";
+    if (r.status !== 200 || !h.includes(`name="kp-id" content="${id}"`) || !/"@type":"AggregateOffer"/.test(h) || !/<h1>/.test(h)) err.push(`/prodotto/${id}/ → ${r.status} pagina incompleta`);
+  }
   const a = await fetch(base + "/api/storico?k=scheda:samsung-galaxy-a57-5g", { headers: UA });
   if (a.status === 403) f403++; else if (a.status !== 200) err.push("/api/storico → " + a.status);
-  return { base, provate: campione.length * 2 + smc.length + 1, errori: err, bloccate_403: f403 };
+  return { base, provate: campione.length * 2 + smc.length + neg.length + 1, errori: err, bloccate_403: f403 };
 }
 (async () => {
   let r = await prova("https://kualphone.com"), out = [r];
