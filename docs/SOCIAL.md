@@ -65,3 +65,4 @@ Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post c
 - Reel del 22/12: mandato a Maurizio il video da pubblicare a mano.
 - DA FARE prima del 1/1: i post di gennaio hanno prezzi "visti il 16/12" (anche dentro le immagini): sostituirli con contenuti senza prezzo o aggiornati, massimo 20 al mese, prima i video.
 - 21/12 sera: nuovo Reel/TikTok `public/social/video/quale-prenderesti.mp4` (12 s, senza voce, musica da aggiungere nell'app; sorgente `social/video/reel-quale.py`). Da pubblicare a mano.
+- 21/12: Maurizio trova la voce Kokoro troppo robotica: video senza voce, con musica originale (`social/video/musica.py`). Versioni: `*-musica.mp4`.
