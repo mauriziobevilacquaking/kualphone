@@ -1,25 +1,24 @@
 {
- "agg": "2026-12-21T16:23:57.766Z",
- "totale_scartati": 30763,
+ "agg": "2026-12-21T18:16:14.034Z",
+ "totale_scartati": 28614,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 379,
-  "eBay | annuncio: venditore con poche recensioni": 111,
-  "eBay | controllo modello in cache: diverso": 2,
-  "eBay | nome: modello diverso": 1838,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 136,
-  "eBay | nome: marca assente": 98,
-  "eBay | nome: titolo da accessorio/usato": 241,
-  "Xiaomi IT | non disponibile": 670,
-  "Xiaomi IT | nessun prodotto del catalogo": 293,
-  "Xiaomi IT | accessorio o ricambio": 144,
-  "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
-  "GSMnet IT | negozio di accessori": 26153,
-  "Kelkoo | ricambio o usato": 16,
-  "Kelkoo | non nuovo": 459,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 221,
+  "eBay | annuncio: venditore con poche recensioni": 22,
+  "eBay | nome: modello diverso": 543,
+  "eBay | nome: marca assente": 27,
+  "eBay | nome: titolo da accessorio/usato": 27,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 10,
+  "Xiaomi IT | non disponibile": 624,
+  "Xiaomi IT | nessun prodotto del catalogo": 336,
+  "Xiaomi IT | accessorio o ricambio": 143,
+  "Xiaomi IT | prezzo troppo basso (accessorio?)": 12,
+  "GSMnet IT | negozio di accessori": 25990,
+  "Kelkoo | ricambio o usato": 22,
+  "Kelkoo | non nuovo": 423,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
-  "Kelkoo | manca la versione (fe)": 1,
-  "Kelkoo | manca la versione (plus)": 3,
+  "Kelkoo | manca la versione (fe)": 3,
+  "Kelkoo | manca la versione (plus)": 6,
   "eBay | controllo finale: non è il prodotto": 54,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
@@ -27,7 +26,7 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: spedito dall'estero": 32,
+  "eBay | verifica: spedito dall'estero": 34,
   "eBay | verifica: venditore con feedback sotto il 98%": 9,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 9,
@@ -39,7 +38,7 @@
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: annuncio non trovato (404)": 2,
   "eBay | verifica: altra sigla (g53f)": 1,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 13,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
@@ -49,8 +48,9 @@
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 13,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 8,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
   "eBay | controllo finale: bloccato: Galaxy A17 4G, non la versione 5G": 1,
@@ -84,37 +84,33 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
-  "eBay | controllo modello in cache: diverso": [
-   "Philips E Line 325E1C/00 Monitor PC 80 cm (31.5\") 2560 x 1440 Pixel Quad HD L...",
-   "Philips Evnia 8000 49M2C8900/00 Monitor PC 124,2 cm (48.9\") 5120 x 1440 Pixel..."
-  ],
   "eBay | nome: modello diverso": [
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
-   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO ",
-   "Samsung Galaxy S25 Enterprise Edition 15,8 cm (6.2\") Doppia SIM Android 15 5G",
-   "Samsung Galaxy S25 Enterprise Edition 15,8 cm (6.2\") Doppia SIM Android 15 5G US"
-  ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones",
-   "Neu Samsung Galaxy S25+ Plus 12+256GB Ohne SIM-Lock Smartphone - Ohne Vertrag",
-   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag",
-   "Samsung SM-S931B Galaxy S25 5G Enterprise Edition 128GB 12GB RAM Silber shadow D"
+   "TCL P80 Pro Nxtpaper 5G Midnight Blue 256GB Memoria 8GB Ram Display 6.83\" 50Mpx",
+   "TCL P80 PRO NXTPAPER 5G 8+256GB 6.83\" MIDNIGHT BLUE ITALIA",
+   "Smartphone TCL P80 Pro 8/256GB midnight blue",
+   "TCL P80 Pro Nxtpaper 8+256GB 6.83\" 5G Midnight Blue DS ITA",
+   "OPPO A7 Pro 5G AI 6.57\" 6GB/256GB 110010352143 Android 16.0 Shine Titanium"
   ],
   "eBay | nome: marca assente": [
-   "Galaxy S25 128GB Enterprise Edition, Handy",
-   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE",
-   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE",
-   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0009ES",
-   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0009ES"
+   "Smartphone 6,83\" P80 PRO NXTPAPER 5G Midnight blue ( 256GB Ram 8GB Batteria 580",
+   "Smartphone 6,83\" P80 5G Midnight blue ( 128GB Ram 8GB Batteria 5000mAh ) T853K",
+   "Smartphone 6,83\" P80 PRO NXTPAPER 5G Midnight blue ( 256GB Ram 8GB Batteria 580",
+   "Smartphone 6,83\" P80 ULTRA NXTPAPER 5G Midnight blue ( 512GB Ram 8GB Batteria 5",
+   "TV QLED 32\" TV F PRO 32 2026 HD SMART TV WIFI DVB-T2/S2 FIRE TV"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Samsung Galaxy S22 Ultra 5G 128GB Bianco 8GB RAM – Usato Testato T00092",
-   "Samsung Galaxy S22 Ultra 5G SM-S908U 256GB+8GB Burgundy NUOVO GARANZIA ITALIA ",
-   "Samsung Galaxy S22 Ultra 5G SM-S908U 256GB+8GB 6,8\" Burgundy NUOVO SIGILLATO",
-   "Samsung Galaxy S22 Ultra 5G SM-S908U 256GB+8GB 6,8\" Burgundy NUOVO SIGILLATO",
-   "Samsung Galaxy S22 Ultra 5G 128GB Bianco 8GB RAM – Usato Testato T00092"
+   "Vivo V70 FE Special Edition 8+256GB Ocean Blue + Bud Air 3 e alimentatore",
+   "Vivo V70 FE Special Edition 8+256GB Viola + Bud Air 3 e alimentatore",
+   "Vivo V70 FE Special Edition 8+256GB Ocean Blue + Bud Air 3 e alimentatore",
+   "Vivo V70 FE Special Edition 8+256GB Viola + Bud Air 3 e alimentatore",
+   "Motorola Signature 27 | 512GB / 256GB | TODOS los colores y variantes | Global | eSIM"
+  ],
+  "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "Xiaomi 65 Zoll QLED 4K UHD Smart TV A Pro 2026 WLAN Netflix Google Fernseher",
+   "6941948705807 TV A Pro 2026 65 XIAOMI",
+   "Xiaomi 55 Zoll A Pro 4K UHD QLED Smart TV Fire TV HDR10+ Google TV Fernseher 🌟",
+   "Hisense 43A6S 109,2 cm (43\") 4K Ultra HD Smart TV Wi-Fi Czarny Hisense",
+   "TV QLED HISENSE 100E7Q PRO (2025) 100\" (253 cm) - 144Hz, Smart TV"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -124,11 +120,11 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Pearl White",
-   "Xiaomi Clip Graphite Black"
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
+   "Xiaomi Clip Frost Purple",
+   "Xiaomi Clip Sand Gold"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
@@ -140,16 +136,16 @@
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
    "Xiaomi TV Stick 4K (2nd Gen)",
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
+   "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones Black",
-   "Xiaomi Type-C Earphones White"
+   "Xiaomi Type-C Earphones Black"
   ],
   "GSMnet IT | negozio di accessori": [
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro",
-   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Verde Scuro",
-   "Custodia per Oppo Reno15 FS / Reno15 F, Techsuit, Magskin Book, Nera",
-   "Custodia per Xiaomi Poco M8 Pro / Redmi Note 15 Pro+ 5G, Techsuit, eFold, Nera"
+   "Caricabatterie Wireless UGREEN W713 2in1, 25W, Blu",
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Rossa",
+   "Custodia per Honor Magic8 Lite, Techsuit, Magic Shield, Rossa"
   ],
   "Kelkoo | ricambio o usato": [
    "Amazfit Bip 6 Black 5 cm (1.97'') AMOLED Digitale 390 x 450 Pixel Touch screen Nero GPS (s",
@@ -172,12 +168,16 @@
    "SHOKZ - OpenRun Auricolare Stereo Bluetooth con Cavo e Archetti Colore Nero"
   ],
   "Kelkoo | manca la versione (fe)": [
-   "Samsung Galaxy Tab S 128 GB - Tablet (SM-X526BZAREUE)"
+   "Samsung Galaxy Tab S 128 GB - Tablet (SM-X526BZAREUE)",
+   "Samsung Galaxy SM-S741BLGDEUE smartphone 17 cm (6.7\") Doppia SIM Android 17 5G USB tipo-C ",
+   "Samsung Galaxy SM-S741BZKDEUE smartphone 17 cm (6.7\") Doppia SIM Android 17 5G USB tipo-C "
   ],
   "Kelkoo | manca la versione (plus)": [
    "Vivo Mobile - V70 FE - Smartphone - 5G - Blu - 256 GB",
    "POLY Voyager 4310 Cuffie PC Wireless Bluetooth 5.2, Microfono Integrato, Adattatore USB-A,",
-   "POLY Cuffie Pc Voyager 4310-nero"
+   "POLY Cuffie Pc Voyager 4310-nero",
+   "VIVO MOBILE Smartphone V70 Fe 8+512 Special Pack-ocean Blue",
+   "HP Cuffie VOYAGER 4310 Nero"
   ],
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
@@ -303,6 +303,9 @@
   "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
+  ],
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
   ],
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Ⓜ️🔵🔵🔵 Hoover HFX10P 011 - Scopa elettrica senza filo HFX Senza sacco, SVUOTAMENTO SUPER"
