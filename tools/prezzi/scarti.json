@@ -1,19 +1,19 @@
 {
- "agg": "2026-12-20T22:23:11.813Z",
- "totale_scartati": 27592,
+ "agg": "2026-12-21T02:08:05.405Z",
+ "totale_scartati": 28147,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 39,
-  "eBay | annuncio: venditore con poche recensioni": 15,
-  "eBay | controllo modello in cache: diverso": 1,
-  "eBay | nome: modello diverso": 82,
-  "eBay | nome: marca assente": 8,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 2,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 104,
+  "eBay | annuncio: venditore con poche recensioni": 42,
+  "eBay | nome: modello diverso": 379,
+  "eBay | nome: titolo da accessorio/usato": 89,
+  "eBay | nome: marca assente": 50,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 21,
   "Xiaomi IT | non disponibile": 666,
   "Xiaomi IT | nessun prodotto del catalogo": 295,
   "Xiaomi IT | accessorio o ricambio": 145,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "GSMnet IT | negozio di accessori": 26153,
-  "eBay | controllo finale: non è il prodotto": 27,
+  "eBay | controllo finale: non è il prodotto": 31,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "eBay | verifica: versione 4G, non 5G": 3,
@@ -22,24 +22,28 @@
   "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: spedito dall'estero": 29,
   "eBay | verifica: venditore con feedback sotto il 98%": 13,
-  "eBay | verifica: esaurito": 5,
+  "eBay | verifica: esaurito": 6,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 8,
   "eBay | verifica: altra versione (plus)": 2,
+  "eBay | verifica: annuncio non trovato (404)": 5,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
-  "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 14,
+  "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 13,
   "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 25,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
@@ -61,26 +65,33 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
-  "eBay | controllo modello in cache: diverso": [
-   "WHIRLPOOL WHSP70T132 FRIGORIFERO COMBINATO DA INCASSO 70CM TOTAL NO FROST 394LT"
-  ],
   "eBay | nome: modello diverso": [
-   "Whirlpool Frigorifero da Incasso Doppia Porta 239 Litri Cl. E Statico ART3672",
-   "Whirlpool Frigorifero doppia porta da incasso ART3672 239 L",
-   "Frigorifero da Incasso Doppia Porta 239 Litri Cl. E Statico ART3672 Whirlpool",
-   "Whirlpool WHIRLPOOL FRIGO COMBINATO 355LTC TOT.NOFROST 60CM INOX WHK 26403 XP6E1",
-   "Whirlpool Frigo Combinato 355ltc Tot.nofrost 60cm Inox Whk 26403 Xp6e1"
+   "Candy Brava CDPH 2L1049W-01 Lavastoviglie SLIM Libera installazione 10 coperti",
+   "Candy Brava CDPH 2L1049W-01 Lavastoviglie SLIM Libera installazione 10 coperti",
+   "Akku für Xiaomi Mijia Sweeping Vacuum Cleaner 2C Saugroboter 14,4v 2600mAh/37Wh ",
+   "Für Xiaomi für Mijia G9 kompatible waschbare Staubsaugerfilter 6 Stück Set",
+   "Waschbarer Staubsauger Zubeh?r f��r Xiaomi f��r Mijia G9 4er Pack Set"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Robot aspirador de repuesto para Xiaomi 6MAX",
+   "Per Xiaomi 6MAX Robot Aspirapolvere Pattumiera Lavabile Riutilizzabile per",
+   "Robot aspirador de repuesto desmontable y",
+   "BekabA Kit di 17 ricambi per Xiaomi Robot H50/H50 Pro Vacuum – 2 spazzole",
+   "BekabA Kit di 17 ricambi per Xiaomi Robot H50/H50 Pro Vacuum – 2 spazzole"
   ],
   "eBay | nome: marca assente": [
-   "Frigorifero e congelatore Combinato WHK 26403 XP6E1 Total No Frost Pearl inox c",
-   "HOTPOIN ARISTON HABUL011 FRIGO DA INCASSO SOTTOTAVOLO 82CM CE.E 144LT",
-   "HOTPOIN ARISTON HABUL011 FRIGO DA INCASSO SOTTOTAVOLO 82CM 144LT CE.E",
-   "LAVASTOVIGLIE BRAVA DA INCASSO - 9 COPERTI (CDIH 1L949)",
-   "AEG Lavastoviglie Incasso 60 Cm - Int. Totale 14 Coperti Classe B 44 Dba GI62..."
+   "H50 Pro Saugroboter Wischfunktion, 15000Pa Saugkraft Ausziehbare Seitenbürste Heißluft",
+   "Función de fregona robot aspirador H50 Pro, cepillo lateral extensible de succión de 15000",
+   "ASPIRAPOLVERE SENZA FILO VACUUM CLEANER MI HANDHELD CORDLESS P30 - BIANCO (49387",
+   "ASPIRAPOLVERE SENZA FILO VACUUM CLEANER MI HANDHELD CORDLESS P30 - BIANCO (49387",
+   "ASPIRAPOLVERE SENZA FILO VACUUM CLEANER MI HANDHELD CORDLESS P30 - BIANCO (49387"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Frigorifero Frigo Combinato 185 cm BEKO Grigio 290 Litri con Freezer OFFERTA",
-   "Lavastoviglie Lavapiatti 13 Coperti a Incasso Scomparsa Totale BEKO Classe D"
+   "Vacuum Cleaner G30 Max EU XIAOMI",
+   "Xiaomi Robot Aspirapolvere S40 Pro Bianco",
+   "Xiaomi Robot Vacuum X20 Max (BHR9220EU) Saugroboter schwarz - duales Moppsystem",
+   "Xiaomi Robot Vacuum X20 Max EU Xiaomi Roboterstaubsauger X20 Max Staubsauger",
+   "Xiaomi Robot Vacuum X20 Max (BHR9220EU) Saugroboter schwarz - duales Moppsystem"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -145,7 +156,7 @@
    "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
   ],
   "eBay | verifica: altra versione (gen)": [
-   "dreame L10s Ultra Gen 2 Robot Aspirapolvere, Aspirazione 10.000 Pa MopExtend",
+   "Dreame Robot Aspirapolvere L10s Ultra Gen 3 Set 600w White",
    "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
   ],
   "eBay | verifica: spedito dall'estero": [
@@ -186,6 +197,13 @@
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys",
    "Samsung Galaxy Tab A11+ 6+128 GB 11\" 6 GB Wi-Fi 5 Grigio"
   ],
+  "eBay | verifica: annuncio non trovato (404)": [
+   "Honor 600 PRO 5G 512GB 12GB RAM Dual SIM Black Nero - Nuovo",
+   "Motorola XT2605-1 Moto Edge 70 Fusion 5G 8+256GB Orient Blue - Nuovo",
+   "Smartphone Honor Magic8 Lite 5G Dual SIM 8+256GB Midnight Black Nero - Nuovo",
+   "Samsung Galaxy S26 FE S741 5G 128GB 8GB RAM Dual SIM Pistacchio - Nuovo",
+   "Samsung Galaxy Z Fold8 F971B 5G 256GB 12GB RAM Cream - Nuovo"
+  ],
   "eBay | verifica: nome della scheda troppo generico": [
    "MOTOROLA MOTO G17 128GB ANDROID DUAL SIM 4GB RAM DISPLAY 6.72\" EU EVENING BLUE",
    "MOTOROLA G67 5G 4GB RAM 128GB PANTONE ARCTIC SEAL DUAL SIM DISPLAY 6,8' ITALIA",
@@ -207,17 +225,22 @@
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Macchina da caffè VERTUO POP ENV90.A Nespresso",
    "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021",
-   "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol"
+   "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol",
+   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
+   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
   ],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
   ],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": [
