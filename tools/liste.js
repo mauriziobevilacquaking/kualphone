@@ -9,7 +9,7 @@ const fs = require("fs"), path = require("path");
 const D = path.join(__dirname, "..", "public", "data");
 const cats = JSON.parse(fs.readFileSync(path.join(D, "catalogo.json"), "utf8")).cats;
 let pz = { p: {} }; try { const s = fs.readFileSync(path.join(D, "prezzi.js"), "utf8"); pz = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1)); } catch (e) {}
-const slim = t => ({ id: t.id, n: t.n, b: t.b, img: t.img, y: t.y || 0, hl: (t.hl || []).slice(0, 3) });
+const slim = t => ({ id: t.id, n: t.n, b: t.b, img: t.img, y: t.y || 0, hl: (t.hl || []).slice(0, 3), ...(t.pv ? { pv: t.pv } : {}) });
 const cali = [];
 const out = { migliori: {}, offerte: {}, marche: {}, confronti: [] };
 const brand = {};

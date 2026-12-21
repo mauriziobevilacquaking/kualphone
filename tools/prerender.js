@@ -114,6 +114,9 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
  // elenco prodotti per l'aggiornamento automatico dei prezzi (tools/prezzi/aggiorna.js)
  const cat=await p.evaluate(()=>window.KP_CAT());
  if(!EN)fs.writeFileSync(path.join(ROOT,"tools/prezzi/catalogo.json"),JSON.stringify(cat,null,0).replace(/\},\{/g,"},\n{"));
+ // schede nate dai negozi (tools/prezzi/feed-kelkoo.js): migliaia, cambiano ogni giorno. Niente file: la pagina la fa functions/prodotto/[[path]].js.
+ const FEED=new Set(),FEEDMAP=[];
+ for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8"))))if(p.src==="feed"){FEED.add("/prodotto/"+id+"/");if(p.pz&&p.pz.o.length&&(p.ic||p.pz.o.length>1))FEEDMAP.push({u:"/prodotto/"+id+"/",d:p.vis||""})}   // in sitemap solo con scheda tecnica completa o almeno due negozi
  const seen=new Set(),queue=["/"],pages=[];
  while(queue.length){if(process.env.KP_MAX&&pages.length>=+process.env.KP_MAX)break;const u=queue.shift();if(seen.has(u))continue;seen.add(u);
   await p.evaluate(u=>go(toRoute(u)),u);await p.waitForTimeout(40);
@@ -131,7 +134,7 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
     app:document.getElementById("app").innerHTML,fab:document.getElementById("fab").innerHTML,
     links:[...document.querySelectorAll('a[href^="/"]')].map(a=>a.getAttribute("href").split("?")[0])}},[u,EN]);
   pages.push({u,...r});
-  for(const l of r.links)if(!seen.has(l)&&!queue.includes(l)&&!l.startsWith("/vai/")&&l.endsWith("/"))queue.push(l)}
+  for(const l of r.links)if(!FEED.has(l)&&!seen.has(l)&&!queue.includes(l)&&!l.startsWith("/vai/")&&l.endsWith("/"))queue.push(l)}
  await b.close();srv.close();
  // tolgo le pagine dei prodotti che non esistono più (altrimenti restano per sempre e superano il limite di 20.000 file)
  for(const d of ["scheda","catalogo","prodotto","confronto","aiuto","guida","guide","migliori-sotto"])fs.rmSync(path.join(PUB,d),{recursive:true,force:true});
@@ -170,6 +173,7 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
  grp.pagine=ok.filter(x=>!grp.prodotti.includes(x)&&!grp.categorie.includes(x)&&!grp.guide.includes(x));
  for(const f of fs.readdirSync(PUB))if(/^sitemap.*\.xml$/.test(f))fs.rmSync(path.join(PUB,f));
  for(const [k,L] of Object.entries(grp))fs.writeFileSync(path.join(PUB,`sitemap-${k}.xml`),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${L.map(U).join("\n")}\n</urlset>\n`);
+ if(FEEDMAP.length){grp.vetrina=[];fs.writeFileSync(path.join(PUB,"sitemap-vetrina.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${FEEDMAP.sort((a,b)=>a.u<b.u?-1:1).map(x=>`<url><loc>${CFG.site}${x.u}</loc></url>`).join("\n")}\n</urlset>\n`);console.log("schede dai negozi:",FEED.size,"- in sitemap:",FEEDMAP.length)}
  fs.writeFileSync(path.join(PUB,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(grp).map(k=>`<sitemap><loc>${CFG.site}/sitemap-${k}.xml</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
  // controllo: nessuna pagina C o lista vuota in sitemap (blocca la costruzione)
  {const bad=Object.values(grp).flat().filter(x=>x.liv==="C"||x.noidx);console.log("controllo sitemap: pagine C o vuote in sitemap =",bad.length);if(bad.length){console.error("BLOCCO:",bad.slice(0,5).map(x=>x.u));process.exitCode=1}}

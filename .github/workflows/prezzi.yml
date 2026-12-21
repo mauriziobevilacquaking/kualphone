@@ -32,7 +32,7 @@ jobs:
           FEED_EXTRA: ${{ secrets.FEED_EXTRA }}
           KELKOO_TOKEN: ${{ secrets.KELKOO_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: node tools/prezzi/catalogo-negozi.js && node tools/prezzi/aggiorna.js && node tools/prezzi/catalogo-negozi.js
+        run: node tools/prezzi/catalogo-negozi.js && { node tools/prezzi/feed-kelkoo.js || true; } && node tools/prezzi/aggiorna.js && node tools/prezzi/catalogo-negozi.js
       - name: Ci sono novità?
         id: diff
         run: git diff --quiet public/data/prezzi.js public/data/sim.js public/data/cat || echo "si=1" >> "$GITHUB_OUTPUT"
@@ -51,7 +51,7 @@ jobs:
         if: steps.diff.outputs.si
         env:
           GH_TOKEN: ${{ github.token }}
-        run: tools/pubblica.sh "Prezzi aggiornati $(date -u +'%d/%m %H:%M')" public tools/prezzi tools/icecat/cat-completo tools/telegram tools/slug src/slug.js functions/_slug.js
+        run: tools/pubblica.sh "Prezzi aggiornati $(date -u +'%d/%m %H:%M')" public tools/prezzi tools/icecat/cat-completo tools/icecat/feed-cache.json tools/telegram tools/slug src/slug.js functions/_slug.js
       - name: Storico su D1 (dopo la pubblicazione, così il sito ha i prezzi nuovi)
         if: always()
         run: sleep 120 && node tools/prezzi/storico-d1.js || true

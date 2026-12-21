@@ -203,7 +203,7 @@ async function scarica() {
     const c = E.get(e)[0]._c, s = I.scheda(d, c); if (s.n && s.img && s.sp.length >= 2) ICE.set(e, s);
   });
   // la categoria ufficiale smaschera accessori, pannelli pubblicitari e prodotti d'altro tipo
-  const FUORIC = /accessor|ricamb|segnaletic|signage|lavagn|supporti|custodi|cinturin|testin|batterie|caricabat|cavi|adattat|filtri|sacchett|kit |protezion|pellicol|sorveglianza|touch ?screen|POS|microfon|obiettiv|cantinett|congelator|bollitor|macinacaff|videoproiet/i, viaC = {};
+  const FUORIC = /accessor|ricamb|segnaletic|signage|visualizzatori di messaggi|espositori|amplificat|tritarifiuti|messa in piega|smartcard|set di elettrodom|lavagn|supporti|custodi|cinturin|testin|batterie|caricabat|cavi|adattat|filtri|sacchett|kit |protezion|pellicol|sorveglianza|touch ?screen|POS|microfon|obiettiv|cantinett|^congelator|bollitor|macinacaff|videoproiet/i, viaC = {};
   for (const [e, L] of E) { const cn = C[e] && C[e].cn; if (cn && FUORIC.test(cn) && !/lavasciuga/i.test(cn)) { viaC[cn] = (viaC[cn] || 0) + 1; E.delete(e); continue; } if (cn) { const m = I.MAP.find(x => x[2].test(cn)); if (m && MINP[m[0]] && m[0] !== L[0]._c) { for (const o of L) o._c = m[0]; const s = ICE.get(e); if (s) s.c = m[0]; } else if (!m) { const k = L[0]._c + ": " + cn; altre[k] = (altre[k] || 0) + 1; } } }
   log("tolti per categoria ufficiale:", JSON.stringify(viaC), "- altre categorie tenute:", JSON.stringify(altre));
   log("Icecat: cercati", daCercare.length, "- trovati", trov, "- schede complete", ICE.size, "- errori di rete", err);
@@ -238,7 +238,7 @@ async function scarica() {
   const ass = rd(ASS, {}), usati = new Set([...Object.keys(P), ...Object.values(ass)]), vive = new Set(), nomi = new Map(); let nuove = 0;
   for (const p of Object.values(P)) if (p.src !== "feed") nomi.set(p.n.toLowerCase(), 1);
   for (const g of [...G.values()].sort((x, y) => x.e[0] < y.e[0] ? -1 : 1)) {
-    const vecchia = g.e.map(e => feedE.get(e)).find(id => id && P[id] && !vive.has(id)), v = vecchia && P[vecchia];
+    const vecchia = g.e.map(e => feedE.get(e)).find(id => id && P[id] && !vive.has(id)), v = vecchia && P[vecchia], prima = !v && g.e.map(e => C[e] && C[e].id).find(id => id && !P[id] && !vive.has(id));
     const tot = o => o.price + (o.deliveryCost || 0), per = {}; for (const o of g.L) { const s = SHOP(o.merchant.name); if (!per[s] || tot(o) < tot(per[s])) per[s] = o; }
     let of = Object.values(per).sort((x, y) => tot(x) - tot(y));
     if (of.length >= 2) { const a = of.map(tot), med = a[Math.floor(a.length / 2)]; of = of.filter(o => tot(o) >= med * (g.e.length > 1 ? .4 : .55)); }   // prezzo assurdo rispetto agli altri negozi: fuori
@@ -250,8 +250,8 @@ async function scarica() {
     n = n.replace(/\s+/g, " ").trim(); if (n.length < 6) continue;
     if (!v) { let k = n.toLowerCase(); if (nomi.has(k)) { const cod = [s && s.code, ...g.L.map(o => o.code && o.code.mpn), ...g.L.flatMap(o => pulito(o.title).split(" "))].find(x => x && /\d/.test(x) && /[a-z]/i.test(x) && x.length >= 5 && x.length <= 18 && !/\s|"|^\d+(gb|tb|mm|cm|hz|w|mah)$/i.test(x) && !k.includes(x.toLowerCase())) || g.e[0].slice(-5); if (!k.includes(String(cod).toLowerCase())) n = n.slice(0, 60) + " " + String(cod).toUpperCase(); k = n.toLowerCase(); if (nomi.has(k)) n += " (" + g.e[0].slice(-4) + ")"; } }
     nomi.set(n.toLowerCase(), 1);
-    let id = v && v.id; if (!id) { const base = normalizza(I.slug(n)); id = base; for (let i = 2; usati.has(id) || normalizza(id) !== id; i++) { id = (base.slice(0, 52) + "-" + (i === 2 ? g.e[0].slice(-5) : g.e[0].slice(-5) + i)).replace(/--+/g, "-"); if (i > 9) break; } if (normalizza(id) !== id || usati.has(id)) continue; nuove++; }
-    usati.add(id); vive.add(id);
+    let id = v ? v.id : prima; if (!id) { const base = normalizza(I.slug(n)); id = base; for (let i = 2; usati.has(id) || normalizza(id) !== id; i++) { id = (base.slice(0, 52) + "-" + (i === 2 ? g.e[0].slice(-5) : g.e[0].slice(-5) + i)).replace(/--+/g, "-"); if (i > 9) break; } if (normalizza(id) !== id || usati.has(id)) continue; nuove++; }
+    usati.add(id); vive.add(id); for (const e of g.e) (C[e] ||= { t: NOW }).id = id;   // un prodotto che torna in vendita riprende il suo indirizzo
     const K = campi(g.c, rap[0], g.L), imgs = [...new Set([rap[0], ...g.L].flatMap(immagine))].slice(0, 5).map(cortoI);
     const base = s ? { ic: s.ic, code: s.code, y: s.y, th: s.th, img: s.img, imgs: s.imgs, bp: s.bp, hl: K.h.length >= 3 ? K.h : s.hl, sp: s.sp, f: { ...K.f, ...s.f } }
       : { code: "", y: null, th: imgs[0], img: imgs[0], imgs, bp: [], hl: K.h, sp: [["Caratteristiche indicate dai negozi", [...K.h.map(h => h), ...righe(rap[0], g.L, g.b, g.e).filter(r => !K.h.some(h => h[0].toLowerCase() === r[0].toLowerCase()))]]], f: K.f };
