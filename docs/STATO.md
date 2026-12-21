@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 21/12 (chat SITO): SEO telefoni/confronti, SIM, guide
+- Telefoni: testo unico "com'è e per chi va bene" + FAQ. Confronti: un solo indirizzo per coppia (301 dal contrario), da 264 a 149; KQ leggibile da Google (era "0,0"); listino non più chiamato "prezzo migliore".
+- /sim/: 12 operatori, 23 offerte in vista, controllate il 21/12. Elenco a mano in `SIMX` (src/prototipo.html); spariscono alla scadenza o dopo 45 giorni (**ricontrollare entro fine gennaio**, meglio ogni lunedì). Tolte le coperture inventate. Nessun link di affiliazione sulle offerte a mano.
+- Nuove guide: /come-scegliere/costo-sim/, /listino/, /aggiornamenti/.
+- Da fare: Search Console tra 7-10 giorni; approvazioni Awin (nessuna email nella Gmail collegata: guardare dal browser del PC); box "Funziona in Italia?" delle schede telefono ha spunte uguali per tutti, da verificare modello per modello.
+- Per la chat SOCIAL: il 21/12 08:30 un post Instagram è fallito con "You have reached your Metricool account limit". La coda Metricool rischia di non uscire; Telegram non è toccato.
+
 ## 20/12 mezzogiorno: IndexNow
 - Nuovo workflow `indexnow.yml` (ogni giorno 06:17 UTC): manda le ~1.370 pagine delle sitemap a IndexNow (Bing, Yandex, DuckDuckGo, Ecosia). Chiave in `public/11c61cd4807073b106e5cfcf4e780061.txt` (online, verificata). Primo giro: success. Google non usa IndexNow.
 

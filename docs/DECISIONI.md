@@ -86,3 +86,7 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - 20/12 – **AI a pagamento: NO per ora** (Maurizio: "scegli tu"). Motivi: i filtri automatici tolgono già ~70 annunci sbagliati a giro; il controllo giornaliero di Claude oggi ha trovato solo 2 errori su 361 (0,5%); costo stimato 2-5 € al mese più una chiave a pagamento da gestire. Si riconsidera solo se il controllo giornaliero trova più di 10 errori al giorno per una settimana di fila.
 - 20/12 verifica: giro prezzi lanciato a mano finito bene in 35 minuti (prima 65-75+). Kelkoo: tutti i 6.785 prodotti in 10 minuti, nessun "troppe richieste". `pubblica.sh` ha visto che un'altra chat aveva pubblicato nel frattempo e ha chiesto la ricostruzione del sito: fatta. Prezzi sul sito con data di oggi.
 - Effetto collaterale trovato e corretto: la ricostruzione chiesta stava nello stesso gruppo "prezzi" e GitHub ha annullato il giro prezzi programmato che era in attesa. "Costruisci sito" ora ha un gruppo suo ("sito").
+
+## 21/12 – SIM di tutti gli operatori (richiesta di Maurizio)
+- Mostrate subito senza aspettare Awin, con link al sito ufficiale senza affiliazione. Prezzi da pagine ufficiali e, dove non leggibili, da siti di confronto/notizie: la pagina invita a controllare sul sito dell'operatore.
+- Niente pagine separate "migliori SIM": riassunto per fascia in cima a /sim/ e guida costo-sim (evitano doppioni).
