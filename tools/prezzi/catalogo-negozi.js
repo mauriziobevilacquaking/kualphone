@@ -51,7 +51,7 @@ const P = {}, gtinNoti = new Set(), idNoti = new Set();
 for (const f of fs.readdirSync(path.join(D, "p"))) {
   const o = JSON.parse(fs.readFileSync(path.join(D, "p", f), "utf8"));
   let cambiato = false;
-  for (const [id, p] of Object.entries(o)) { if (p.src === "negozio") { delete o[id]; cambiato = true; continue; } idNoti.add(id); for (const g of p.gtin || []) gtinNoti.add(String(g).replace(/^0+/, "")); }
+  for (const [id, p] of Object.entries(o)) { if (p.src === "negozio") { delete o[id]; cambiato = true; continue; } idNoti.add(id); if (p.src !== "feed") for (const g of p.gtin || []) gtinNoti.add(String(g).replace(/^0+/, "")); }
   P[f] = { o, cambiato };
 }
 const gruppi = {};

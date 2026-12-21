@@ -377,7 +377,8 @@ function scheda(d, k) {
 
 async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; await fn(items[k], k) } })) }
 
-(async () => {
+module.exports = { get, scheda, MAP, NO, bucket, slug, pool, sleep, USER, filUI };
+if (require.main === module) (async () => {
   const per = await leggiIndice();
   const nomi = await nomiCategorie(per);
   // categorie Icecat -> categorie sito
@@ -432,8 +433,9 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
     const keep = []; for (const p of out) { const key = p.c + "|" + p.n.toLowerCase(); if (vis.has(key)) continue; vis.add(key); keep.push(p) } out.length = 0; out.push(...keep) }
   // 21/12: le schede già pubblicate restano. Stesso prodotto Icecat = stesso indirizzo di prima (anche se il nome cambia);
   // se Icecat questa volta non lo ha dato, tengo la scheda vecchia. Prima restava negli elenchi senza pagina ("Scheda non trovata").
+  const FEED = {};   // schede nate dai negozi (tools/prezzi/feed-kelkoo.js): le rimetto com'erano
   { const dp = path.join(PUB, "data/p"), vecchie = [];
-    if (fs.existsSync(dp)) for (const f of fs.readdirSync(dp)) for (const [id, p] of Object.entries(JSON.parse(fs.readFileSync(path.join(dp, f), "utf8")))) if (p.ic && p.src !== "negozio") vecchie.push({ ...p, id });
+    if (fs.existsSync(dp)) for (const f of fs.readdirSync(dp)) for (const [id, p] of Object.entries(JSON.parse(fs.readFileSync(path.join(dp, f), "utf8")))) { if (p.src === "feed") { FEED[id] = p; continue; } if (p.ic && p.src !== "negozio") vecchie.push({ ...p, id }); }
     const perIc = new Map(vecchie.map(p => [String(p.ic), p])), nuovi = new Set(out.map(p => String(p.ic))), nomi = new Map(out.map(p => [p.c + "|" + p.n.toLowerCase(), p]));
     for (const p of out) { const v = perIc.get(String(p.ic)); if (v && !ids.has(v.id)) { p.id = v.id; ids.add(v.id); } }
     let tenute = 0;
@@ -457,6 +459,7 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
     cats.push({ k: s.k, n: s.n, cnt: L.length, img: L[0].img, fil });
   }
   const B = {}; for (const p of out) { const b = bucket(p.id); (B[b] = B[b] || {})[p.id] = p }
+  for (const [id, p] of Object.entries(FEED)) { if (ids.has(id)) continue; const b = bucket(id); (B[b] = B[b] || {})[id] = p }
   for (const [b, o] of Object.entries(B)) fs.writeFileSync(path.join(PUB, "data/p", b + ".json"), JSON.stringify(o));
   fs.writeFileSync(path.join(PUB, "data/catalogo.json"), JSON.stringify({ agg: new Date().toISOString(), cats }));
   try { const n = require("./manuali").applica(); log("schede a mano aggiunte:", n) } catch (e) { console.error("manuali:", e.message) }

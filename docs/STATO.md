@@ -446,3 +446,12 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Da fare: creare schede per i prodotti nuovi che i negozi vendono e che non sono in archivio (feed Kelkoo per categoria); altri negozi Awin quando approvano.
 - **Risultato (21/12 15:20)**: giro prezzi 50813600028 riuscito, 1.354 prodotti con prezzo e 1.299 visibili sul sito (prima 961 / 903). Telefoni 234, TV 111, smartwatch 54. "Controllo sito vero" verde.
 - Icecat riuscito (50827855691): seconda causa del blocco = schede già pubblicate che Icecat non ridà (86) restavano negli elenchi senza pagina. Ora `importa.js` le tiene, con lo stesso indirizzo. Archivio 6.706.
+
+## 21/12 sera – catalogo dai negozi: da 1.299 a circa 9.000 prodotti
+- Causa dei "pochi prodotti": il catalogo partiva da Icecat (modelli anche vecchi), non da quello che i negozi vendono. Di ~20.000 codici a barre venduti nelle nostre categorie ne avevamo ~1.000.
+- `tools/prezzi/feed-kelkoo.js` (nel giro "Prezzi veri", al massimo ogni 4,5 ore = 5 volte al giorno, regola Kelkoo): scarica gli elenchi per categoria, tiene solo nuovo + disponibile + codice a barre + venduto da un grande negozio (MediaWorld, Unieuro, Euronics, Comet, ePRICE) o da 2 negozi. Scheda tecnica completa da Icecat se c'è (~4.200 su ~7.700), altrimenti solo i dati scritti dai negozi. Telefoni/tablet/orologi: colori e memorie in una scheda sola; 4G e 5G separati; codici di modelli già in catalogo → `gtin-extra.json`.
+- Schede `src:"feed"` in `public/data/p`, `fd:1` negli elenchi (`pv` = prezzo minimo e numero negozi). I prezzi stanno nella scheda (`pz`), non in `prezzi.js`. NON hanno file .html: la pagina la fa `functions/prodotto/[[path]].js`. In `sitemap-vetrina.xml` solo quelle con scheda completa o 2+ negozi; le altre `noindex`.
+- Link ai negozi = `permanentUrl` di Kelkoo (non scadono, non cambiano a ogni giro). Da controllare nei report Kelkoo che i clic vengano pagati.
+- Una scheda senza offerte esce dagli elenchi subito e si cancella dopo 14 giorni; se torna in vendita riprende lo stesso indirizzo (`tools/icecat/feed-cache.json`).
+- Ordine delle liste: chi ha pochi dati o è un cellulare a tasti non passa più davanti solo perché costa poco.
+- Attenzione: il repo pesa ~615 MB e cresce a ogni giro (pagine .html rifatte 8 volte al giorno).

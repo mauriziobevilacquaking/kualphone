@@ -24,7 +24,7 @@ jobs:
           ICECAT_USER: kualphone
           ICECAT_PASSWORD: ${{ secrets.ICECAT_PASSWORD }}
         # catalogo-negozi.js rimette le schede "dal negozio" (Xiaomi) che l'importazione toglie: senza, il controllo si ferma con "Scheda non trovata"
-        run: node tools/icecat/importa.js && node tools/prezzi/catalogo-negozi.js
+        run: node tools/icecat/importa.js && node tools/prezzi/feed-kelkoo.js --elenchi && node tools/prezzi/catalogo-negozi.js
       - name: Ricostruisci le pagine
         run: |
           npm i --no-save playwright@1
