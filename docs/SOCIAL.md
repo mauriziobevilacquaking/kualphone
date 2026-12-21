@@ -64,3 +64,4 @@ Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post c
 - Piano gratis: 20 post pubblicati al mese, si azzera il 1°. Dal 21/12 mattina i post falliscono ("account limit"): anche il Reel del 22/12 è a rischio. Niente piani a pagamento (scelta di Maurizio).
 - Reel del 22/12: mandato a Maurizio il video da pubblicare a mano.
 - DA FARE prima del 1/1: i post di gennaio hanno prezzi "visti il 16/12" (anche dentro le immagini): sostituirli con contenuti senza prezzo o aggiornati, massimo 20 al mese, prima i video.
+- 21/12 sera: nuovo Reel/TikTok `public/social/video/quale-prenderesti.mp4` (12 s, senza voce, musica da aggiungere nell'app; sorgente `social/video/reel-quale.py`). Da pubblicare a mano.
