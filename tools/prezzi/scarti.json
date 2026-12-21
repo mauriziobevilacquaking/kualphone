@@ -1,20 +1,20 @@
 {
- "agg": "2026-12-21T18:16:14.034Z",
- "totale_scartati": 28614,
+ "agg": "2026-12-21T19:25:43.233Z",
+ "totale_scartati": 28916,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 221,
-  "eBay | annuncio: venditore con poche recensioni": 22,
-  "eBay | nome: modello diverso": 543,
-  "eBay | nome: marca assente": 27,
-  "eBay | nome: titolo da accessorio/usato": 27,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 10,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 285,
+  "eBay | annuncio: venditore con poche recensioni": 24,
+  "eBay | nome: modello diverso": 781,
+  "eBay | nome: marca assente": 22,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 17,
+  "eBay | nome: titolo da accessorio/usato": 29,
   "Xiaomi IT | non disponibile": 624,
-  "Xiaomi IT | nessun prodotto del catalogo": 336,
+  "Xiaomi IT | nessun prodotto del catalogo": 334,
   "Xiaomi IT | accessorio o ricambio": 143,
-  "Xiaomi IT | prezzo troppo basso (accessorio?)": 12,
+  "Xiaomi IT | prezzo troppo basso (accessorio?)": 13,
   "GSMnet IT | negozio di accessori": 25990,
   "Kelkoo | ricambio o usato": 22,
-  "Kelkoo | non nuovo": 423,
+  "Kelkoo | non nuovo": 420,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
@@ -38,7 +38,7 @@
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: annuncio non trovato (404)": 2,
   "eBay | verifica: altra sigla (g53f)": 1,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 13,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
@@ -49,8 +49,7 @@
   "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 8,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 6,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
   "eBay | controllo finale: bloccato: Galaxy A17 4G, non la versione 5G": 1,
@@ -85,32 +84,32 @@
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
   "eBay | nome: modello diverso": [
-   "TCL P80 Pro Nxtpaper 5G Midnight Blue 256GB Memoria 8GB Ram Display 6.83\" 50Mpx",
-   "TCL P80 PRO NXTPAPER 5G 8+256GB 6.83\" MIDNIGHT BLUE ITALIA",
-   "Smartphone TCL P80 Pro 8/256GB midnight blue",
-   "TCL P80 Pro Nxtpaper 8+256GB 6.83\" 5G Midnight Blue DS ITA",
-   "OPPO A7 Pro 5G AI 6.57\" 6GB/256GB 110010352143 Android 16.0 Shine Titanium"
+   "PLATINE PRINCIPALE TCL  08-RT51G95-MA200AA pour TV TCL 65C715",
+   "Mainboard TV TCL 65C715 40-RT51G2-MAA2HG 08-rt51g28-ma200aa MAD2HG RT51Q95",
+   "PSU alimentation TV TCL 65C715 40-L302W4-PWD1CG 08-L302HA4-PW200AC",
+   "Samsung The Frame Pro AI TV 55\" QE55LS03HWUXZT 4K, Processore NQ4 AI Gen3, 4K AI",
+   "Tv Samsung QE32LS03CBUXZT THE FRAME, Smart TV, Nero, 32 pollici, design"
   ],
   "eBay | nome: marca assente": [
-   "Smartphone 6,83\" P80 PRO NXTPAPER 5G Midnight blue ( 256GB Ram 8GB Batteria 580",
-   "Smartphone 6,83\" P80 5G Midnight blue ( 128GB Ram 8GB Batteria 5000mAh ) T853K",
-   "Smartphone 6,83\" P80 PRO NXTPAPER 5G Midnight blue ( 256GB Ram 8GB Batteria 580",
-   "Smartphone 6,83\" P80 ULTRA NXTPAPER 5G Midnight blue ( 512GB Ram 8GB Batteria 5",
-   "TV QLED 32\" TV F PRO 32 2026 HD SMART TV WIFI DVB-T2/S2 FIRE TV"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Vivo V70 FE Special Edition 8+256GB Ocean Blue + Bud Air 3 e alimentatore",
-   "Vivo V70 FE Special Edition 8+256GB Viola + Bud Air 3 e alimentatore",
-   "Vivo V70 FE Special Edition 8+256GB Ocean Blue + Bud Air 3 e alimentatore",
-   "Vivo V70 FE Special Edition 8+256GB Viola + Bud Air 3 e alimentatore",
-   "Motorola Signature 27 | 512GB / 256GB | TODOS los colores y variantes | Global | eSIM"
+   "TV Q-LED The Frame 32",
+   "Smart TV LED FHD 40\" 40PFS6050/12",
+   "40 FHD TV SMART TITAN OS !!!",
+   "TV QLED 4K Google TV 55T69C",
+   "Smart TV LED UHD 4K 55\" 55T69C"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Xiaomi 65 Zoll QLED 4K UHD Smart TV A Pro 2026 WLAN Netflix Google Fernseher",
-   "6941948705807 TV A Pro 2026 65 XIAOMI",
-   "Xiaomi 55 Zoll A Pro 4K UHD QLED Smart TV Fire TV HDR10+ Google TV Fernseher 🌟",
-   "Hisense 43A6S 109,2 cm (43\") 4K Ultra HD Smart TV Wi-Fi Czarny Hisense",
-   "TV QLED HISENSE 100E7Q PRO (2025) 100\" (253 cm) - 144Hz, Smart TV"
+   "TV QLED SAMSUNG The Frame 65LS03HA 2026 4K AI (164cm)",
+   "TV QLED SAMSUNG The Frame Pro Neo QLED 65LS03HW 2026 4K AI (189cm)",
+   "TV QLED SAMSUNG The Frame Pro Neo QLED 85LS03HW 2026 4K AI (215cm)",
+   "TV QLED SAMSUNG The Frame 43LS03HE 2026 4K AI (108cm)",
+   "Philips 55OLED849/12 139 cm (55 Zoll) Fernseher (4K UHD, OLED, HDR10+"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "55NANO81A6A.AEU LG NanoCell 55NANO81A6A AI Smart TV 55 LCD-TV 139 7 cm ~D~",
+   "TCL P7K Series 50P7L 50 4K UHD 2160p Smart TV LCD-TV 127 cm ~D~",
+   "LG OLED evo AI 77'' Serie G6 OLED77G64LW, 4K, Hyper Radiant Color, Staffa a filo",
+   "LG OLED evo AI 55'' Serie G6 OLED55G64LW, 4K, Hyper Radiant Color, Staffa a filo",
+   "LG OLED evo AI 65'' Serie G6 OLED65G64LW, 4K, Hyper Radiant Color, Staffa a filo"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -136,9 +135,9 @@
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
    "Xiaomi TV Stick 4K (2nd Gen)",
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
+   "Xiaomi TV Box S (3rd Gen) EU",
    "Xiaomi Smart Temperature and Humidity Monitor 3",
-   "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones Black"
+   "Xiaomi Dust Mite Vacuum Cleaner"
   ],
   "GSMnet IT | negozio di accessori": [
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola",
@@ -177,7 +176,7 @@
    "POLY Voyager 4310 Cuffie PC Wireless Bluetooth 5.2, Microfono Integrato, Adattatore USB-A,",
    "POLY Cuffie Pc Voyager 4310-nero",
    "VIVO MOBILE Smartphone V70 Fe 8+512 Special Pack-ocean Blue",
-   "HP Cuffie VOYAGER 4310 Nero"
+   "Samsung Galaxy Tab A11 - 11 pollici - 256GB - Grigio - WiFi - Android Sistema operativo"
   ],
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
@@ -306,9 +305,6 @@
   ],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
-  ],
-  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Ⓜ️🔵🔵🔵 Hoover HFX10P 011 - Scopa elettrica senza filo HFX Senza sacco, SVUOTAMENTO SUPER"
   ],
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": [
