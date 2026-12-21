@@ -1,49 +1,58 @@
 {
- "agg": "2026-12-21T13:44:09.586Z",
- "totale_scartati": 28309,
+ "agg": "2026-12-21T14:19:19.892Z",
+ "totale_scartati": 30196,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 129,
-  "eBay | annuncio: venditore con poche recensioni": 33,
-  "eBay | nome: modello diverso": 521,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 47,
-  "eBay | nome: titolo da accessorio/usato": 47,
-  "eBay | nome: marca assente": 23,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 326,
+  "eBay | annuncio: venditore con poche recensioni": 67,
+  "eBay | controllo modello in cache: diverso": 1,
+  "eBay | nome: modello diverso": 1416,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 73,
+  "eBay | nome: marca assente": 114,
+  "eBay | nome: titolo da accessorio/usato": 242,
   "Xiaomi IT | non disponibile": 670,
-  "Xiaomi IT | nessun prodotto del catalogo": 297,
+  "Xiaomi IT | nessun prodotto del catalogo": 293,
   "Xiaomi IT | accessorio o ricambio": 144,
-  "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
+  "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
   "GSMnet IT | negozio di accessori": 26153,
-  "eBay | controllo finale: non è il prodotto": 40,
+  "Kelkoo | ricambio o usato": 16,
+  "Kelkoo | non nuovo": 458,
+  "Kelkoo | manca la versione (lite)": 1,
+  "Kelkoo | manca la versione (pro)": 1,
+  "Kelkoo | manca la versione (fe)": 1,
+  "Kelkoo | manca la versione (plus)": 3,
+  "eBay | controllo finale: non è il prodotto": 39,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "eBay | verifica: versione 4G, non 5G": 3,
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: spedito dall'estero": 29,
+  "eBay | verifica: spedito dall'estero": 28,
   "eBay | verifica: venditore con feedback sotto il 98%": 16,
-  "eBay | verifica: esaurito": 16,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 8,
   "eBay | verifica: altra versione (plus)": 2,
+  "eBay | verifica: esaurito": 12,
   "eBay | verifica: annuncio non trovato (404)": 7,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 10,
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
-  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 10,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
+  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 15,
-  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 25,
-  "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": 1,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 12,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
   "eBay | controllo finale: bloccato: LG Velvet per operatori americani (TM/VM/AM), non la version": 1,
@@ -52,9 +61,7 @@
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
-  "eBay | controllo finale: bloccato su questa scheda: monitor 31,5\" 326P1H, la scheda è un 48,8\"": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1,
-  "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1,
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1,
   "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": 1,
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1,
@@ -78,33 +85,36 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
+  "eBay | controllo modello in cache: diverso": [
+   "Canon EOS R100 + RF-S 18-45mm F4.5-6.3 IS STM"
+  ],
   "eBay | nome: modello diverso": [
-   "INDESIT MWI120GX MICROONDE DA INCASSO 25 LT GRILL ACCIAIO INOX",
-   "INDESIT MWI120GX FORNO MICROONDE DA INCASSO GRILL 800 W INOX",
-   "INDESIT MWI120GX FORNO A MICROONDE CON GRILL DA INCASSO 800 W INOX 60 CM",
-   "Philips OneBlade Pro 360 Face + Body QP6552/15 Rade, Regola e Rifinisce la Barba",
-   "Philips HC5630/15 Hairclipper series 5000 Regolacapelli rete/ricaricabile"
+   "6941948707344 Soundbar Pro 2.1 ch NS4-EU XIAOMI",
+   "Xiaomi Soundbar Pro 2.1 Kanal",
+   "6941948707375 Soundbar Pro 2.0 ch NS5-EU XIAOMI",
+   "6941948707375 Soundbar Pro 2.0 ch NS5-EU XIAOMI",
+   "6941948707375 Listwa głośnikowa Xiaomi Soundbar Pro 2.0 ch NS5-EU XIAOMI"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Philips OneBlade 360 Face+Body Set Trimmer,QP2830/20, Li-ion 100% OVP",
-   "Ersatzklingen für Philips OneBlade Rasier Kopf Klinge QP2520/QP2530/QP2630 1-6x",
-   "Ersatzklingen für Philips OneBlade Rasier Kopf Klinge QP2520/QP2530/QP2630 1-6x",
-   "Philips Bodygroom 3000er-Serie – Herrentrimmer mit Dreifachschutz-Rasiersystem",
-   "Philips OneBlade Pro 360 QP6542/15 Viso e Corpo"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Philips Shaver 5000X Series Rasoio elettrico Wet and Dry tecnologia Skin Protect",
-   "Philips Shaver 5000X Series Rasoio elettrico Wet and Dry con tecnologia Skin",
-   "Philips Shaver 5000X Series Rasoio elettrico Wet and Dry tecnologia Skin Protect",
-   "Philips Shaver Series 7000 S7886/35 Rasoio Elettrico Wet&Dry Tecnologia Skin",
-   "Philips Shaver Series 7000 S7886/35 Rasoio Elettrico Wet&Dry Tecnologia Skin"
+   "Xiaomi Soundbar 3.1ch S26 mit Wireless-Subwoofer, 430 W, Schwarz Soundbar-System",
+   "Enceintes Desktop Speaker Pro set, caisson sans fil, RGB, Bluetooth 5.3 XIAOMI",
+   "Xiaomi Soundbar 3.1ch S26 mit Wireless-Subwoofer, 430 W, Schwarz Soundbar-System",
+   "JBL Partybox Stage 320 Bluetooth Lautsprecher Boxen Musikbox Sound Lichtshow 18H",
+   "JBL PartyBox Club 120 Bluetooth Party-Lautsprecher 160W Schwarz Neu & OVP"
   ],
   "eBay | nome: marca assente": [
-   "Shaver Serie 5000 Rasoio Elettrico Wet & Dry (modello S5898/50)",
-   "Nose Trimmer Serie 3000 Rifinitore per Peli di Naso, Orecchie e",
-   "Nose Trimmer Serie 3000 Rifinitore per Peli Del Naso, Orecchie E Sopracciglia",
-   "Nose Trimmer Serie 3000 Rifinitore per Peli Del Naso, Orecchie E Sopracciglia",
-   "Nose Trimmer Serie 3000 Rifinitore per Peli di Naso Orecchie e Sopracciglia"
+   "LAMPADA LED SOUND ALTOPARLANTE SPEAKER BLUETOOH CARICA WIRELESS SMARTPHONE 15W",
+   "Máquina de Karaoke con 2 Micrófonos Inalámbricos: Altavoz Portátil Bluetooth Karaoke",
+   "Máquina de Karaoke con 2 Micrófonos Inalámbricos: Altavoz Portátil Bluetooth Karaoke",
+   "Máquina de Karaoke con 2 Micrófonos Inalámbricos: Altavoz Portátil Bluetooth Karaoke",
+   "Disco Cube Micrófono y Altavoz Bluetooth Recargable Disco Intermitentes Luces LED Reino Un"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Lg Cassa Led Bluetooth Speaker Portatile Ph1 Per Xiaomi 17 Ultra Pad 7 8 Mini",
+   "Nokia HMD Global Portátil SP-102 Inalámbrico Mini Altavoz Bluetooth - Azul Medianoche",
+   "Lg Vivavoce Cassa Bluetooth Speaker Portatile Wireless Ph1 Per Xiaomi Redmi Go",
+   "Lg Vivavoce Cassa Bluetooth Speaker Portatile Wireless Ph1 Per Xiaomi Mi 9t Pro",
+   "Lg Vivavoce Cassa Bluetooth Speaker Wireless Ph1 Per Xiaomi Mi Note 10 Pro"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -141,6 +151,34 @@
    "Custodia per Oppo Reno15 FS / Reno15 F, Techsuit, Magskin Book, Nera",
    "Custodia per Xiaomi Poco M8 Pro / Redmi Note 15 Pro+ 5G, Techsuit, eFold, Nera"
   ],
+  "Kelkoo | ricambio o usato": [
+   "Amazfit Bip 6 Black 5 cm (1.97'') AMOLED Digitale 390 x 450 Pixel Touch screen Nero GPS (s",
+   "Amazfit ACTIVE EDGE 3,35 cm (1.32'') TFT 46 mm Digitale 360 x 360 Pixel Touch screen Nero ",
+   "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
+   "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
+   "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
+  ],
+  "Kelkoo | non nuovo": [
+   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
+   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
+   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
+   "Galaxy Z flip 4 5G Ricondizionato 256 GB Graphite 256 GB Graphite Smartphone > Samsung Ric",
+   "Galaxy Fold 4 5G Ricondizionato 256 GB Oro 256 GB Oro Smartphone > Samsung Ricondizionati"
+  ],
+  "Kelkoo | manca la versione (lite)": [
+   "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
+  ],
+  "Kelkoo | manca la versione (pro)": [
+   "SHOKZ - OpenRun Auricolare Stereo Bluetooth con Cavo e Archetti Colore Nero"
+  ],
+  "Kelkoo | manca la versione (fe)": [
+   "Samsung Galaxy Tab S 128 GB - Tablet (SM-X526BZAREUE)"
+  ],
+  "Kelkoo | manca la versione (plus)": [
+   "Vivo Mobile - V70 FE - Smartphone - 5G - Blu - 256 GB",
+   "POLY Voyager 4310 Cuffie PC Wireless Bluetooth 5.2, Microfono Integrato, Adattatore USB-A,",
+   "POLY Cuffie Pc Voyager 4310-nero"
+  ],
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
    "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
@@ -158,7 +196,7 @@
   ],
   "eBay | verifica: versione 4G, non 5G": [
    "XIAOMI  Redmi Note 15 Pro 4G 8/256 Black",
-   "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' NERO GARANZIA ITALY",
+   "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' SKY GARANZIA ITALY",
    "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
   ],
   "eBay | verifica: altra versione (v)": [
@@ -187,13 +225,6 @@
    "DELL P Series Monitor 27 Hub 4K USB-C: P2723QE",
    "Philips B Line 345B1C/00 Monitor PC 86,4 cm (34\") 3440 x 1440 Pixel Quad HD L..."
   ],
-  "eBay | verifica: esaurito": [
-   "XIAOMI REDMI NOTE 17 PRO 5G blu  6+256GB 6.83\" Amoled Sky Blue Cellulare",
-   "APPLE IPHONE 18 PRO MAX 256GB BURGUNDY EU SMARTPHONE NUOVO",
-   "Apple iPhone 17 256GB Nero Black 5G Nuovo Originale Sigillato Garanzia 24 Mesi",
-   "Apple iPhone 16e 128 GB",
-   "Samsung Galaxy A16 6.7\" Super AMOLED 4GB 128GB 4G Dual SIM Blue Black Nero"
-  ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
    "XIAOMI REDMI WATCH 5 OBSIDIAN SMARTWATCH BLACK NERO BHR9389GL",
@@ -210,6 +241,13 @@
   "eBay | verifica: altra versione (plus)": [
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys",
    "Samsung Galaxy Tab A11+ 6+128 GB 11\" 6 GB Wi-Fi 5 Grigio"
+  ],
+  "eBay | verifica: esaurito": [
+   "Samsung Galaxy A16 6.7\" Super AMOLED 4GB 128GB 4G Dual SIM Blue Black Nero",
+   "Motorola Moto G05 Plum Red 256GB Memoria 4GB Ram Display 6.67\" 4G 50MPX Rosso",
+   "HONOR 600 Smart 5G 4GB 128GB Black Nero Dual SIM Smartphone Nuovo",
+   "MOTOROLA EDGE 60 NEO 5G 8+256GB 6.36\" PANT GRISAILLE ITALIA",
+   "Samsung Galaxy Tab S11 Ultra 5G 256 GB 14.6\" 12 GB Wi-Fi 6 (802.11ax) Grigio"
   ],
   "eBay | verifica: annuncio non trovato (404)": [
    "Honor 600 PRO 5G 512GB 12GB RAM Dual SIM Black Nero - Nuovo",
@@ -238,28 +276,45 @@
   ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Macchina da caffè VERTUO POP ENV90.A Nespresso",
+   "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
    "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021",
    "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol",
-   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
-   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
+   "Philips P Line 326P1H/00 LED display 80 cm (31.5\") 2560 x 1440 Pixel Quad HD Ner"
   ],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
+   "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
+   "Trust GXT620 Axon Soundbar RGB per PC, Laptop, Smartphone e Tablet, Potenza di Picco 12 W ",
+   "Philips Rifinitore  Serie 3000 MG3920/15, 7 pettini distanziatori, 6 livelli di taglio, Ac",
+   "Philips Spazzolino elettrico  HX4033/32, 31000 oscillazioni / min al minuto, 3 modalità di"
+  ],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung - Galaxy Z Flip7 FE 5G 128GB 8GB Ram Main Display 6,7' Dynamic AMOLED 2X (2640x108"
+  ],
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "[Ufficiale] Xiaomi Smart Band 10 | Display AMOLED da 1,72\", Luminosità HBM di 1500 nit, Au"
   ],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Xiaomi Smart Band 10 Pearl White"
   ],
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
-  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": [],
-  "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": [
-   "Versione Globale Redmi 17 5G Telefoni Cellulari NFC Sistema Fotocamera Doppia AI da 50MP B"
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
+   "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL"
   ],
+  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
+  ],
+  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Ⓜ️🔵🔵🔵 Hoover HFX10P 011 - Scopa elettrica senza filo HFX Senza sacco, SVUOTAMENTO SUPER"
+  ],
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Lavastoviglie da Incasso Slim DW50R4060BB"
+  ],
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": [
    "NUOVO! SMARTPHONE APPLE IPHONE 11 PRO 64GB 256GB 512GB IOS ORIGINALE GAR. ITALIA"
   ],
@@ -284,14 +339,8 @@
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": [
    "Lenovo LOQ | Notebook Gaming | Display 15.6'' FHD (1920x1080) | Processore AMD R"
   ],
-  "eBay | controllo finale: bloccato su questa scheda: monitor 31,5\" 326P1H, la scheda è un 48,8\"": [
-   "Philips P Line 326P1H/00 LED display 80 cm (31.5\") 2560 x 1440 Pixel Quad HD Ner"
-  ],
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": [
    "Samsung Odyssey Monitor Gaming G5 - G55C da 32'' QHD Curvo"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": [
-   "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti"
   ],
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": [
    "Indesit S 12 A1 D/I 2 frigorifero Da incasso 209 L E Acciaio inox Made in Italy"
