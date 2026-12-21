@@ -29,7 +29,7 @@ for (const [b, v] of Object.entries(brand)) {
   out.marche[slug] = { b, n: v.n, cats: v.cats, top: v.top.filter(t => t.img).sort((x, y) => (y.y || 0) - (x.y || 0)).slice(0, 12).map(slim) };
 }
 const cd = path.join(__dirname, "..", "public", "confronto");
-if (fs.existsSync(cd)) out.confronti = fs.readdirSync(cd).filter(x => x.includes("-vs-")).sort();
+if (fs.existsSync(cd)) out.confronti = [...new Set(fs.readdirSync(cd).filter(x => x.includes("-vs-")).map(x => x.split("-vs-").sort().join("-vs-")))].sort();
 out.cali = cali.sort((a, b) => b.cv.p - a.cv.p);
 fs.writeFileSync(path.join(D, "liste.json"), JSON.stringify(out));
 console.log("liste:", Object.keys(out.migliori).length, "categorie,", Object.keys(out.offerte).length, "con offerte,", Object.keys(out.marche).length, "marche,", out.confronti.length, "confronti");
