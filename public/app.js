@@ -827,6 +827,8 @@ let SIMF="all",SIMS="price";
 // gb 9999 = illimitati. Nessun link di affiliazione: porta al sito ufficiale.
 const SIMV="2026-12-21";
 const SIMU={Iliad:"https://www.iliad.it/",Fastweb:"https://www.fastweb.it/adsl-fibra-ottica/fastweb-mobile/",Vodafone:"https://www.vodafone.it/",TIM:"https://www.tim.it/",WindTre:"https://www.windtre.it/","Very Mobile":"https://verymobile.it/","ho. Mobile":"https://www.ho-mobile.it/","Kena Mobile":"https://www.kenamobile.it/",PosteMobile:"https://www.postemobile.it/",CoopVoce:"https://www.coopvoce.it/",Optima:"https://shop.optimaitalia.com/"};
+// Loghi ufficiali: l'icona che ogni operatore pubblica sul proprio sito (se non si carica resta l'iniziale).
+const SIMLOGO={Iliad:"iliad.it",Fastweb:"fastweb.it",Vodafone:"vodafone.it",TIM:"tim.it",WindTre:"windtre.it","Very Mobile":"verymobile.it","ho. Mobile":"ho-mobile.it","Kena Mobile":"kenamobile.it",PosteMobile:"postemobile.it",CoopVoce:"coopvoce.it",Optima:"optimaitalia.com","Lyca Mobile":"lycamobile.it"};
 const SIMC={Iliad:["#e3172f","#8e0f1f"],Fastweb:["#e0a800","#b35c00"],Vodafone:["#e60000","#9c0d38"],TIM:["#0b4ea2","#1b86d1"],WindTre:["#f26522","#6a2c91"],"Very Mobile":["#0f9d58","#0b6e8a"],"ho. Mobile":["#6d2bd9","#b5179e"],"Kena Mobile":["#e85d04","#c9184a"],PosteMobile:["#1f3c88","#3a6ea5"],CoopVoce:["#d00000","#e85d04"],Optima:["#00897b","#1565c0"],"Lyca Mobile":["#1d4e89","#00a6a6"]};
 const SIMX=[
 {op:"Iliad",n:"Top 250",u:"https://www.iliad.it/offerta-iliad-top250-999.html",v:9.99,gb:250,g5:1,sms:"ill",att:"SIM 9,99 €",chi:"Per tutti",fino:"2027-01-21"},
@@ -867,12 +869,11 @@ function simReal(){const A=((window.KP_SIM&&window.KP_SIM.o)||[]).map(simParse).
  if(SIMOP==="all"&&SIMF!=="intl"){let n=0;L=L.filter(o=>o.op!=="Lyca Mobile"||++n<=3)}
  const d=v=>v.split("-").reverse().join("/"),eur=v=>v.toFixed(2).replace(".",",");
  const pill=(ic,t)=>`<span class="sp2">${ic} ${t}</span>`,chip=(k,l,cur,v)=>`<button class="chip" data-${k}="${v}" aria-pressed="${cur===v}">${l}</button>`;
- return `<div class="simbar"><div class="chips" role="group" aria-label="Operatore">${chip("simop","Tutti gli operatori",SIMOP,"all")}${ops.map(n=>chip("simop",n,SIMOP,n)).join("")}</div>
- <div class="chips" role="group" aria-label="Filtra le offerte" style="margin-top:8px">${SIMFIL.map(([k,l])=>chip("simf",l,SIMF,k)).join("")}</div>
- <div class="chips" role="group" aria-label="Ordina" style="margin-top:8px"><span class="st" style="align-self:center">Ordina:</span>${[["price","Prezzo"],["gb","Più giga"],["eur","€ per giga"]].map(([k,l])=>chip("sims",l,SIMS,k)).join("")}</div></div>
+ const sel=(k,l,cur,voci)=>`<label>${l}<select data-simsel="${k}">${voci.map(([v,t])=>`<option value="${esc(v)}"${cur===v?" selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+ return `<div class="simbar">${sel("op","Operatore",SIMOP,[["all","Tutti"],...ops.map(n=>[n,n])])}${sel("f","Mostra",SIMF,SIMFIL)}${sel("s","Ordina per",SIMS,[["price","Prezzo"],["gb","Più giga"],["eur","€ per giga"]])}</div>
  <p class="st" style="margin:10px 0 14px">${L.length} offerte di ${new Set(L.map(o=>o.op)).size} operatori · controllate il ${d(SIMV)}</p>
  <div class="simg">${L.map(o=>{const [c1,c2]=SIMC[o.op]||["#7b4dff","#2fa8ff"];return `<article class="simk" style="--c1:${c1};--c2:${c2}">
- <div class="simh"><span class="simi" aria-hidden="true">${esc(o.op[0].toUpperCase())}</span><div><b>${esc(o.op)}</b><span>${esc(o.n)}</span></div></div>
+ <div class="simh"><span class="simi" aria-hidden="true">${esc(o.op[0].toUpperCase())}${SIMLOGO[o.op]?`<img src="https://www.google.com/s2/favicons?domain=${SIMLOGO[o.op]}&sz=128" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">`:""}</span><div><b>${esc(o.op)}</b><span>${esc(o.n)}</span></div></div>
  <div class="simm"><div class="simgb">${o.gb===9999?`<b style="font-size:28px">Illimitati</b><small>Giga${o.g5?" in 5G":""}</small>`:o.gb?`<b>${o.gb}</b><small>GB${o.g5?" in 5G":""}</small>`:`<b style="font-size:26px">Chiamate</b><small>all'estero</small>`}</div><div class="simp"><b>${eur(o.mese)} €</b><small>al mese${o.mesi>1?` (${eur(o.v)} € ogni ${o.mesi} mesi)`:""}</small></div></div>
  <div class="simf">${[o.minIll&&pill("📞","Minuti illimitati"),o.smsIll?pill("✉️","SMS illimitati"):o.sms&&pill("✉️",o.sms+" SMS"),o.ro&&pill("🇪🇺",o.ro+" GB in UE"),o.imin&&pill("🌍",o.imin+" min estero"),o.esim&&pill("📲","Anche eSIM")].filter(Boolean).join("")}</div>
  ${o.chi||o.port?`<p class="simw">👤 ${esc(o.chi||"Solo se porti il tuo numero")}${o.att?`<br>💳 ${esc(o.att)}`:""}${o.fino?`<br>⏳ Fino al ${d(o.fino)}`:""}</p>`:""}
@@ -1552,6 +1553,7 @@ document.addEventListener("input",e=>{const t=e.target;
  if(t.id==="fxMax"){fx(catOf(R())).max=+t.value;$("fxv").textContent=t.value+" €";return}
  if(t.id==="fMax")F.max=+t.value;else if(t.id==="fW")F.w=+t.value;else return;
  t.previousElementSibling.querySelector("span").textContent=t.id==="fMax"?(F.max>=2000?"nessun limite":F.max+" €"):F.w+" g"});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.simsel;if(!k)return;const v=e.target.value;if(k==="op")SIMOP=v;else if(k==="f")SIMF=v;else SIMS=v;render(true)});
 document.addEventListener("change",e=>{if(["fMax","fW","fxMax"].includes(e.target.id))render(true)});
 // ===== Ricerca a finestra (popup) su tutto il catalogo telefoni =====
 const SPQ={open:0,q:"",all:null};
