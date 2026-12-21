@@ -4,7 +4,7 @@ on:
   push:
     branches: [prova-kelkoo]
 permissions:
-  contents: read
+  contents: write
 jobs:
   prova:
     runs-on: ubuntu-latest
@@ -18,9 +18,8 @@ jobs:
           KELKOO_TOKEN: ${{ secrets.KELKOO_TOKEN }}
           SOLO: kelkoo
         run: node tools/prezzi/aggiorna.js
-      - uses: actions/upload-artifact@v4
-        with:
-          name: prova
-          path: |
-            public/data/prezzi.js
-            tools/prezzi/scarti.json
+      - name: Salva sul ramo di prova
+        run: |
+          mkdir -p prova && cp public/data/prezzi.js tools/prezzi/scarti.json prova/
+          git config user.name "KualPhone bot"; git config user.email "bot@kualphone.com"
+          git add prova && git commit -m "Risultato prova" && git push
