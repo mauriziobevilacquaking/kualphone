@@ -1,49 +1,58 @@
 {
- "agg": "2026-12-21T07:57:36.992Z",
- "totale_scartati": 27438,
+ "agg": "2026-12-21T10:38:23.768Z",
+ "totale_scartati": 27924,
  "per_motivo": {
-  "Xiaomi IT | non disponibile": 666,
-  "Xiaomi IT | nessun prodotto del catalogo": 295,
-  "Xiaomi IT | accessorio o ricambio": 145,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 75,
+  "eBay | annuncio: venditore con poche recensioni": 70,
+  "eBay | nome: titolo da accessorio/usato": 40,
+  "eBay | nome: marca assente": 16,
+  "eBay | nome: modello diverso": 212,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 10,
+  "Xiaomi IT | non disponibile": 670,
+  "Xiaomi IT | nessun prodotto del catalogo": 294,
+  "Xiaomi IT | accessorio o ricambio": 144,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "GSMnet IT | negozio di accessori": 26153,
+  "eBay | controllo finale: non è il prodotto": 37,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
-  "eBay | controllo finale: non è il prodotto": 7,
-  "eBay | verifica: versione 4G, non 5G": 2,
-  "eBay | verifica: spedito dall'estero": 22,
-  "eBay | verifica: venditore con feedback sotto il 98%": 13,
-  "eBay | verifica: esaurito": 6,
+  "eBay | verifica: versione 4G, non 5G": 3,
+  "eBay | verifica: altra versione (v)": 1,
+  "eBay | verifica: altra versione (a)": 2,
+  "eBay | verifica: altra versione (gen)": 2,
+  "eBay | verifica: spedito dall'estero": 29,
+  "eBay | verifica: venditore con feedback sotto il 98%": 16,
+  "eBay | verifica: esaurito": 16,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 8,
   "eBay | verifica: altra versione (plus)": 2,
-  "eBay | verifica: annuncio non trovato (404)": 5,
+  "eBay | verifica: annuncio non trovato (404)": 6,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
-  "eBay | verifica: altra versione (gen)": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
-  "eBay | verifica: altra versione (a)": 1,
-  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 10,
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
+  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Ecoportatil | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
-  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
-  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 12,
-  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 24,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 13,
+  "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": 23,
   "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": 1,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
   "eBay | controllo finale: bloccato: LG Velvet per operatori americani (TM/VM/AM), non la version": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
-  "eBay | controllo finale: bloccato: TV Samsung 43\" UE43U7000H, la scheda e' il 55\" UE55U7000F": 1,
+  "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": 1,
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
@@ -59,6 +68,48 @@
   "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": 1
  },
  "esempi": {
+  "eBay | annuncio: venditore con feedback sotto il 98%": [
+   "Smartphone Honor Magic7 lite 8/512GB titanium black nero",
+   "HONOR 400 5G 8GB RAM 512GB Smartphone AMOLED 6,55\" 200MP AI 5300mAh 66W NFC IP65",
+   "honor 400 5g Black 512 gb 8 gb ram",
+   "De'Longhi Magnifica S ECAM22.110.B, Macchina da caffè Automatica, Chicchi",
+   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W"
+  ],
+  "eBay | annuncio: venditore con poche recensioni": [
+   "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
+   "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Ariete 1380 macchina per espresso in metallo, caffè macinato e cialde ESE, argen",
+   "Ariete Macchina Caffè 1380 Polvere Cialde ESE Cappuccino 1-2 Tazze 1300W Silver",
+   "CAFFE ESPRESSO ARIETE 1380 MACCHINA SLIM IN METALO CIALDE ESE E MACINATO ",
+   "ARIETE METAL MACCHINA PER CAFFE' ESPRESSO POLVERE E CIALDE CAPPUCCINATORE 15 BAR",
+   "Macchina da caffè Ariete 1380 15 bar, polvere e cialde ESE, cappuccinatore"
+  ],
+  "eBay | nome: marca assente": [
+   "MACCHINA PER CAFFE' ESPRESSO METAL 1380/10",
+   "AIRFRYER SERIE 3000 FRIGGITRICE AD ARIA DOPPIO CESTELLO 9L RAPID NERO",
+   "FRIGGITRICE AIRY FRYER OVEN 11 LT (ARI4619) NERO",
+   "Easy Fry Mega, Friggitrice Ad Aria Versatile 7,5L/2Kg per 8 Persone, 1700-2020W,",
+   "2 Contenitori con Manico per Airy Fryer Dual 4624"
+  ],
+  "eBay | nome: modello diverso": [
+   "Ariete macchina da caffè espresso manuale 1300W 1,1L argento",
+   "Ariete Macchina per caffè espresso Metal 1380 Espresso",
+   "Diffusore completo originale krups dolcegusto mini me kp120/kp123",
+   "Macchina caffè Krups KP123BK DOLCE GUSTO Mini Me Grey e Black Grey e B",
+   "De’Longhi Magnifica Start - Macchina Automatica per Caffè in Chicchi, 4 bevan..."
+  ],
+  "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "Cafetera Magnifica Start ECAM220.60.B | Reacondicionada",
+   "Metallfettfilter Bauknecht 481248058402 505x178mm für Mikrowelle mit Dunstabzug",
+   "Philips Airfryer XL 6,2L Heißluftfritteuse 1700W 12 Programme Rapid Air",
+   "Philips 2000 series NA231/00 Airfryer 6.2 L (Silver)",
+   "Moule Silicone Air Fryer Pour Philips Airfryer Série 3000 XL Hd9270/90 De 6,2L,"
+  ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
    "Mijia Refrigerator Pro Multi-Door 546L Cross Door",
@@ -94,6 +145,13 @@
    "Custodia per Oppo Reno15 FS / Reno15 F, Techsuit, Magskin Book, Nera",
    "Custodia per Xiaomi Poco M8 Pro / Redmi Note 15 Pro+ 5G, Techsuit, eFold, Nera"
   ],
+  "eBay | controllo finale: non è il prodotto": [
+   "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
+   "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
+   "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
+   "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
+   "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB"
+  ],
   "AliExpress | controllo finale: non è il prodotto": [
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
    "POCO F8 Ultra Snapdragon 8 Elite Gen 5 6500mAh 6.9\" 120Hz Display AMOLED POCO Hyper RGB co"
@@ -102,16 +160,21 @@
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
    "Xiaomi Smart Band 8/9/10 Straps White"
   ],
-  "eBay | controllo finale: non è il prodotto": [
-   "Original 5B21J06394 Lenovo Thinkpad Mainboard  Intel i7-12700H P15v Gen 3 ",
-   "Whirlpool FFB 1048 BSV IT Lavatrice A Libera Installazione 10 Kg, 1400 Giri, Tec",
-   "Hotpoint Ariston Asciugatrice a pompa di calore , libera installazione, 9 kg ...",
-   "Whirlpool Frigorifero doppia porta da incasso - ART 3672",
-   "AEG Lavastoviglie Incasso 60 Cm - Int. Totale 14 Coperti Classe B 44 Dba GI62..."
-  ],
   "eBay | verifica: versione 4G, non 5G": [
+   "XIAOMI  Redmi Note 15 Pro 4G 8/256 Black",
    "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' NERO GARANZIA ITALY",
    "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
+  ],
+  "eBay | verifica: altra versione (v)": [
+   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
+  ],
+  "eBay | verifica: altra versione (a)": [
+   "Nothing Ear (a) Auricolare True Wireless Stereo (TWS) In-ear Musica e Chiamate",
+   "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
+  ],
+  "eBay | verifica: altra versione (gen)": [
+   "Dreame Robot Aspirapolvere L10s Ultra Gen 3 Set 600w White",
+   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
   ],
   "eBay | verifica: spedito dall'estero": [
    "ASUS PA247CV Monitor Computer 60,5 cm (23,8\") 1920 x 1080 Pixel Full HD LED Bla",
@@ -166,9 +229,6 @@
   "eBay | verifica: versione 5G, non 4G": [
    "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia"
   ],
-  "eBay | verifica: altra versione (gen)": [
-   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
-  ],
   "eBay | verifica: versione Wi-Fi, non 5G": [
    "Samsung Galaxy Tab S10 Lite SM-X400NZSREUE, Wi-Fi 10,9″, 6/128 GB, argento con S",
    "Lenovo Tab K11 Gen 2 MediaTek Dimensity 128GB 11\" 4GB Wi-Fi 5 Tablet ZAFS0025SE"
@@ -179,26 +239,29 @@
   "eBay | verifica: altra sigla (g53f)": [
    "Samsung Monitor Gaming Odyssey G5 - G53F da 27\" QHD Flat"
   ],
-  "eBay | verifica: altra versione (a)": [
-   "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
-  ],
-  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Macchina da caffè VERTUO POP ENV90.A Nespresso",
    "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021",
    "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol",
    "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
-   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
-   "Rowenta Batteria Originale X-Force Flex 12.60 da 22,5 Volts ZR009712"
+   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
   ],
-  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Rehappy | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Ecoportatil | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "[Ufficiale] Xiaomi Smart Band 10 | Display AMOLED da 1,72\", Luminosità HBM di 1500 nit, Au"
+  ],
+  "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Xiaomi Smart Band 10 Pearl White"
+  ],
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "Rehappy | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": [
@@ -216,8 +279,8 @@
   "AliExpress | controllo finale: nome della scheda troppo generico": [
    "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
   ],
-  "eBay | controllo finale: bloccato: TV Samsung 43\" UE43U7000H, la scheda e' il 55\" UE55U7000F": [
-   "PROMOZIONE Samsung TV 43  CRYSTAL UHD Cod. UE43U7000HUXZT"
+  "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": [
+   "Lenovo Tab One Mediatek 64 GB 8.7\" 4 GB Wi-Fi 5 (802.11ac) Android 14 Grigio"
   ],
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": [
    "LG NanoCell AI 55NANO81A6A TV Serie NANO81 55'' 4K, α7 Gen8, HDR10, 20W, 3 HDMI"
