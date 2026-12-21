@@ -55,3 +55,7 @@ Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post c
 - 19/12 16:00: TikTok **@kualphone.com** (KualPhone.com) collegato a Metricool come account *personale* (Metricool non richiede il passaggio a Business). Fatto da Maurizio in scheda privata del telefono, perché il browser era entrato con l'altro account (bevilacquamauro, scollegato). Ora si possono programmare video su TikTok da Metricool (solo dopo "pubblica" di Maurizio).
 - 20/12 10:36: aggiunti 2 post Facebook con link (22/12 ore 12:00 'sotto 350 €'; 24/12 ore 10:00 '350-500 €'), stesse immagini dei post Instagram già in Metricool. Search Console (dati al 18/12): 64 clic, 3.540 impressioni, posizione media 9,8.
 - 20/12 12:13: video presentazione (approvato da Maurizio) programmato come Reel IG + Reel FB il 22/12 ore 18:00 e TikTok il 22/12 ore 19:30 (dichiarato 'voce generata con IA'). Maurizio 20/12: non aspettare più il suo 'pubblica'. Nota: Metricool non scarica gli mp4 da kualphone.com, ma sì da raw.githubusercontent.com (repo pubblico): usare quell'indirizzo per i video.
+
+## 21/12 sera – post Telegram rifatti (chiesto da Maurizio)
+- `tools/telegram/comune.js`: foto cercate in scheda, `foto.js` e offerta; senza foto il post non esce. Tasti grandi (offerta, confronto, Amazon), testo più corto, prezzi solo se controllati nelle ultime 48 ore.
+- Prova senza inviare: `DRY=1 node tools/telegram/vetrina.js` (o `posta.js`). Primo post vero da controllare nel canale.
