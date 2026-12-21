@@ -23,11 +23,12 @@ const CATEG = { telefoni: [100020213], tv: [100311823], smartwatch: [100570713],
 const NOTI = new Set(["Unieuro.it", "Euronics.it", "Mediaworld.it", "Comet", "Eprice.it"]);
 const NEGOZI = new Set([...NOTI, "Price1", "Miticoshop.com", "Fotokoch.it", "Eudion.it", "Fratellimugnaini.com", "Agrieuro.com", "Smarterstore.it", "Eurobrico.com", "Notino.it", "Interteria.it", "Dadoshop.it", "Sferaufficio.com", "Eufy.com", "Professionalservicecb.com", "Masterfer.it"]);
 const MINP = { telefoni: 20, tv: 80, tablet: 50, portatili: 150, monitor: 60, lavatrici: 150, asciugatrici: 150, frigoriferi: 90, lavastoviglie: 150, smartwatch: 18, cuffie: 8, aspirapolvere: 25, caffe: 30, friggitrici: 30, forni: 45, rasoi: 12, spazzolini: 12, fotocamere: 40, altoparlanti: 12 };
-const NOMERC = /accessor|cinturin|cover|custod|ricamb|supporti|pellicol|\bcavi\b|cavetter|signage|segnaletic|lavagn|sorveglianza|strap|batterie|alimentator|cordless|telefoni fissi|garanzi|assicuraz|giocattol|giochi|cura della persona$|videoproiettor|e-?book|kindle|kobo|cantinett|congelator|moka|macinacaff|macina caff|casalinghi|liste nozze|luce pulsata|idropuls|bilanc|epilator|depilator|occhial|autoradio|car audio|obiettiv|spazzolini elettrici$/i;
-const NOTIT = /ricondizion|refurbish|rigenerat|\busat[oa]\b|\bgrado [abc]\b|open box|espositore|\bcover\b|custodia|cinturino|pellicola|vetro temperato|caricabatter|alimentatore|\bricamb|testin[ae]|sacchett|\bfiltr[oi] (per|di ricambio)|kit (di )?(pulizia|manutenzione|accessori)|telecomando|staffa|supporto (a|da|per|tv|monitor|parete)|garanzia estesa|estensione|\bpos portatile\b|signage|segnaletica|visualizzatore di messaggi|lavagna|touch ?screen da tavolo|cordless|\bdect\b|kindle|kobo|e-?reader|pocketbook|cantinetta|congelatore (verticale|orizzontale|a pozzetto)|\bmoka\b|macinacaff|idropulsor|luce pulsata|\bipl\b|epilator|depilator|bilancia|batteria (di ricambio|per)|cuscinetti|gommini|ear ?pads?|ear tips|braccio (per )?monitor|cavo |adattatore|montalatte$|capsule caff|cialde caff|dummy|null cm/i;
+const NOMERC = /accessor|cinturin|cover|custod|ricamb|supporti|pellicol|\bcavi\b|cavetter|signage|segnaletic|lavagn|sorveglianza|strap|batterie|alimentator|cordless|telefoni fissi|garanzi|assicuraz|giocattol|giochi|cura della persona$|videoproiettor|\bebook|e-book reader|e-reader|kindle|kobo|cantinett|congelator|moka|macinacaff|macina caff|casalinghi|liste nozze|luce pulsata|idropuls|bilanc|epilator|depilator|occhial|autoradio|car audio|obiettiv|spazzolini elettrici$/i;
+const NOTIT = /ricondizion|refurbish|rigenerat|\busat[oa]\b|\bgrado [abc]\b|open box|espositore|\bcover\b|custodia|cinturino|pellicola|vetro temperato|caricabatter|alimentatore|\bricamb|testin[ae]|sacchett|\bfiltr[oi] (per|di ricambio)|kit (di )?(pulizia|manutenzione|accessori)|telecomando|staffa|supporto (a|da|per|tv|monitor|parete)|garanzia estesa|estensione|\bpos portatile\b|signage|segnaletica|visualizzatore di messaggi|lavagna|touch ?screen da tavolo|cordless|\bdect\b|kindle|kobo|e-?reader|pocketbook|cantinetta|congelatore (verticale|orizzontale|a pozzetto)|\bmoka\b|macinacaff|idropulsor|luce pulsata|\bipl\b|epilator|depilator|bilancia|batteria (di ricambio|per)|cuscinetti|gommini|ear ?pads?|ear tips|braccio (per )?monitor|cavo |adattatore|montalatte$|capsule caff|cialde caff|dummy|null cm|refill|urban band|athleisure|bumper|proteggi|wband|braided|sport ?band |screen protect|temperedcurve|echo (show|dot|pop|spot)|lettore di card|occhiali|gigaset comfort|comfort \d|honeywell|datalogic|\bzebra\b|toughbook|pannello piatto|iphone ([4-9]|10|x[rs]?)\b/i;
 const SEZ = o => {   // categoria del sito, corretta con quella scritta dal negozio
   const m = (o.merchantProvidedCategory || "") + " | " + o.title;
   if (o._c === "spazzolini" && /spazzolin/i.test(m) && !/testin/i.test(m)) return "spazzolini";
+  if (o._c === "portatili" && /surface|galaxy book/i.test(o.title)) return "portatili";
   if (o._c === "portatili") return /tablet|\bipad\b|\b(galaxy )?tab\b|\b(redmi |xiaomi |honor |poco |oppo )?pad\b|matepad/i.test(m.replace(/touchpad|thinkpad|ideapad/gi, "")) && !/notebook|laptop|computer portatil|macbook|chromebook/i.test(o.title) ? "tablet" : "portatili";
   if (o._c === "monitor" && /\btv\b|televisor/i.test(o.title)) return "tv";
   return o._c;
@@ -36,7 +37,7 @@ const SHOP = s => ({ "Unieuro.it": "Unieuro", "Euronics.it": "Euronics", "Mediaw
 
 // ---------- testo ----------
 const MARCHE = { jbl: "JBL", lg: "LG", tcl: "TCL", aoc: "AOC", msi: "MSI", hp: "HP", aeg: "AEG", asus: "ASUS", oppo: "OPPO", zte: "ZTE", akg: "AKG", sbs: "SBS", jvc: "JVC", dji: "DJI", asko: "ASKO", benq: "BenQ", iiyama: "iiyama", "de'longhi": "De’Longhi", delonghi: "De’Longhi", "de longhi": "De’Longhi", "de’longhi": "De’Longhi", "cellular line": "Cellularline", vivo: "vivo", "vivo mobile": "vivo", realme: "realme", "hotpoint ariston": "Hotpoint Ariston", ariston: "Hotpoint Ariston", hotpoint: "Hotpoint Ariston", dreame: "Dreame", haier: "Haier", xiaomi: "Xiaomi", poco: "Xiaomi", redmi: "Xiaomi", polti: "Polti", hyperx: "HyperX", viewsonic: "ViewSonic", oneplus: "OnePlus", smeg: "Smeg", ok: "OK", peaq: "PEAQ", koenic: "KOENIC" };
-const GESTORI = /^(tim|vodafone|wind ?tre|wind|fastweb|very|ho\.?)$/i;
+const GESTORI = /^(tim|vodafone|wind ?-? ?(tre|3)|wind|tre|fastweb|very|ho\.?)$/i;
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 function marca(b, t) {
   b = String(b || "").replace(/Ã¶/g, "ö").trim();
@@ -46,35 +47,39 @@ function marca(b, t) {
 }
 const COL = "nero|nera|bianco|bianca|grigio|grigia|argento|blu|rosso|rossa|verde|giallo|gialla|rosa|viola|lilla|oro|arancione|arancio|beige|marrone|azzurro|celeste|crema|black|white|silver|grey|gray|blue|red|green|yellow|pink|purple|violet|gold|orange|brown|graphite|grafite|titanio|titanium|midnight|mezzanotte|galassia|starlight|navy|lavender|lavanda|mint|menta|teal|coral|cream|bronze|bronzo|rame|copper|inox|acciaio|steel|stainless|antracite|anthracite|sabbia|sand|desert|ossidiana|obsidian|porcellana|porcelain|salvia|ultramarino|ultramarine|foglia|cosmico|cosmic|awesome|phantom|jetblack|icyblue|shadow|noir|ivory|charcoal|platinum|platino|multicolore|trasparente|turchese|petrolio|bordeaux|avorio|tortora|indaco|corallo|mango|natural|naturale";
 const COLSET = new Set(COL.split("|"));
+const senzaGestore = t => t.replace(/^\s*((tim|vodafone|wind ?-? ?(tre|3)?|windtre|tre|fastweb|very)\s+)+(?=[a-z])/i, "");
 const pulito = t => String(t || "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u24C2\uFE0F]/gu, " ").replace(/&nbsp;?/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/[®™©]/g, "").replace(/-?\[[^\]]*\]/g, " ").replace(/''/g, '"').replace(/”|“|″/g, '"').replace(/\s+/g, " ").trim();
 const ACR = /^(TV|LED|QLED|OLED|UHD|FHD|QHD|HDR|USB|SSD|RAM|GPS|ANC|TWS|PC|HD|4K|8K|5G|4G|LTE|NFC|AI|IPS|VA|RGB|SE|FE|XL|XS|XR|GT|II|III|IV|DAB|BT|ENC|SLIM|MINI|PRO|MAX|PLUS|ULTRA|LITE|NC)$/i;
 function nome(o, b) {   // nome leggibile dal titolo del negozio: marca + modello, senza la coda di caratteristiche
-  let t = pulito(o.title), bb = b.toLowerCase();
+  let t = senzaGestore(pulito(o.title)), bb = b.toLowerCase();
   t = t.replace(/\s*\([A-Z0-9][A-Z0-9.\/ -]{4,}\)\s*$/, "");                              // codice tra parentesi in fondo (Price1)
   t = t.split(/\s+\|\s+|\s{2,}|\s+[-–]\s+(?=[A-Za-z]{4,}.*\s)/).filter(Boolean).reduce((a, x) => a && a.split(" ").length >= 3 ? a : (a ? a + " " : "") + x, "");
   const v = t.split(/,\s/); t = v[0].split(" ").length >= 3 ? v[0] : v.slice(0, 2).join(" ");
-  t = t.replace(new RegExp("-\\s?(" + COL + ")(\\s*(/|e|and)?\\s*[a-z]+)?$", "i"), "").replace(/\s+-\s+/g, " ");
+  t = t.replace(new RegExp("-\\s?((?:dark|light|deep|sky|space|matte|hot|pale|ice) )?(" + COL + ")(\\s*(/|e|and)?\\s*[a-z]+)?$", "i"), "").replace(/\s+-\s+/g, " ");
   t = t.replace(/\s\d+([.,]\d+)?\s*cm\s*\((\d+([.,]\d+)?)\s*"\)/, ' $2"').replace(/\s*,\s*$/, "");
   let w = t.split(" ");
   const bw = o.brand && o.brand.name ? pulito(o.brand.name).toLowerCase() : bb;
   for (const x of [bw, bb, "delonghi", "de longhi", "de'longhi"]) { const n = x.split(" ").length; while (w.length > n && w.slice(0, n).join(" ").toLowerCase() === x) w = w.slice(n); }
-  w = w.map((x, i) => /\d/.test(x) && /[a-z]/i.test(x) && x.replace(/[^a-z0-9]/gi, "").length >= 5 && !/^\d+(gb|tb|mah|hz|w|kg|lt?|mm|cm|rpm|giri)$/i.test(x) ? x.toUpperCase() : ACR.test(x) && x === x.toUpperCase() ? x : /^[A-ZÀ-Ù]{4,}$/.test(x) ? cap(x) : i === 0 && /^[a-z]/.test(x) && !/^i[A-Z]/.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : x);
+  w = w.map((x, i) => /\d/.test(x) && /[a-z]/i.test(x) && x.replace(/[^a-z0-9]/gi, "").length >= 5 && !/^\d+(gb|tb|mah|hz|w|kg|lt?|mm|cm|rpm|giri)$|^(watch|magic|xcover|reno|fold|flip|series|galaxy|playstation)\d+$/i.test(x) ? x.toUpperCase() : ACR.test(x) && x === x.toUpperCase() ? x : /^[A-ZÀ-Ù]{4,}$/.test(x) ? cap(x) : i === 0 && /^[a-z]/.test(x) && !/^i[A-Z]/.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : x);
   t = w.join(" ").replace(/\s+/g, " ").trim();
+  t = t.replace(/\b(\d+)\s?(gb|tb)\b/gi, (x, a, u) => a + " " + u.toUpperCase()).replace(/\b(AD|DA|DI|CON|PER|IN|DEL|SENZA|E|A)\b(?= [A-Za-z]{3})/g, (x, a, i) => i ? x.toLowerCase() : x).replace(/\b([A-Za-zà-ù]{3,}( [A-Za-zà-ù]+)?) \1\b/gi, "$1").replace(/\s\d{8,}\b/g, "");
+  t = t.replace(/\b([45])g\b/g, "$1G");
   if (t.length > 68) t = t.slice(0, 68).replace(/\s\S*$/, "");
   return (b + " " + t).replace(/[\s,;:(\/–-]+$/, "").trim();
 }
 const voto = (o, n) => (NOTI.has(o.merchant.name) ? 2 : 0) + ({ Comet: 1, "Unieuro.it": 2, "Euronics.it": 0 }[o.merchant.name] || 0) + (/[a-z]*\d+[a-z]+\d*|\d{3,}/i.test(n) ? 3 : 0) + (n.length >= 18 && n.length <= 62 ? 2 : 0) - (/\b(con|per|da|di|a|e)$/i.test(n) ? 1 : 0);
 
 // ---------- modello di telefoni, tablet e orologi: senza colore, memoria, gestore ----------
-const MODW = /^(pro|plus|\+|max|ultra|lite|fe|neo|mini|se|fold\d*|flip\d*|edge|air|xl|power|play|fusion|smart|gt|classic|active|solar|music|nxtpaper|5g|4g|lte|t|s|c|e|fs|f|r|ii|iii|duo|prime|turbo|note|gen|sport|square|round|cellular|kids|premium|go|x|a|3a|2a|4a|\(?\d+[a-z]?\)?)$/i;
+const MODW = /^(pro|plus|\+|max|ultra|lite|fe|neo|mini|se|fold\d*|flip\d*|edge|air|xl|power|play|fusion|smart|gt|classic|active|solar|music|nxtpaper|5g|4g|lte|t|s|c|e|fs|f|r|ii|iii|duo|prime|turbo|note|gen|square|round|cellular|kids|premium|go|x|\(\d+[a-z]?\)|20[12]\d|\d[a-z])$/i;
 function modello(o, b, c) {
-  let t = pulito(o.title).replace(/\bseries (\d+)/i, "Series $1").replace(/(\d+)(st|nd|rd|th|a|ª) gen(erazione)?/i, "Gen $1");
-  const cel = /\b5g\b/i.test(t) ? "5G" : /cellular|\blte\b|\b4g\b/i.test(t) ? "4G" : "";
+  let t = senzaGestore(pulito(o.title)).replace(/\bandroid(?: os)? ?\d+(\.\d+)?/gi, " ").replace(/\bseries (\d+)/i, "Series $1").replace(/(\d+)(st|nd|rd|th|a|ª) gen(erazione)?/i, "Gen $1");
+  if (c === "smartwatch" && /anello|\bring\b/i.test(t)) { const a = /galaxy ring|samsung/i.test(t) ? "Galaxy Ring" : /ringconn/i.test(t) ? "RingConn" + (/air/i.test(t) ? " Gen 2 Air" : /gen ?2/i.test(t) ? " Gen 2" : /gen ?3/i.test(t) ? " Gen 3" : "") : /ultrahuman/i.test(b + t) ? "Ring AIR" : (t.match(/\b(fitring( air)?|saturn|r\d{2}[a-z]?)\b/i) || [])[0]; return a ? (/fitring|saturn/i.test(a) ? "Smart Ring " + a.split(" ").map(cap).join(" ") : a.replace(/^RingConn$/, "Smart Ring")) : null; }
+  const cel = c === "smartwatch" ? "" : /\b5g\b/i.test(t) ? "5G" : /cellular|\blte\b|\b4g\b/i.test(t) ? "4G" : "";
   let m;
   if (b === "Apple" && c === "telefoni") { m = t.match(/iphone\s*(\d{1,2}e?|se|air|duo|x[rs]?)(?:\s*(pro max|pro|plus|mini|max))?/i); if (!m) return null; const g = /iphone se.*?(202\d|\b[23]\b)/i.exec(t); return "iPhone " + (/^\d/.test(m[1]) ? m[1].toLowerCase() : m[1].toLowerCase() === "se" ? "SE" + (g ? " " + g[1] : "") : cap(m[1])) + (m[2] ? " " + m[2].split(" ").map(cap).join(" ").replace("Mini", "mini") : ""); }
-  if (b === "Apple" && c === "smartwatch") { m = t.match(/(series|se|ultra)\s*(\d{1,2})?/i); if (!m) return null; return "Watch " + (/se/i.test(m[1]) && m[1].length === 2 ? "SE" : cap(m[1])) + (m[2] && +m[2] < 20 ? " " + m[2] : ""); }
+  if (b === "Apple" && c === "smartwatch") { m = t.match(/(series|se|ultra)\s*(\d{1,2})?/i); if (!m || (/^se|series/i.test(m[1]) && !m[2])) return null; return "Watch " + (/se/i.test(m[1]) && m[1].length === 2 ? "SE" : cap(m[1])) + (m[2] && +m[2] < 20 ? " " + m[2] : ""); }
   if (b === "Apple" && c === "tablet") { m = t.match(/ipad\s*(air|pro|mini)?/i); if (!m) return null; const chip = (t.match(/\b(M\d|A1\d)( ?pro)?\b/i) || [""])[0].toUpperCase(), sz = (t.match(/\b(13|12[.,]9|11|10[.,]\d|8[.,]3)\s*(?:"|pollici|'|-)/) || [])[1]; if (!chip) return null; return "iPad" + (m[1] ? " " + (/mini/i.test(m[1]) ? "mini" : cap(m[1])) : "") + (sz && !/mini/i.test(m[1] || "") ? " " + sz.replace(",", ".") + '"' : "") + " " + chip.replace(/ ?PRO/, " Pro"); }
-  t = t.replace(/\([^)]*\)/g, x => /^\(\d?[a-z]?\d?\)$/i.test(x) ? x : " ").replace(/\b\d+\s*(gb|tb)?\s*[+\/]\s*\d+\s*(gb|tb)?\b/gi, " ").replace(/\b\d+\s*(gb|tb)( ?ram| ?rom)?\b/gi, " ").replace(/\b\d+([.,]\d+)?\s*(cm|mm|mah|mp|hz|"|'|pollici|inch)(?![a-z])/gi, " ").replace(/\b(sm|xt|cph|rmx)-?[a-z]?\d{3,}[a-z0-9\/]*/gi, " ").replace(/[,;|]/g, " ").replace(/(\d)\+/g, "$1 Plus ").replace(/\b(smart ?phone|telefono|cellulare|smartwatch|orologio|tablet|dual ?sim|doppia sim|ds|android|nuovo|new|mobile|gps|wi-?fi|bluetooth|enterprise edition)\b/gi, " ").replace(/\s-\s/g, " ").replace(/-(?=[a-z]+\b)/gi, " ").replace(/\s+/g, " ").trim();
+  t = t.replace(/\([^)]*\)/g, x => /^\(\d?[a-z]?\d?\)$/i.test(x) ? x : " ").replace(/\b\d+\s*(gb|tb)?\s*[+\/]\s*\d+\s*(gb|tb)?\b/gi, " ").replace(/\b\d+\s*(gb|tb)( ?ram| ?rom)?\b/gi, " ").replace(/\b\d+([.,]\d+)?\s*(cm|mm|mah|mp|hz|"|'|pollici|inch)(?![a-z])/gi, " ").replace(/\b(sm|xt|cph|rmx)-?[a-z]?\d{3,}[a-z0-9\/]*/gi, " ").replace(/[,;|]/g, " ").replace(/([a-z\d])\+(?=\s|$|,)/gi, "$1 Plus ").replace(/\b(smart ?phone|telefono|cellulare|smartwatch|orologio|tablet|dual ?sim|doppia sim|ds|android|nuovo|new|mobile|gps|wi-?fi|bluetooth|enterprise edition)\b/gi, " ").replace(/\s-\s/g, " ").replace(/-(?=[a-z]+\b)/gi, " ").replace(/\s+/g, " ").trim();
   let w = t.split(" "); const bl = b.toLowerCase().split(" ")[0]; w = w.filter(x => x.toLowerCase() !== bl && !GESTORI.test(x));
   if (b === "Samsung") { const i = w.findIndex(x => /^galaxy$/i.test(x)); if (i > 0) w = w.slice(i); }
   const i0 = w.findIndex(x => /\d/.test(x)); if (i0 < 0 || i0 > 4 || w.slice(0, i0).some(x => COLSET.has(x.toLowerCase()))) return null;
@@ -82,9 +87,12 @@ function modello(o, b, c) {
   w = w.slice(0, j).filter(x => !/^(5g|4g|lte|cellular)$/i.test(x));
   let n = w.map(x => /^(pro|plus|max|ultra|lite|mini|classic|active|solar|music|power|play|fusion|smart|prime|turbo|note|gen|sport|square|round|premium|edge|neo|galaxy|redmi|poco|razr|moto|magic\d*|reno\d*|find|watch\d*|pad|tab|band|fold\d*|flip\d*|air|duo|kids|phone|pixel)$/i.test(x) ? cap(x) : /^(fe|se|xl|gt|fs|ii|iii)$/i.test(x) ? x.toUpperCase() : x.length <= 4 && /\d/.test(x) ? x.replace(/^[a-z]/, y => y.toUpperCase()) : x === x.toUpperCase() && x.length > 4 && !/\d/.test(x) ? cap(x) : x).join(" ").trim();
   if (n.replace(/[^a-z0-9]/gi, "").length < 2) return null;
-  return n + (cel === "5G" || (cel === "4G" && c !== "telefoni") ? " " + cel : "");
+  return n + (cel ? " " + cel : "");
 }
-const chiave = s => String(s).toLowerCase().replace(/\+/g, " plus ").replace(/[^a-z0-9]+/g, " ").replace(/\b(galaxy|smartphone|motorola|xiaomi|apple|samsung|tablet|smartwatch|con moto ai|ai)\b/g, " ").replace(/\s+/g, "").replace(/5g$/, "");
+const chiave = s => String(s).toLowerCase().replace(/\+/g, " plus ").replace(/[^a-z0-9]+/g, " ").replace(/\b(galaxy|smartphone|motorola|xiaomi|apple|samsung|tablet|smartwatch|con moto ai|ai)\b/g, " ").replace(/\s+/g, "");
+const senzaRete = k => k.replace(/(5g|4g)$/, "");
+// telefoni semplici, orologi senza numero di modello: stesso nome senza colore e codici = stesso prodotto
+const generico = n => n.split(" ").filter((w, i) => !i || !(COLSET.has(w.toLowerCase().replace(/[^a-zà-ù]/g, "")) || /^(metal|metallic|dark|light|matte|dual|sim|lcd|\/|e|\d{5,}|cellulare|telefono|phone|smartwatch|anziani|per|senior|cellular|sportwatch)$/i.test(w) || (/\d/.test(w) && /^[A-Z0-9.\/-]{8,}$/.test(w)))).join(" ").replace(/[\s\/-]+$/, "");
 
 // ---------- dati scritti dai negozi ----------
 const n2 = x => parseFloat(String(x).replace(",", "."));
@@ -185,18 +193,28 @@ async function scarica() {
   const C = rd(CACHE, {}), perIc = new Map(), feedE = new Map();
   for (const [id, p] of Object.entries(P)) { if (p.ic) perIc.set(String(p.ic), id); if (p.src === "feed") for (const g of p.gtin || []) feedE.set(String(g), id); }
   const daCercare = [...E.keys()].filter(e => !feedE.has(e) && !(C[e] && NOW - C[e].t < 30 * 864e5)), ICE = new Map(), FINE = NOW + 45 * 6e4;
-  let trov = 0, err = 0;
+  let trov = 0, err = 0; const altre = {};
   await I.pool(daCercare, 8, async e => {
     if (Date.now() > FINE) return; let d = null, no = false;
     for (let i = 0; i < 2 && !d && !no; i++) { try { const j = await I.get(`https://live.icecat.biz/api/?UserName=${encodeURIComponent(I.USER)}&Language=it&GTIN=${e.padStart(13, "0")}`, { json: true }); d = j && j.data; no = !d; } catch (x) { if (/HTTP 4/.test(x.message)) no = true; else { err++; await I.sleep(1500); } } }
     if (!d || !d.GeneralInfo) { if (no) C[e] = { t: NOW }; return; }
-    C[e] = { t: NOW, ic: String(d.GeneralInfo.IcecatId) }; trov++;
+    const cn = (d.GeneralInfo.Category && d.GeneralInfo.Category.Name && d.GeneralInfo.Category.Name.Value) || "";
+    C[e] = { t: NOW, ic: String(d.GeneralInfo.IcecatId), cn }; trov++;
     const c = E.get(e)[0]._c, s = I.scheda(d, c); if (s.n && s.img && s.sp.length >= 2) ICE.set(e, s);
   });
+  // la categoria ufficiale smaschera accessori, pannelli pubblicitari e prodotti d'altro tipo
+  const FUORIC = /accessor|ricamb|segnaletic|signage|lavagn|supporti|custodi|cinturin|testin|batterie|caricabat|cavi|adattat|filtri|sacchett|kit |protezion|pellicol|sorveglianza|touch ?screen|POS|microfon|obiettiv|cantinett|congelator|bollitor|macinacaff|videoproiet/i, viaC = {};
+  for (const [e, L] of E) { const cn = C[e] && C[e].cn; if (cn && FUORIC.test(cn) && !/lavasciuga/i.test(cn)) { viaC[cn] = (viaC[cn] || 0) + 1; E.delete(e); continue; } if (cn) { const m = I.MAP.find(x => x[2].test(cn)); if (m && MINP[m[0]] && m[0] !== L[0]._c) { for (const o of L) o._c = m[0]; const s = ICE.get(e); if (s) s.c = m[0]; } else if (!m) { const k = L[0]._c + ": " + cn; altre[k] = (altre[k] || 0) + 1; } } }
+  log("tolti per categoria ufficiale:", JSON.stringify(viaC), "- altre categorie tenute:", JSON.stringify(altre));
   log("Icecat: cercati", daCercare.length, "- trovati", trov, "- schede complete", ICE.size, "- errori di rete", err);
   // 3) prodotti: per modello (telefoni, tablet, orologi), per scheda Icecat, per codice a barre
   const perNome = new Map();   // modelli già in catalogo (non feed)
-  for (const [id, p] of Object.entries(P)) if (p.src !== "feed" && /^(telefoni|tablet|smartwatch)$/.test(p.c)) { const k = p.c + "|" + chiave(p.n.replace(/\([^)]*\)|\b\d+ ?(gb|tb)\b|,.*$/gi, " ")); if (!perNome.has(k)) perNome.set(k, id); }
+  for (const [id, p] of Object.entries(P)) if (p.src !== "feed" && /^(telefoni|tablet|smartwatch)$/.test(p.c)) { for (const x of [p.n.replace(/\([^)]*\)|\b\d+ ?(gb|tb)\b|,.*$/gi, " "), p.b + " " + (modello({ title: p.n }, p.b, p.c) || "")]) { const k = p.c + "|" + chiave(x); if (k.length > p.c.length + 3 && !perNome.has(k)) perNome.set(k, id); } }
+  // modelli che esistono sia 4G sia 5G: vanno tenuti separati; negli altri "5G" nel titolo non fa differenza
+  const reti = {}; const segna = (k, r) => { (reti[senzaRete(k)] ||= new Set()).add(r); };
+  for (const k of perNome.keys()) if (k.startsWith("telefoni|")) segna(k, /5g$/.test(k) ? "5" : /4g$/.test(k) ? "4" : "");
+  for (const L of E.values()) if (L[0]._c === "telefoni") for (const o of L) { const b = marca(o.brand && o.brand.name, o.title), m = b && modello(o, b, "telefoni"); if (m) { const k = "telefoni|" + chiave(b + " " + m); segna(k, /5g$/.test(k) ? "5" : /4g$/.test(k) ? "4" : ""); } }
+  const doppio = k => { const s = reti[senzaRete(k)]; return s && s.has("5") && (s.has("4") || (perNome.has(senzaRete(k)) && perNome.has(senzaRete(k) + "5g"))); }; let incerti = 0;
   const G = new Map(); let agganciati = 0, senza = 0;
   for (const [e, L] of E) {
     const c = L[0]._c, b = L.map(o => marca(o.brand && o.brand.name, o.title)).find(Boolean); if (!b || /^\d+$/.test(b)) { senza++; continue; }
@@ -204,14 +222,18 @@ async function scarica() {
     let k, mod = null;
     if (/^(telefoni|tablet|smartwatch)$/.test(c)) {
       const M = {}; for (const o of L) { const m = modello(o, b, c); if (m) (M[chiave(m)] ||= []).push(m); }
+      if (!Object.keys(M).length && b === "Apple") { incerti++; continue; }   // iPad, iPhone o Watch senza generazione scritta: non si indovina
       const best = Object.values(M).sort((x, y) => y.length - x.length)[0];
-      if (best) { mod = best.sort((x, y) => y.length - x.length)[0]; const kk = c + "|" + chiave(b + " " + mod); if (perNome.has(kk)) { extra[e] = perNome.get(kk); agganciati++; continue; } k = kk + "|" + b.toLowerCase(); }
+      if (best) { mod = best.sort((x, y) => y.length - x.length)[0]; let kk = c + "|" + chiave(b + " " + mod);
+        if (c === "telefoni") { if (doppio(kk)) { if (!/[45]g$/.test(kk)) { incerti++; continue; } if (/4g$/.test(kk) && perNome.has(senzaRete(kk))) kk = senzaRete(kk); } else { const b0 = senzaRete(kk); kk = perNome.has(b0 + "5g") ? b0 + "5g" : b0; } }
+        if (perNome.has(kk)) { extra[e] = perNome.get(kk); agganciati++; continue; } k = kk + "|" + b.toLowerCase(); }
+      else if (c !== "tablet") { mod = generico(L.map(o => nome(o, b)).sort((x, y) => x.length - y.length)[0]).slice(b.length).trim(); if (mod.replace(/[^a-z0-9]/gi, "").length >= 3) k = c + "|g|" + (b + mod).toLowerCase().replace(/[^a-z0-9]/g, ""); else mod = null; }
     }
     k = k || (ic ? "ic|" + ic : "e|" + e);
     const g = G.get(k) || G.set(k, { c, b, mod: {}, L: [], e: [], s: null }).get(k);
     if (mod) g.mod[mod] = (g.mod[mod] || 0) + 1; g.L.push(...L); g.e.push(e); if (ICE.has(e) && !g.s) g.s = ICE.get(e);
   }
-  log("codici a barre aggiunti a schede esistenti:", agganciati, "- senza marca:", senza, "- prodotti:", G.size);
+  log("codici a barre aggiunti a schede esistenti:", agganciati, "- senza marca:", senza, "- incerti (rete o generazione non scritta):", incerti, "- prodotti:", G.size);
   // 4) scrivo le schede: indirizzo stabile (chi c'era già lo tiene)
   const ass = rd(ASS, {}), usati = new Set([...Object.keys(P), ...Object.values(ass)]), vive = new Set(), nomi = new Map(); let nuove = 0;
   for (const p of Object.values(P)) if (p.src !== "feed") nomi.set(p.n.toLowerCase(), 1);
@@ -223,14 +245,15 @@ async function scarica() {
     const pz = { o: of.slice(0, 8).map(o => ({ s: SHOP(o.merchant.name), v: o.price, ...(o.deliveryCost ? { sp: o.deliveryCost } : {}), u: cortoU(o.permanentUrl || o.goUrl), it: true })) };
     let s = g.s || (v && v.ic ? v : null), rap = g.L.map(o => [o, nome(o, g.b)]).sort((x, y) => voto(...y) - voto(...x))[0], n;
     const mod = Object.entries(g.mod).sort((x, y) => y[1] - x[1])[0];
-    if (v) n = v.n; else if (mod) n = g.b + " " + mod[0]; else if (s) n = s.n; else n = rap[1];
+    const sigla = x => /(?=[A-Z0-9.\/-]*[A-Z])(?=[A-Z0-9.\/-]*\d)\b[A-Z0-9][A-Z0-9.\/-]{4,}/.test(x);
+    if (v) n = v.n; else if (mod) n = g.b + " " + mod[0]; else if (s) { n = s.n.replace(/\s+(Monitor PC|Monitor LCD|LED display)$/i, ""); if (!sigla(n) && !/^(cuffie|altoparlanti|rasoi|spazzolini)$/.test(g.c)) { const c1 = String(s.code || ""); if (sigla(c1) && c1.length <= 18 && !/\s/.test(c1)) n = n.slice(0, 55).replace(/\s\S*$/, x => n.length > 55 ? "" : x) + " " + c1; else if (sigla(rap[1])) n = rap[1]; } } else n = rap[1];
     n = n.replace(/\s+/g, " ").trim(); if (n.length < 6) continue;
-    if (!v) { let k = n.toLowerCase(); if (nomi.has(k)) { const cod = (s && s.code) || g.L.map(o => o.code && o.code.mpn).find(x => x && /\d/.test(x) && x.length <= 20) || g.e[0].slice(-5); if (!k.includes(String(cod).toLowerCase())) n = n.slice(0, 60) + " " + String(cod).toUpperCase(); k = n.toLowerCase(); if (nomi.has(k)) n += " (" + g.e[0].slice(-4) + ")"; } }
+    if (!v) { let k = n.toLowerCase(); if (nomi.has(k)) { const cod = [s && s.code, ...g.L.map(o => o.code && o.code.mpn), ...g.L.flatMap(o => pulito(o.title).split(" "))].find(x => x && /\d/.test(x) && /[a-z]/i.test(x) && x.length >= 5 && x.length <= 18 && !/\s|"|^\d+(gb|tb|mm|cm|hz|w|mah)$/i.test(x) && !k.includes(x.toLowerCase())) || g.e[0].slice(-5); if (!k.includes(String(cod).toLowerCase())) n = n.slice(0, 60) + " " + String(cod).toUpperCase(); k = n.toLowerCase(); if (nomi.has(k)) n += " (" + g.e[0].slice(-4) + ")"; } }
     nomi.set(n.toLowerCase(), 1);
     let id = v && v.id; if (!id) { const base = normalizza(I.slug(n)); id = base; for (let i = 2; usati.has(id) || normalizza(id) !== id; i++) { id = (base.slice(0, 52) + "-" + (i === 2 ? g.e[0].slice(-5) : g.e[0].slice(-5) + i)).replace(/--+/g, "-"); if (i > 9) break; } if (normalizza(id) !== id || usati.has(id)) continue; nuove++; }
     usati.add(id); vive.add(id);
     const K = campi(g.c, rap[0], g.L), imgs = [...new Set([rap[0], ...g.L].flatMap(immagine))].slice(0, 5).map(cortoI);
-    const base = s ? { ic: s.ic, code: s.code, y: s.y, th: s.th, img: s.img, imgs: s.imgs, bp: s.bp, hl: s.hl, sp: s.sp, f: { ...K.f, ...s.f } }
+    const base = s ? { ic: s.ic, code: s.code, y: s.y, th: s.th, img: s.img, imgs: s.imgs, bp: s.bp, hl: K.h.length >= 3 ? K.h : s.hl, sp: s.sp, f: { ...K.f, ...s.f } }
       : { code: "", y: null, th: imgs[0], img: imgs[0], imgs, bp: [], hl: K.h, sp: [["Caratteristiche indicate dai negozi", [...K.h.map(h => h), ...righe(rap[0], g.L, g.b, g.e).filter(r => !K.h.some(h => h[0].toLowerCase() === r[0].toLowerCase()))]]], f: K.f };
     P[id] = { n, b: g.b, c: g.c, src: "feed", id, gtin: g.e.slice(0, 40), ...base, pz, vis: OGGI };
   }
