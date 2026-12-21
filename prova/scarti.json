@@ -1,0 +1,61 @@
+{
+ "agg": "2026-12-21T13:40:42.960Z",
+ "totale_scartati": 505,
+ "per_motivo": {
+  "Kelkoo | ricambio o usato": 16,
+  "Kelkoo | non nuovo": 453,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Notino | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 14
+ },
+ "esempi": {
+  "Kelkoo | ricambio o usato": [
+   "Amazfit Bip 6 Black 5 cm (1.97'') AMOLED Digitale 390 x 450 Pixel Touch screen Nero GPS (s",
+   "Amazfit ACTIVE EDGE 3,35 cm (1.32'') TFT 46 mm Digitale 360 x 360 Pixel Touch screen Nero ",
+   "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
+   "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
+   "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
+  ],
+  "Kelkoo | non nuovo": [
+   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
+   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
+   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
+   "Galaxy Z flip 4 5G Ricondizionato 256 GB Graphite 256 GB Graphite Smartphone > Samsung Ric",
+   "Galaxy Fold 4 5G Ricondizionato 256 GB Oro 256 GB Oro Smartphone > Samsung Ricondizionati"
+  ],
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Philips 5300 series TAB5309/10 altoparlante soundbar Grigio 2.1 canali 120 W"
+  ],
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Philips Soundbar con Subwoofer Wireless TAB5309, 2.1 Canali, 240 W, Dolby Digital, DTS Vir",
+   "Rowenta Tagliacapelli  TN1603, 4x pettini distanziatori distanziatori, 4 livelli di taglio",
+   "Trust GXT620 Axon Soundbar RGB per PC, Laptop, Smartphone e Tablet, Potenza di Picco 12 W ",
+   "JBL WAVE BEAM AURICOLARI WIRELESS, Nero",
+   "Trust GXT415 Zirox Cuffie Gaming con Cavo, Jack 3,5 mm, Driver da 50 Microfono Ribaltabile"
+  ],
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL",
+   "Samsung Series 6 DV90DG6845LB asciugatrice Libera installazione Caricamento frontale 9 kg "
+  ],
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
+  ],
+  "Fratellimugnaini.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Ⓜ️🔵🔵🔵 Hoover HFX10P 011 - Scopa elettrica senza filo HFX Senza sacco, SVUOTAMENTO SUPER"
+  ],
+  "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung ASCIUGAT.DV90DG6845LB/U3 9KG NERA(A)Nera,"
+  ],
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Notino | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": []
+ }
+}
