@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 21/12 sera: link SIM (segnalati da Maurizio)
+- Causa: tutti i tasti portavano alla home dell'operatore (`SIMU`). Ora ogni voce di `SIMX` ha il suo `u` (pagina ufficiale dell'offerta o del cambio operatore).
+- TIM Power Supreme 7,99: dal 20/12 non vale per Vodafone, ho., Fastweb (fonte MondoMobileWeb): resta "da WindTre o Very".
+- Tolte: WindTre GO 200 XS 5,99 (non sulla pagina ufficiale; al suo posto 250 GB a 6,99) e CoopVoce Smart 100 (non trovata).
+- Da ricontrollare: TIM (nomi non leggibili sulla pagina), Vodafone (pagina senza testo leggibile da qui), Very 4,99 (giga non confermati), Kena 4,99 (senza pagina propria).
+
 ## 21/12 sera: posta KualPhone (bevilacquaking)
 - HONOR Italia (18/12, Alessandro Meneghelli, via Awin) chiede media kit, esempio di promozione e pagina di confronto: bozza data a Maurizio, da inviare rispondendo alla mail Awin.
 - Awin: approvato solo Saily Benelux tra le mail recenti; vari rifiuti (soprattutto esteri). Inviti EasyBrise e IB-Elektroniks: non accettati.
