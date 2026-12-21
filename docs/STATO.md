@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 21/12 sera: posta KualPhone (bevilacquaking)
+- HONOR Italia (18/12, Alessandro Meneghelli, via Awin) chiede media kit, esempio di promozione e pagina di confronto: bozza data a Maurizio, da inviare rispondendo alla mail Awin.
+- Awin: approvato solo Saily Benelux tra le mail recenti; vari rifiuti (soprattutto esteri). Inviti EasyBrise e IB-Elektroniks: non accettati.
+- Kelkoo: registrazione fatta; confermato per iscritto (17/12, C. Fontana) che la clausola 7.1 è obsoleta, nessuna esclusiva.
+- Search Console 20/12: "Pagina con reindirizzamento" (redirect voluti, nessuna azione).
+- Pinterest propone un incontro solo per pubblicità a pagamento: non serve ora.
+
 ## 21/12 (chat SITO): SEO telefoni/confronti, SIM, guide
 - Telefoni: testo unico "com'è e per chi va bene" + FAQ. Confronti: un solo indirizzo per coppia (301 dal contrario), da 264 a 149; KQ leggibile da Google (era "0,0"); listino non più chiamato "prezzo migliore".
 - /sim/: 12 operatori, 23 offerte in vista, controllate il 21/12. Elenco a mano in `SIMX` (src/prototipo.html); spariscono alla scadenza o dopo 45 giorni (**ricontrollare entro fine gennaio**, meglio ogni lunedì). Tolte le coperture inventate. Nessun link di affiliazione sulle offerte a mano.
