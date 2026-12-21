@@ -1,0 +1,26 @@
+name: Prova Kelkoo
+# Solo sul ramo di prova: cerca i prezzi Kelkoo e lascia il risultato come allegato. Non pubblica niente.
+on:
+  push:
+    branches: [prova-kelkoo]
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          KELKOO_TOKEN: ${{ secrets.KELKOO_TOKEN }}
+          SOLO: kelkoo
+        run: node tools/prezzi/aggiorna.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prova
+          path: |
+            public/data/prezzi.js
+            tools/prezzi/scarti.json

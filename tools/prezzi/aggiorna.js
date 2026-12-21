@@ -458,36 +458,78 @@ async function awin() {
 async function kelkoo() {
   const tok = env.KELKOO_TOKEN;
   if (!tok) return log("Kelkoo: token mancante, salto");
-  // 20/12: una richiesta alla volta ci metteva 52 minuti e il giro superava il tempo massimo (annullato).
-  // Ora 4 richieste insieme e al massimo 30 minuti: se il tempo finisce, i prodotti restanti aspettano il giro dopo.
+  // 20/12: 4 richieste insieme e al massimo 30 minuti: se il tempo finisce, il resto aspetta il giro dopo.
+  // 21/12: prima si cerca per CODICE A BARRE (filterBy=codeEan, più codici per richiesta), poi per codice modello e per nome.
+  // La ricerca libera di Kelkoo accetta meno di 50 caratteri: i nomi lunghi si accorciano a parole intere.
   const FINE = Date.now() + 30 * 60e3, LAV = 4;
-  let n = 0, fatti = 0, stop = false, attesa = 120;
-  const coda = PROD.slice();
-  async function lavoratore() {
-    while (coda.length && !stop) {
-      if (Date.now() > FINE) { stop = true; log("Kelkoo: tempo finito, prodotti rimasti", coda.length); break; }
-      const p = coda.shift();
-      const q = new URLSearchParams({ country: "it", query: p.n, pageSize: "30", fieldsAlias: "all" });
+  const BYK = new Map(PROD.map(p => [p.k, p])), conta = { ean: 0, codice: 0, nome: 0 }, trovati = { ean: new Set(), codice: new Set(), nome: new Set() }, err = {};
+  let stop = false, attesa = 120;
+  const pul = x => String(x || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  async function chiedi(par) {
+    for (let a = 0; a < 6 && !stop; a++) {
+      if (Date.now() > FINE) { stop = true; log("Kelkoo: tempo finito"); return null; }
       let r;
-      try { r = await fetch("https://api.kelkoogroup.net/publisher/shopping/v2/search/offers?" + q, { headers: { Authorization: "Bearer " + tok, "Accept-Encoding": "gzip" }, signal: AbortSignal.timeout(30000) }); }
-      catch (e) { continue; }
-      if (r.status === 401 || r.status === 403) { stop = true; return log("Kelkoo: token non valido", r.status); }
-      if (r.status === 429) { coda.push(p); attesa = Math.min(attesa * 2, 5000); await new Promise(z => setTimeout(z, attesa)); continue; }
-      fatti++;
-      if (!r.ok) { log("Kelkoo:", p.n, r.status); continue; }
+      try { r = await fetch("https://api.kelkoogroup.net/publisher/shopping/v2/search/offers?" + new URLSearchParams({ country: "it", fieldsAlias: "all", ...par }), { headers: { Authorization: "Bearer " + tok, "Accept-Encoding": "gzip" }, signal: AbortSignal.timeout(30000) }); }
+      catch (e) { err.rete = (err.rete || 0) + 1; continue; }
+      if (r.status === 401 || r.status === 403) { stop = true; log("Kelkoo: token non valido", r.status); return null; }
+      if (r.status === 429) { attesa = Math.min(attesa * 2, 5000); await new Promise(z => setTimeout(z, attesa)); continue; }
+      if (!r.ok) { err[r.status] = (err[r.status] || 0) + 1; if (err[r.status] <= 2) log("Kelkoo: errore", r.status, (await r.text()).slice(0, 200)); return null; }
       const j = await r.json().catch(() => ({}));
-      for (const it of j.offers || []) {
-        const v = +(it.price ?? it.priceWithoutRebate), sp = +(it.deliveryCost || 0);
-        if (match(it.title, v) !== p) continue;
-        const shop = it.merchant?.name || "Negozio";
-        add(p, { s: shopName(shop), v, sp, u: it.goUrl || it.offerUrl, it: !/cn|hk/i.test(it.merchant?.country || "") }); n++;
-      }
       await new Promise(z => setTimeout(z, attesa));
+      return j.offers || [];
     }
+    return null;
   }
-  await Promise.all(Array.from({ length: LAV }, lavoratore));
-  log("Kelkoo: prodotti cercati", fatti, "di", PROD.length);
-  log("Kelkoo: offerte abbinate", n);
+  // nuovo e disponibile; un prezzo da accessorio o un titolo da ricambio/usato non passa mai, nemmeno col codice a barre giusto
+  function usa(p, it, via) {
+    const v = +(it.price ?? it.priceWithoutRebate), sp = +(it.deliveryCost || 0), ti = it.title || "", shop = it.merchant?.name || "Negozio";
+    if (!(v >= (MINP[p.c] || 15))) return;
+    if (it.condition && !/^(new|unknown)$/i.test(it.condition)) return scarta("Kelkoo", "non nuovo", ti);
+    if (/not_in_stock|out_of_stock|pre_order/i.test(it.availabilityStatus || "")) return scarta("Kelkoo", "non disponibile", ti);
+    if (via !== "nome" && (RICAMBIO.test(ti) || /ricondizionat|rigenerat|refurbish|\busat[oa]\b|grado [abc]\b|seconda mano/i.test(ti))) return scarta("Kelkoo", "ricambio o usato", ti);
+    add(p, { s: shopName(shop), v, sp, u: it.goUrl || it.offerUrl, it: !/cn|hk/i.test(it.merchant?.country || "") });
+    conta[via]++; trovati[via].add(p.k);
+  }
+  async function insieme(coda, fai) { await Promise.all(Array.from({ length: LAV }, async () => { while (coda.length && !stop) await fai(coda.shift()); })); }
+  // A) codici a barre
+  const ean = [...GTIN.entries()].filter(([g, k]) => /^\d{8,14}$/.test(g.padStart(8, "0")) && BYK.has(k)), LOT = 20, lotti = [];
+  for (let i = 0; i < ean.length; i += LOT) lotti.push(ean.slice(i, i + LOT).map(([g]) => g.length <= 13 && g.length > 8 ? g.padStart(13, "0") : g));
+  const nl = lotti.length; let piene = 0;
+  await insieme(lotti, async L => {
+    for (let page = 1; page <= 5; page++) {
+      const of = await chiedi({ filterBy: "codeEan:" + L.join(" "), pageSize: "99", page: String(page) });
+      if (!of) return;
+      for (const it of of) {
+        const k = [it.code?.ean, it.code?.gtin].flat().filter(Boolean).map(g => GTIN.get(String(g).replace(/\D/g, "").replace(/^0+/, ""))).find(Boolean), p = k && BYK.get(k);
+        if (p) usa(p, it, "ean"); else scarta("Kelkoo", "codice a barre non riconosciuto", it.title);
+      }
+      if (of.length < 99) return;
+      piene++;
+    }
+  });
+  log("Kelkoo codici a barre:", ean.length, "in", nl, "richieste - offerte", conta.ean, "- prodotti", trovati.ean.size, "- pagine piene", piene);
+  // B) codice modello, per chi non è uscito col codice a barre: vale solo se il codice intero è nel titolo o nel campo mpn, e la marca c'è
+  const CODK = new Map([...MPN.entries()].map(([c, k]) => [k, c]));
+  const cod = PROD.filter(p => CODK.has(p.k) && !trovati.ean.has(p.k) && /[a-z]/.test(CODK.get(p.k)) && /\d/.test(CODK.get(p.k)) && CODK.get(p.k).length >= 6 && CODK.get(p.k).length <= 24), nc = cod.length;
+  await insieme(cod, async p => {
+    const c = CODK.get(p.k), b0 = norm(p.b || "").split(" ")[0];
+    const of = await chiedi({ query: ((p.b || "") + " " + c.toUpperCase()).slice(0, 49), queryMatchStrength: "all", pageSize: "30" });
+    for (const it of of || []) {
+      const ti = it.title || "", inTit = String(ti).split(/\s+/).some((w, i, a) => pul(w) === c || pul(w + (a[i + 1] || "")) === c || pul(w + (a[i + 1] || "") + (a[i + 2] || "")) === c);
+      if (!(inTit || pul(it.code?.mpn) === c) || !(norm(ti).includes(b0) || norm(it.brand?.name).includes(b0))) continue;
+      if (NO.test(" " + norm(ti) + " ")) { scarta("Kelkoo", "accessorio o ricambio", ti); continue; }
+      usa(p, it, "codice");
+    }
+  });
+  log("Kelkoo codice modello: cercati", nc, "- offerte", conta.codice, "- prodotti", trovati.codice.size);
+  // C) nome, per chi non è uscito prima
+  const nomi = PROD.filter(p => !trovati.ean.has(p.k) && !trovati.codice.has(p.k)), nn = nomi.length;
+  await insieme(nomi, async p => {
+    let q = String(p.n); if (q.length > 49) q = q.slice(0, 50).replace(/\s+\S*$/, "");
+    for (const it of await chiedi({ query: q, pageSize: "30" }) || []) if (match(it.title, +(it.price ?? it.priceWithoutRebate)) === p) usa(p, it, "nome");
+  });
+  log("Kelkoo nome: cercati", nn, "- offerte", conta.nome, "- prodotti", trovati.nome.size);
+  log("Kelkoo: prodotti con offerta", new Set([...trovati.ean, ...trovati.codice, ...trovati.nome]).size, "- errori", JSON.stringify(err));
 }
 
 
@@ -671,7 +713,8 @@ async function controlloFinale() {
 
 // ---------- salvataggio ----------
 (async () => {
-  for (const f of [ebay, aliexpress, awin, feedExtra, kelkoo]) { try { await f(); } catch (e) { log(f.name + ": errore", e.message); } }
+  for (const f of [ebay, aliexpress, awin, feedExtra, kelkoo].filter(f => !env.SOLO || env.SOLO === f.name)) {   // SOLO=kelkoo: prova di una sola fonte
+    try { await f(); } catch (e) { log(f.name + ": errore", e.message); } }
   if (SIM.length) { SIM.sort((a, b) => a.v - b.v); fs.writeFileSync(path.join(ROOT, "public", "data", "sim.js"), "window.KP_SIM=" + JSON.stringify({ agg: new Date().toISOString(), o: SIM }) + ";\n"); log("SIM vere:", SIM.length); }
   // controllo finale uguale per tutte le fonti: titolo dell'annuncio con parole da accessorio o senza il modello intero → offerta tolta
   const ACC_ALL = new RegExp(NO.source + "|" + ALI_ACC_SRC, "i");
