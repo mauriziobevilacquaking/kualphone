@@ -459,12 +459,11 @@ async function kelkoo() {
   const tok = env.KELKOO_TOKEN;
   if (!tok) return log("Kelkoo: token mancante, salto");
   // 20/12: 4 richieste insieme e al massimo 30 minuti: se il tempo finisce, il resto aspetta il giro dopo.
-  // 21/12: prima si cerca per CODICE A BARRE (filterBy=codeEan, più codici per richiesta), poi per codice modello e per nome.
+  // 21/12: prima si cerca per CODICE A BARRE (filterBy=codeEan, più codici per richiesta), poi per nome.
   // La ricerca libera di Kelkoo accetta meno di 50 caratteri: i nomi lunghi si accorciano a parole intere.
   const FINE = Date.now() + 30 * 60e3, LAV = 4;
-  const BYK = new Map(PROD.map(p => [p.k, p])), conta = { ean: 0, codice: 0, nome: 0 }, trovati = { ean: new Set(), codice: new Set(), nome: new Set() }, err = {};
+  const BYK = new Map(PROD.map(p => [p.k, p])), conta = { ean: 0, nome: 0 }, trovati = { ean: new Set(), nome: new Set() }, err = {};
   let stop = false, attesa = 120;
-  const pul = x => String(x || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   async function chiedi(par) {
     for (let a = 0; a < 6 && !stop; a++) {
       if (Date.now() > FINE) { stop = true; log("Kelkoo: tempo finito"); return null; }
@@ -487,13 +486,13 @@ async function kelkoo() {
     if (it.condition && !/^(new|unknown)$/i.test(it.condition)) return scarta("Kelkoo", "non nuovo", ti);
     if (/not_in_stock|out_of_stock|pre_order/i.test(it.availabilityStatus || "")) return scarta("Kelkoo", "non disponibile", ti);
     if (via !== "nome" && (RICAMBIO.test(ti) || /ricondizionat|rigenerat|refurbish|\busat[oa]\b|grado [abc]\b|seconda mano/i.test(ti))) return scarta("Kelkoo", "ricambio o usato", ti);
-    add(p, { s: shopName(shop), v, sp, u: it.goUrl || it.offerUrl, it: !/cn|hk/i.test(it.merchant?.country || "") });
+    add(p, { s: shopName(shop), v, sp, u: it.goUrl || it.offerUrl, it: !/cn|hk/i.test(it.merchant?.country || ""), ...(via === "ean" ? { via: "gtin", ti } : {}) });
     conta[via]++; trovati[via].add(p.k);
   }
   async function insieme(coda, fai) { await Promise.all(Array.from({ length: LAV }, async () => { while (coda.length && !stop) await fai(coda.shift()); })); }
   // A) codici a barre
   const ean = [...GTIN.entries()].filter(([g, k]) => /^\d{8,14}$/.test(g.padStart(8, "0")) && BYK.has(k)), LOT = 20, lotti = [];
-  for (let i = 0; i < ean.length; i += LOT) lotti.push(ean.slice(i, i + LOT).map(([g]) => g.length <= 13 && g.length > 8 ? g.padStart(13, "0") : g));
+  for (let i = 0; i < ean.length; i += LOT) lotti.push(ean.slice(i, i + LOT).flatMap(([g]) => g.length > 8 && g.length < 13 ? [g.padStart(13, "0"), g] : [g]));   // i codici americani (12 cifre) i negozi li scrivono con e senza lo zero
   const nl = lotti.length; let piene = 0;
   await insieme(lotti, async L => {
     for (let page = 1; page <= 5; page++) {
@@ -508,28 +507,15 @@ async function kelkoo() {
     }
   });
   log("Kelkoo codici a barre:", ean.length, "in", nl, "richieste - offerte", conta.ean, "- prodotti", trovati.ean.size, "- pagine piene", piene);
-  // B) codice modello, per chi non è uscito col codice a barre: vale solo se il codice intero è nel titolo o nel campo mpn, e la marca c'è
-  const CODK = new Map([...MPN.entries()].map(([c, k]) => [k, c]));
-  const cod = PROD.filter(p => CODK.has(p.k) && !trovati.ean.has(p.k) && /[a-z]/.test(CODK.get(p.k)) && /\d/.test(CODK.get(p.k)) && CODK.get(p.k).length >= 6 && CODK.get(p.k).length <= 24), nc = cod.length;
-  await insieme(cod, async p => {
-    const c = CODK.get(p.k), b0 = norm(p.b || "").split(" ")[0];
-    const of = await chiedi({ query: ((p.b || "") + " " + c.toUpperCase()).slice(0, 49), queryMatchStrength: "all", pageSize: "30" });
-    for (const it of of || []) {
-      const ti = it.title || "", inTit = String(ti).split(/\s+/).some((w, i, a) => pul(w) === c || pul(w + (a[i + 1] || "")) === c || pul(w + (a[i + 1] || "") + (a[i + 2] || "")) === c);
-      if (!(inTit || pul(it.code?.mpn) === c) || !(norm(ti).includes(b0) || norm(it.brand?.name).includes(b0))) continue;
-      if (NO.test(" " + norm(ti) + " ")) { scarta("Kelkoo", "accessorio o ricambio", ti); continue; }
-      usa(p, it, "codice");
-    }
-  });
-  log("Kelkoo codice modello: cercati", nc, "- offerte", conta.codice, "- prodotti", trovati.codice.size);
-  // C) nome, per chi non è uscito prima
-  const nomi = PROD.filter(p => !trovati.ean.has(p.k) && !trovati.codice.has(p.k)), nn = nomi.length;
+  // B) nome (la ricerca per codice modello, provata il 21/12, dava solo 12 prodotti in 5 minuti: tolta)
+  // nome, per chi non è uscito prima
+  const nomi = PROD.filter(p => !trovati.ean.has(p.k)), nn = nomi.length;
   await insieme(nomi, async p => {
     let q = String(p.n); if (q.length > 49) q = q.slice(0, 50).replace(/\s+\S*$/, "");
     for (const it of await chiedi({ query: q, pageSize: "30" }) || []) if (match(it.title, +(it.price ?? it.priceWithoutRebate)) === p) usa(p, it, "nome");
   });
   log("Kelkoo nome: cercati", nn, "- offerte", conta.nome, "- prodotti", trovati.nome.size);
-  log("Kelkoo: prodotti con offerta", new Set([...trovati.ean, ...trovati.codice, ...trovati.nome]).size, "- errori", JSON.stringify(err));
+  log("Kelkoo: prodotti con offerta", new Set([...trovati.ean, ...trovati.nome]).size, "- errori", JSON.stringify(err));
 }
 
 
