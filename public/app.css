@@ -434,6 +434,10 @@ button.kcard{border:0;font:inherit;cursor:pointer;width:100%}
 .rate input{display:block;width:100%;font:16px 'Plus Jakarta Sans',sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:4px}
 .rres{margin:10px 0}
 .bad{color:var(--hot)}
+.simtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.simtop div{border:1px solid var(--good);background:light-dark(#effbf6,#12352a);border-radius:16px;padding:12px}
+.simtop span,.simtop b{display:block}
+.simtop b{font-size:18px}
 .simc{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;margin-top:10px}
 .simc.top{border-color:var(--good);background:light-dark(#effbf6,#12352a)}
 .simc span{display:block}
@@ -546,6 +550,9 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 .simp{text-align:right}.simp b{font-size:24px;font-weight:800}
 .simf{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start}.sp2{background:#ffffff2e;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600}
 .simk .btn{background:#fff;color:var(--c2);border:0}
+.simi{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--c1);display:grid!important;place-items:center;font-size:22px!important;font-weight:800;opacity:1!important;flex:none}
+.simw{font-size:12.5px;line-height:1.7;margin:12px 0 0;background:#00000026;border-radius:12px;padding:8px 10px}
+.simbar .chips{flex-wrap:nowrap;overflow-x:auto}.simbar .chip{flex:none}
 .pc{position:relative;cursor:pointer;transition:transform .15s,box-shadow .15s;background:linear-gradient(135deg,color-mix(in srgb,var(--a,transparent) 20%,var(--card)) 0%,color-mix(in srgb,var(--a,transparent) 6%,var(--card)) 50%,color-mix(in srgb,var(--b,transparent) 18%,var(--card)) 100%);border-color:color-mix(in srgb,var(--a,var(--line)) 25%,var(--line))}
 .pc:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px var(--b,#0004)}
 .pc a.nm::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
