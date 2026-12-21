@@ -430,9 +430,20 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
   // doppioni (stesso nome nella stessa categoria): tengo il più cercato
   { const ord = new Map(jobs.map(([k, id], i) => [String(id), i])); out.sort((a, b) => (ord.get(String(a.ic)) ?? 1e9) - (ord.get(String(b.ic)) ?? 1e9)); const vis = new Set();
     const keep = []; for (const p of out) { const key = p.c + "|" + p.n.toLowerCase(); if (vis.has(key)) continue; vis.add(key); keep.push(p) } out.length = 0; out.push(...keep) }
+  // 21/12: le schede già pubblicate restano. Stesso prodotto Icecat = stesso indirizzo di prima (anche se il nome cambia);
+  // se Icecat questa volta non lo ha dato, tengo la scheda vecchia. Prima restava negli elenchi senza pagina ("Scheda non trovata").
+  { const dp = path.join(PUB, "data/p"), vecchie = [];
+    if (fs.existsSync(dp)) for (const f of fs.readdirSync(dp)) for (const [id, p] of Object.entries(JSON.parse(fs.readFileSync(path.join(dp, f), "utf8")))) if (p.ic && p.src !== "negozio") vecchie.push({ ...p, id });
+    const perIc = new Map(vecchie.map(p => [String(p.ic), p])), nuovi = new Set(out.map(p => String(p.ic))), nomi = new Map(out.map(p => [p.c + "|" + p.n.toLowerCase(), p]));
+    for (const p of out) { const v = perIc.get(String(p.ic)); if (v && !ids.has(v.id)) { p.id = v.id; ids.add(v.id); } }
+    let tenute = 0;
+    for (const v of vecchie) { if (nuovi.has(String(v.ic)) || ids.has(v.id)) continue;
+      const g = nomi.get(v.c + "|" + v.n.toLowerCase()); if (g) { if (!g.id) { g.id = v.id; ids.add(v.id); } continue; }   // stesso nome, altro codice Icecat: è la scheda nuova
+      ids.add(v.id); out.push(v); tenute++; }
+    log("schede già pubblicate tenute (Icecat non le ha ridate):", tenute); }
   // id leggibili e unici (nome, poi codice se serve)
   out.sort((a, b) => (a.c + a.n).localeCompare(b.c + b.n));
-  for (const p of out) { let id = slug(p.n) || "prodotto-" + p.ic; if (ids.has(id)) id = slug(p.n + " " + p.code); if (ids.has(id)) id += "-" + p.ic; ids.add(id); p.id = id }
+  for (const p of out) { if (p.id) continue; let id = slug(p.n) || "prodotto-" + p.ic; if (ids.has(id)) id = slug(p.n + " " + p.code); if (ids.has(id)) id += "-" + p.ic; ids.add(id); p.id = id }
   if (out.length < 50) throw new Error("troppo poche schede (" + out.length + "): non cambio niente");
   // scrivo i file (riscrivo le cartelle da zero)
   for (const dir of ["cat", "p"]) { fs.rmSync(path.join(PUB, "data", dir), { recursive: true, force: true }); fs.mkdirSync(path.join(PUB, "data", dir), { recursive: true }) }
