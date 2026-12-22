@@ -1,0 +1,4 @@
+Aggiungi|Add|Añadir|Ajouter|Hinzufügen
+Console|Consoles|Consolas|Consoles|Konsolen
+Monitor|Monitors|Monitores|Écrans|Monitore
+PC portatili|Laptops|Portátiles|Ordinateurs portables|Laptops
