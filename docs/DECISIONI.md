@@ -99,3 +99,8 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - en, es, fr, de sullo stesso sito, tradotte al volo (niente migliaia di file in più; il repo è già pesante).
 - Il generatore non segue i link /en/ /es/ /fr/ /de/ (altrimenti copia tutto 5 volte).
 - 1.000 clic in una notte non si possono garantire: niente clic finti. Fatto invece: pagine nuove indicizzabili, sitemap, IndexNow, articoli, messaggi e comunicato pronti.
+
+## 22/12 notte (2)
+- Titoli, descrizioni e dati strutturati tradotti lato server in `functions/_lang.js` (prima restavano in italiano).
+- Fermato il test completo in locale (`tools/test.js`): troppo lento senza immagini; al suo posto prova mirata su 52 pagine delle 4 lingue e "Controllo sito vero" online.
+- 1.000 clic entro il mattino: non garantibili; fatto solo traffico vero (ricerca, lingue, articoli, messaggi pronti da inoltrare). Nessun clic finto.
