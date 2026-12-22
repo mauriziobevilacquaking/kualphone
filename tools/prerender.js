@@ -14,6 +14,7 @@ function shell({title,desc,canon,noindex,app="",fab="",head="",ogimg="",ogtype="
  return `<!doctype html><html lang="${EN?"en":"it"}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+<meta name="google-adsense-account" content="ca-pub-5237390448281733">
 <meta name="tdm-reservation" content="1">
 <link rel="canonical" href="${CFG.site}${canon}">${noindex?`\n<meta name="robots" content="${noindex===true?"noindex":noindex}">`:""}${head}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${CFG.site}${canon}"><meta property="og:type" content="${ogtype}"><meta property="og:image" content="${esc(ogimg||CFG.site+"/img/logo.jpg")}"><meta name="twitter:card" content="${ogimg?"summary_large_image":"summary"}"><meta property="og:locale" content="${EN?"en_GB":"it_IT"}">${HREF(canon)}

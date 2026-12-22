@@ -493,3 +493,7 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - In alto, accanto al profilo: bandierina tonda con tendina (bandiera + nome lingua). Codice: `sceltaLingua()` in src/prototipo.html.
 - Nuova pagina /blog/ "Blog KualPhone": elenco degli articoli/guide per data. Link nella home e a fondo pagina. Un articolo nuovo si aggiunge a GUIDE_LIST.
 - Prossimo passo chiesto da Maurizio: AdSense (servono suo account e accettazione termini).
+
+## 22/12 ore 16 — AdSense
+- ID editore pub-5237390448281733. Verifica sito con meta tag (tools/prerender.js) e public/ads.txt. Nessuno script pubblicitario per ora (niente cookie).
+- Dopo approvazione: codice annunci, CSP in public/_headers, riquadro consenso Google (UE), pagina privacy e cookie.
