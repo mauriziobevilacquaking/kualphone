@@ -950,7 +950,7 @@ function topTema(id){const T=TEMI[id];if(!T)return home();const L=P.slice().sort
  <h2>Domande frequenti</h2><div class="faq">${faq.map(([q,a])=>`<details data-faq open style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="font-weight:700;cursor:pointer">${esc(q)}</summary><div class="faqa" style="padding-top:6px">${esc(a)}</div></details>`).join("")}</div>
  <h2>Altre classifiche</h2><p class="st">${Object.entries(TEMI).filter(([k])=>k!==id).map(([k,t])=>`<a href="#mper-${k}">${esc(t.h)}</a>`).join(" · ")} · <a href="#top-300">Telefoni sotto 300 €</a></p></div></main>`}
 
-const GUIDE_LIST=[["smartphone","Come scegliere uno smartphone"],["tv","Come scegliere una TV"],["prezzo","Come capire se un prezzo è davvero conveniente"],["saldi","Saldi invernali 2027: come comprare telefoni e TV"],["sanvalentino","Regali di San Valentino hi-tech: idee per budget"],["costo-sim","Quanto costa una SIM in Italia: prezzi a confronto"],["listino","Smartphone: prezzo di lancio e prezzo nei negozi"],["aggiornamenti","Fino a quando si aggiorna il tuo smartphone"],["natale","Telefono a Natale: quanto serve spendere"],["batterie","Batterie degli smartphone: i numeri di fine 2026"],["compatti","Telefoni piccoli: quanti ne restano"]];
+const GUIDE_LIST=[["smartphone","Come scegliere uno smartphone"],["tv","Come scegliere una TV"],["prezzo","Come capire se un prezzo è davvero conveniente"],["saldi","Saldi invernali 2027: come comprare telefoni e TV"],["sanvalentino","Regali di San Valentino hi-tech: idee per budget"],["costo-sim","Quanto costa una SIM in Italia: prezzi a confronto"],["listino","Smartphone: prezzo di lancio e prezzo nei negozi"],["aggiornamenti","Fino a quando si aggiorna il tuo smartphone"],["natale","Telefono a Natale: quanto serve spendere"],["batterie","Batterie degli smartphone: i numeri di fine 2026"],["compatti","Telefoni piccoli: quanti ne restano"],["ricarica","Ricarica rapida: quali telefoni si caricano prima"],["acqua","Telefoni resistenti all'acqua: cosa vuol dire IP68"]];
 function guideLinks(){return `<h2>Guide</h2><p class="st">${GUIDE_LIST.map(([k,t])=>`<a href="#scegli-${k}">${esc(t)}</a>`).join(" · ")}</p>`}
 const table=(h,r)=>`<div style="overflow-x:auto"><table class="gt"><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(l=>`<tr>${l.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
 function guidaTesto(id){const G=GUIDE_LIST.find(x=>x[0]===id);if(!G)return home();
@@ -1039,6 +1039,18 @@ function guidaTesto(id){const G=GUIDE_LIST.find(x=>x[0]===id);if(!G)return home(
   sec("I dieci schermi più piccoli",table(["Modello","Schermo","Prezzo"],L.slice(0,10).map(x=>[`<a href="#p-${x.id}">${esc(x.n)}</a>`,String(x.s).replace(".",",")+"\"",x.pr+" €"])))+
   sec("Come scegliere",`<p>Guarda anche il peso e la batteria: un telefono piccolo spesso ha meno autonomia.</p>`);
   faq=[["Quanti telefoni compatti ci sono?",`Tra i telefoni principali che seguiamo, quelli fino a 6,3 pollici sono ${nc} su ${L.length}.`]];
+ }else if(id==="ricarica"){const L=P.filter(p=>p.ch>0).slice().sort((a,b)=>b.ch-a.ch||a.pr-b.pr),med=L[L.length>>1].ch,n6=L.filter(p=>p.ch>=60).length;
+  meta=`Ricarica rapida: quali smartphone del catalogo KualPhone si caricano con più watt e quanto costano.`;
+  body=`<p>I watt dicono quanta potenza accetta il telefono mentre si carica. Tra i telefoni principali che seguiamo, ${n6} modelli su ${L.length} arrivano almeno a 60 W. Il valore a metà classifica è di ${med} W.</p>`+
+  sec("I dieci che accettano più watt",table(["Modello","Ricarica","Prezzo"],L.slice(0,10).map(x=>[`<a href="#p-${x.id}">${esc(x.n)}</a>`,x.ch+" W",x.pr+" €"])))+
+  sec("Attenzione al caricatore",`<p>Per arrivare ai watt indicati serve un caricatore adatto, che spesso non è nella scatola.</p>`);
+  faq=[["Quanti telefoni arrivano a 60 W?",`Tra i telefoni principali che seguiamo sono ${n6} su ${L.length}.`]];
+ }else if(id==="acqua"){const L=P.filter(p=>/^IP6[89]/.test(p.ip||"")).slice().sort((a,b)=>a.pr-b.pr),tot=P.length;
+  meta=`Telefoni resistenti all'acqua: cosa vuol dire IP68 e IP69 e quali modelli del catalogo KualPhone ce l'hanno, dal meno caro.`;
+  body=`<p>La sigla IP dice quanto un telefono resiste a polvere e acqua. Tra i telefoni principali che seguiamo, ${L.length} modelli su ${tot} hanno IP68 o IP69.</p>`+
+  sec("I meno cari con IP68 o IP69",table(["Modello","Sigla","Prezzo"],L.slice(0,10).map(x=>[`<a href="#p-${x.id}">${esc(x.n)}</a>`,esc(x.ip),x.pr+" €"])))+
+  sec("Cosa vuol dire",`<p>IP68 regge l'immersione in acqua, IP69 anche getti caldi ad alta pressione. Attenzione: la garanzia di solito non copre i danni da acqua.</p>`);
+  faq=[["Quanti telefoni hanno IP68 o IP69?",`Tra i telefoni principali che seguiamo sono ${L.length} su ${tot}.`]];
  }else{meta=`Come capire se un prezzo è davvero conveniente: prezzo totale con spedizione, nuovo o usato, versione italiana, garanzia e come confrontare i negozi.`;
   body=`<p>Un prezzo basso non è sempre un buon affare. Prima di comprare, controlla questi punti: ti evitano le brutte sorprese.</p>`+
   sec("1. Guarda il prezzo totale",`<p>Somma la spedizione al prezzo del prodotto: due offerte uguali possono costare diversamente.</p>`)+
