@@ -138,6 +138,9 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
   pages.push({u,...r});
   for(const l of r.links)if(!FEED.has(l)&&!seen.has(l)&&!queue.includes(l)&&!l.startsWith("/vai/")&&!/^\/(en|es|fr|de)\//.test(l)&&l.endsWith("/"))queue.push(l)}
  await b.close();srv.close();
+ // 22/12: un link a un prodotto appena sparito dai negozi non deve fermare i prezzi: la pagina vuota si salta
+ {const via=pages.filter(x=>x.rt&&x.rt.startsWith("sc-")&&/^Scheda non trovata/.test(x.title));
+  if(via.length){console.log("schede sparite, saltate:",via.length,via.slice(0,5).map(x=>x.u).join(" "));for(const x of via)pages.splice(pages.indexOf(x),1)}}
  // tolgo le pagine dei prodotti che non esistono più (altrimenti restano per sempre e superano il limite di 20.000 file)
  for(const d of ["scheda","catalogo","prodotto","confronto","aiuto","guida","guide","migliori-sotto"])fs.rmSync(path.join(PUB,d),{recursive:true,force:true});
  const tdup={};

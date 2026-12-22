@@ -1,5 +1,8 @@
 # KualPhone – stato del progetto
 
+## 22/12 sera – Prezzi fermi: corretto
+- Dal 22/12 mattina `Prezzi veri` falliva: link a schede sparite dai negozi ("Scheda non trovata" con titolo doppio). `tools/prerender.js` ora le salta. Provato in locale: prerender ok; test.js non completabile (rete bloccata).
+
 ## 22/12 mattina: nome KualPhone nell'intestazione da telefono (segnalato da Maurizio)
 - Sotto i 400 px di larghezza la scritta "KualPhone" accanto al logo veniva nascosta per far spazio alla ricerca. Ora sotto i 480 px resta sempre visibile e la barra "Cerca" passa sulla seconda riga, larga tutta la pagina (controllato a 360 e 412 px).
 - Controllo giornaliero offerte: 604 controllate, 6 bloccate in `tools/prezzi/bloccati.json`.
