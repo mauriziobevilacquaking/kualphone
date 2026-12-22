@@ -1,5 +1,9 @@
 # KualPhone – stato del progetto
 
+## 22/12 mattina: nome KualPhone nell'intestazione da telefono (segnalato da Maurizio)
+- Sotto i 400 px di larghezza la scritta "KualPhone" accanto al logo veniva nascosta per far spazio alla ricerca. Ora sotto i 480 px resta sempre visibile e la barra "Cerca" passa sulla seconda riga, larga tutta la pagina (controllato a 360 e 412 px).
+- Controllo giornaliero offerte: 604 controllate, 6 bloccate in `tools/prezzi/bloccati.json`.
+
 ## 21/12 notte: post di gennaio e controlli (Traffik)
 - Metricool: i 41 post di gennaio con prezzi del 16/12 sono stati sostituiti (19, senza prezzo) o messi in bozza (22). Con il TikTok del 2/1 sono 20 post in uscita a gennaio: video, immagini e 6 pin verso guide e classifiche (`src/social/pin.py`). Dal 27 al 31/12 restano in coda i vecchi: non escono per il limite del piano.
 - SIM online: logo PosteMobile ok. Vodafone 9,95 e 11,95 confermate sulla pagina ufficiale. Kena 4,99 ora apre la sua pagina. Very 4,99 confermata da fonti di settore (il sito rifiuta il browser di Claude).

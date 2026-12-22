@@ -552,7 +552,8 @@ button.ic.lg{background:#ffffff26}
 .blog a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .blog h2{margin:0;font-size:18px;line-height:1.35}
 .blog p{margin:4px 0 0;opacity:.7;font-size:13px}
-@media(max-width:400px){.hd{gap:4px}.hd .ic{width:38px}.hd .logo .lw{display:none}}
+@media(max-width:400px){.hd{gap:4px}.hd .ic{width:38px}}
+@media(max-width:480px){.hd{flex-wrap:wrap;row-gap:10px}.hd .logo{margin-right:auto}.hd .search{order:10;flex:1 1 100%;min-width:0}}
 .lgm{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.lgb{background:var(--panel,#fff);color:var(--ink,#111);border-radius:22px;padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 60px #0006}
 .simbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .simbar label{display:block;font-size:12px;font-weight:700;min-width:0}
