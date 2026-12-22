@@ -539,6 +539,18 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 .add.shr svg{width:20px;height:20px}
 .acts .add{width:42px;height:42px}
 @media(max-width:420px){.hd .ic.lst{display:none}}
+.hd{position:relative}
+button.ic.lg{background:#ffffff26}
+.ic.lg .fl{border-radius:50%;box-shadow:0 0 0 2px #fff}
+.lmenu{position:absolute;right:0;top:100%;z-index:50;background:#fff;border-radius:14px;box-shadow:0 10px 30px #0004;padding:6px;min-width:170px}
+.lmenu[hidden]{display:none}
+.lmenu a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;color:#1b1b2f;text-decoration:none;font-weight:600}
+.lmenu a.on{background:#efeefc}
+.lmenu .fl{border-radius:50%;box-shadow:0 0 0 1px #0002;flex:none}
+.blog a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.blog h2{margin:0;font-size:18px;line-height:1.35}
+.blog p{margin:4px 0 0;opacity:.7;font-size:13px}
+@media(max-width:400px){.hd{gap:4px}.hd .ic{width:38px}.hd .logo .lw{display:none}}
 .lgm{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.lgb{background:var(--panel,#fff);color:var(--ink,#111);border-radius:22px;padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 60px #0006}
 .simbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .simbar label{display:block;font-size:12px;font-weight:700;min-width:0}

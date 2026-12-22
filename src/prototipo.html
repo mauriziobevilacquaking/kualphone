@@ -543,6 +543,18 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 .add.shr svg{width:20px;height:20px}
 .acts .add{width:42px;height:42px}
 @media(max-width:420px){.hd .ic.lst{display:none}}
+.hd{position:relative}
+button.ic.lg{background:#ffffff26}
+.ic.lg .fl{border-radius:50%;box-shadow:0 0 0 2px #fff}
+.lmenu{position:absolute;right:0;top:100%;z-index:50;background:#fff;border-radius:14px;box-shadow:0 10px 30px #0004;padding:6px;min-width:170px}
+.lmenu[hidden]{display:none}
+.lmenu a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;color:#1b1b2f;text-decoration:none;font-weight:600}
+.lmenu a.on{background:#efeefc}
+.lmenu .fl{border-radius:50%;box-shadow:0 0 0 1px #0002;flex:none}
+.blog a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.blog h2{margin:0;font-size:18px;line-height:1.35}
+.blog p{margin:4px 0 0;opacity:.7;font-size:13px}
+@media(max-width:400px){.hd{gap:4px}.hd .ic{width:38px}.hd .logo .lw{display:none}}
 .lgm{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.lgb{background:var(--panel,#fff);color:var(--ink,#111);border-radius:22px;padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 60px #0006}
 .simbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .simbar label{display:block;font-size:12px;font-weight:700;min-width:0}
@@ -645,7 +657,7 @@ img[src*="storeimages.cdn-apple.com"][src*="select"]{object-view-box:inset(30% 3
 <div id="app"></div>
 <div class="fab" id="fab"></div>
 <div class="sheet" id="sheet" hidden></div>
-<footer class="foot g"><div class="wrap"><p class="lingue">🌐 <a data-lang="" href="/">Italiano</a> · <a data-lang="en" href="/en/">English</a> · <a data-lang="es" href="/es/">Español</a> · <a data-lang="fr" href="/fr/">Français</a> · <a data-lang="de" href="/de/">Deutsch</a></p><div class="fseal"><img src="/img/bollo-qualita-s.webp" alt="Bollo di qualità KualPhone" width="84" height="84" loading="lazy"><p><b>Qualità controllata</b><br>Il punteggio KQ è calcolato da noi sui dati della scheda tecnica. I negozi non possono comprare un voto più alto.</p></div><nav><a href="#info-chi">Chi siamo</a><a href="#info-negozi">Negozi verificati</a><a href="#info-guadagno">Come guadagniamo</a><a href="#info-scelta">Come scegliamo i prodotti</a><a href="#info-resi">Resi, garanzia e spedizioni</a><a href="#info-partner">Per i negozi partner</a><a href="#info-privacy">Privacy</a><a href="#info-cookie">Cookie</a><a href="#info-contatti">Contatti</a><a href="https://t.me/kualphoneofferte" target="_blank" rel="noopener">Canale Telegram</a><a href="#info-termini">Termini d'uso</a><button class="ftheme" data-share="/" data-st="KualPhone: scegli il telefono giusto al prezzo migliore">Condividi KualPhone</button><button class="ftheme" data-th>Tema chiaro / scuro</button></nav>
+<footer class="foot g"><div class="wrap"><p class="lingue">🌐 <a data-lang="" href="/">Italiano</a> · <a data-lang="en" href="/en/">English</a> · <a data-lang="es" href="/es/">Español</a> · <a data-lang="fr" href="/fr/">Français</a> · <a data-lang="de" href="/de/">Deutsch</a></p><div class="fseal"><img src="/img/bollo-qualita-s.webp" alt="Bollo di qualità KualPhone" width="84" height="84" loading="lazy"><p><b>Qualità controllata</b><br>Il punteggio KQ è calcolato da noi sui dati della scheda tecnica. I negozi non possono comprare un voto più alto.</p></div><nav><a href="#blog">Blog KualPhone</a><a href="#info-chi">Chi siamo</a><a href="#info-negozi">Negozi verificati</a><a href="#info-guadagno">Come guadagniamo</a><a href="#info-scelta">Come scegliamo i prodotti</a><a href="#info-resi">Resi, garanzia e spedizioni</a><a href="#info-partner">Per i negozi partner</a><a href="#info-privacy">Privacy</a><a href="#info-cookie">Cookie</a><a href="#info-contatti">Contatti</a><a href="https://t.me/kualphoneofferte" target="_blank" rel="noopener">Canale Telegram</a><a href="#info-termini">Termini d'uso</a><button class="ftheme" data-share="/" data-st="KualPhone: scegli il telefono giusto al prezzo migliore">Condividi KualPhone</button><button class="ftheme" data-th>Tema chiaro / scuro</button></nav>
 <p>KualPhone partecipa a programmi di affiliazione: se compri tramite i nostri link riceviamo una piccola commissione dal negozio, senza costi in più per te. In qualità di Affiliato Amazon, KualPhone riceve un guadagno dagli acquisti idonei.</p><p>Prezzi, disponibilità e spese di spedizione sono quelli comunicati dai negozi al momento dell'ultimo aggiornamento e possono cambiare: quello che conta è il prezzo che vedi sul sito del negozio prima di pagare. Schede tecniche e punteggi sono curati con attenzione, ma possono contenere errori: se ne trovi uno, <a href="#info-contatti">scrivici</a>. I marchi citati appartengono ai rispettivi proprietari.</p><p style="margin:0">© 2026 KualPhone. Tutti i diritti riservati.</p></div></footer>
 <div class="toast" id="toast" hidden></div>
 <div class="ck" id="ck" hidden><b>Cookie</b><p style="margin:4px 0 0">Cookie tecnici sempre attivi; quelli dei negozi partner solo se accetti. <a href="#info-cookie">Dettagli</a></p><div class="row2"><button class="btn ghost" id="ckNo">Rifiuta</button><button class="btn ghost" id="ckOk">Accetta</button></div></div>
@@ -1518,15 +1530,27 @@ const ATAG={Amazon:"&tag=kualphone-21"};
 const ext=(s,n,u)=>{if(u)return `href="${esc(u)}" target="_blank" rel="noopener sponsored nofollow"`;const k=SURL[s]?s:"Amazon";return `href="${SURL[k]+encodeURIComponent(n)+(ATAG[k]||"")}" target="_blank" rel="noopener sponsored"`};
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
 
+const LINGUE=[["","Italiano",'<path fill="#009246" d="M0 0h8v24H0z"/><path fill="#fff" d="M8 0h8v24H8z"/><path fill="#ce2b37" d="M16 0h8v24h-8z"/>'],
+ ["en","English",'<path fill="#012169" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0L0 24"/><path stroke="#c8102e" stroke-width="2" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="8" d="M12 0v24M0 12h24"/><path stroke="#c8102e" stroke-width="4.5" d="M12 0v24M0 12h24"/>'],
+ ["es","Español",'<path fill="#aa151b" d="M0 0h24v24H0z"/><path fill="#f1bf00" d="M0 6h24v12H0z"/>'],
+ ["fr","Français",'<path fill="#002395" d="M0 0h8v24H0z"/><path fill="#fff" d="M8 0h8v24H8z"/><path fill="#ed2939" d="M16 0h8v24h-8z"/>'],
+ ["de","Deutsch",'<path d="M0 0h24v8H0z"/><path fill="#dd0000" d="M0 8h24v8H0z"/><path fill="#ffce00" d="M0 16h24v8H0z"/>']];
+const bandiera=g=>`<svg class="fl" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${g}</svg>`;
+function sceltaLingua(){const c=(typeof LP!=="undefined"?LP:"").slice(1),cur=LINGUE.find(l=>l[0]===c)||LINGUE[0];
+ return `<button class="ic lg" type="button" data-lgm aria-label="Lingua" aria-expanded="false">${bandiera(cur[2])}</button><div class="lmenu" hidden>${LINGUE.map(([k,n,g])=>`<a data-lang="${k}" href="${k?"/"+k+"/":"/"}" hreflang="${k||"it"}" lang="${k||"it"}"${k===cur[0]?' class="on"':""}>${bandiera(g)}<span>${n}</span></a>`).join("")}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lgm]");for(const m of document.querySelectorAll(".lmenu")){const open=!!b&&m.previousElementSibling===b&&m.hidden;m.hidden=!open;m.previousElementSibling.setAttribute("aria-expanded",open)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")for(const m of document.querySelectorAll(".lmenu")){m.hidden=true;m.previousElementSibling.setAttribute("aria-expanded","false")}});
+function blogPage(){const L=GUIDE_LIST.map(([k,t])=>[k,t,(typeof GUIDE_DATE!=="undefined"&&GUIDE_DATE[k])||""]).sort((a,b)=>b[2].localeCompare(a[2]));
+ return top("guida","Blog KualPhone","Articoli e guide con i dati del nostro catalogo.")+`<main class="g"><div class="wrap" style="max-width:860px"><span data-meta="Blog KualPhone: articoli e guide su telefoni, TV e SIM, con i dati del nostro catalogo." hidden></span><div class="blog">${L.map(([k,t])=>`<a href="#scegli-${k}"><h2>${esc(t)}</h2><p>${guideAgg(k).replace(/^ · /,"")}</p></a>`).join("")}</div></div></main>`}
 function top(active,title,sub,extra=""){
  const cats=[["home","Telefoni",CI.phone],["tv","TV",CI.tv],["categorie","Categorie",CI.grid],["guida","Test",CI.quiz],["sim","SIM",CI.sim],["scan","Scansiona",CI.scan],["","Più",CI.more,2]];
  const cico=(h,ic)=>{const c=CIC[h]||CIC[""];return `<span class="cico" style="--c1:${c[0]};--c2:${c[1]};color:${c[1]}">${ic}</span>`};
  return `<header class="mesh g th-${({home:"home",tv:"tv",offerte:"offerte",aste:"aste",guida:"guida",sim:"sim",invita:"invita",profilo:"invita",categorie:"cat"})[active]||"home"}"><svg class="wave" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg1" gradientUnits="userSpaceOnUse" x1="0" x2="800"><stop offset="0" stop-color="#3ddc84"/><stop offset=".5" stop-color="#19c3b3"/><stop offset="1" stop-color="#3ddc84"/></linearGradient><linearGradient id="wg2" gradientUnits="userSpaceOnUse" x1="0" x2="800"><stop offset="0" stop-color="#ff4d8d"/><stop offset=".5" stop-color="#ffb03d"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs><g class="wl wl1"><path class="wglow" d="M0 300 Q 200 190 400 300 T 800 300 T 1200 300 T 1600 300" stroke="url(#wg1)"/><path d="M0 300 Q 200 190 400 300 T 800 300 T 1200 300 T 1600 300" stroke="url(#wg1)" stroke-width="6"/></g><g class="wl wl2"><path class="wglow" d="M0 350 Q 200 420 400 350 T 800 350 T 1200 350 T 1600 350" stroke="url(#wg2)"/><path d="M0 350 Q 200 420 400 350 T 800 350 T 1200 350 T 1600 350" stroke="url(#wg2)" stroke-width="5"/></g><g class="wl wl3"><path d="M0 250 Q 200 150 400 250 T 800 250 T 1200 250 T 1600 250" stroke="#fff" stroke-width="2" opacity=".45"/></g></svg><div class="wrap"><div class="hd"><a class="logo" href="#home" aria-label="KualPhone"><img class="lk" src="/img/logo-k-s.webp" alt="" width="40" height="40"><span class="lw">Kual<b>Phone</b></span></a>
  <label class="search">${I.search}<input id="q" type="search" placeholder="Cerca" value="${esc(F.q)}" aria-label="Cerca"></label>
- <a class="ic xs" href="#profilo" aria-label="Avvisi prezzo">${I.bell}${ALERTS.length?"<i></i>":""}</a><button class="ic" data-share="" aria-label="Condividi">${I.share}</button><button class="ic lst" data-lists aria-label="Le tue liste">${I.list}</button><button class="ic" data-th aria-label="Cambia tema chiaro o scuro">${document.documentElement.dataset.kp==="dark"?I.sun:I.moon}</button><a class="ic" href="#profilo" aria-label="Profilo">${I.user}</a></div>
+ <a class="ic xs" href="#profilo" aria-label="Avvisi prezzo">${I.bell}${ALERTS.length?"<i></i>":""}</a><button class="ic" data-share="" aria-label="Condividi">${I.share}</button><button class="ic lst" data-lists aria-label="Le tue liste">${I.list}</button><button class="ic" data-th aria-label="Cambia tema chiaro o scuro">${document.documentElement.dataset.kp==="dark"?I.sun:I.moon}</button>${sceltaLingua()}<a class="ic" href="#profilo" aria-label="Profilo">${I.user}</a></div>
  <nav class="cats">${cats.map(([h,l,ic,soon])=>soon===2?`<button class="cat" data-more>${cico(h,ic)}${l}</button>`:soon?`<button class="cat soon" data-soon="${l}">${cico(h,ic)}${l}<small>presto</small></button>`:`<a class="cat${h===active?" on":""}" href="#${h}">${cico(h,ic)}${l}</a>`).join("")}</nav>
  
- ${active==="home"?(()=>{const hh=location.hash.slice(1)||"home";return `<nav class="sub">${[["home","Tutti i telefoni"],["regali-100","🎁 Regali di Natale"],["marche","Marche"],["top-300","Migliori sotto 300 €"],["top-500","Sotto 500 €"],["top-200","Sotto 200 €"]].map(([k,l])=>`<a href="#${k}" class="${hh===k?"on":""}">${l}</a>`).join("")}</nav>`})():""}<div class="ht">${title?`<h1>${title}</h1>`:""}${sub?`<p>${sub}</p>`:""}${extra}</div></div></header>`;
+ ${active==="home"?(()=>{const hh=location.hash.slice(1)||"home";return `<nav class="sub">${[["home","Tutti i telefoni"],["blog","📰 Blog KualPhone"],["regali-100","🎁 Regali di Natale"],["marche","Marche"],["top-300","Migliori sotto 300 €"],["top-500","Sotto 500 €"],["top-200","Sotto 200 €"]].map(([k,l])=>`<a href="#${k}" class="${hh===k?"on":""}">${l}</a>`).join("")}</nav>`})():""}<div class="ht">${title?`<h1>${title}</h1>`:""}${sub?`<p>${sub}</p>`:""}${extra}</div></div></header>`;
 }
 function filtered(){return P.filter(p=>(F.max>=2000||p.pr<=F.max)&&p.w<=F.w&&p.r>=F.ram&&(!F.brands.size||F.brands.has(p.b))&&(!F.q||p.n.toLowerCase().includes(F.q))&&(!F.ita||p.offers.some(o=>o.it&&(F.max>=2000||o.t<=F.max))))
  .sort((a,b)=>F.sort==="price"?a.pr-b.pr:F.sort==="w"?a.w-b.w:F.sort==="bat"?b.bat-a.bat:b.score-a.score)}
@@ -2066,6 +2090,7 @@ function render(keep){
  else if(h==="confpop")html=listaConfronti();
   else if(h==="invita")html=home();
  else if(h==="profilo")html=profilo();
+ else if(h==="blog")html=blogPage();
  else if(h==="compat")html=compat();
  else if(h==="sim")html=simPage();
  else if(h==="tv")html=tvList();

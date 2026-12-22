@@ -91,6 +91,7 @@ function seoPagina(x){
  else if(/^\/migliori-per\/[^/]+\/$/.test(u)){x.title=TT(`${t}: classifica | KualPhone`,`${t} | KualPhone`);if(x.meta)x.desc=cap(x.meta,158)}
  else if(/^\/come-scegliere\/[^/]+\/$/.test(u)){x.title=TT(`${t} | KualPhone`,`${t}: la guida | KualPhone`);if(x.meta)x.desc=cap(x.meta,158)}
  else if(/^\/confronto\/[^/]+\/$/.test(u)){x.title=TT(`${t}: confronto prezzi e caratteristiche | KualPhone`,`${t}: confronto | KualPhone`)}
+ else if(u==="/blog/"){x.title="Blog KualPhone: articoli su telefoni, TV e SIM";if(x.meta)x.desc=cap(x.meta,158)}
  else if(u==="/sim/"){x.title="Offerte SIM: confronta giga, 5G e prezzo | KualPhone"}
 }
 const DESCR=(()=>{const D={},g={};for(const id in PD){D[id]=descScheda(id);(g[D[id]]||=[]).push(id)}

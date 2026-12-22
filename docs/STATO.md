@@ -484,3 +484,8 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 ## 22/12 ore 05 — controllo finale
 - Controlli GitHub e pubblicazione Cloudflare verdi. Aperte dal vivo home IT/ES/FR, guide DE e ES, scheda telefono ES.
 - Tradotti "Aggiungi", "PC portatili", "Console", "Monitor" (tools/lang/multi/16.txt). Provati sul file generato; sullo schermo del browser di prova "Aggiungi" si vedeva ancora (probabile copia vecchia in memoria): da ricontrollare.
+
+## 22/12 ore 05:30 — tasto lingua e Blog
+- In alto, accanto al profilo: bandierina tonda con tendina (bandiera + nome lingua). Codice: `sceltaLingua()` in src/prototipo.html.
+- Nuova pagina /blog/ "Blog KualPhone": elenco degli articoli/guide per data. Link nella home e a fondo pagina. Un articolo nuovo si aggiunge a GUIDE_LIST.
+- Prossimo passo chiesto da Maurizio: AdSense (servono suo account e accettazione termini).
