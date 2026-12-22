@@ -1,31 +1,27 @@
 {
- "agg": "2026-12-21T22:12:25.975Z",
- "totale_scartati": 27719,
+ "agg": "2026-12-22T01:40:20.066Z",
+ "totale_scartati": 28457,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 93,
-  "eBay | annuncio: venditore con poche recensioni": 8,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 7,
-  "eBay | nome: modello diverso": 185,
-  "eBay | nome: marca assente": 19,
-  "eBay | nome: titolo da accessorio/usato": 13,
   "Xiaomi IT | non disponibile": 625,
   "Xiaomi IT | nessun prodotto del catalogo": 333,
   "Xiaomi IT | accessorio o ricambio": 143,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 13,
+  "LG IT | nessun prodotto del catalogo": 537,
+  "LG IT | non disponibile": 159,
+  "LG IT | senza prezzo": 14,
+  "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25990,
   "Kelkoo | ricambio o usato": 22,
+  "Kelkoo | non nuovo": 422,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "Kelkoo | non nuovo": 46,
-  "eBay | controllo finale: non è il prodotto": 54,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
-  "eBay | verifica: versione 4G, non 5G": 3,
-  "eBay | verifica: altra versione (v)": 2,
-  "eBay | verifica: altra versione (a)": 2,
-  "eBay | verifica: altra versione (gen)": 2,
+  "eBay | controllo finale: non è il prodotto": 31,
+  "LG | controllo finale: non è il prodotto": 4,
+  "eBay | verifica: versione 4G, non 5G": 2,
   "eBay | verifica: spedito dall'estero": 34,
   "eBay | verifica: venditore con feedback sotto il 98%": 9,
   "eBay | verifica: altra serie (redmi)": 4,
@@ -33,23 +29,26 @@
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
+  "eBay | verifica: altra versione (gen)": 1,
   "eBay | verifica: esaurito": 8,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: annuncio non trovato (404)": 2,
   "eBay | verifica: altra sigla (g53f)": 1,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
+  "eBay | verifica: altra versione (a)": 1,
+  "eBay | verifica: altra versione (v)": 1,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 12,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 13,
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 6,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
   "eBay | controllo finale: bloccato: Galaxy A17 4G, non la versione 5G": 1,
@@ -69,48 +68,6 @@
   "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": 1
  },
  "esempi": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": [
-   "Smartphone Honor Magic7 lite 8/512GB titanium black nero",
-   "HONOR 400 5G 8GB RAM 512GB Smartphone AMOLED 6,55\" 200MP AI 5300mAh 66W NFC IP65",
-   "honor 400 5g Black 512 gb 8 gb ram",
-   "De'Longhi Magnifica S ECAM22.110.B, Macchina da caffè Automatica, Chicchi",
-   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W"
-  ],
-  "eBay | annuncio: venditore con poche recensioni": [
-   "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
-  ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Samsung U8079H GU43U8079HUXZG 43 Zoll 4K (UHD) TV 108 cm HDR Smart TV",
-   "Philips 32PHS6050/12 TV 81,3 cm (32\") HD+ Smart TV Wi-Fi Nero",
-   "Samsung GU75U8079HUXZG U8079H 75 Zoll 4K (UHD) TV 189 cm HDR Smart TV",
-   "Philips 55OLED849/12 139 cm (55 Zoll) Fernseher (4K UHD, OLED, HDR10+",
-   "PHILIPS 65PUS7800/12 65\"/164 cm QLED 4K Ultra HD Smart TV"
-  ],
-  "eBay | nome: modello diverso": [
-   "Placa base TV PHILIPS 32PFS6905/12 715GA817-C0D-001-004G 004Y XHCB02A00100SX 704T",
-   "LG QNED AI 55QNED80A6A TV Serie QNED80 55 pollici 4K Smart TV WebOS 25",
-   "TCL P8L TV 55P8L – QD-Mini LED 55\", 4K HDR, Google TV, 144Hz VRR, Dolby Vision &",
-   "TCL P8L TV 55P8L – QD-Mini LED 55\", 4K HDR, Google TV, 144Hz VRR, Dolby Vision &",
-   "TCL Smart TV 55\" Display QD-Mini LED 4K UHD Sistema Google TV Classe F 55P8L"
-  ],
-  "eBay | nome: marca assente": [
-   "Smart TV QD-Mini LED 4K 55\" 55P8L",
-   "32 HD TV SMART TITAN OS !!!",
-   "LED-Streifen für 86UP8770PUA 86UQ8000AUB 86UP8050PSB 86Q9050PSC Trident_86UP80",
-   "Tira LED 86UP8770PUA 86UQ8000AUB 86UP8050PSB 86Q9050PSC Trident_86UP80",
-   "40 A59S QLED FHD SMART VIDAA"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Pantalla plana TCL 75T69C 75 clase diagonal (TFT/LCD) 190 5 cm ~D~",
-   "Philips Smart TV 32\" HD+ LCD Titan OS HDR10 Wi-Fi Classe E Nero 32PHS6050/12",
-   "Smart TV 32\" HD+ LCD Titan OS HDR10 Wi-Fi Classe E Nero 32PHS6050/12 Philips",
-   "Ersatzteil: Samsung W126526378 BN44-01051A DC VSS-POWER  BOARD,L55S8NA_THS,A ~E~",
-   "TCL C7L Series 55C7L 55 4K UHD 2160p Smart TV LCD-TV 139 7 cm ~D~"
-  ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
    "Mijia Refrigerator Pro Multi-Door 546L Cross Door",
@@ -139,6 +96,34 @@
    "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner"
   ],
+  "LG IT | nessun prodotto del catalogo": [
+   "TV 100 pollici LG Micro RGB MRGB96 4K Smart TV 2026 - 100MRGB96B6 | LG IT",
+   "TV 100 pollici LG QNED evo AI Mini LED QNED87B 4K Smart TV 2026 - 100QNED87B6 | LG IT",
+   "TV 115 pollici LG QNED evo AI MiniLED QNED93B 4K Smart TV 2026 - 115QNED93B6 | LG IT",
+   "LG gram +view | Monitor Portatile da 16\" | IPS 16:10 con risoluzione 2.5K e connessione US",
+   "Notebook gram 17\"; Copilot+ PC, Windows 11 Home, Ultra 7, 16GB RAM, 512GB SSD, Nero - 17Z9"
+  ],
+  "LG IT | non disponibile": [
+   "Notebook gram 16\"; Copilot+ PC, Windows 11 Home, Ultra 7, 16GB RAM, 512GB SSD, Nero - 16Z9",
+   "Notebook LG gram 16” | Ultra-leggero | Display IPS 16:10 Antiriflesso | Processore Intel® ",
+   "Notebook LG gram Pro AI 17\" | Copilot+PC | Windows 11 Home | Intel® Core™ Ultra 7 | 16GB R",
+   "TV HD Ready | 24\", smart TV webOS 22, Nero - 24TQ510S-PZ | LG IT",
+   "TV HD Ready | 24\", smart TV webOS 22, Bianco - 24TQ510S-WZ | LG IT"
+  ],
+  "LG IT | senza prezzo": [
+   "TV 55 pollici LG NanoCell AI NANO81 4K Smart TV 2025 - 55NANO81A6A | LG IT",
+   "TV 75 pollici LG QNED evo AI MiniLED QNED87B 4K Smart TV 2026 - 75QNED87B6A | LG IT",
+   "TV 86 pollici LG Mini RGB MRGB88 4K Smart TV 2026 - 86MRGB88B6B | LG IT",
+   "TV 98 pollici LG NANO 4K UHD AI NU90 4K Smart TV 2026 - 98NU900B6LB | LG IT",
+   "Frigorifero combinato Fit & Max 60 cm | Classe A, 375 L | AI Inverter, Wi-Fi, Door Cooling"
+  ],
+  "LG IT | accessorio o ricambio": [
+   "CordZero™ A9K Lite | Aspirapolvere Kompressor™ 220 W, 60 min | 1 spazzola + 2 accessori, W",
+   "Stand per Proiettore LG CineBeam Q - CQS710PB | LG IT",
+   "Folio Cover per LG StanbyME 2 - FC25XA | LG IT",
+   "Supporto da pavimento per speaker Sound Suite M7 - FS-M71 | LG IT",
+   "Frigorifero Multidoor | Classe E, 600L | Total No Frost, Cassetto Fresh Switch, Ripiani in"
+  ],
   "GSMnet IT | negozio di accessori": [
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro",
@@ -152,6 +137,13 @@
    "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
    "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
    "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
+  ],
+  "Kelkoo | non nuovo": [
+   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
+   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
+   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
+   "Galaxy Z flip 4 5G Ricondizionato 256 GB Graphite 256 GB Graphite Smartphone > Samsung Ric",
+   "Galaxy Fold 4 5G Ricondizionato 256 GB Oro 256 GB Oro Smartphone > Samsung Ricondizionati"
   ],
   "Kelkoo | manca la versione (lite)": [
    "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
@@ -169,21 +161,7 @@
    "POLY Voyager 4310 Cuffie PC Wireless Bluetooth 5.2, Microfono Integrato, Adattatore USB-A,",
    "POLY Cuffie Pc Voyager 4310-nero",
    "VIVO MOBILE Smartphone V70 Fe 8+512 Special Pack-ocean Blue",
-   "Samsung Galaxy Tab A11 - 11 pollici - 256GB - Grigio - WiFi - Android Sistema operativo"
-  ],
-  "Kelkoo | non nuovo": [
-   "Apple iPhone 16 128GB Nero, A+",
-   "Apple iPhone 17 Pro 256GB Argento, A",
-   "Apple iPhone 17 Pro Max 256GB Arancione Cosmico, A+",
-   "Apple iPad Air 11\" (2025) 7ª Gen, M3, 256GB, Bianco Stella, WiFi, A",
-   "Apple iPad Air 11\" (2025) 7ª Gen, M3, 256GB, Grigio siderale, WiFi, A"
-  ],
-  "eBay | controllo finale: non è il prodotto": [
-   "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
-   "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
-   "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
-   "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
-   "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB"
+   "HP Cuffie VOYAGER 4310 Nero"
   ],
   "AliExpress | controllo finale: non è il prodotto": [
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
@@ -193,22 +171,22 @@
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
    "Xiaomi Smart Band 8/9/10 Straps White"
   ],
+  "eBay | controllo finale: non è il prodotto": [
+   "Original 5B21J06394 Lenovo Thinkpad Mainboard  Intel i7-12700H P15v Gen 3 ",
+   "Philips P Line 326P1H/00 LED display 80 cm (31.5\") 2560 x 1440 Pixel Quad HD Ner",
+   "Philips B Line 345B1C/00 Monitor PC 86,4 cm (34\") 3440 x 1440 Pixel Quad HD L...",
+   "Philips E Line 346E2CUAE/00 Monitor PC 86,4 cm (34\") 3440 x 1440 Pixel Wide Q...",
+   "Philips E Line 241E1SCA/00 Monitor PC 59,9 cm (23.6\") 1920 x 1080 Pixel Full HD"
+  ],
+  "LG | controllo finale: non è il prodotto": [
+   "Monitor Gaming UltraGear OLED 32\" | Serie GX850A | 4K 165Hz / FHD 330Hz (Dual Mode), 0,03m",
+   "Soundbar SC9S | 3.1.3 canali, 400W | Triplo speaker up-firing, Staffe per OLED C2 e C3, Me",
+   "LG UltraGear evo GX9 39” – Il primo monitor gaming OLED 5K2K da 39” al mondo - 39GX950B-B ",
+   "LG UltraGear evo AI GX9 45\" - Il primo monitor gaming OLED 5K2K con AI Upscaling al mondo "
+  ],
   "eBay | verifica: versione 4G, non 5G": [
-   "XIAOMI  Redmi Note 15 Pro 4G 8/256 Black",
    "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' SKY GARANZIA ITALY",
    "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
-  ],
-  "eBay | verifica: altra versione (v)": [
-   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon",
-   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
-  ],
-  "eBay | verifica: altra versione (a)": [
-   "Nothing Ear (a) Auricolare True Wireless Stereo (TWS) In-ear Musica e Chiamate",
-   "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
-  ],
-  "eBay | verifica: altra versione (gen)": [
-   "Dreame Robot Aspirapolvere L10s Ultra Gen 3 Set 600w White",
-   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
   ],
   "eBay | verifica: spedito dall'estero": [
    "ASUS PA247CV Monitor Computer 60,5 cm (23,8\") 1920 x 1080 Pixel Full HD LED Bla",
@@ -249,6 +227,9 @@
   "eBay | verifica: versione 5G, non 4G": [
    "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia"
   ],
+  "eBay | verifica: altra versione (gen)": [
+   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
+  ],
   "eBay | verifica: esaurito": [
    "Samsung Galaxy Tab S11 Ultra 5G 256 GB 14.6\" 12 GB Wi-Fi 6 (802.11ax) Grigio",
    "Samsung Galaxy Tab S10 FE 5G Enterprise Edition Samsung Exynos LTE-TDD & LTE-FDD",
@@ -270,20 +251,25 @@
   "eBay | verifica: altra sigla (g53f)": [
    "Samsung Monitor Gaming Odyssey G5 - G53F da 27\" QHD Flat"
   ],
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Macchina da caffè VERTUO POP ENV90.A Nespresso",
-   "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
-   "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021",
-   "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol",
-   "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti"
+  "eBay | verifica: altra versione (a)": [
+   "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
   ],
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "eBay | verifica: altra versione (v)": [
+   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
+  ],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
    "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
-   "Trust GXT620 Axon Soundbar RGB per PC, Laptop, Smartphone e Tablet, Potenza di Picco 12 W ",
    "JBL WAVE BEAM AURICOLARI WIRELESS, Nero",
-   "Trust GXT415 Zirox Cuffie Gaming con Cavo, Jack 3,5 mm, Driver da 50 Microfono Ribaltabile"
+   "Trust GXT415 Zirox Cuffie Gaming con Cavo, Jack 3,5 mm, Driver da 50 Microfono Ribaltabile",
+   "HYPERX Cloud III Cuffie Gaming Over-ear con Microfono Rimovibile, Cuscinetti in Memory Foa"
+  ],
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
+   "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021",
+   "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol",
+   "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti",
+   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759"
   ],
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung - Galaxy Z Flip7 FE 5G 128GB 8GB Ram Main Display 6,7' Dynamic AMOLED 2X (2640x108"
@@ -306,6 +292,7 @@
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
   ],
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": [
    "NUOVO! SMARTPHONE APPLE IPHONE 11 PRO 64GB 256GB 512GB IOS ORIGINALE GAR. ITALIA"
