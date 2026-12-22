@@ -19,7 +19,7 @@ function kpMake(D,P,en){
  function tr(s,depth=0){
   if(!s||s.length>900)return s;
   const a=/^\s*/.exec(s)[0],z=/\s*$/.exec(s)[0],t=s.slice(a.length,s.length-z.length).replace(/\s+/g," ");
-  if(!/\p{L}{2}/u.test(t))return s;
+  if(!/\p{L}{2}| e \d/u.test(t))return s;
   let r=memo.get(t);if(r===undefined){r=one(t,depth);if(memo.size<20000)memo.set(t,r)}
   return r===t?s:a+r+z}
  return tr}

@@ -1,0 +1,8 @@
+♡ Salva|♡ Save|♡ Guardar|♡ Garder|♡ Merken
+Salva|Save|Guardar|Garder|Merken
+Italia · # GB · # GB|Italy · {1} GB · {2} GB|Italia · {1} GB · {2} GB|Italie · {1} Go · {2} Go|Italien · {1} GB · {2} GB
+Italia|Italy|Italia|Italie|Italien
+Listino # €|List price €{1}|Lanzamiento {1} €|Prix catalogue {1} €|Listenpreis {1} €
+✓ #G e #G|✓ {1}G and {2}G|✓ {1}G y {2}G|✓ {1}G et {2}G|✓ {1}G und {2}G
+Dopo # anno|After {1} year|Tras {1} año|Après {1} an|Nach {1} Jahr
+Cover, vetro e caricatore si aprono su Amazon.|Case, glass and charger open on Amazon.|Funda, cristal y cargador se abren en Amazon.|Coque, verre et chargeur s’ouvrent sur Amazon.|Hülle, Glas und Ladegerät öffnen auf Amazon.
