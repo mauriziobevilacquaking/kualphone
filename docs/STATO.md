@@ -480,3 +480,7 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - I negozi mostrati sono italiani (scritto a fondo pagina). Negozi esteri: `docs/affiliazioni-europa.md` (aggiornato 22/12).
 - 3 articoli nuovi: `/come-scegliere/natale/`, `/batterie/`, `/compatti/`. Comunicato e messaggi in `docs/STAMPA/`.
 - Aggiornamento 22/12 (ore 1:30): tradotti anche titoli, descrizioni, dati FAQ per Google e schede TV. Altri 2 articoli: `/come-scegliere/ricarica/` e `/acqua/`. Provate 52 pagine nelle 4 lingue: zero errori. IndexNow parte da solo alle 7:17.
+
+## 22/12 ore 05 — controllo finale
+- Controlli GitHub e pubblicazione Cloudflare verdi. Aperte dal vivo home IT/ES/FR, guide DE e ES, scheda telefono ES.
+- Tradotti "Aggiungi", "PC portatili", "Console", "Monitor" (tools/lang/multi/16.txt). Provati sul file generato; sullo schermo del browser di prova "Aggiungi" si vedeva ancora (probabile copia vecchia in memoria): da ricontrollare.
