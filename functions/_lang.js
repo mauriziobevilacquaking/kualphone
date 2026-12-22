@@ -32,10 +32,14 @@ export const lingua = l => async ctx => {
   const qui = SITE + "/" + l + path;
   const alt = ["it", ...LANGS].map(x => `<link rel="alternate" hreflang="${x}" href="${SITE}${x === "it" ? "" : "/" + x}${esc(path)}">`).join("") + `<link rel="alternate" hreflang="x-default" href="${SITE}${esc(path)}">`;
   const attr = names => ({ element(e) { for (const a of names) { const v = e.getAttribute(a); if (v) { const x = T(dec(v)); if (x !== dec(v)) e.setAttribute(a, x); } } } });
-  let buf = "";
+  let buf = "", ld = false;
+  const walk = v => Array.isArray(v) ? v.map(walk) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "inLanguage" ? l : (k === "name" || k === "text" || k === "description") && typeof x === "string" ? T(x) : walk(x)])) : v;
+  const LOC = { en: "en_GB", es: "es_ES", fr: "fr_FR", de: "de_DE" };
   const rw = new HTMLRewriter()
     .on("html", { element(e) { e.setAttribute("lang", l); } })
     .on("head", { element(e) { e.append(alt + (prod ? '<meta name="robots" content="noindex,follow">' : ""), { html: true }); } })
+    .on('script[type="application/ld+json"]', { element(e) { ld = true; e.onEndTag(() => { ld = false; }); } })
+    .on('meta[property="og:locale"]', { element(e) { e.setAttribute("content", LOC[l]); } })
     .on("link[rel=canonical]", { element(e) { e.setAttribute("href", qui); } })
     .on('meta[property="og:url"]', { element(e) { e.setAttribute("content", qui); } })
     .on('meta[name="description"], meta[property="og:title"], meta[property="og:description"]', attr(["content"]))
@@ -46,6 +50,7 @@ export const lingua = l => async ctx => {
       buf += t.text;
       if (!t.lastInTextNode) { t.remove(); return; }
       const raw = buf; buf = "";
+      if (ld) { let j = raw; try { j = JSON.stringify(walk(JSON.parse(raw))).replace(/</g, "\\u003c"); } catch {} t.replace(j, { html: true }); return; }
       const d = dec(raw), x = raw.trim() ? T(d) : d;
       if (x !== d) t.replace(esc(x), { html: true }); else if (raw !== t.text) t.replace(raw, { html: true });
     } });
