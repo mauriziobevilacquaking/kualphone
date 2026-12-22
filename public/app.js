@@ -1,4 +1,4 @@
-const GUIDE_DATE={"_test": "2026-12-10","buds": "2026-12-09","caffe": "2026-12-08","casse": "2026-12-09","clima": "2026-12-08","console": "2026-12-07","foto": "2026-12-08","friggitrice": "2026-12-08","frigo": "2026-12-08","laptop": "2026-12-07","lavastoviglie": "2026-12-08","lavatrice": "2026-12-08","monitor": "2026-12-07","robot": "2026-12-07","scopa": "2026-12-08","stampa": "2026-12-08","tablet": "2026-12-07","tv": "2026-12-07","watch": "2026-12-09","saldi": "2026-12-20","sanvalentino": "2026-12-20"};
+const GUIDE_DATE={"_test": "2026-12-10","buds": "2026-12-09","caffe": "2026-12-08","casse": "2026-12-09","clima": "2026-12-08","console": "2026-12-07","foto": "2026-12-08","friggitrice": "2026-12-08","frigo": "2026-12-08","laptop": "2026-12-07","lavastoviglie": "2026-12-08","lavatrice": "2026-12-08","monitor": "2026-12-07","robot": "2026-12-07","scopa": "2026-12-08","stampa": "2026-12-08","tablet": "2026-12-07","tv": "2026-12-07","watch": "2026-12-09","saldi": "2026-12-20","sanvalentino": "2026-12-20","natale": "2026-12-22","batterie": "2026-12-22","compatti": "2026-12-22"};
 // GENERATO da tools/slug/genera.js: non modificare a mano.
 // Funzione pura: nome prodotto -> slug breve (brand + modello + variante chiave), max 60 caratteri.
 // Nessun accesso a file o rete: stessi input, stesso risultato. La collisione si risolve in genera.js.
@@ -60,23 +60,26 @@ const SL2ID={};
 const ICEALIAS={tv:"tv",caffe:"caffe",friggitrice:"friggitrici",lavatrice:"lavatrici",frigo:"frigoriferi",lavastoviglie:"lavastoviglie",foto:"fotocamere",casse:"altoparlanti",watch:"smartwatch",buds:"cuffie",tablet:"tablet",laptop:"portatili",console:"console",monitor:"monitor",robot:"aspirapolvere",scopa:"aspirapolvere"};
 const iceAlias=r=>r==="tv"?"ct-tv":(r&&r.startsWith("c-")&&!r.includes("--")&&ICEALIAS[r.slice(2)])?"ct-"+ICEALIAS[r.slice(2)]:r;
 function toPath(r){r=iceAlias(r);if(!r||r==="home")return"/";if(r==="guida")return"/guide/";if(r==="confpop")return"/confronti-popolari/";if(r.startsWith("sc-")){const id=r.slice(3),s=slugProdotto(id);SL2ID[s]=id;return `/prodotto/${s}/`}const m=r.match(/^([a-z]+)-(.+)$/);return m&&PRE[m[1]]?`/${PRE[m[1]]}/${m[2]}/`:`/${r}/`}
+const LP=(location.pathname.match(/^\/(en|es|fr|de)(?=\/|$)/)||[""])[0];
 function toRoute(p){return iceAlias(toRoute0(p))}
 function toRoute0(p){p=decodeURIComponent(p).replace(/^\/+|\/+$/g,"");if(!p||p==="index.html")return"home";const i=p.indexOf("/");if(i<0)return p==="guide"?"guida":p==="confronti-popolari"?"confpop":p;const a=p.slice(0,i),b=p.slice(i+1);
  if(a==="prodotto"){let id=SL2ID[b];if(!id){const m=document.querySelector('meta[name="kp-id"]');if(m&&decodeURIComponent(location.pathname).replace(/\/+$/,"").endsWith("/"+b))id=m.content}return "sc-"+(id||b)}
  if(a==="scheda")return "sc-"+b;if(a==="aiuto")return "aiuto-"+b;
  return PREK[a]?PREK[a]+"-"+b:p}
-function R(){return toRoute(location.pathname)}
-function go(r){history.pushState(null,"",toPath(r));dispatchEvent(new PopStateEvent("popstate"))}
+function R(){return toRoute(location.pathname.slice(LP.length)||"/")}
+function go(r){history.pushState(null,"",LP+toPath(r));dispatchEvent(new PopStateEvent("popstate"))}
 // vecchi link con # → indirizzo vero
-function fromHash(){if(location.hash.length>1&&/^#[a-z]/.test(location.hash)){history.replaceState(null,"",toPath(location.hash.slice(1)));return true}}
+function fromHash(){if(location.hash.length>1&&/^#[a-z]/.test(location.hash)){history.replaceState(null,"",LP+toPath(location.hash.slice(1)));return true}}
 fromHash();addEventListener("hashchange",()=>{if(fromHash())dispatchEvent(new PopStateEvent("popstate"))});
 // trasforma i link #rotta in /indirizzo/ e aggiorna il titolo della pagina
 function fixLinks(){for(const a of document.querySelectorAll('a[href^="#"]')){const h=a.getAttribute("href");if(h.length>1)a.setAttribute("href",toPath(h.slice(1)))}
  for(const a of document.querySelectorAll('a[href^="/vai/"]'))a.rel="nofollow sponsored";
+ for(const a of document.querySelectorAll("a[data-lang]")){const l=a.dataset.lang,h=(l?"/"+l:"")+(location.pathname.slice(LP.length)||"/");if(a.getAttribute("href")!==h)a.setAttribute("href",h)}
+ if(LP)for(const a of document.querySelectorAll('a[href^="/"]:not([data-lang])')){const h=a.getAttribute("href");if(!/^\/\/|^\/(vai|api|img|data|i18n|social|giramondo|vendor|en|es|fr|de)(\/|$)|\.[a-z0-9]{2,5}($|\?)/i.test(h))a.setAttribute("href",LP+h)}
  const h1=document.querySelector("#app h1");const t=(h1?h1.textContent.trim():"")||"Scegli il telefono giusto";let nt=(R()==="home"?"KualPhone – Confronta prezzi e scegli il telefono giusto":t+" – KualPhone");
- if(R().startsWith("sc-")&&h1){const nb=nomeBreve(t);nt=`${nb} — Prezzo e scheda tecnica | KualPhone`;if(nt.length>70)nt=`${nb} — Prezzo e scheda | KualPhone`}if(document.title!==nt)document.title=nt}
+ if(R().startsWith("sc-")&&h1){const nb=nomeBreve(t);nt=`${nb} — Prezzo e scheda tecnica | KualPhone`;if(nt.length>70)nt=`${nb} — Prezzo e scheda | KualPhone`}if(window.KPT)nt=KPT(nt);if(document.title!==nt)document.title=nt}
 new MutationObserver(fixLinks).observe(document.documentElement,{childList:true,subtree:true});
-addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target)return;const h=a.getAttribute("href");if(!h.startsWith("/")||h.startsWith("//")||/\.(xml|txt|jpg|webp|png)$/.test(h))return;e.preventDefault();if(toRoute(h)!==R()||location.hash)go(toRoute(h))});
+addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target||a.dataset.lang!==undefined)return;let h=a.getAttribute("href");if(LP&&(h===LP||h.startsWith(LP+"/")))h=h.slice(LP.length)||"/";if(!h.startsWith("/")||h.startsWith("//")||/\.(xml|txt|jpg|webp|png)$/.test(h))return;e.preventDefault();if(toRoute(h)!==R()||location.hash)go(toRoute(h))});
 // clic verso i negozi: il link va DIRETTO al negozio (mai mascherato). In parallelo registriamo il clic su /api/out
 // con un codice che aggiungiamo al link Awin (clickref) o eBay (customid), per abbinare ogni vendita al suo clic.
 function viaOut(e){const a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a)return;const h=a.getAttribute("href")||"";if(!/^https:\/\//.test(h))return;
@@ -387,7 +390,7 @@ function topTema(id){const T=TEMI[id];if(!T)return home();const L=P.slice().sort
  <h2>Domande frequenti</h2><div class="faq">${faq.map(([q,a])=>`<details data-faq open style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="font-weight:700;cursor:pointer">${esc(q)}</summary><div class="faqa" style="padding-top:6px">${esc(a)}</div></details>`).join("")}</div>
  <h2>Altre classifiche</h2><p class="st">${Object.entries(TEMI).filter(([k])=>k!==id).map(([k,t])=>`<a href="#mper-${k}">${esc(t.h)}</a>`).join(" · ")} · <a href="#top-300">Telefoni sotto 300 €</a></p></div></main>`}
 
-const GUIDE_LIST=[["smartphone","Come scegliere uno smartphone"],["tv","Come scegliere una TV"],["prezzo","Come capire se un prezzo è davvero conveniente"],["saldi","Saldi invernali 2027: come comprare telefoni e TV"],["sanvalentino","Regali di San Valentino hi-tech: idee per budget"],["costo-sim","Quanto costa una SIM in Italia: prezzi a confronto"],["listino","Smartphone: prezzo di lancio e prezzo nei negozi"],["aggiornamenti","Fino a quando si aggiorna il tuo smartphone"]];
+const GUIDE_LIST=[["smartphone","Come scegliere uno smartphone"],["tv","Come scegliere una TV"],["prezzo","Come capire se un prezzo è davvero conveniente"],["saldi","Saldi invernali 2027: come comprare telefoni e TV"],["sanvalentino","Regali di San Valentino hi-tech: idee per budget"],["costo-sim","Quanto costa una SIM in Italia: prezzi a confronto"],["listino","Smartphone: prezzo di lancio e prezzo nei negozi"],["aggiornamenti","Fino a quando si aggiorna il tuo smartphone"],["natale","Telefono a Natale: quanto serve spendere"],["batterie","Batterie degli smartphone: i numeri di fine 2026"],["compatti","Telefoni piccoli: quanti ne restano"]];
 function guideLinks(){return `<h2>Guide</h2><p class="st">${GUIDE_LIST.map(([k,t])=>`<a href="#scegli-${k}">${esc(t)}</a>`).join(" · ")}</p>`}
 const table=(h,r)=>`<div style="overflow-x:auto"><table class="gt"><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(l=>`<tr>${l.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
 function guidaTesto(id){const G=GUIDE_LIST.find(x=>x[0]===id);if(!G)return home();
@@ -457,6 +460,25 @@ function guidaTesto(id){const G=GUIDE_LIST.find(x=>x[0]===id);if(!G)return home(
   sec("La tabella",table(["Modello","Aggiornamenti fino al","Prezzo"],L.map(p=>[`<a href="#p-${p.id}">${esc(p.n)}</a>`,p.upd,`${p.pr} €${p.real?"":" (listino)"}`])))+
   sec("Come usarla",`<p>Dividi il prezzo per gli anni di aggiornamenti che restano: così vedi quanto ti costa ogni anno di telefono sicuro. Vedi anche la <a href="#mper-aggiornamenti">classifica per aggiornamenti</a>.</p>`);
   faq=[["Quale smartphone si aggiorna più a lungo?",`Nel nostro catalogo si arriva al ${top1.upd}. Il meno caro tra questi è ${ec.n}.`],["Cosa succede quando finiscono gli aggiornamenti?","Il telefono continua a funzionare, ma non riceve più correzioni di sicurezza e alcune app, col tempo, possono smettere di funzionare."]];
+ }else if(id==="natale"){const S=P.map(p=>p.pr).sort((a,b)=>a-b),med=S[S.length>>1],n300=P.filter(p=>p.pr<=300).length,n500=P.filter(p=>p.pr<=500).length;
+  const rows=[200,300,500,800].map(m=>[m,by(P.filter(p=>p.pr<=m),p=>p.score)]).filter(x=>x[1]);
+  meta=`Telefono a Natale: quanto serve spendere, con i numeri del catalogo KualPhone e il modello con il voto più alto per ogni fascia.`;
+  body=`<p>Quanto serve spendere per regalare un telefono a Natale? Abbiamo guardato i ${P.length} telefoni principali che seguiamo. Il prezzo a metà classifica è di ${eu(med)}. Fino a 300 € ci sono ${n300} modelli, fino a 500 € ce ne sono ${n500}.</p>`+
+  sec("Il voto più alto per fascia",table(["Fino a","Modello","Punteggio KQ","Prezzo"],rows.map(([m,x])=>[m+" €",`<a href="#p-${x.id}">${esc(x.n)}</a>`,f1(x.score),x.pr+" €"])))+
+  sec("Prima di ordinare",`<p>Controlla la data di consegna scritta dal negozio. Guarda il prezzo totale con la spedizione. Il prezzo del catalogo può essere di negozio o di listino: quello di oggi lo vedi sulla scheda.</p>`);
+  faq=[["Si può regalare un buon telefono con meno di 300 €?",`Tra i telefoni principali che seguiamo ci sono ${n300} modelli fino a 300 €.`]];
+ }else if(id==="batterie"){const L=P.filter(p=>p.bat>0).slice().sort((a,b)=>b.bat-a.bat||a.pr-b.pr),med=L[L.length>>1].bat,n6=L.filter(p=>p.bat>=6000).length;
+  meta=`Batterie degli smartphone: quanti modelli superano i 6.000 mAh e quali hanno la batteria più grande nel catalogo KualPhone.`;
+  body=`<p>Quanto è grande oggi la batteria di un telefono? Tra i telefoni principali che seguiamo, ${n6} modelli su ${L.length} hanno almeno 6.000 mAh. Il valore a metà classifica è di ${mah(med)} mAh.</p>`+
+  sec("Le dieci batterie più grandi",table(["Modello","Batteria","Prezzo"],L.slice(0,10).map(x=>[`<a href="#p-${x.id}">${esc(x.n)}</a>`,mah(x.bat)+" mAh",x.pr+" €"])))+
+  sec("Cosa vuol dire",`<p>Più mAh di solito vuol dire più ore lontano dalla presa. Contano anche lo schermo, il processore e come usi il telefono.</p>`);
+  faq=[["Quanti modelli hanno almeno 6.000 mAh?",`Tra i telefoni principali che seguiamo sono ${n6} su ${L.length}.`]];
+ }else if(id==="compatti"){const L=P.filter(p=>p.s>0).slice().sort((a,b)=>a.s-b.s||a.pr-b.pr),nc=L.filter(p=>p.s<=6.3).length;
+  meta=`Telefoni piccoli: quanti smartphone hanno ancora uno schermo fino a 6,3 pollici e quali sono i più compatti del catalogo KualPhone.`;
+  body=`<p>Chi cerca un telefono piccolo ha poca scelta. Tra i telefoni principali che seguiamo, ${nc} modelli su ${L.length} hanno uno schermo fino a 6,3 pollici.</p>`+
+  sec("I dieci schermi più piccoli",table(["Modello","Schermo","Prezzo"],L.slice(0,10).map(x=>[`<a href="#p-${x.id}">${esc(x.n)}</a>`,String(x.s).replace(".",",")+"\"",x.pr+" €"])))+
+  sec("Come scegliere",`<p>Guarda anche il peso e la batteria: un telefono piccolo spesso ha meno autonomia.</p>`);
+  faq=[["Quanti telefoni compatti ci sono?",`Tra i telefoni principali che seguiamo, quelli fino a 6,3 pollici sono ${nc} su ${L.length}.`]];
  }else{meta=`Come capire se un prezzo è davvero conveniente: prezzo totale con spedizione, nuovo o usato, versione italiana, garanzia e come confrontare i negozi.`;
   body=`<p>Un prezzo basso non è sempre un buon affare. Prima di comprare, controlla questi punti: ti evitano le brutte sorprese.</p>`+
   sec("1. Guarda il prezzo totale",`<p>Somma la spedizione al prezzo del prodotto: due offerte uguali possono costare diversamente.</p>`)+
@@ -941,7 +963,7 @@ function card(p){const pr=F.ita?p.ita:p.pr,o=F.ita?p.offers.find(x=>x.it):p.offe
  <div class="vr">${o.it?'<span class="tag ita">ITA</span>':'<span class="tag">Global</span>'}<span>${p.r} GB · ${p.m} GB</span></div><div class="st">${p.y} · aggiornamenti fino al ${p.upd}</div></div>
  <div class="acts"><button class="add fav" data-f="${p.id}" aria-pressed="${FAV.has(p.id)}" aria-label="Preferiti">${FAV.has(p.id)?"♥":"♡"}</button><button class="add" data-c="${p.id}" aria-pressed="${cmp.has(p.id)}" aria-label="Confronta">${cmp.has(p.id)?"✓":"+"}</button><button class="add shr" data-share="${toPath("p-"+p.id)}" data-st="${esc(p.n)} su KualPhone" aria-label="Condividi ${esc(p.n)}">${I.share}</button></div></div>
  <div class="pcb"><div class="spec"><div class="kqm">${ring(p.score)}<small>KQ</small></div><div><div class="mini"><span><small>Schermo</small>${String(p.s).replace(".",",")}"</span><span><small>Peso</small>${p.w} g</span><span><small>Batteria</small>${p.bat} mAh</span><span><small>Ricarica</small>${p.ch} W</span></div><div class="nets" style="margin-top:6px"><span>5G</span><span>NFC</span><span>${p.ip}</span></div></div></div>
- <div class="pbox">${!F.ita&&!o.it?(p.offers.some(x=>x.it)?`<div class="st">Versione italiana ${p.ita} €</div>`:`<div class="st">Solo versione Global</div>`):`<div class="st">${nNeg(p)}</div>`}<a class="ppill" href="#p-${p.id}">${pr} €</a><div class="st">${o.est?(o.est===1?"prezzo di listino":"prezzo indicativo"):"su "+o.s+" · ore "+UPT}</div></div></div></article>`}
+ <div class="pbox">${!F.ita&&!o.it?(p.offers.some(x=>x.it)?`<div class="st">${pr<p.ita?"Prezzo più basso: versione internazionale. ":""}Versione italiana ${p.ita} €</div>`:`<div class="st">Solo versione Global</div>`):`<div class="st">${nNeg(p)}</div>`}<a class="ppill" href="#p-${p.id}">${pr} €</a><div class="st">${o.est?(o.est===1?"prezzo di listino":"prezzo indicativo"):"su "+o.s+" · ore "+UPT}</div></div></div></article>`}
 
 const CATBG=["#efe9ff","#e6efff","#fff0e8","#e6f7f0","#fde9f1","#eef2f6","#f3ecff","#e6f6fb","#fff6dc"];
 function catTiles(mode){const C=(iceCatsGet()||[]).filter(c=>c.cnt>0);
@@ -970,7 +992,7 @@ function home(){
  `<main class="g"><div class="wrap">${favStrip()}<a class="budb budm" id="budb" href="#home"></a>${(iceHomeBan(),"")}<p class="trust"><span aria-hidden="true">🛡️</span> Solo negozi partner ufficiali e verificati: aziende registrate, condizioni di vendita chiare, recesso e garanzia di legge. <a href="#info-negozi">Come li scegliamo</a></p>
  <section><h2>Categorie</h2><div class="catstrip">${catTiles("cs")}<a class="cs" href="#categorie"><span class="csi" style="background:var(--panel);font-size:22px;font-weight:800">›</span><span>Tutte</span></a></div></section>
  ${homeExtra()}
- <div class="cols"><section><h2>Top 10 · <em>qualità-prezzo</em></h2><ol class="top">${best.map((p,i)=>`<li><a href="#p-${p.id}"><span class="rk">${i+1}</span>${ph(p,46)}<span class="tn">${esc(p.n)}<span>KQ€ ${f1(p.val)}</span></span><span class="tp">${p.pr} €</span></a></li>`).join("")}</ol></section>
+ <div class="cols"><section><h2>Top 10 · <em>qualità-prezzo</em></h2><ol class="top">${best.map((p,i)=>`<li><a href="#p-${p.id}"><span class="rk">${i+1}</span>${ph(p,46)}<span class="tn">${esc(p.n)}<span>Voto qualità-prezzo ${f1(p.val)}</span></span><span class="tp">${p.pr} €</span></a></li>`).join("")}</ol></section>
  <section><h2>Non sai cosa scegliere?</h2><div class="tiles">
  <a class="tile" href="#guida" style="background:linear-gradient(135deg,#7b4dff,#ff4d8d)"><span class="tg"><span class="ill">${ILL.test}</span><i class="tgo">›</i></span><b>Test</b><span>Il telefono giusto per te in 6 domande</span><em class="tf">1 minuto · gratis</em></a>
  <a class="tile" href="#sim" style="background:linear-gradient(135deg,#12b886,#19a3c3)"><span class="tg"><span class="ill">${ILL.sim}</span><i class="tgo">›</i></span><b>Offerte SIM</b><span>Tariffe aggiornate ogni 3 ore, anche eSIM</span></a></div></section></div>
@@ -984,7 +1006,7 @@ function sheet(p){
  const vi=VSEL[p.id]||0,va=p.vars[vi],del=va.d,offs=p.offers.map((o,i)=>({...o,t:o.t+del,i})),best=offs[0],ita=offs.find(o=>o.it);
  const sim=P.filter(x=>x!==p&&Math.abs(x.pr-p.pr)<90).sort((a,b)=>Math.abs(a.pr-p.pr)-Math.abs(b.pr-p.pr)).slice(0,4);
  const spec=[["Schermo",`${p.s}" AMOLED`],["Dimensioni",`${p.h} × ${p.wd} mm`],["Peso",`${p.w} g`],["Processore",p.chip],["RAM",`${va.r} GB`],["Memoria",`${va.m} GB`],["Batteria",`${p.bat} mAh`],["Ricarica",`${p.ch} W`],["Resistenza",p.ip],["Uscita",p.y],["Aggiornamenti",`fino al ${p.upd} (indicativo)`]];
- const row=o=>`<div class="offer${o===best?" cheap":""}"><span>${o===best?'<span class="cheapl">Miglior prezzo</span><br>':""}<b>${o.s}</b><br><span class="tag${o.it?" ita":""}">${o.it?"ITA":"Global"}</span>${STB[o.s]?` <span class="st">· ${STB[o.s]}</span>`:""} <span class="st">${o.sp?"+ "+o.sp.toFixed(2).replace(".",",")+" € sped.":"sped. gratis"}${o.cp?" · coupon":""}</span>${offD(o)}</span><span class="v">${o.t} €</span><a class="btn${o===best?"":" ghost"}" href="#vai-${o.i}-${p.id}" style="padding:9px 14px">Vai</a></div>`;
+ const row=o=>`<div class="offer${o===best?" cheap":""}"><span>${o===best?'<span class="cheapl">Miglior prezzo</span><br>':""}<b>${o.s}</b><br><span class="tag${o.it?" ita":""}">${o.it?"Dall'Italia":"Dall'estero · versione internazionale"}</span>${STB[o.s]?` <span class="st">· ${STB[o.s]}</span>`:""} <span class="st">${o.sp?"+ "+o.sp.toFixed(2).replace(".",",")+" € sped.":"sped. gratis"}${o.cp?" · coupon":""}</span>${offD(o)}</span><span class="v">${o.t} €</span><a class="btn${o===best?"":" ghost"}" href="#vai-${o.i}-${p.id}" style="padding:9px 14px">Vai</a></div>`;
  const zones=[["Spedizione dall'Italia","it"],["Magazzino in Europa","eu"],["Spedizione dalla Cina","cn"]];
  const newHtml=zones.map(([l,z])=>{const l2=offs.filter(o=>o.zone===z);return l2.length?`<h3 class="zh">${l}</h3>${l2.map(row).join("")}${z==="cn"?'<p class="st" style="margin:6px 0 0">Dalla Cina: consegna più lenta, garanzia del venditore. Il prezzo include già le spese indicate dal negozio.</p>':""}`:""}).join("");
  const au=AU.filter(a=>a.p===p),usedHtml=p.used.map(u=>`<div class="offer"><span><b>${u.s}</b><br><span class="st">${u.c}</span></span><span class="v">${u.t+Math.round(del*.8)} €</span><a class="btn ghost" ${ext(u.s,p.n+" "+u.c)} style="padding:9px 14px">Vai</a></div>`).join("")+au.map(a=>`<div class="offer"><span><b>Asta eBay</b><br><span class="st">${a.c} · ${a.bids} offerte · <span class="cd" data-end="${a.end}"></span></span></span><span class="v">${a.bid} €</span><a class="btn ghost" ${ext("eBay",p.n)} style="padding:9px 14px">Vai</a></div>`).join("");

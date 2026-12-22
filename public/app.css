@@ -70,7 +70,7 @@ h2 em{font-style:normal;background:linear-gradient(transparent 62%,#ffe55c 62%);
 .top .tn{font-weight:700;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top .tn span{color:var(--soft);font-weight:400;font-size:14px;margin-left:6px}
 .top .tp{font-weight:800;font-size:19px;color:var(--hot);white-space:nowrap}
-@media(max-width:520px){.top .tn span{display:none}.fpill{font-size:15px;padding-left:16px}.fpill .b{padding:9px 14px}}
+@media(max-width:520px){.top .tn span{display:block;margin-left:0;font-size:13px}.fpill{font-size:15px;padding-left:16px}.fpill .b{padding:9px 14px}}
 .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 .promo{display:grid;gap:12px}
@@ -759,3 +759,11 @@ body.pzon{overflow:hidden}
 
 /* 21/12: codici e parole lunghissime non devono allargare la pagina sul telefono */
 .icsp td,.phero h1,.kvg b,.pzn{overflow-wrap:anywhere}
+
+.foot .lingue{font-weight:700;flex-basis:100%}.foot .lingue a{display:inline-block;padding:6px 2px;text-decoration:underline}
+html:not([lang=it]) .foot::after{display:block;text-align:center;padding:8px 16px;font-size:13px;opacity:.8}
+html[lang=en] .foot::after{content:"Prices come from shops in Italy. Check delivery to your country on the shop site."}
+html[lang=es] .foot::after{content:"Los precios son de tiendas en Italia. Comprueba en la tienda el envío a tu país."}
+html[lang=fr] .foot::after{content:"Les prix viennent de boutiques en Italie. Vérifiez la livraison vers votre pays."}
+html[lang=de] .foot::after{content:"Die Preise stammen von Shops in Italien. Prüfe die Lieferung in dein Land beim Shop."}
+html:not([lang=it]) .ftab{font-size:12.5px;gap:4px;padding-left:6px;padding-right:6px}
