@@ -1,0 +1,64 @@
+il KQ€ confronta la qualità con quanto costa. Qui il migliore è {*}.|the KQ€ compares quality with price. Here the best is [1].|el KQ€ compara la calidad con el precio. Aquí el mejor es [1].|le KQ€ compare la qualité au prix. Ici le meilleur est [1].|der KQ€ vergleicht Qualität mit Preis. Am besten ist hier [1].
+{*}, a # € di listino.|[1], list price €{1}.|[1], precio de lanzamiento {1} €.|[1], prix catalogue {1} €.|[1], Listenpreis {1} €.
+{*}, con KQ€ #.|[1], with KQ€ {1}.|[1], con KQ€ {1}.|[1], avec KQ€ {1}.|[1], mit KQ€ {1}.
+Sì (DVB-S#)|Yes (DVB-S{1})|Sí (DVB-S{1})|Oui (DVB-S{1})|Ja (DVB-S{1})
+# kWh ogni # ore|{1} kWh per {2} hours|{1} kWh cada {2} horas|{1} kWh toutes les {2} heures|{1} kWh je {2} Stunden
+Larghezza con piedi|Width with feet|Ancho con patas|Largeur avec pieds|Breite mit Standfüßen
+Tipo di retroilluminazione LED|LED backlight type|Tipo de retroiluminación LED|Type de rétroéclairage LED|Art der LED-Hintergrundbeleuchtung
+Tecnologia di interpolazione del movimento|Motion interpolation|Interpolación de movimiento|Interpolation de mouvement|Bewegungsglättung
+Nome di commercializzazione del rapporto di contrasto dinamico|Dynamic contrast marketing name|Nombre comercial del contraste dinámico|Nom commercial du contraste dynamique|Markenname des dynamischen Kontrasts
+Formato del segnale digitale|Digital signal format|Formato de señal digital|Format du signal numérique|Digitales Signalformat
+Numero di sintonizzatori|Number of tuners|Número de sintonizadores|Nombre de tuners|Anzahl der Tuner
+Mirroring Schermo|Screen mirroring|Duplicar pantalla|Recopie d’écran|Bildschirmspiegelung
+App per sport|Sports apps|Apps de deporte|Applis de sport|Sport-Apps
+Canale di ritorno audio avanzato (eARC)|Enhanced audio return channel (eARC)|Canal de retorno de audio mejorado (eARC)|Canal de retour audio amélioré (eARC)|Erweiterter Audiorückkanal (eARC)
+Anno di introduzione|Year released|Año de lanzamiento|Année de sortie|Erscheinungsjahr
+Tipo di supporto|Stand type|Tipo de soporte|Type de support|Art des Standfußes
+Modalità gioco|Game mode|Modo juego|Mode jeu|Spielemodus
+Tecnologia di elaborazione immagine|Picture processing|Procesado de imagen|Traitement d’image|Bildverarbeitung
+Caratteristiche del gioco|Gaming features|Funciones para juegos|Fonctions de jeu|Gaming-Funktionen
+Scalabilità verso il #K|Upscaling to {1}K|Escalado a {1}K|Mise à l’échelle {1}K|Hochskalierung auf {1}K
+Supporto per le applicazioni SmartThings|SmartThings support|Compatible con SmartThings|Compatible SmartThings|SmartThings-Unterstützung
+Quantità porte Ethernet LAN (RJ-#)|Ethernet LAN ports (RJ-{1})|Puertos Ethernet LAN (RJ-{1})|Ports Ethernet LAN (RJ-{1})|Ethernet-LAN-Anschlüsse (RJ-{1})
+Ingresso audio per PC|PC audio input|Entrada de audio para PC|Entrée audio PC|PC-Audioeingang
+Quantità porte RF|RF ports|Puertos RF|Ports RF|RF-Anschlüsse
+tipo di connettore RF|RF connector type|tipo de conector RF|type de connecteur RF|RF-Anschlusstyp
+Caratteristiche di gestione|Management features|Funciones de gestión|Fonctions de gestion|Verwaltungsfunktionen
+Periodo di programmazione|Programme guide period|Periodo de programación|Période du guide des programmes|Programmzeitraum
+# giorno(i)|{1} day(s)|{1} día(s)|{1} jour(s)|{1} Tag(e)
+Numero di lingue OSD|Number of menu languages|Número de idiomas del menú|Nombre de langues des menus|Anzahl Menüsprachen
+Modalità Hotel|Hotel mode|Modo hotel|Mode hôtel|Hotelmodus
+Modalità hotel di base|Basic hotel mode|Modo hotel básico|Mode hôtel de base|Einfacher Hotelmodus
+modalità ECO|ECO mode|modo ECO|mode ECO|ECO-Modus
+Timer di spegnimento|Sleep timer|Temporizador de apagado|Minuterie d’arrêt|Ausschalttimer
+Funziona con Amazon Alexa|Works with Amazon Alexa|Funciona con Amazon Alexa|Compatible Amazon Alexa|Funktioniert mit Amazon Alexa
+Funziona con Google Assistant|Works with Google Assistant|Funciona con Google Assistant|Compatible Google Assistant|Funktioniert mit Google Assistant
+Funziona con Samsung Bixby|Works with Samsung Bixby|Funciona con Samsung Bixby|Compatible Samsung Bixby|Funktioniert mit Samsung Bixby
+Funziona con Apple Siri|Works with Apple Siri|Funciona con Apple Siri|Compatible Apple Siri|Funktioniert mit Apple Siri
+Modalità risparmio energia|Power saving mode|Modo ahorro de energía|Mode économie d’énergie|Energiesparmodus
+Peso della batteria|Battery weight|Peso de la batería|Poids de la batterie|Akkugewicht
+Supporto per scrivania|Desk stand|Soporte de sobremesa|Support de table|Tischstandfuß
+Kit di montaggio|Mounting kit|Kit de montaje|Kit de montage|Montagesatz
+Lingue del manuale|Manual languages|Idiomas del manual|Langues du manuel|Sprachen der Anleitung
+Supporto del mobiletto regolabile|Adjustable stand|Soporte ajustable|Support réglable|Verstellbarer Standfuß
+Quantità per cartone principale|Units per master carton|Unidades por caja principal|Unités par carton principal|Stück pro Umkarton
+Lunghezza del cartone principale|Master carton length|Largo de la caja principal|Longueur du carton principal|Länge des Umkartons
+Peso del cartone principale|Master carton weight|Peso de la caja principal|Poids du carton principal|Gewicht des Umkartons
+Profondità netta pallet|Net pallet depth|Fondo neto del palé|Profondeur nette de la palette|Netto-Palettentiefe
+Peso netto del pallet|Net pallet weight|Peso neto del palé|Poids net de la palette|Netto-Palettengewicht
+Ampiezza del pallet|Pallet width|Ancho del palé|Largeur de la palette|Palettenbreite
+Lunghezza del pallet|Pallet length|Largo del palé|Longueur de la palette|Palettenlänge
+Altezza del pallet|Pallet height|Altura del palé|Hauteur de la palette|Palettenhöhe
+Peso del pallet|Pallet weight|Peso del palé|Poids de la palette|Palettengewicht
+Quantità per pallett|Units per pallet|Unidades por palé|Unités par palette|Stück pro Palette
+Compatibilità #D|{1}D compatibility|Compatibilidad {1}D|Compatibilité {1}D|{1}D-Kompatibilität
+Rapporto luminosità massima|Peak brightness ratio|Relación de brillo máximo|Rapport de luminosité maximale|Spitzenhelligkeitsverhältnis
+Quantità porte USB #|USB {1} ports|Puertos USB {1}|Ports USB {1}|USB-{1}-Anschlüsse
+Frequenze di aggiornamento del display supportate|Supported refresh rates|Frecuencias de refresco admitidas|Fréquences de rafraîchissement prises en charge|Unterstützte Bildwiederholraten
+Modalità audio|Sound modes|Modos de sonido|Modes audio|Tonmodi
+Formati di compressione video|Video compression formats|Formatos de compresión de vídeo|Formats de compression vidéo|Videokompressionsformate
+Tecnologia di regolazione della retroilluminazione|Backlight dimming technology|Tecnología de atenuación|Technologie de gradation du rétroéclairage|Dimming-Technologie
+Nel nostro catalogo il KQ€ più alto è {*}.|In our catalogue the highest KQ€ is [1].|En nuestro catálogo el KQ€ más alto es [1].|Dans notre catalogue, le KQ€ le plus élevé est [1].|In unserem Katalog hat [1] den höchsten KQ€.
+Una TV si sceglie guardando pochi punti: il tipo di schermo, la grandezza giusta per la tua stanza e cosa guardi di più. Qui trovi una guida con esempi dal nostro catalogo di # televisori, da # € ({*}) a # € ({*}).|You choose a TV by a few points: the screen type, the right size for your room and what you watch most. This guide has examples from our catalogue of {1} TVs, from €{2} ([1]) to €{3} ([2]).|Una tele se elige por pocos puntos: el tipo de pantalla, el tamaño adecuado para tu sala y lo que más ves. Aquí hay una guía con ejemplos de nuestro catálogo de {1} televisores, de {2} € ([1]) a {3} € ([2]).|Un téléviseur se choisit sur quelques points : le type d’écran, la taille adaptée à la pièce et ce que vous regardez le plus. Voici un guide avec des exemples de notre catalogue de {1} téléviseurs, de {2} € ([1]) à {3} € ([2]).|Beim Fernseher zählen wenige Punkte: Bildschirmart, passende Größe für den Raum und was du am meisten schaust. Dieser Ratgeber zeigt Beispiele aus unserem Katalog mit {1} Fernsehern, von {2} € ([1]) bis {3} € ([2]).
+# Hz va bene per film e serie. # Hz e oltre rendono migliori sport e videogiochi. Nel catalogo il valore più alto è # Hz ({*}).|{1} Hz is fine for films and series. {2} Hz and above is better for sport and games. The highest in the catalogue is {3} Hz ([1]).|{1} Hz va bien para películas y series. A partir de {2} Hz se ven mejor el deporte y los videojuegos. El máximo del catálogo es {3} Hz ([1]).|{1} Hz suffit pour les films et séries. À partir de {2} Hz, le sport et les jeux sont meilleurs. Le maximum du catalogue est {3} Hz ([1]).|{1} Hz reicht für Filme und Serien. Ab {2} Hz sehen Sport und Spiele besser aus. Höchster Wert im Katalog: {3} Hz ([1]).
+Il sistema decide quanto è semplice usare le app: Google TV, Tizen (Samsung), webOS (LG) e VIDAA (Hisense) hanno tutti le app principali. Se già usi uno streaming box, il sistema conta meno.|The system decides how easy apps are to use: Google TV, Tizen (Samsung), webOS (LG) and VIDAA (Hisense) all have the main apps. If you already use a streaming box, it matters less.|El sistema decide lo fácil que es usar las apps: Google TV, Tizen (Samsung), webOS (LG) y VIDAA (Hisense) tienen las principales. Si ya usas un dispositivo de streaming, importa menos.|Le système détermine la facilité d’usage des applis : Google TV, Tizen (Samsung), webOS (LG) et VIDAA (Hisense) ont toutes les principales. Avec un boîtier de streaming, il compte moins.|Das System bestimmt, wie einfach die Apps sind: Google TV, Tizen (Samsung), webOS (LG) und VIDAA (Hisense) haben alle wichtigen Apps. Mit Streaming-Box zählt es weniger.
