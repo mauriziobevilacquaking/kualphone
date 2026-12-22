@@ -1,5 +1,5 @@
 // Versioni in altre lingue (/en/ /es/ /fr/ /de/): stessa pagina italiana, con gli stessi prezzi, tradotta al momento.
-import { kpMake } from "./_i18ncore.js";
+import { kpMake, KPVER } from "./_i18ncore.js";
 import { onRequest as scheda } from "./prodotto/[[path]].js";
 const LANGS = ["en", "es", "fr", "de"], SITE = "https://kualphone.com", cache = {};
 const esc = s => s.replace(/&(?!(?:[a-z]+|#\d+);)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -45,7 +45,7 @@ export const lingua = l => async ctx => {
     .on('meta[name="description"], meta[property="og:title"], meta[property="og:description"]', attr(["content"]))
     .on("[placeholder], [title], [aria-label], [alt]", attr(["placeholder", "title", "aria-label", "alt"]))
     .on('a[href^="/"]', { element(e) { const v = e.getAttribute("href"); if (e.getAttribute("data-lang") === null && !v.startsWith("//") && !FUORI.test(v)) e.setAttribute("href", "/" + l + v); } })
-    .on('script[src="/data/prezzi.js"]', { element(e) { e.before(`<script src="/i18n/${l}.js"></script>`, { html: true }); } })
+    .on('script[src="/data/prezzi.js"]', { element(e) { e.before(`<script src="/i18n/${l}.js?v=${KPVER}"></script>`, { html: true }); } })
     .onDocument({ text(t) {
       buf += t.text;
       if (!t.lastInTextNode) { t.remove(); return; }

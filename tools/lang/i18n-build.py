@@ -25,7 +25,7 @@ for l in LANGS:
     open(os.path.join(ROOT, f'public/i18n/{l}.js'), 'w', encoding='utf8').write(
         f'window.KPD={J([D[l], P[l]])};\n{core}window.KPT=kpMake(KPD[0],KPD[1],{J(l == "en")});window.KPL={J(l)};\n'
         + open(os.path.join(M, 'rt.js'), encoding='utf8').read())
-open(os.path.join(ROOT, 'functions/_i18ncore.js'), 'w', encoding='utf8').write('// generato da tools/lang/i18n-build.py\n' + core + 'export { kpMake };\n')
+open(os.path.join(ROOT, 'functions/_i18ncore.js'), 'w', encoding='utf8').write('// generato da tools/lang/i18n-build.py\n' + core + 'export { kpMake };\n' + 'export const KPVER = "' + __import__('hashlib').md5(b''.join(open(os.path.join(ROOT, f'public/i18n/{l}.js'), 'rb').read() for l in ['en', 'es', 'fr', 'de'])).hexdigest()[:8] + '";\n')
 # sitemap con le alternative per lingua (solo pagine con testo tradotto: non le schede prodotto)
 urls = []
 for s in ['pagine', 'categorie', 'guide']:
