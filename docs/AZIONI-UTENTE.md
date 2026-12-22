@@ -88,3 +88,10 @@ Il servizio AI gratuito di GitHub è stato chiuso da GitHub il 30/07/2026 (non s
 - [ ] **Chiedere ad Amazon il permesso per storico prezzi e avvisi** (programma-affiliazione.amazon.it → Contattaci): "KualPhone è un comparatore; mostra uno storico prezzi e avvisi di calo per negozi non Amazon. Posso mantenerli? (Requisiti di partecipazione, punto 6(y))". Fallback se no o nessuna risposta: Claude li nasconde prima della richiesta delle chiavi API.
 - [ ] Quando Associates Central mostra **10 vendite negli ultimi 30 giorni**: Strumenti → Creators API → crea credenziali, metterle nei Secrets GitHub (`AMAZON_CREATORS_ID`, `AMAZON_CREATORS_SECRET`). Fallback: restano i link "Cerca su Amazon" senza prezzo.
 - Vietato: comprare tramite i propri link (anche per altri), offrire premi a chi compra.
+
+
+## 22/12 – Traffico, lingue e negozi esteri
+- [ ] **Inoltra i messaggi** di `messaggi-whatsapp.txt` (pagina azioni, pulsante copia) a persone e gruppi che conosci: è il modo più veloce per avere clic veri. 1 link per volta.
+- [ ] **Manda il comunicato** `comunicato-natale-giornali.txt` a 2–3 siti o giornali locali o di tecnologia, dal loro modulo "Contatti". Nessuna garanzia che lo pubblichino.
+- [ ] **Awin, negozi esteri**: entra su https://ui.awin.com/awin/affiliate/3180851 e candidati in quest'ordine (elenco completo in `docs/affiliazioni-europa.md`): Currys UK https://ui.awin.com/merchant-profile/1599 · Mobiles.co.uk https://ui.awin.com/merchant-profile/380 · MediaMarkt AT https://ui.awin.com/merchant-profile/13996 · Cyberport https://ui.awin.com/merchant-profile/11657 · Fnac FR https://ui.awin.com/merchant-profile/12665 · Cdiscount https://ui.awin.com/merchant-profile/6948 · PcComponentes https://ui.awin.com/merchant-profile/20982 · Powerplanet https://ui.awin.com/merchant-profile/82531
+  Messaggio da incollare: «KualPhone (kualphone.com) is an independent price comparison site for phones and electronics, available in Italian, English, Spanish, French and German. We show only real offers from partner shops, with sponsored links.»

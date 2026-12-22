@@ -86,3 +86,44 @@ Da cercare ancora (non verificati): Argos, Very, Three, Vodafone UK, EE, Laptops
 
 ## Perché i prezzi oggi sono 0
 `tools/prezzi/aggiorna.js` gira ogni 3 ore senza errori, ma: eBay e AliExpress senza chiavi, Kelkoo senza token, Awin con soli Lyca Mobile e GSMnet (nessun telefono). Appena arriva una chiave o un'approvazione di un negozio di telefoni, i prezzi entrano da soli.
+
+## Aggiornamento 22 dicembre 2026 – altri Paesi europei (pagine pubbliche, stato vero solo dentro l'account della rete)
+Numero = `https://ui.awin.com/merchant-profile/<numero>` se la rete è Awin. Percentuali e durate possono cambiare.
+
+| Paese | Negozio | Rete | Numero / link | Note | Stato |
+|---|---|---|---|---|---|
+| Paesi Bassi, Belgio, Germania | Coolblue (un programma per Paese) | Awin | cercare "Coolblue" | manuale: coolblue.nl/en/c/affiliate.html; contatti affiliate@coolblue.nl / .be / .de | Da fare |
+| Portogallo | Worten | Awin | 99897 | grande catena di elettronica | Da fare |
+| Portogallo | Darty PT | Awin | 120908 | cookie 10 gg | Da fare |
+| Portogallo, Spagna | Powerplanet | Awin | 82531 | 5%, cookie 30 gg | Da fare |
+| Portogallo | PcComponentes PT | Awin | 20983 | smartphone 0,75%, cookie 7 gg | Da fare |
+| Polonia | Media Expert | rete del negozio / Webgains | mediaexpert.pl/lp,program-partnerski | circa 1,5% (Webgains) | Da fare |
+| Polonia | RTV Euro AGD | rete del negozio / Tradedoubler | euro.com.pl/cms/program-partnerski.bhtml | | Da fare |
+| Polonia | Proshop PL | Awin | cercare "Proshop PL" | | Da fare |
+| Finlandia | Proshop FI | Awin | 23529 | cookie 30 gg | Da fare |
+| Svezia, Norvegia | NetOnNet | Adtraction | adtraction.com | SE fino a 4,5% | Da fare |
+| Svezia, Norvegia, Finlandia | Kjell & Company | da verificare | kjell.com | cookie dichiarato 60 gg da un aggregatore | Da fare |
+| Austria | MediaMarkt AT | Awin | 13996 | cookie 14 gg | Da fare |
+| Austria | Alternate AT | Awin | 9339 | solo vendite in Austria | Da fare |
+| Austria | Conrad AT | Awin | 11517 | cookie 30 gg | Da fare |
+| Svizzera | MediaMarkt CH | Awin | 14040 | cookie 14 gg | Da fare |
+| Svizzera | Alternate CH | Awin | 9309 | solo vendite in Svizzera | Da fare |
+| Germania, Austria, Belgio, Italia | Galaxus | Tradedoubler (ID 321703; BE 339729) | galaxus.at → "become an affiliate partner" | fino a 12% secondo il negozio | Da fare |
+| Irlanda | Currys IE | Awin | 5297 | | Da fare |
+| Irlanda | Laptops Direct IE / BuyItDirect IE | Awin | 74724 / 74722 | cookie 30 gg | Da fare |
+| Irlanda | Samsung IE | Awin | 20000 | cookie 30 gg | Da fare |
+| Irlanda | GSMnet IE | Awin | 131899 | accessori, 5% | Da fare |
+| Italia | MSI Store IT | Awin | 130769 | informatica, cookie 30 gg | Da fare |
+| Italia | Shelly IT (FR 121790, DE 121792, UK 121796, PL 121798) | Awin | 121794 | casa intelligente | Da fare |
+| Italia | Mondadori Store | Awin | codice 86228063 | libri e musica; poco utile per telefoni | No |
+| Romania, Bulgaria | eMAG e altri | 2Performant (ha rilevato Profitshare nel 2025) | 2performant.com | rete principale dell'area | Da fare |
+| Cechia, Slovacchia, Ungheria, Grecia, Baltici, Balcani | vari | Tradedoubler CEE | tradedoubler.com/cee | un solo referente per 13 Paesi | Da fare |
+| Cechia, Ungheria | Alza | da verificare (un aggregatore segnala cookie di 1 giorno) | alza.cz | | Da verificare |
+
+### Ordine consigliato (per le 4 lingue appena aperte)
+1. Inglese: Currys UK, Mobiles.co.uk, AO, Currys IE.
+2. Tedesco: MediaMarkt AT, Cyberport, notebooksbilliger, Galaxus.
+3. Francese: Fnac FR, Cdiscount, Rakuten, Fnac BE.
+4. Spagnolo: PcComponentes, Powerplanet, El Corte Inglés.
+
+Importante: finché un negozio estero non approva, le pagine tradotte mostrano i prezzi dei negozi in Italia (scritto a fondo pagina).

@@ -17,7 +17,7 @@ jobs:
           HOST=kualphone.com
           KEY=11c61cd4807073b106e5cfcf4e780061
           : > urls.txt
-          for s in prodotti categorie guide pagine; do
+          for s in prodotti categorie guide pagine lingue; do
             curl -fsS "https://$HOST/sitemap-$s.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' >> urls.txt || true
           done
           sort -u urls.txt | head -9000 > u.txt

@@ -134,7 +134,7 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
     app:document.getElementById("app").innerHTML,fab:document.getElementById("fab").innerHTML,
     links:[...document.querySelectorAll('a[href^="/"]')].map(a=>a.getAttribute("href").split("?")[0])}},[u,EN]);
   pages.push({u,...r});
-  for(const l of r.links)if(!FEED.has(l)&&!seen.has(l)&&!queue.includes(l)&&!l.startsWith("/vai/")&&l.endsWith("/"))queue.push(l)}
+  for(const l of r.links)if(!FEED.has(l)&&!seen.has(l)&&!queue.includes(l)&&!l.startsWith("/vai/")&&!/^\/(en|es|fr|de)\//.test(l)&&l.endsWith("/"))queue.push(l)}
  await b.close();srv.close();
  // tolgo le pagine dei prodotti che non esistono più (altrimenti restano per sempre e superano il limite di 20.000 file)
  for(const d of ["scheda","catalogo","prodotto","confronto","aiuto","guida","guide","migliori-sotto"])fs.rmSync(path.join(PUB,d),{recursive:true,force:true});
@@ -174,7 +174,8 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
  for(const f of fs.readdirSync(PUB))if(/^sitemap.*\.xml$/.test(f))fs.rmSync(path.join(PUB,f));
  for(const [k,L] of Object.entries(grp))fs.writeFileSync(path.join(PUB,`sitemap-${k}.xml`),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${L.map(U).join("\n")}\n</urlset>\n`);
  if(FEEDMAP.length){grp.vetrina=[];fs.writeFileSync(path.join(PUB,"sitemap-vetrina.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${FEEDMAP.sort((a,b)=>a.u<b.u?-1:1).map(x=>`<url><loc>${CFG.site}${x.u}</loc></url>`).join("\n")}\n</urlset>\n`);console.log("schede dai negozi:",FEED.size,"- in sitemap:",FEEDMAP.length)}
- fs.writeFileSync(path.join(PUB,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(grp).map(k=>`<sitemap><loc>${CFG.site}/sitemap-${k}.xml</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
+ fs.writeFileSync(path.join(PUB,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(grp).concat(EN?[]:["lingue"]).map(k=>`<sitemap><loc>${CFG.site}/sitemap-${k}.xml</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
+ if(!EN)require("child_process").execSync("python3 "+JSON.stringify(path.join(ROOT,"tools/lang/i18n-build.py")),{stdio:"inherit"});   // /en /es /fr /de: dizionari e sitemap
  // controllo: nessuna pagina C o lista vuota in sitemap (blocca la costruzione)
  {const bad=Object.values(grp).flat().filter(x=>x.liv==="C"||x.noidx);console.log("controllo sitemap: pagine C o vuote in sitemap =",bad.length);if(bad.length){console.error("BLOCCO:",bad.slice(0,5).map(x=>x.u));process.exitCode=1}}
  const lv={A:0,B:0,C:0};for(const x of pages)if(x.liv)lv[x.liv]++;console.log("schede per livello:",JSON.stringify(lv),"| sitemap:",Object.entries(grp).map(([k,L])=>k+" "+L.length).join(", "));

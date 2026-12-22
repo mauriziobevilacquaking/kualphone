@@ -94,3 +94,8 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 ## 21/12 notte
 - Post programmati in anticipo senza prezzi (i prezzi cambiano prima dell'uscita).
 - Il repo resta pubblico: da privato i minuti GitHub non bastano. Rivedere se si sposta il giro prezzi fuori da GitHub.
+
+## 22/12 – lingue insieme
+- en, es, fr, de sullo stesso sito, tradotte al volo (niente migliaia di file in più; il repo è già pesante).
+- Il generatore non segue i link /en/ /es/ /fr/ /de/ (altrimenti copia tutto 5 volte).
+- 1.000 clic in una notte non si possono garantire: niente clic finti. Fatto invece: pagine nuove indicizzabili, sitemap, IndexNow, articoli, messaggi e comunicato pronti.

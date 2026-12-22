@@ -62,3 +62,6 @@
 - **Chat SITO**: `src/`, `tools/prezzi/`, `tools/slug/`, `functions/`, `config.json`, workflow prezzi/sito/icecat, `docs/STATO.md`, `docs/DECISIONI.md`, `docs/AZIONI-UTENTE.md`.
 - **Chat SOCIAL**: `tools/telegram/`, `social/`, workflow `vetrina.yml`, Metricool, Pinterest, TikTok, Instagram, Facebook. Scrive il suo stato in `docs/SOCIAL.md` (non in STATO.md).
 - Non toccare i file dell'altra chat. Nel browser integrato aprire sempre **schede nuove**.
+
+## 22/12 notte
+Sito in 4 lingue (en, es, fr, de): vedi la sezione del 22/12 in `docs/STATO.md`. Per trovare frasi non tradotte: aprire `/en/...` e cercare testo italiano; aggiungere righe in `tools/lang/multi/`.

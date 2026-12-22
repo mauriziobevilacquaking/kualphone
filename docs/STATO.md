@@ -471,3 +471,11 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 ## 21/12 notte: filtri e loghi SIM
 - Filtri SIM in tre tendine (Operatore, Mostra, Ordina per). Loghi: icona ufficiale del sito di ogni operatore (PosteMobile: poste.it; Kena non ha un'icona leggibile, resta la lettera K).
 - TikTok: vedi docs/SOCIAL.md.
+
+## 22/12 notte – sito in 4 lingue
+- `/en/ /es/ /fr/ /de/`: nessun file in più. `functions/<lingua>/[[path]].js` → `functions/_lang.js` traduce al volo la pagina italiana (stessi prezzi). Nel browser traduce `public/i18n/<lingua>.js` quello che l'app disegna dopo.
+- Frasi: `tools/lang/multi/*.txt` (riga `italiano|en|es|fr|de`, numeri = `#` / `{1}`, parti variabili = `{*}` / `[1]`). `tools/lang/i18n-build.py` gira alla fine di `prerender.js`.
+- Restano in italiano: nomi prodotto dei negozi e alcune frasi rare. Per aggiungerne: nuova riga nei .txt.
+- Schede `/xx/prodotto/` in noindex. Sitemap lingue: `sitemap-lingue.xml`.
+- I negozi mostrati sono italiani (scritto a fondo pagina). Negozi esteri: `docs/affiliazioni-europa.md` (aggiornato 22/12).
+- 3 articoli nuovi: `/come-scegliere/natale/`, `/batterie/`, `/compatti/`. Comunicato e messaggi in `docs/STAMPA/`.

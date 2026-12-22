@@ -1,0 +1,197 @@
+Colore del|Colour of|Color del|Couleur du|Farbe von
+più memoria (# contro # GB)|more memory ({1} vs {2} GB)|más memoria ({1} frente a {2} GB)|plus de mémoire ({1} contre {2} Go)|mehr Speicher ({1} statt {2} GB)
+su {*}|on [1]|en [1]|chez [1]|bei [1]
+Caffè|Coffee|Café|Café|Kaffee
+se lo tieni # anni|if you keep it {1} years|si lo usas {1} años|si vous le gardez {1} ans|bei {1} Jahren Nutzung
+# negozi|{1} shops|{1} tiendas|{1} boutiques|{1} Shops
+in # negozi|in {1} shops|en {1} tiendas|dans {1} boutiques|in {1} Shops
+# modelli|{1} models|{1} modelos|{1} modèles|{1} Modelle
+Rumorosità|Noise|Ruido|Bruit|Lautstärke
+Macchine da caffè (#)|Coffee machines ({1})|Cafeteras ({1})|Machines à café ({1})|Kaffeemaschinen ({1})
+più velocità (voto # contro #, con {*})|more speed (score {1} vs {2}, with [1])|más velocidad (nota {1} frente a {2}, con [1])|plus de vitesse (note {1} contre {2}, avec [1])|mehr Tempo (Note {1} statt {2}, mit [1])
+Pagina #. # modelli di {*} con scheda tecnica: confronta caratteristiche e prezzi nei negozi italiani, dal miglior punteggio KQ.|Page {1}. {2} [1] models with spec sheets: compare features and prices in Italian shops, best KQ score first.|Página {1}. {2} modelos de [1] con ficha técnica: compara características y precios en tiendas italianas, por puntuación KQ.|Page {1}. {2} modèles de [1] avec fiche technique : comparez caractéristiques et prix en boutiques italiennes, par note KQ.|Seite {1}. {2} Modelle ([1]) mit Datenblatt: Merkmale und Preise italienischer Shops vergleichen, nach KQ-Wert.
+cuffie e auricolari|headphones and earphones|auriculares|casques et écouteurs|Kopfhörer
+frigoriferi|fridge|frigoríficos|réfrigérateurs|Kühlschränke
+casse e soundbar|speaker and soundbar|altavoces y barras de sonido|enceintes et barres de son|Lautsprecher und Soundbars
+lavatrici|washing machine|lavadoras|lave-linge|Waschmaschinen
+lavastoviglie|dishwasher|lavavajillas|lave-vaisselle|Geschirrspüler
+aspirapolvere e scope|vacuum cleaner|aspiradoras|aspirateurs|Staubsauger
+televisori|TV|televisores|téléviseurs|Fernseher
+monitor|monitor|monitores|écrans|Monitore
+PC portatili|laptop|portátiles|ordinateurs portables|Laptops
+smartphone|smartphone|smartphones|smartphones|Smartphones
+macchine da caffè|coffee machine|cafeteras|machines à café|Kaffeemaschinen
+friggitrici|fryer|freidoras|friteuses|Fritteusen
+tablet|tablet|tabletas|tablettes|Tablets
+smartwatch|smartwatch|relojes inteligentes|montres connectées|Smartwatches
+fotocamere|camera|cámaras|appareils photo|Kameras
+console|console|consolas|consoles|Konsolen
+stampanti|printer|impresoras|imprimantes|Drucker
+condizionatori|air conditioner|aires acondicionados|climatiseurs|Klimageräte
+robot aspirapolvere|robot vacuum|robots aspiradores|robots aspirateurs|Saugroboter
+{*}: schede tecniche e prezzi, pagina # {*}|[1]: spec sheets and prices, page {1} [2]|[1]: fichas y precios, página {1} [2]|[1] : fiches et prix, page {1} [2]|[1]: Datenblätter und Preise, Seite {1} [2]
+Contenitore della|Tank of the|Depósito de|Réservoir de|Behälter für
+al mese|per month|al mes|par mois|pro Monat
+Scrivi un'opinione|Write a review|Escribe una opinión|Écrire un avis|Bewertung schreiben
+Lo voglio!|I want it!|¡Lo quiero!|Je le veux !|Will ich!
+Ogni post ha la scheda e il link al negozio. Gratis, puoi uscire quando vuoi.|Every post has the spec sheet and shop link. Free, leave whenever you like.|Cada publicación lleva la ficha y el enlace a la tienda. Gratis, puedes salir cuando quieras.|Chaque message a la fiche et le lien vers la boutique. Gratuit, vous partez quand vous voulez.|Jeder Beitrag hat Datenblatt und Shoplink. Kostenlos, jederzeit kündbar.
+Stima sul prezzo di lancio, dall'andamento dell'usato per marca.|Estimate from the launch price and each brand's used-market trend.|Estimación sobre el precio de lanzamiento, según el mercado de usados de cada marca.|Estimation sur le prix de lancement, d'après le marché de l'occasion par marque.|Schätzung ab Startpreis, nach dem Gebrauchtmarkt je Marke.
+Apri il canale Telegram|Open the Telegram channel|Abrir el canal de Telegram|Ouvrir le canal Telegram|Telegram-Kanal öffnen
+Rispetto al tuo telefono|Compared with your phone|Comparado con tu móvil|Par rapport à votre téléphone|Im Vergleich zu deinem Handy
+Il tuo telefono|Your phone|Tu móvil|Votre téléphone|Dein Handy
+Non siamo riusciti a riconoscerlo da qui: sceglilo una volta e lo ricordiamo. L'app KualPhone lo riconosce da sola.|We couldn't detect it from here: pick it once and we'll remember it. The KualPhone app detects it by itself.|No hemos podido reconocerlo desde aquí: elígelo una vez y lo recordamos. La app KualPhone lo reconoce sola.|Impossible de le reconnaître d'ici : choisissez-le une fois et nous le retenons. L'appli KualPhone le reconnaît seule.|Von hier nicht erkennbar: einmal auswählen, wir merken es uns. Die KualPhone-App erkennt es selbst.
+Vedi le offerte SIM|See SIM deals|Ver ofertas SIM|Voir les forfaits SIM|SIM-Tarife ansehen
+Come lo calcoliamo ›|How we calculate it ›|Cómo lo calculamos ›|Notre calcul ›|So rechnen wir ›
+Da sapere|Good to know|Conviene saberlo|À savoir|Gut zu wissen
+Ancora nessuna opinione. Scrivi la prima.|No reviews yet. Write the first one.|Aún no hay opiniones. Escribe la primera.|Pas encore d'avis. Écrivez le premier.|Noch keine Bewertung. Schreib die erste.
+Telefoni scelti da noi, su Telegram|Phones picked by us, on Telegram|Móviles elegidos por nosotros, en Telegram|Téléphones choisis par nous, sur Telegram|Von uns gewählte Handys auf Telegram
+Bollo di qualità|Quality seal|Sello de calidad|Label qualité|Gütesiegel
+Scegli il tuo telefono attuale|Choose your current phone|Elige tu móvil actual|Choisissez votre téléphone actuel|Wähle dein aktuelles Handy
+Come calcoliamo il KQ|How we calculate KQ|Cómo calculamos el KQ|Comment nous calculons le KQ|So berechnen wir den KQ
+Confrontalo con|Compare it with|Compáralo con|Comparez avec|Vergleiche mit
+Auricolari che consigliamo|Earphones we recommend|Auriculares que recomendamos|Écouteurs conseillés|Empfohlene Ohrhörer
+Segnalo come tuo|Mark as yours|Marcar como tuyo|Marquer comme le vôtre|Als meins markieren
+Ha la banda #G # (# MHz), quella che copre campagne e interni, e il #G n#. Le versioni cinesi spesso non la hanno: per quelle te lo segnaliamo.|It has {1}G band {2} ({3} MHz), which covers countryside and indoors, and {4}G n{5}. Chinese versions often lack it: we flag those.|Tiene la banda {1}G {2} ({3} MHz), la que cubre zonas rurales e interiores, y {4}G n{5}. Las versiones chinas a menudo no la tienen: en ese caso lo avisamos.|Il a la bande {1}G {2} ({3} MHz), qui couvre campagnes et intérieurs, et la {4}G n{5}. Les versions chinoises ne l'ont souvent pas : nous le signalons.|Unterstützt {1}G Band {2} ({3} MHz) für Land und Innenräume sowie {4}G n{5}. China-Versionen fehlt es oft: darauf weisen wir hin.
+Scegli {*} se vuoi|Choose [1] if you want|Elige [1] si quieres|Choisissez [1] si vous voulez|Nimm [1], wenn du Folgendes willst:
+Banda # per l'Italia ✓ · IP#|Band {1} for Italy ✓ · IP{2}|Banda {1} para Italia ✓ · IP{2}|Bande {1} pour l'Italie ✓ · IP{2}|Band {1} für Italien ✓ · IP{2}
+Indicativamente fino al #.|Roughly until {1}.|Aproximadamente hasta {1}.|Environ jusqu'en {1}.|Voraussichtlich bis {1}.
+fino al # (indicativo)|until {1} (indicative)|hasta {1} (orientativo)|jusqu'en {1} (indicatif)|bis {1} (Richtwert)
+Fotocamera #/#|Camera {1}/{2}|Cámara {1}/{2}|Photo {1}/{2}|Kamera {1}/{2}
+Spesso non è nella scatola: serve almeno # W|Often not in the box: you need at least {1} W|A menudo no viene en la caja: hacen falta al menos {1} W|Souvent absent de la boîte : il faut au moins {1} W|Oft nicht im Karton: mindestens {1} W nötig
+circa # h di uso misto|about {1} h of mixed use|unas {1} h de uso mixto|environ {1} h d'usage mixte|ca. {1} Std. gemischte Nutzung
+Prodotti per categoria|Products by category|Productos por categoría|Produits par catégorie|Produkte nach Kategorie
+Ha # mAh con ricarica da # W: per capacità è al #° posto su # tra i telefoni che confrontiamo.|It has {1} mAh with {2} W charging: ranked #{3} of {4} phones we compare for capacity.|Tiene {1} mAh con carga de {2} W: por capacidad es el {3}º de {4} móviles que comparamos.|{1} mAh avec charge {2} W : {3}e sur {4} téléphones comparés pour la capacité.|{1} mAh mit {2} W Laden: bei der Kapazität Platz {3} von {4} verglichenen Handys.
+Del contenitore|Of the tank|Del depósito|Du réservoir|Des Behälters
+Classe di|Class of|Clase de|Classe de|Klasse:
+Va bene se|Good if|Sirve si|Convient si|Passt, wenn
+Nome del|Name of the|Nombre del|Nom du|Name des
+Sistema di|System of|Sistema de|Système de|System:
+Tecnologia di|Technology of|Tecnología de|Technologie de|Technik:
+Ordinate per costo totale (prodotto + spedizione). Gli sconti veri, rispetto alla mediana dei # giorni, compaiono dopo # giorni di storico: non mostriamo sconti dichiarati dai negozi.|Sorted by total cost (product + shipping). Real discounts, against the {1}-day median, appear after {2} days of history: we don't show discounts claimed by shops.|Ordenadas por coste total (producto + envío). Los descuentos reales, frente a la mediana de {1} días, aparecen tras {2} días de historial: no mostramos descuentos declarados por las tiendas.|Triées par coût total (produit + port). Les vraies remises, par rapport à la médiane sur {1} jours, apparaissent après {2} jours d'historique : nous n'affichons pas les remises annoncées par les boutiques.|Sortiert nach Gesamtkosten (Produkt + Versand). Echte Rabatte gegenüber dem {1}-Tage-Median erscheinen nach {2} Tagen Verlauf: Rabattangaben der Shops zeigen wir nicht.
+Più lo tieni, meno ti costa al mese.|The longer you keep it, the less it costs per month.|Cuanto más lo uses, menos te cuesta al mes.|Plus vous le gardez, moins il coûte par mois.|Je länger du es nutzt, desto weniger kostet es pro Monat.
+# prodotti con un prezzo vero oggi.|{1} products with a real price today.|{1} productos con precio real hoy.|{1} produits avec un prix réel aujourd'hui.|{1} Produkte mit echtem Preis heute.
+I # più recenti con scheda tecnica completa.|The {1} newest with a full spec sheet.|Los {1} más recientes con ficha completa.|Les {1} plus récents avec fiche complète.|Die {1} neuesten mit vollständigem Datenblatt.
+Vaschetta per|Tray for|Bandeja para|Bac pour|Schale für
+Da incasso|Built-in|Integrable|Encastrable|Einbau
+Confronta|Compare|Comparar|Comparer|Vergleichen
+Velocità|Speed|Velocidad|Vitesse|Tempo
+Prezzi e voti KualPhone indicativi.|Indicative KualPhone prices and scores.|Precios y notas KualPhone orientativos.|Prix et notes KualPhone indicatifs.|Preise und KualPhone-Noten sind Richtwerte.
+Fluidità|Smoothness|Fluidez|Fluidité|Flüssigkeit
+Diametro del|Diameter of the|Diámetro del|Diamètre du|Durchmesser:
+Domanda # di #. Rispondi come ti viene, non serve essere esperti.|Question {1} of {2}. Answer naturally, no need to be an expert.|Pregunta {1} de {2}. Responde con naturalidad, no hace falta ser experto.|Question {1} sur {2}. Répondez spontanément, pas besoin d'être expert.|Frage {1} von {2}. Antworte spontan, Expertenwissen ist nicht nötig.
+Aggiornato il # dicembre #|Updated {1} December {2}|Actualizado el {1} de diciembre de {2}|Mis à jour le {1} décembre {2}|Aktualisiert am {1}. Dezember {2}
+# modelli a confronto, dal migliore.|{1} models compared, best first.|{1} modelos comparados, del mejor al peor.|{1} modèles comparés, du meilleur au moins bon.|{1} Modelle im Vergleich, die besten zuerst.
+Meglio un altro se|Better another one if|Mejor otro si|Mieux vaut un autre si|Lieber ein anderes, wenn
+Cosa è più importante per te?|What matters most to you?|¿Qué es lo más importante para ti?|Qu'est-ce qui compte le plus pour vous ?|Was ist dir am wichtigsten?
+Diametro dell'unità|Driver diameter|Diámetro de la unidad|Diamètre du haut-parleur|Treiberdurchmesser
+Migliore per: {*}|Best for: [1]|Mejor en: [1]|Meilleur pour : [1]|Am besten bei: [1]
+Batteria enorme|Huge battery|Batería enorme|Énorme batterie|Riesiger Akku
+Resiste ad acqua e polvere|Water and dust resistant|Resiste agua y polvo|Résiste à l'eau et à la poussière|Wasser- und staubdicht
+KQ #|KQ {1}|KQ {1}|KQ {1}|KQ {1}
+Facilità d'uso|Ease of use|Facilidad de uso|Facilité d'usage|Bedienkomfort
+Facilità|Ease|Facilidad|Facilité|Einfachheit
+sotto # €|under €{1}|menos de {1} €|moins de {1} €|unter {1} €
+Del serbatoio|Of the water tank|Del depósito|Du réservoir|Des Tanks
+Sacchetto per la …|Bag for…|Bolsa para…|Sac pour…|Beutel für…
+Schermo grande|Large screen|Pantalla grande|Grand écran|Großes Display
+Prezzo non ancora disponibile|Price not available yet|Precio aún no disponible|Prix pas encore disponible|Preis noch nicht verfügbar
+Forma della|Shape of the|Forma de la|Forme de la|Form:
+listino al lancio|launch price|precio de lanzamiento|prix de lancement|Startpreis
+Qual è il migliore per {*} sotto # €?|Which is best for [1] under €{1}?|¿Cuál es el mejor en [1] por menos de {1} €?|Quel est le meilleur pour [1] à moins de {1} € ?|Welches ist bei [1] unter {1} € am besten?
+consumi|energy use|consumo|la consommation|Verbrauch
+lavaggio|washing|lavado|le lavage|Waschen
+schermo|screen|pantalla|l'écran|Display
+immagine|picture|imagen|l'image|Bild
+fluidità|smoothness|fluidez|la fluidité|Flüssigkeit
+aspirazione|suction|aspiración|l'aspiration|Saugleistung
+prestazioni|performance|rendimiento|les performances|Leistung
+Non abbiamo ancora un prezzo verificato nei negozi: il listino al lancio è # €.|We don't have a verified shop price yet: the launch list price is €{1}.|Aún no tenemos un precio verificado en tiendas: el precio de lanzamiento es {1} €.|Pas encore de prix vérifié en boutique : le prix de lancement est {1} €.|Noch kein geprüfter Shoppreis: Der Startpreis ist {1} €.
+# € è il prezzo di listino al lancio: di solito oggi costa meno.|€{1} is the launch list price: it usually costs less today.|{1} € es el precio de lanzamiento: normalmente hoy cuesta menos.|{1} € est le prix de lancement : il coûte généralement moins aujourd'hui.|{1} € ist der Startpreis: heute meist günstiger.
+Range di|Range of|Intervalo de|Plage de|Bereich:
+Colore della|Colour of the|Color de la|Couleur de la|Farbe:
+Non applicabile|Not applicable|No aplicable|Sans objet|Nicht zutreffend
+Sistema caffè|Coffee system|Sistema de café|Système café|Kaffeesystem
+Batteria buona|Good battery|Buena batería|Bonne batterie|Guter Akku
+È il nostro voto da # a #, calcolato sui dati della scheda tecnica: prestazioni, fotocamera, batteria e ricarica rapida. I negozi non possono comprare un voto più alto.|It is our rating from {1} to {2}, calculated from spec sheet data: performance, camera, battery and fast charging. Shops cannot buy a higher rating.|Es nuestra nota de {1} a {2}, calculada con la ficha técnica: rendimiento, cámara, batería y carga rápida. Las tiendas no pueden comprar una nota más alta.|C'est notre note de {1} à {2}, calculée d'après la fiche : performances, photo, batterie et charge rapide. Les boutiques ne peuvent pas acheter une meilleure note.|Unsere Note von {1} bis {2} aus den technischen Daten: Leistung, Kamera, Akku und Schnellladen. Shops können keine bessere Note kaufen.
+di listino|list price|de lista|catalogue|UVP
+Ottima fotocamera|Great camera|Gran cámara|Excellent appareil photo|Sehr gute Kamera
+Piano B: con una foto|Plan B: with a photo|Plan B: con una foto|Plan B : avec une photo|Plan B: mit einem Foto
+Scatta o scegli una foto|Take or choose a photo|Haz o elige una foto|Prenez ou choisissez une photo|Foto aufnehmen oder wählen
+Va bene se il divano è tra|Fine if your sofa is between|Va bien si el sofá está entre|Convient si le canapé est entre|Passt bei einem Sofaabstand von
+A che distanza dal divano?|How far is the sofa?|¿A qué distancia del sofá?|À quelle distance du canapé ?|Wie weit ist das Sofa?
+Prova la TV nel tuo salotto|Try the TV in your living room|Prueba la tele en tu salón|Essayez la TV dans votre salon|Fernseher im Wohnzimmer testen
+In #D, alla misura vera|In {1}D, at real size|En {1}D, a tamaño real|En {1}D, à taille réelle|In {1}D, in echter Größe
+Se vuoi app in più o più veloci|If you want more or faster apps|Si quieres más apps o más rápidas|Si vous voulez plus d'applis ou plus rapides|Wenn du mehr oder schnellere Apps willst
+Vedi sulla tua parete con la fotocamera|See it on your wall with the camera|Míralo en tu pared con la cámara|Voyez-le sur votre mur avec la caméra|Mit der Kamera an deiner Wand ansehen
+Per console e #K a # Hz|For consoles and {1}K at {2} Hz|Para consolas y {1}K a {2} Hz|Pour consoles et {1}K à {2} Hz|Für Konsolen und {1}K bei {2} Hz
+Attacca un foglio A# al muro dove vuoi la TV, poi fotografa la parete: te la mostriamo alla misura vera.|Stick an A{1} sheet where you want the TV, then photograph the wall: we show it at real size.|Pega una hoja A{1} donde quieras la tele y fotografía la pared: te la mostramos a tamaño real.|Collez une feuille A{1} à l'endroit voulu puis photographiez le mur : nous affichons la TV à taille réelle.|Klebe ein A{1}-Blatt an die Stelle und fotografiere die Wand: Wir zeigen den Fernseher in echter Größe.
+Audio molto più pieno delle casse della TV|Much fuller sound than the TV speakers|Sonido mucho más lleno que el de la tele|Un son bien plus riche que celui de la TV|Viel vollerer Klang als die TV-Lautsprecher
+Trascina col dito per girarle intorno. Prova gli altri formati per confrontarli.|Drag with your finger to rotate. Try other sizes to compare.|Arrastra con el dedo para girar. Prueba otros tamaños para compararlos.|Faites glisser pour tourner autour. Essayez les autres tailles.|Mit dem Finger drehen. Andere Größen zum Vergleich testen.
+. Più lontano, meglio un #" o più.|. Further away, better {1}" or more.|. Más lejos, mejor {1}" o más.|. Plus loin, mieux vaut {1}" ou plus.|. Weiter weg besser {1}" oder mehr.
+Per #", controlla l'attacco VESA|For {1}", check the VESA mount|Para {1}", comprueba el anclaje VESA|Pour {1}", vérifiez la fixation VESA|Bei {1}" die VESA-Halterung prüfen
+In colore il #", tratteggiati gli altri formati, accanto a una persona alta # m.|In colour the {1}", dashed the other sizes, next to a {2} m person.|En color el de {1}", en discontinuo los demás, junto a una persona de {2} m.|En couleur le {1}", en pointillés les autres, à côté d'une personne de {2} m.|Farbig {1}", gestrichelt die anderen, neben einer {2} m großen Person.
+Il televisore da # pollici confrontato con altri formati e con una persona alta # m|The {1}-inch TV compared with other sizes and a {2} m person|El televisor de {1} pulgadas comparado con otros tamaños y una persona de {2} m|Le téléviseur de {1} pouces comparé à d'autres tailles et à une personne de {2} m|Der {1}-Zoll-Fernseher im Vergleich mit anderen Größen und einer {2} m großen Person
+Si apre la fotocamera, il telefono riconosce il muro e la TV da #" compare appoggiata alla parete, alla misura vera. Puoi avvicinarti e girarle intorno. In questa anteprima la fotocamera non è disponibile.|The camera opens, the phone detects the wall and the {1}" TV appears on it at real size. You can walk closer and around it. The camera isn't available in this preview.|Se abre la cámara, el móvil detecta la pared y la tele de {1}" aparece sobre ella a tamaño real. Puedes acercarte y rodearla. En esta vista previa la cámara no está disponible.|La caméra s'ouvre, le téléphone reconnaît le mur et la TV de {1}" s'y affiche à taille réelle. Vous pouvez approcher et tourner autour. Caméra indisponible dans cet aperçu.|Die Kamera öffnet sich, das Handy erkennt die Wand und zeigt den {1}"-Fernseher in echter Größe. Du kannst näher gehen. In dieser Vorschau ist die Kamera nicht verfügbar.
+Ha solo la protezione IP#: meglio non bagnarlo.|Only IP{1} protection: better keep it dry.|Solo tiene protección IP{1}: mejor no mojarlo.|Protection IP{1} seulement : évitez de le mouiller.|Nur IP{1}: besser nicht nass machen.
+Circa # kWh guardandolo # ore al giorno, a # €/kWh.|About {1} kWh watching {2} hours a day, at €{3}/kWh.|Unos {1} kWh viéndolo {2} horas al día, a {3} €/kWh.|Environ {1} kWh à {2} heures par jour, à {3} €/kWh.|Ca. {1} kWh bei {2} Stunden täglich, zu {3} €/kWh.
+Fino a # €|Up to €{1}|Hasta {1} €|Jusqu'à {1} €|Bis {1} €
+Pompa di calore|Heat pump|Bomba de calor|Pompe à chaleur|Wärmepumpe
+Caricatore di ricambio|Spare charger|Cargador de repuesto|Chargeur de rechange|Ersatzladegerät
+Classifiche per prezzo|Rankings by price|Clasificaciones por precio|Classements par prix|Ranglisten nach Preis
+Guida pratica, con esempi dal nostro catalogo.|Practical guide with examples from our catalogue.|Guía práctica con ejemplos de nuestro catálogo.|Guide pratique avec des exemples de notre catalogue.|Praktischer Ratgeber mit Beispielen aus unserem Katalog.
+Tecnologia del|Technology of the|Tecnología del|Technologie du|Technik:
+Fotocamera nella media|Average camera|Cámara normal|Appareil photo moyen|Durchschnittliche Kamera
+Ottima di giorno, buona di notte|Great by day, good at night|Excelente de día, buena de noche|Excellent le jour, bon la nuit|Tagsüber sehr gut, nachts gut
+aggiornamenti fino al #|updates until {1}|actualizaciones hasta {1}|mises à jour jusqu'en {1}|Updates bis {1}
+Tipologia fotocamera|Camera type|Tipo de cámara|Type d'appareil photo|Kameratyp
+Microonde con gri…|Microwave with grill…|Microondas con grill…|Micro-ondes avec gril…|Mikrowelle mit Grill…
+Macinacaffè|Coffee grinder|Molinillo|Moulin à café|Kaffeemühle
+Qualità caffè|Coffee quality|Calidad del café|Qualité du café|Kaffeequalität
+Qualità|Quality|Calidad|Qualité|Qualität
+Silenziosità|Quietness|Silencio|Silence|Laufruhe
+Affidabilità|Reliability|Fiabilidad|Fiabilité|Zuverlässigkeit
+Qualità foto|Photo quality|Calidad de foto|Qualité photo|Fotoqualität
+Fotocamera principale|Main camera|Cámara principal|Caméra principale|Hauptkamera
+Modalità equalizzatore|Equaliser mode|Modo ecualizador|Mode égaliseur|Equalizer-Modus
+Telefoni sotto # €|Phones under €{1}|Móviles por menos de {1} €|Téléphones à moins de {1} €|Handys unter {1} €
+{*}, con # su #.|[1], with {1} out of {2}.|[1], con {1} de {2}.|[1], avec {1} sur {2}.|[1] mit {1} von {2}.
+Fotocamera compat…|Compact camera…|Cámara compacta…|Appareil compact…|Kompaktkamera…
+Dimensione del|Size of the|Tamaño del|Taille du|Größe:
+Velocità regolabile|Adjustable speed|Velocidad regulable|Vitesse réglable|Regelbare Geschwindigkeit
+Spazzolino da|Brush for|Cepillo de|Brosse de|Bürste:
+Altri macchine da caffè|Other coffee machines|Otras cafeteras|Autres machines à café|Weitere Kaffeemaschinen
+Caffè in grani|Coffee beans|Café en grano|Café en grains|Kaffeebohnen
+Carta forno su misura|Fitted baking paper|Papel de horno a medida|Papier cuisson sur mesure|Passendes Backpapier
+Piatto di stampa|Print bed|Cama de impresión|Plateau d'impression|Druckbett
+Mouse senza fili|Wireless mouse|Ratón inalámbrico|Souris sans fil|Kabellose Maus
+Cuffie da gioco|Gaming headset|Auriculares gaming|Casque gaming|Gaming-Headset
+Memoria in più|Extra storage|Más almacenamiento|Stockage en plus|Mehr Speicher
+Controller in più|Extra controller|Mando extra|Manette en plus|Zusatzcontroller
+Spazzole e filtri da cambiare ogni tanto|Spare brushes and filters|Cepillos y filtros de recambio|Brosses et filtres à changer|Ersatzbürsten und -filter
+Scheda di memoria|Memory card|Tarjeta de memoria|Carte mémoire|Speicherkarte
+Batteria in più|Extra battery|Batería extra|Batterie en plus|Zusatzakku
+Braccio da scrivania|Monitor arm|Brazo de escritorio|Bras de bureau|Monitorarm
+Superficie di|Surface of|Superficie de|Surface de|Fläche:
+Adatto per|Suitable for|Adecuado para|Adapté à|Geeignet für
+Solo microonde|Microwave only|Solo microondas|Micro-ondes seul|Nur Mikrowelle
+Densità di|Density of|Densidad de|Densité de|Dichte:
+Dalla Cina: consegna più lenta, garanzia del venditore. Il prezzo include già le spese indicate dal negozio.|From China: slower delivery, seller warranty. The price already includes the costs stated by the shop.|Desde China: envío más lento, garantía del vendedor. El precio ya incluye los gastos indicados.|De Chine : livraison plus lente, garantie vendeur. Le prix inclut déjà les frais indiqués.|Aus China: längere Lieferzeit, Händlergarantie. Der Preis enthält die angegebenen Kosten.
+Prezzo alto|High price|Precio alto|Prix élevé|Hoher Preis
+Qual è il migliore per punteggio KQ tra i primi #?|Which has the best KQ score among the top {1}?|¿Cuál tiene la mejor puntuación KQ entre los {1} primeros?|Lequel a la meilleure note KQ parmi les {1} premiers ?|Welches hat unter den ersten {1} den besten KQ-Wert?
+Qual è il più economico tra i primi #?|Which is the cheapest among the top {1}?|¿Cuál es el más barato entre los {1} primeros?|Lequel est le moins cher parmi les {1} premiers ?|Welches ist unter den ersten {1} das günstigste?
+Classifica aggiornata il # dicembre #.|Ranking updated {1} December {2}.|Clasificación actualizada el {1} de diciembre de {2}.|Classement mis à jour le {1} décembre {2}.|Rangliste vom {1}. Dezember {2}.
+Batteria più grande|Bigger battery|Batería más grande|Plus grosse batterie|Größter Akku
+Fotocamera migliore|Better camera|Mejor cámara|Meilleur appareil photo|Beste Kamera
+I migliori telefoni sotto # €|The best phones under €{1}|Los mejores móviles por menos de {1} €|Les meilleurs téléphones à moins de {1} €|Die besten Handys unter {1} €
+I migliori telefoni sotto # €: classifica e prezzi|The best phones under €{1}: ranking and prices|Los mejores móviles por menos de {1} €: ranking y precios|Les meilleurs téléphones à moins de {1} € : classement et prix|Die besten Handys unter {1} €: Rangliste und Preise
+Sommario|Summary|Resumen|Sommaire|Übersicht
+Voto qualità-prezzo #|Value score {1}|Nota calidad-precio {1}|Note qualité-prix {1}|Preis-Leistung {1}
+Prezzo più basso: versione internazionale.|Lowest price: international version.|Precio más bajo: versión internacional.|Prix le plus bas : version internationale.|Niedrigster Preis: internationale Version.
+Versione italiana # €|Italian version €{1}|Versión italiana {1} €|Version italienne {1} €|Italienische Version {1} €
+Solo versione Global|Global version only|Solo versión global|Version globale uniquement|Nur globale Version
+Dall'Italia|From Italy|Desde Italia|D'Italie|Aus Italien
+Dall'estero · versione internazionale|From abroad · international version|Del extranjero · versión internacional|De l'étranger · version internationale|Aus dem Ausland · internationale Version
+{*}: scheda tecnica e prezzi nei negozi italiani|[1]: spec sheet and prices in Italian shops|[1]: ficha técnica y precios en tiendas italianas|[1] : fiche technique et prix en boutiques italiennes|[1]: Datenblatt und Preise italienischer Shops
+{*} — Prezzo e scheda tecnica|[1] — Price and spec sheet|[1] — Precio y ficha técnica|[1] — Prix et fiche technique|[1] — Preis und Datenblatt
+{*} — Prezzo e scheda|[1] — Price and specs|[1] — Precio y ficha|[1] — Prix et fiche|[1] — Preis und Daten
+{*} — Prezzo|[1] — Price|[1] — Precio|[1] — Prix|[1] — Preis

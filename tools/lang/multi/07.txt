@@ -1,0 +1,22 @@
+Aggiornato oggi {*}|Updated today [1]|Actualizado hoy [1]|Mis à jour aujourd’hui [1]|Heute aktualisiert [1]
+Punti forti|Strengths|Puntos fuertes|Points forts|Stärken
+Poco protetto dall'acqua|Limited water protection|Poca protección contra el agua|Peu protégé contre l’eau|Wenig Wasserschutz
+Valutazione utenti: ancora nessuna|User rating: none yet|Valoración de usuarios: aún ninguna|Note des utilisateurs : aucune pour l’instant|Nutzerbewertung: noch keine
+Caratteristiche in breve|Key specs|Características resumidas|L’essentiel|Das Wichtigste
+punti prestazioni|performance points|puntos de rendimiento|points de performance|Leistungspunkte
+Aggiungi ai desideri|Add to wishlist|Añadir a deseos|Ajouter aux envies|Auf die Wunschliste
+Ce l'ho|I own it|Lo tengo|Je l’ai|Hab ich
+Il prezzo più basso che troviamo oggi è # € ({*}, spedizione compresa)|The lowest price we find today is €{1} ([1], shipping included)|El precio más bajo que hallamos hoy es {1} € ([1], envío incluido)|Le prix le plus bas trouvé aujourd’hui est {1} € ([1], livraison comprise)|Der niedrigste Preis heute ist {1} € ([1], inkl. Versand)
+Good if vuoi tenerlo tanti anni.|Good if you want to keep it for many years.|Ideal si quieres conservarlo muchos años.|Idéal si vous voulez le garder longtemps.|Gut, wenn du es viele Jahre behalten willst.
+vuoi tenerlo tanti anni.|you want to keep it for many years.|quieres conservarlo muchos años.|vous voulez le garder longtemps.|du es viele Jahre behalten willst.
+vuoi tenerlo tanti anni|you want to keep it for many years|quieres conservarlo muchos años|vous voulez le garder longtemps|du es viele Jahre behalten willst
+Quanto costa {*}?|How much is the [1]?|¿Cuánto cuesta el [1]?|Combien coûte le [1] ?|Was kostet das [1]?
+{*} resiste all'acqua?|Is the [1] water resistant?|¿El [1] resiste el agua?|Le [1] résiste-t-il à l’eau ?|Ist das [1] wasserfest?
+Dopo # anno ~# €|After {1} year ~€{2}|Tras {1} año ~{2} €|Après {1} an ~{2} €|Nach {1} Jahr ~{2} €
+Dopo # anni ~# €|After {1} years ~€{2}|Tras {1} años ~{2} €|Après {1} ans ~{2} €|Nach {1} Jahren ~{2} €
+Caricatore rapido|Fast charger|Cargador rápido|Chargeur rapide|Schnellladegerät
+Case, vetro e caricatore si aprono su Amazon.|Case, glass and charger open on Amazon.|Funda, cristal y cargador se abren en Amazon.|Coque, verre et chargeur s’ouvrent sur Amazon.|Hülle, Glas und Ladegerät öffnen auf Amazon.
+Uscita|Released|Lanzamiento|Sortie|Erschienen
+Aggiornamenti|Updates|Actualizaciones|Mises à jour|Updates
+Opinioni degli utenti|User reviews|Opiniones de usuarios|Avis des utilisateurs|Nutzerbewertungen
+Schede tecniche ufficiali dei produttori, divise per categoria|Official manufacturer specifications, by category|Fichas técnicas oficiales, por categoría|Fiches techniques officielles, par catégorie|Offizielle Herstellerdaten, nach Kategorie

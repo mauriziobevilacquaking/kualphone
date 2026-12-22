@@ -1,0 +1,505 @@
+0|Contact|Contacto|Contact|Kontakt
+1|Prices, availability and shipping costs are those reported by the shops at the last update and may change: what counts is the price you see on the shop's website before paying. Spec sheets and scores are prepared carefully but may contain errors: if you find one,|Los precios, la disponibilidad y los gastos de envío son los comunicados por las tiendas en la última actualización y pueden cambiar: lo que cuenta es el precio que ves en la web de la tienda antes de pagar. Las fichas y puntuaciones se preparan con cuidado, pero pueden contener errores: si encuentras uno,|Les prix, la disponibilité et les frais de port sont ceux communiqués par les boutiques à la dernière mise à jour et peuvent changer : ce qui compte est le prix affiché sur le site de la boutique avant de payer. Les fiches et les notes sont préparées avec soin mais peuvent contenir des erreurs : si vous en trouvez une,|Preise, Verfügbarkeit und Versandkosten stammen von den Shops zum letzten Aktualisierungszeitpunkt und können sich ändern: Entscheidend ist der Preis, den du vor dem Bezahlen im Shop siehst. Datenblätter und Bewertungen werden sorgfältig erstellt, können aber Fehler enthalten: Wenn du einen findest,
+2|Cookies|Cookies|Cookies|Cookies
+3|Search|Buscar|Rechercher|Suchen
+4|Checked quality|Calidad controlada|Qualité contrôlée|Geprüfte Qualität
+5|Technical cookies are always on; partner shop cookies only if you accept.|Las cookies técnicas están siempre activas; las de las tiendas asociadas solo si aceptas.|Les cookies techniques sont toujours actifs ; ceux des boutiques partenaires seulement si vous acceptez.|Technische Cookies sind immer aktiv; die der Partnershops nur, wenn du zustimmst.
+6|Telegram channel|Canal de Telegram|Canal Telegram|Telegram-Kanal
+7|. Brands mentioned belong to their respective owners.|. Las marcas citadas pertenecen a sus propietarios.|. Les marques citées appartiennent à leurs propriétaires.|. Genannte Marken gehören ihren jeweiligen Inhabern.
+8|How we make money|Cómo ganamos dinero|Comment nous gagnons de l'argent|Wie wir Geld verdienen
+9|KualPhone takes part in affiliate programmes: if you buy through our links we receive a small commission from the shop, at no extra cost to you. As an Amazon Associate, KualPhone earns from qualifying purchases.|KualPhone participa en programas de afiliación: si compras a través de nuestros enlaces recibimos una pequeña comisión de la tienda, sin coste adicional para ti. Como Afiliado de Amazon, KualPhone obtiene ingresos por las compras adscritas.|KualPhone participe à des programmes d'affiliation : si vous achetez via nos liens, nous recevons une petite commission de la boutique, sans surcoût pour vous. En tant que Partenaire Amazon, KualPhone réalise un bénéfice sur les achats remplissant les conditions requises.|KualPhone nimmt an Partnerprogrammen teil: Wenn du über unsere Links kaufst, erhalten wir eine kleine Provision vom Shop, ohne Mehrkosten für dich. Als Amazon-Partner verdient KualPhone an qualifizierten Verkäufen.
+10|Categories|Categorías|Catégories|Kategorien
+11|For partner shops|Para tiendas asociadas|Pour les boutiques partenaires|Für Partnershops
+12|KualPhone|KualPhone|KualPhone|KualPhone
+13|Privacy|Privacidad|Confidentialité|Datenschutz
+14|Accept|Aceptar|Accepter|Akzeptieren
+15|KualPhone quality seal|Sello de calidad KualPhone|Label qualité KualPhone|KualPhone-Gütesiegel
+16|Light / dark theme|Tema claro / oscuro|Thème clair / sombre|Helles / dunkles Design
+17|© {1} KualPhone. All rights reserved.|© {1} KualPhone. Todos los derechos reservados.|© {1} KualPhone. Tous droits réservés.|© {1} KualPhone. Alle Rechte vorbehalten.
+18|Share|Compartir|Partager|Teilen
+19|Price alerts|Alertas de precio|Alertes prix|Preisalarme
+20|Quizzes|Test|Tests|Tests
+21|Profile|Perfil|Profil|Profil
+23|Details|Detalles|Détails|Details
+24|More|Más|Plus|Mehr
+25|Returns, warranty and shipping|Devoluciones, garantía y envíos|Retours, garantie et livraison|Rückgabe, Garantie und Versand
+26|Phones|Móviles|Téléphones|Handys
+27|write to us|escríbenos|écrivez-nous|schreib uns
+28|Terms of use|Condiciones de uso|Conditions d'utilisation|Nutzungsbedingungen
+30|Share KualPhone|Compartir KualPhone|Partager KualPhone|KualPhone teilen
+31|About us|Quiénes somos|Qui sommes-nous|Über uns
+32|Your lists|Tus listas|Vos listes|Deine Listen
+33|How we choose products|Cómo elegimos los productos|Comment nous choisissons les produits|So wählen wir Produkte aus
+34|Reject|Rechazar|Refuser|Ablehnen
+35|Verified shops|Tiendas verificadas|Boutiques vérifiées|Geprüfte Shops
+36|We calculate the KQ score from spec sheet data. Shops cannot buy a higher rating.|Calculamos la puntuación KQ con los datos de la ficha técnica. Las tiendas no pueden comprar una nota más alta.|Nous calculons la note KQ à partir de la fiche technique. Les boutiques ne peuvent pas acheter une meilleure note.|Den KQ-Wert berechnen wir aus den technischen Daten. Shops können keine bessere Note kaufen.
+37|Switch light or dark theme|Cambiar tema claro u oscuro|Changer de thème clair ou sombre|Helles oder dunkles Design wählen
+38|Scan|Escanear|Scanner|Scannen
+39|Catalogue|Catálogo|Catalogue|Katalog
+40|from €{1}|desde {1} €|dès {1} €|ab {1} €
+41|+ Compare|+ Comparar|+ Comparer|+ Vergleichen
+42|Contents|Índice|Sommaire|Übersicht
+43|Prices|Precios|Prix|Preise
+44|Close|Cerrar|Fermer|Schließen
+45|Open|Abrir|Ouvrir|Öffnen
+46|🚚 Fast Prime delivery, where available|🚚 Entrega rápida con Prime, donde esté disponible|🚚 Livraison rapide avec Prime, selon disponibilité|🚚 Schnelle Lieferung mit Prime, wo verfügbar
+47|🇮🇹 Italy|🇮🇹 Italia|🇮🇹 Italie|🇮🇹 Italien
+49|See on Amazon|Ver en Amazon|Voir sur Amazon|Bei Amazon ansehen
+50|Today's price, used included|El precio de hoy, también usado|Le prix du jour, occasion comprise|Der heutige Preis, auch gebraucht
+51|Today's price on Amazon|Precio de hoy en Amazon|Prix du jour sur Amazon|Heutiger Preis bei Amazon
+52|Ships from Italy|Envío desde Italia|Expédié depuis l'Italie|Versand aus Italien
+53|Best price|Mejor precio|Meilleur prix|Bester Preis
+54|How we choose them|Cómo las elegimos|Comment nous les choisissons|So wählen wir sie aus
+55|We only show prices from shops offering right of withdrawal and legal warranty, sorted by total cost. When you buy through these links we may receive a commission, at no cost to you.|Solo mostramos precios de tiendas con derecho de desistimiento y garantía legal, ordenados por coste total. Cuando compras desde estos enlaces podemos recibir una comisión, sin coste para ti.|Nous n'affichons que les prix de boutiques avec droit de rétractation et garantie légale, triés par coût total. Quand vous achetez via ces liens, nous pouvons toucher une commission, sans frais pour vous.|Wir zeigen nur Preise von Shops mit Widerrufsrecht und gesetzlicher Gewährleistung, sortiert nach Gesamtkosten. Wenn du über diese Links kaufst, erhalten wir eventuell eine Provision, ohne Kosten für dich.
+56|Features|Características|Caractéristiques|Merkmale
+57|Tap to enlarge|Toca para ampliar|Touchez pour agrandir|Zum Vergrößern tippen
+58|New|Nuevo|Neuf|Neu
+59|Yes|Sí|Oui|Ja
+60|Search on eBay too|Buscar también en eBay|Chercher aussi sur eBay|Auch bei eBay suchen
+61|See all prices|Ver todos los precios|Voir tous les prix|Alle Preise ansehen
+62|The cheapest|El más barato|Le moins cher|Am günstigsten
+63|Shops in Italy and Europe|Tiendas en Italia y Europa|Boutiques en Italie et en Europe|Shops in Italien und Europa
+64|Go to shop|Ir a la tienda|Aller à la boutique|Zum Shop
+65|Specs and photos: official manufacturer sheets supplied by Icecat; for the newest models, name and photo from the brand's official store. Prices appear only when a partner shop provides them. Barcode (EAN): {1}.|Características y fotos: fichas oficiales de los fabricantes suministradas por Icecat; para los modelos más nuevos, nombre y foto de la tienda oficial de la marca. Los precios aparecen solo cuando una tienda asociada los comunica. Código de barras (EAN): {1}.|Caractéristiques et photos : fiches officielles des fabricants fournies par Icecat ; pour les modèles les plus récents, nom et photo de la boutique officielle de la marque. Les prix n'apparaissent que lorsqu'une boutique partenaire les communique. Code-barres (EAN) : {1}.|Daten und Fotos: offizielle Herstellerdatenblätter von Icecat; bei den neuesten Modellen Name und Foto aus dem offiziellen Markenshop. Preise erscheinen nur, wenn ein Partnershop sie liefert. Barcode (EAN): {1}.
+66|Weight|Peso|Poids|Gewicht
+67|KQ: KualPhone value-for-money score|KQ: puntuación calidad-precio KualPhone|KQ : note qualité-prix KualPhone|KQ: KualPhone Preis-Leistungs-Wert
+68|KQ Value for money|KQ Calidad-precio|KQ Qualité-prix|KQ Preis-Leistung
+69|Rating from {1} to {2} based on the official spec sheet and price|Nota de {1} a {2} según la ficha oficial y el precio|Note de {1} à {2} selon la fiche officielle et le prix|Note von {1} bis {2} nach offiziellem Datenblatt und Preis
+70|Key points|Puntos clave|Points clés|Das Wichtigste
+71|Photo {1}|Foto {1}|Photo {1}|Foto {1}
+72|Size and weight|Dimensiones y peso|Dimensions et poids|Maße und Gewicht
+73|Power management|Gestión de energía|Gestion de l'énergie|Energieverwaltung
+74|Delivery included|Envío incluido|Livraison comprise|Inkl. Lieferung
+75|Product colour|Color del producto|Couleur du produit|Produktfarbe
+76|No|No|Non|Nein
+77|Performance|Rendimiento|Performances|Leistung
+78|Design|Diseño|Design|Design
+79|Width|Ancho|Largeur|Breite
+80|Depth|Profundidad|Profondeur|Tiefe
+81|Height|Altura|Hauteur|Höhe
+82|In the box|Contenido de la caja|Contenu de la boîte|Lieferumfang
+83|Packaging data|Datos del embalaje|Données d'emballage|Verpackungsdaten
+84|Battery|Batería|Batterie|Akku
+85|€{1} + €{2} delivery|{1} € + {2} € de envío|{1} € + {2} € de livraison|{1} € + {2} € Versand
+86|Package weight|Peso del paquete|Poids de l'emballage|Verpackungsgewicht
+87|New · {1} shops|Nuevo · {1} tiendas|Neuf · {1} boutiques|Neu · {1} Shops
+88|in {1} shops · tap to see them|en {1} tiendas · toca para verlas|dans {1} boutiques · touchez pour les voir|in {1} Shops · tippen zum Ansehen
+89|{1} verified shops · delivery included|{1} tiendas verificadas · envío incluido|{1} boutiques vérifiées · livraison comprise|{1} geprüfte Shops · inkl. Lieferung
+90|Package height|Altura del paquete|Hauteur de l'emballage|Verpackungshöhe
+91|Package depth|Profundidad del paquete|Profondeur de l'emballage|Verpackungstiefe
+92|Package width|Ancho del paquete|Largeur de l'emballage|Verpackungsbreite
+93|Choosing the cheapest you save up to €{1}.|Eligiendo el más barato ahorras hasta {1} €.|En choisissant le moins cher, vous économisez jusqu'à {1} €.|Mit dem günstigsten sparst du bis zu {1} €.
+94|Connectivity|Conectividad|Connectivité|Konnektivität
+95|Other features|Otras características|Autres caractéristiques|Weitere Merkmale
+96|Display|Pantalla|Écran|Display
+97|Black|Negro|Noir|Schwarz
+99|· eBay Money Back Guarantee|· Garantía al cliente de eBay|· Garantie client eBay|· eBay-Käuferschutz
+101|New · {1} shop|Nuevo · {1} tienda|Neuf · {1} boutique|Neu · {1} Shop
+102|{1} verified shop · delivery included|{1} tienda verificada · envío incluido|{1} boutique vérifiée · livraison comprise|{1} geprüfter Shop · inkl. Lieferung
+103|in {1} shop · tap to see it|en {1} tienda · toca para verla|dans {1} boutique · touchez pour la voir|in {1} Shop · tippen zum Ansehen
+104|Screen diagonal|Diagonal de pantalla|Diagonale d'écran|Bildschirmdiagonale
+106|Display resolution|Resolución de pantalla|Résolution d'écran|Displayauflösung
+108|Energy efficiency scale|Escala de eficiencia energética|Échelle d'efficacité énergétique|Energieeffizienzskala
+109|Processor|Procesador|Processeur|Prozessor
+110|A to G|De A a G|De A à G|A bis G
+111|Networking|Conexión de red|Réseau|Netzwerk
+112|AC input voltage|Tensión de entrada CA|Tension d'entrée CA|AC-Eingangsspannung
+113|Bluetooth version|Versión Bluetooth|Version Bluetooth|Bluetooth-Version
+114|Ergonomics|Ergonomía|Ergonomie|Ergonomie
+115|See|Ver|Voir|Ansehen
+116|AC input frequency|Frecuencia de entrada CA|Fréquence d'entrée CA|AC-Eingangsfrequenz
+118|Under €{1}|Menos de {1} €|Moins de {1} €|Unter {1} €
+119|Memory|Memoria|Mémoire|Speicher
+120|Screen|Pantalla|Écran|Bildschirm
+121|Device placement|Colocación del aparato|Emplacement de l'appareil|Aufstellung
+122|Cables included|Cables incluidos|Câbles fournis|Kabel enthalten
+123|Energy efficiency class|Clase de eficiencia energética|Classe d'efficacité énergétique|Energieeffizienzklasse
+124|Built-in display|Pantalla integrada|Écran intégré|Integriertes Display
+126|Battery capacity|Capacidad de la batería|Capacité de la batterie|Akkukapazität
+127|Wi-Fi standards|Estándar Wi-Fi|Norme Wi-Fi|WLAN-Standard
+129|Match them|Combínalos|À associer|Passend dazu
+130|{1} year(s)|{1} año(s)|{1} an(s)|{1} Jahr(e)
+131|Warranty period|Duración de la garantía|Durée de la garantie|Garantiedauer
+132|They open on Amazon.|Se abren en Amazon.|Ils s'ouvrent sur Amazon.|Öffnen sich bei Amazon.
+133|Panel type|Tipo de panel|Type de dalle|Paneltyp
+134|Operating system included|Sistema operativo incluido|Système d'exploitation inclus|Betriebssystem enthalten
+135|Screen shape|Forma de la pantalla|Forme de l'écran|Bildschirmform
+136|Control type|Tipo de control|Type de commande|Steuerungsart
+137|Maximum refresh rate|Frecuencia de refresco máxima|Fréquence de rafraîchissement max.|Maximale Bildwiederholrate
+138|Aspect ratio|Formato de pantalla (relación de aspecto)|Format d'écran (rapport d'aspect)|Bildformat
+139|Product type|Tipo de producto|Type de produit|Produkttyp
+140|AC/DC adapter|Adaptador AC/DC|Adaptateur CA/CC|Netzteil
+141|Camera|Cámara|Appareil photo|Kamera
+142|USB Type-C charging port|Puerto de carga USB tipo C|Port de charge USB Type-C|USB-C-Ladeanschluss
+144|Logistics data|Datos logísticos|Données logistiques|Logistikdaten
+145|USB Type-C|USB tipo C|USB Type-C|USB Typ C
+147|Processor cores|Núcleos del procesador|Cœurs du processeur|Prozessorkerne
+149|HD type|Tipo HD|Type HD|HD-Typ
+150|Battery technology|Tecnología de la batería|Technologie de batterie|Akkutechnologie
+151|Storage|Almacenamiento|Stockage|Speicher
+152|Tempered glass|Vidrio templado|Verre trempé|Panzerglas
+153|Form factor|Factor de forma|Facteur de forme|Bauform
+154|Flat|Plano|Plat|Flach
+155|Case|Funda|Coque|Hülle
+156|Power consumption (standby)|Consumo (en espera)|Consommation (veille)|Verbrauch (Standby)
+157|Official spec sheet · code {1}|Ficha técnica oficial · código {1}|Fiche technique officielle · code {1}|Offizielles Datenblatt · Code {1}
+158|Ingress protection (IP) code|Grado de protección (IP)|Indice de protection (IP)|IP-Schutzart
+159|The screen is the most expensive repair|La pantalla es la reparación más cara|L'écran est la réparation la plus chère|Das Display ist die teuerste Reparatur
+160|Protect it from day one|Protégelo desde el primer día|Protégez-le dès le premier jour|Schütze es vom ersten Tag an
+162|Display colours|Colores de la pantalla|Couleurs de l'écran|Displayfarben
+163|Colour name|Nombre del color|Nom de la couleur|Farbname
+164|USB connector|Conector USB|Connecteur USB|USB-Anschluss
+165|Front camera resolution (numeric)|Resolución de la cámara frontal (numérica)|Résolution caméra frontale (numérique)|Auflösung Frontkamera (numerisch)
+166|Multimedia|Multimedia|Multimédia|Multimedia
+167|USB powered|Alimentación USB|Alimentation USB|USB-Stromversorgung
+168|Platform|Plataforma|Plateforme|Plattform
+169|Processor family|Familia del procesador|Famille de processeur|Prozessorfamilie
+170|Required charging power (max)|Potencia de carga requerida (máx.)|Puissance de charge requise (max.)|Benötigte Ladeleistung (max.)
+172|Internal storage capacity|Capacidad de memoria interna|Capacité de stockage interne|Interner Speicher
+173|Rear camera resolution (numeric)|Resolución de la cámara trasera (numérica)|Résolution caméra arrière (numérique)|Auflösung Hauptkamera (numerisch)
+174|Memory card types|Tipos de tarjeta de memoria|Types de cartes mémoire|Speicherkartentypen
+175|Rear camera type|Tipo de cámara trasera|Type de caméra arrière|Hauptkameratyp
+176|GPS (satellite)|GPS (satélite)|GPS (satellite)|GPS (Satellit)
+177|It's an extra: not the price of the phone|Es un extra aparte: no es el precio del móvil|C'est un supplément : ce n'est pas le prix du téléphone|Ein Zusatz: nicht der Preis des Handys
+178|Damage protection (optional)|Protección contra daños (opcional)|Protection dommages (facultative)|Schadenschutz (optional)
+180|Frequently asked questions|Preguntas frecuentes|Questions fréquentes|Häufige Fragen
+181|Processor model|Modelo del procesador|Modèle du processeur|Prozessormodell
+182|TVs|Televisores|Téléviseurs|Fernseher
+184|Audio|Audio|Audio|Audio
+185|Country of origin|País de origen|Pays d'origine|Herkunftsland
+186|Pixel density|Densidad de píxeles|Densité de pixels|Pixeldichte
+187|{1} ppi (pixels per inch)|{1} ppi (píxeles por pulgada)|{1} ppp (pixels par pouce)|{1} ppi (Pixel pro Zoll)
+188|Display technology|Tecnología de pantalla|Technologie d'écran|Displaytechnologie
+189|Technical details|Detalles técnicos|Détails techniques|Technische Details
+190|Deals|Ofertas|Offres|Angebote
+191|Required charging power (min)|Potencia de carga requerida (mín.)|Puissance de charge requise (min.)|Benötigte Ladeleistung (min.)
+192|Mobile network generation|Generación de red móvil|Génération de réseau mobile|Mobilfunkgeneration
+193|Single camera|Cámara única|Caméra unique|Einzelkamera
+194|Duration|Duración|Durée|Dauer
+195|Newest|Los más recientes|Les plus récents|Neueste
+196|All models|Todos los modelos|Tous les modèles|Alle Modelle
+197|Ambient light sensor|Sensor de luz ambiental|Capteur de luminosité|Umgebungslichtsensor
+198|Accelerometer|Acelerómetro|Accéléromètre|Beschleunigungssensor
+199|Screen brightness|Brillo de pantalla|Luminosité de l'écran|Displayhelligkeit
+200|Wi-Fi standards|Estándares Wi-Fi|Normes Wi-Fi|WLAN-Standards
+201|Quick guide|Guía rápida|Guide rapide|Kurzanleitung
+202|Number of HDMI ports|Número de puertos HDMI|Nombre de ports HDMI|Anzahl HDMI-Anschlüsse
+203|Fast charging|Carga rápida|Charge rapide|Schnellladen
+204|Fingerprint reader|Lector de huellas|Lecteur d'empreintes|Fingerabdrucksensor
+205|Camera|Cámara|Appareil photo|Kamera
+207|Supported audio formats|Formatos de audio compatibles|Formats audio pris en charge|Unterstützte Audioformate
+208|Location tracker|Localizador de posición|Localisation|Ortung
+209|SIM card type|Tipo de tarjeta SIM|Type de carte SIM|SIM-Kartentyp
+210|Not supported|No compatible|Non pris en charge|Nicht unterstützt
+211|Rear camera flash|Flash de la cámara trasera|Flash de la caméra arrière|Blitz Hauptkamera
+212|Audio system|Sistema de audio|Système audio|Audiosystem
+213|Cable length|Longitud del cable|Longueur du câble|Kabellänge
+214|Specs and photos: official manufacturer sheets supplied by Icecat; for the newest models, name and photo from the brand's official store. Prices appear only when a partner shop provides them.|Características y fotos: fichas oficiales de los fabricantes suministradas por Icecat; para los modelos más nuevos, nombre y foto de la tienda oficial de la marca. Los precios aparecen solo cuando una tienda asociada los comunica.|Caractéristiques et photos : fiches officielles des fabricants fournies par Icecat ; pour les modèles les plus récents, nom et photo de la boutique officielle de la marque. Les prix n'apparaissent que lorsqu'une boutique partenaire les communique.|Daten und Fotos: offizielle Herstellerdatenblätter von Icecat; bei den neuesten Modellen Name und Foto aus dem offiziellen Markenshop. Preise erscheinen nur, wenn ein Partnershop sie liefert.
+215|Resolution|Resolución|Résolution|Auflösung
+216|Lowest price|Precio más bajo|Prix le plus bas|Niedrigster Preis
+217|Fridges|Frigoríficos|Réfrigérateurs|Kühlschränke
+218|Power|Potencia|Puissance|Leistung
+219|Gyroscope|Giroscopio|Gyroscope|Gyroskop
+220|Filters|Filtros|Filtres|Filter
+221|Sensors|Sensores|Capteurs|Sensoren
+222|White|Blanco|Blanc|Weiß
+223|Headphone connection|Conexión de auriculares|Connexion casque|Kopfhöreranschluss
+224|Operating temperature range|Intervalo de temperatura de funcionamiento|Plage de température de fonctionnement|Betriebstemperaturbereich
+225|Lithium-ion|Iones de litio|Lithium-ion|Lithium-Ionen
+226|Noise emission class|Clase de emisión de ruido|Classe d'émission sonore|Geräuschemissionsklasse
+227|Consumption|Consumo|Consommation|Verbrauch
+228|Output power (RMS)|Potencia de salida (RMS)|Puissance de sortie (RMS)|Ausgangsleistung (RMS)
+229|Add to comparison|Añadir a la comparación|Ajouter au comparateur|Zum Vergleich hinzufügen
+230|Search model|Buscar modelo|Chercher un modèle|Modell suchen
+231|{1} models with spec sheet and prices. Sorted by KQ value for money: those with shop prices first.|{1} modelos con ficha técnica y precios. Ordenados por KQ calidad-precio: primero los que tienen precio de tienda.|{1} modèles avec fiche technique et prix. Triés par KQ qualité-prix : d'abord ceux avec prix en boutique.|{1} Modelle mit Datenblatt und Preisen. Sortiert nach KQ Preis-Leistung: zuerst die mit Shoppreis.
+232|Search for a model|Busca un modelo|Chercher un modèle|Modell suchen
+233|Rear camera aperture|Apertura de la cámara trasera|Ouverture de la caméra arrière|Blende Hauptkamera
+234|Page {1} of {2}|Página {1} de {2}|Page {1} sur {2}|Seite {1} von {2}
+235|RAM capacity|Capacidad de RAM|Capacité de RAM|Arbeitsspeicher
+236|Front camera aperture|Apertura de la cámara frontal|Ouverture de la caméra frontale|Blende Frontkamera
+237|Brands|Marcas|Marques|Marken
+238|High Dynamic Range (HDR) supported|Compatible con High Dynamic Range (HDR)|High Dynamic Range (HDR) pris en charge|High Dynamic Range (HDR) unterstützt
+239|Front camera type|Tipo de cámara frontal|Type de caméra frontale|Frontkameratyp
+240|Environmental conditions|Condiciones ambientales|Conditions ambiantes|Umgebungsbedingungen
+241|Coffee machines|Cafeteras|Machines à café|Kaffeemaschinen
+242|Best under €{1}|Los mejores por menos de {1} €|Les meilleurs à moins de {1} €|Die besten unter {1} €
+243|🎁 Christmas gifts|🎁 Regalos de Navidad|🎁 Cadeaux de Noël|🎁 Weihnachtsgeschenke
+244|All phones|Todos los móviles|Tous les téléphones|Alle Handys
+245|Display type|Tipo de pantalla|Type d'écran|Displaytyp
+247|Maximum turbo frequency|Frecuencia turbo máxima|Fréquence turbo maximale|Maximale Turbofrequenz
+249|Noise emission|Emisión acústica|Émission acoustique|Geräuschemission
+250|Energy efficiency class (SDR)|Clase de eficiencia energética (SDR)|Classe d'efficacité énergétique (SDR)|Energieeffizienzklasse (SDR)
+251|Tablets|Tabletas|Tablettes|Tablets
+252|{1} simple questions, we tell you which to get|{1} preguntas sencillas y te decimos cuál elegir|{1} questions simples, on vous dit lequel prendre|{1} einfache Fragen, wir sagen dir, was passt
+253|Rankings by price:|Clasificaciones por precio:|Classements par prix :|Ranglisten nach Preis:
+254|Not sure which to choose?|¿No sabes cuál elegir?|Vous ne savez pas lequel choisir ?|Unsicher, welches?
+255|VESA standard mount|Montaje estándar VESA|Fixation standard VESA|VESA-Standardhalterung
+256|Performance|Rendimiento|Performances|Leistung
+257|Second rear camera resolution (numeric)|Resolución de la segunda cámara trasera (numérica)|Résolution de la 2e caméra arrière (numérique)|Auflösung 2. Hauptkamera (numerisch)
+258|Charging|Carga|Charge|Laden
+259|Repairability class|Clase de reparabilidad|Classe de réparabilité|Reparierbarkeitsklasse
+260|Width (with stand)|Ancho (con soporte)|Largeur (avec pied)|Breite (mit Standfuß)
+261|Depth (with stand)|Profundidad (con soporte)|Profondeur (avec pied)|Tiefe (mit Standfuß)
+262|Supported video formats|Formatos de vídeo compatibles|Formats vidéo pris en charge|Unterstützte Videoformate
+264|Height (with stand)|Altura (con soporte)|Hauteur (avec pied)|Höhe (mit Standfuß)
+265|Weight (with stand)|Peso (con soporte)|Poids (avec pied)|Gewicht (mit Standfuß)
+266|Durability|Resistencia|Résistance|Robustheit
+267|SIM card capacity|Capacidad de tarjetas SIM|Capacité de carte SIM|SIM-Steckplätze
+268|Autofocus|Enfoque automático|Mise au point automatique|Autofokus
+269|Washing machines|Lavadoras|Lave-linge|Waschmaschinen
+270|Width (without stand)|Ancho (sin soporte)|Largeur (sans pied)|Breite (ohne Standfuß)
+271|HDMI version|Versión HDMI|Version HDMI|HDMI-Version
+272|Height (without stand)|Altura (sin soporte)|Hauteur (sans pied)|Höhe (ohne Standfuß)
+273|Battery endurance per cycle|Autonomía de la batería por ciclo|Autonomie de la batterie par cycle|Akkulaufzeit pro Ladezyklus
+274|USB version|Versión USB|Version USB|USB-Version
+275|Repeated free fall reliability class|Clase de fiabilidad ante caídas repetidas|Classe de fiabilité aux chutes répétées|Fallbeständigkeitsklasse
+276|Power consumption (off)|Consumo (apagado)|Consommation (éteint)|Verbrauch (aus)
+277|Depth (without stand)|Profundidad (sin soporte)|Profondeur (sans pied)|Tiefe (ohne Standfuß)
+278|{1} million colours|{1} millones de colores|{1} millions de couleurs|{1} Millionen Farben
+280|{1} models with spec sheet.|{1} modelos con ficha técnica.|{1} modèles avec fiche technique.|{1} Modelle mit Datenblatt.
+281|Energy consumption (SDR) per {1} hours|Consumo de energía (SDR) por {1} horas|Consommation d'énergie (SDR) pour {1} heures|Energieverbrauch (SDR) pro {1} Stunden
+282|Navigation|Navegación|Navigation|Navigation
+283|‹ Previous|‹ Anterior|‹ Précédent|‹ Zurück
+284|Next ›|Siguiente ›|Suivant ›|Weiter ›
+285|Second rear camera aperture|Apertura de la segunda cámara trasera|Ouverture de la 2e caméra arrière|Blende 2. Hauptkamera
+286|Battery endurance in cycles|Resistencia de la batería en ciclos|Endurance de la batterie en cycles|Akkulebensdauer in Zyklen
+287|Headphones and earphones|Auriculares|Casques et écouteurs|Kopfhörer
+289|KQ€ value for money|KQ€ calidad-precio|KQ€ qualité-prix|KQ€ Preis-Leistung
+290|Bar|Barra|Monobloc|Barren
+291|Dishwashers|Lavavajillas|Lave-vaisselle|Geschirrspüler
+292|Body material|Material de la carcasa|Matériau du boîtier|Gehäusematerial
+293|Number of speakers|Número de altavoces|Nombre de haut-parleurs|Anzahl Lautsprecher
+294|USB port|Puerto USB|Port USB|USB-Anschluss
+295|Stainless steel|Acero inoxidable|Acier inoxydable|Edelstahl
+297|China|China|Chine|China
+298|Charging time|Tiempo de carga|Temps de charge|Ladezeit
+299|Door hinge|Bisagra de la puerta|Charnière de porte|Türanschlag
+300|Weight (without stand)|Peso (sin soporte)|Poids (sans pied)|Gewicht (ohne Standfuß)
+301|Screen diagonal (cm)|Diagonal de pantalla (cm)|Diagonale d'écran (cm)|Bildschirmdiagonale (cm)
+302|Freestanding|Libre instalación|Pose libre|Freistehend
+303|Proximity sensor|Sensor de proximidad|Capteur de proximité|Näherungssensor
+304|Image stabiliser|Estabilizador de imagen|Stabilisateur d'image|Bildstabilisator
+305|Harmonised System (HS) code|Código del Sistema Armonizado (SA)|Code du Système Harmonisé (SH)|Zolltarifnummer (HS)
+306|High Dynamic Range (HDR) technology|Tecnología High Dynamic Range (HDR)|Technologie High Dynamic Range (HDR)|HDR-Technologie
+307|Battery type|Tipo de batería|Type de batterie|Akkutyp
+308|Built-in speakers|Altavoces integrados|Haut-parleurs intégrés|Integrierte Lautsprecher
+309|Energy efficiency class (HDR)|Clase de eficiencia energética (HDR)|Classe d'efficacité énergétique (HDR)|Energieeffizienzklasse (HDR)
+310|Speakers|Altavoces|Haut-parleurs|Lautsprecher
+311|Ethernet LAN|Conexión Ethernet LAN|Connexion Ethernet LAN|Ethernet-LAN
+313|Laptops|Portátiles|Ordinateurs portables|Laptops
+314|Vacuum cleaners|Aspiradoras y escobas|Aspirateurs et balais|Staubsauger
+315|Longest updates|Actualizaciones más largas|Mises à jour les plus longues|Längste Updates
+316|Dual SIM|Doble SIM|Double SIM|Dual-SIM
+317|Certification|Certificación|Certification|Zertifizierung
+319|Market positioning|Posicionamiento de mercado|Positionnement|Marktsegment
+320|Built-in microphone|Micrófono integrado|Microphone intégré|Integriertes Mikrofon
+321|Capacity|Capacidad|Capacité|Kapazität
+322|Updates until|Actualizaciones hasta|Mises à jour jusqu'au|Updates bis
+323|Photo and video|Foto y vídeo|Photo et vidéo|Foto und Video
+324|Earphones|Auriculares|Écouteurs|Ohrhörer
+325|SIM ejector pin|Extractor de la SIM|Outil d'éjection SIM|SIM-Nadel
+326|Contrast ratio|Relación de contraste|Rapport de contraste|Kontrastverhältnis
+327|Other comparisons|Otras comparaciones|Autres comparatifs|Weitere Vergleiche
+328|Lighter|Más ligero|Plus léger|Leichter
+329|Value for money|Calidad-precio|Qualité-prix|Preis-Leistung
+330|Value after {1} years|Valor tras {1} años|Valeur après {1} ans|Wert nach {1} Jahren
+331|wins in {1} of {2} areas.|gana en {1} de {2} puntos.|gagne sur {1} points sur {2}.|gewinnt in {1} von {2} Punkten.
+332|In short|En resumen|En bref|Kurz gesagt
+333|Speed and games|Velocidad y juegos|Vitesse et jeux|Tempo und Spiele
+334|Who wins and why, explained simply.|Quién gana y en qué, explicado fácil.|Qui gagne et sur quoi, expliqué simplement.|Wer gewinnt und wo, einfach erklärt.
+335|All the numbers are below; the best in each row is green.|Abajo tienes todos los números; el mejor de cada fila está en verde.|Tous les chiffres sont ci-dessous ; le meilleur de chaque ligne est en vert.|Unten alle Zahlen; der beste Wert je Zeile ist grün.
+336|Processor frequency|Frecuencia del procesador|Fréquence du processeur|Prozessortakt
+337|Auto power off|Apagado automático|Arrêt automatique|Abschaltautomatik
+338|Sold by|Vendido por|Vendu par|Verkauft von
+339|Data and photo from the official store · full spec sheet not yet available|Datos y foto de la tienda oficial · ficha completa aún no disponible|Données et photo de la boutique officielle · fiche complète pas encore disponible|Daten und Foto aus dem offiziellen Shop · vollständiges Datenblatt noch nicht verfügbar
+340|Barcodes|Códigos de barras|Codes-barres|Barcodes
+341|From the official store (full spec sheet not yet available)|De la tienda oficial (ficha completa aún no disponible)|De la boutique officielle (fiche complète pas encore disponible)|Aus dem offiziellen Shop (Datenblatt noch nicht vollständig)
+342|Recommended use|Uso recomendado|Usage recommandé|Empfohlene Nutzung
+343|Price|Precio|Prix|Preis
+344|Cameras|Cámaras|Appareils photo|Kameras
+345|Create alert|Crear alerta|Créer une alerte|Alarm erstellen
+346|See shops ›|Ver tiendas ›|Voir les boutiques ›|Shops ansehen ›
+347|From €{1}|Desde {1} €|Dès {1} €|Ab {1} €
+348|If you buy through these links we may receive a commission, at no cost to you.|Si compras desde estos enlaces podemos recibir una comisión, sin coste para ti.|Si vous achetez via ces liens, nous pouvons toucher une commission, sans frais pour vous.|Wenn du über diese Links kaufst, erhalten wir eventuell eine Provision, ohne Kosten für dich.
+349|Tell me if it drops|Avísame si baja|Prévenez-moi si ça baisse|Bei Preissenkung melden
+350|Spec sheet|Ficha técnica|Fiche technique|Datenblatt
+351|a lighter phone ({1} vs {2} g)|un móvil más ligero ({1} frente a {2} g)|un téléphone plus léger ({1} contre {2} g)|ein leichteres Handy ({1} statt {2} g)
+352|Child protection|Protección infantil|Sécurité enfants|Kindersicherung
+353|KQ: quality score calculated from official specs|KQ: puntuación de calidad calculada con las características oficiales|KQ : note de qualité calculée à partir des caractéristiques officielles|KQ: Qualitätswert aus den offiziellen Daten
+355|Built-in camera|Cámara integrada|Caméra intégrée|Integrierte Kamera
+356|a bigger battery ({1} vs {2} mAh)|una batería más grande ({1} frente a {2} mAh)|une plus grosse batterie ({1} contre {2} mAh)|ein größerer Akku ({1} statt {2} mAh)
+357|Face recognition|Reconocimiento facial|Reconnaissance faciale|Gesichtserkennung
+358|Door colour|Color de la puerta|Couleur de la porte|Türfarbe
+359|Operating humidity range|Intervalo de humedad de funcionamiento|Plage d'humidité de fonctionnement|Betriebsfeuchtigkeit
+360|Current|Corriente|Courant|Stromstärke
+361|Colours|Colores|Couleurs|Farben
+362|· Official brand store|· Tienda oficial de la marca|· Boutique officielle de la marque|· Offizieller Markenshop
+363|Protection features|Funciones de protección|Fonctions de protection|Schutzfunktionen
+364|RAM type|Tipo de RAM|Type de RAM|RAM-Typ
+365|indicative|orientativo|indicatif|Richtwert
+366|Packaging type|Tipo de embalaje|Type d'emballage|Verpackungsart
+367|Night mode|Modo noche|Mode nuit|Nachtmodus
+368|Connection technology|Tecnología de conexión|Technologie de connexion|Verbindungstechnik
+369|System|Sistema|Système|System
+370|Power supply type|Tipo de alimentación|Type d'alimentation|Stromversorgung
+371|Delayed start|Inicio diferido|Départ différé|Startzeitvorwahl
+372|Response time|Tiempo de respuesta|Temps de réponse|Reaktionszeit
+373|Grey|Gris|Gris|Grau
+374|Video capture resolution|Resolución de grabación de vídeo|Résolution de capture vidéo|Videoaufnahmeauflösung
+375|Wireless charging|Carga inalámbrica|Recharge sans fil|Kabelloses Laden
+376|Power supply|Alimentación|Alimentation|Stromversorgung
+377|Viewing angle (horizontal)|Ángulo de visión (horizontal)|Angle de vision (horizontal)|Blickwinkel (horizontal)
+378|faster charging ({1} vs {2} W)|carga más rápida ({1} frente a {2} W)|une charge plus rapide ({1} contre {2} W)|schnelleres Laden ({1} statt {2} W)
+379|Wearing style|Estilo de uso|Style de port|Trageweise
+380|Earphone|Auricular|Écouteur|Ohrhörer
+381|Viewing angle (vertical)|Ángulo de visión (vertical)|Angle de vision (vertical)|Blickwinkel (vertikal)
+382|Image stabiliser type|Tipo de estabilizador de imagen|Type de stabilisateur d'image|Art des Bildstabilisators
+383|Inverter technology|Tecnología Inverter|Technologie Inverter|Invertertechnik
+384|Connected load|Carga de conexión|Puissance raccordée|Anschlusswert
+385|Energy consumption per {1} cycles|Consumo de energía por {1} ciclos|Consommation d'énergie pour {1} cycles|Energieverbrauch pro {1} Zyklen
+386|Speakers and soundbars|Altavoces y barras de sonido|Enceintes et barres de son|Lautsprecher und Soundbars
+389|Expandable memory up to|Memoria ampliable hasta|Mémoire extensible jusqu'à|Speicher erweiterbar bis
+390|Display glass type|Tipo de cristal de pantalla|Type de verre d'écran|Displayglas
+391|Number of microphones|Número de micrófonos|Nombre de microphones|Anzahl Mikrofone
+392|Resolution at capture speed|Resolución a velocidad de captura|Résolution à la vitesse de capture|Auflösung bei Aufnahmegeschwindigkeit
+395|Maximum frame rate|Frecuencia máxima de fotogramas|Fréquence d'images maximale|Maximale Bildrate
+396|Climate class|Clase climática|Classe climatique|Klimaklasse
+398|Technology|Tecnología|Technologie|Technologie
+399|From|De|De|Von
+402|Safety certificates|Certificados de seguridad|Certificats de sécurité|Sicherheitszertifikate
+403|LED backlight|Retroiluminación LED|Rétroéclairage LED|LED-Hintergrundbeleuchtung
+404|Compliance certificates|Certificados de conformidad|Certificats de conformité|Konformitätszertifikate
+406|Built-in card reader|Lector de tarjetas integrado|Lecteur de cartes intégré|Integrierter Kartenleser
+407|Repairability index|Índice de reparabilidad|Indice de réparabilité|Reparierbarkeitsindex
+408|Plastic|Plástico|Plastique|Kunststoff
+409|longer updates (until {1} vs {2})|actualizaciones más largas (hasta {1} frente a {2})|des mises à jour plus longues (jusqu'en {1} contre {2})|längere Updates (bis {1} statt {2})
+410|Annual energy consumption|Consumo energético anual|Consommation annuelle d'énergie|Jährlicher Energieverbrauch
+411|On/Off switch|Interruptor de encendido|Interrupteur marche/arrêt|Ein-/Ausschalter
+413|Display technology trade name|Nombre comercial de la tecnología de pantalla|Nom commercial de la technologie d'écran|Markenname der Displaytechnik
+414|Time remaining indicator|Indicador de tiempo restante|Indicateur de temps restant|Restzeitanzeige
+415|Cable lock slot|Bloqueo de cable|Verrou antivol|Kabelschloss
+416|Energy efficiency index (EEI)|Índice de eficiencia energética (EEI)|Indice d'efficacité énergétique (IEE)|Energieeffizienzindex (EEI)
+417|Bluetooth profiles|Perfiles Bluetooth|Profils Bluetooth|Bluetooth-Profile
+419|Digital zoom|Zoom digital|Zoom numérique|Digitalzoom
+420|Class|Clase|Classe|Klasse
+421|Box|Caja|Boîte|Box
+423|Built-in battery|Batería integrada|Batterie intégrée|Integrierter Akku
+424|Frequency|Frecuencia|Fréquence|Frequenz
+425|Smartwatches and fitness|Relojes inteligentes y fitness|Montres connectées et fitness|Smartwatches und Fitness
+426|Over-ear|De diadema|Circum-aural|Over-Ear
+428|Price (list price if no shop)|Precio (de lista si no hay tienda)|Prix (catalogue sans boutique)|Preis (UVP ohne Shop)
+429|Buttons|Botones|Boutons|Tasten
+431|Quantity per pack|Cantidad por paquete|Quantité par paquet|Menge pro Packung
+432|better photos (score {1} vs {2})|mejores fotos (nota {1} frente a {2})|de meilleures photos (note {1} contre {2})|bessere Fotos (Note {1} statt {2})
+433|spend less (€{1} vs €{2}, using list price where no shop price exists)|gastar menos ({1} € frente a {2} €, usando el precio de lista si no hay tienda)|dépenser moins ({1} € contre {2} €, prix catalogue si aucune boutique)|weniger zahlen ({1} € statt {2} €, UVP wenn kein Shoppreis)
+434|Flat surface|Superficie plana|Surface plane|Ebene Fläche
+436|Handheld remote|Mando a distancia|Télécommande|Fernbedienung
+438|Indoor|Interior|Intérieur|Innenraum
+439|Video calling|Videollamada|Appel vidéo|Videoanruf
+440|Water consumption per cycle|Consumo de agua por ciclo|Consommation d'eau par cycle|Wasserverbrauch pro Zyklus
+441|Slow motion mode|Modo cámara lenta|Mode ralenti|Zeitlupe
+442|Mobile network connection|Conexión a red móvil|Connexion au réseau mobile|Mobilfunkverbindung
+443|Sustainability|Sostenibilidad|Durabilité|Nachhaltigkeit
+444|Display brightness (typical)|Brillo de pantalla (típico)|Luminosité de l'écran (typique)|Displayhelligkeit (typisch)
+445|Third rear camera aperture|Apertura de la tercera cámara trasera|Ouverture de la 3e caméra arrière|Blende 3. Hauptkamera
+446|Third rear camera resolution (numeric)|Resolución de la tercera cámara trasera (numérica)|Résolution de la 3e caméra arrière (numérique)|Auflösung 3. Hauptkamera (numerisch)
+447|Height adjustment|Regulación de altura|Réglage en hauteur|Höhenverstellung
+448|Digital|Digital|Numérique|Digital
+449|Special features|Funciones especiales|Fonctions spéciales|Besondere Funktionen
+450|Battery voltage|Voltaje de la batería|Tension de la batterie|Akkuspannung
+451|Built-in USB hub|Hub USB integrado|Hub USB intégré|Integrierter USB-Hub
+453|Native refresh rate|Frecuencia de actualización nativa|Fréquence native|Native Bildwiederholrate
+455|Number of washing programmes|Número de programas de lavado|Nombre de programmes de lavage|Anzahl Waschprogramme
+456|Temperature range|Intervalo de temperatura|Plage de température|Temperaturbereich
+457|Tilt|Inclinación|Inclinaison|Neigung
+458|Anti-glare screen|Pantalla antirreflejos|Écran antireflet|Entspiegelter Bildschirm
+459|Fryers|Freidoras|Friteuses|Fritteusen
+460|Energy consumption (HDR) per {1} hours|Consumo de energía (HDR) por {1} horas|Consommation d'énergie (HDR) pour {1} heures|Energieverbrauch (HDR) pro {1} Stunden
+461|Flash type|Tipo de flash|Type de flash|Blitztyp
+463|Adjustable tilt|Inclinación ajustable|Inclinaison réglable|Neigbar
+465|Wired|Con cable|Filaire|Kabelgebunden
+466|Dual camera|Cámara doble|Double caméra|Dualkamera
+467|Cooking programmes and functions|Programas y funciones de cocción|Programmes et fonctions de cuisson|Garprogramme und Funktionen
+468|Portrait mode|Modo retrato|Mode portrait|Porträtmodus
+469|Hall effect sensor|Sensor de efecto Hall|Capteur à effet Hall|Hall-Sensor
+470|Front camera|Cámara frontal|Caméra frontale|Frontkamera
+471|Interior light|Luz interior|Éclairage intérieur|Innenbeleuchtung
+473|Speaker / headphone / output jack|Altavoz / auriculares / salida|Haut-parleur / casque / sortie|Lautsprecher / Kopfhörer / Ausgang
+474|Internal memory|Memoria interna|Mémoire interne|Interner Speicher
+475|Product|Producto|Produit|Produkt
+477|Digital compass|Brújula electrónica|Boussole électronique|Kompass
+479|Speakerphone|Teléfono con altavoz|Téléphone mains libres|Freisprechen
+480|Geomagnetic sensor|Sensor geomagnético|Capteur géomagnétique|Geomagnetischer Sensor
+481|Visible size, vertical|Dimensión visible, vertical|Dimension visible, verticale|Sichtbare Höhe
+483|Visible size, horizontal|Dimensión visible, horizontal|Dimension visible, horizontale|Sichtbare Breite
+486|{1} channels|{1} canales|{1} canaux|{1} Kanäle
+487|Bagless|Sin bolsa|Sans sac|Beutellos
+489|User manual|Manual de usuario|Manuel d'utilisation|Bedienungsanleitung
+490|FM radio|Radio FM|Radio FM|UKW-Radio
+491|Processor manufacturer|Fabricante del procesador|Fabricant du processeur|Prozessorhersteller
+494|Silver|Plata|Argent|Silber
+495|Headphone outputs|Salidas de auriculares|Sorties casque|Kopfhörerausgänge
+496|Warranty card|Tarjeta de garantía|Carte de garantie|Garantiekarte
+498|Even|Empate|Égalité|Gleichauf
+499|Shavers and trimmers|Afeitadoras y recortadoras|Rasoirs et tondeuses|Rasierer und Trimmer
+500|Rear camera pixel size|Tamaño de píxel de la cámara trasera|Taille de pixel caméra arrière|Pixelgröße Hauptkamera
+501|Vibration alert|Alarma por vibración|Alerte vibreur|Vibrationsalarm
+502|Triple camera|Triple cámara|Triple caméra|Dreifachkamera
+503|Colour gamut|Gama de colores|Gamme de couleurs|Farbraum
+515|Power consumption (max)|Consumo energético (máx.)|Consommation (max.)|Leistungsaufnahme (max.)
+521|Sound|Sonido|Son|Ton
+523|Energy class|Clase energética|Classe énergétique|Energieklasse
+525|Colour depth|Profundidad de color|Profondeur de couleur|Farbtiefe
+526|Wall mount|Fijación mural|Fixation murale|Wandmontage
+528|Frequency band|Banda de frecuencia|Bande de fréquence|Frequenzband
+535|Noise reduction|Reducción de ruido|Réduction du bruit|Rauschunterdrückung
+537|Rotation|Rotación|Rotation|Drehung
+540|Microphone|Micrófono|Microphone|Mikrofon
+541|Removable battery|Batería extraíble|Batterie amovible|Wechselakku
+542|Stand included|Soporte incluido|Pied fourni|Standfuß enthalten
+544|Electronic|Electrónico|Électronique|Elektronisch
+547|Consumption|Consumo|Consommation|Verbrauch
+554|Virtual assistant|Asistente virtual|Assistant vocal|Sprachassistent
+559|Dryers|Secadoras|Sèche-linge|Trockner
+560|Battery life|Autonomía|Autonomie|Laufzeit
+575|Not available|No disponible|Non disponible|Nicht verfügbar
+594|Winter sales {1}: how to buy phones and TVs|Rebajas de invierno {1}: cómo comprar móviles y teles|Soldes d'hiver {1} : acheter téléphones et TV|Winterschlussverkauf {1}: Handys und TVs richtig kaufen
+595|How to tell if a price is really good|Cómo saber si un precio es realmente bueno|Comment savoir si un prix est vraiment intéressant|Woran man einen wirklich guten Preis erkennt
+596|Smartphones: launch price and shop price|Móviles: precio de lanzamiento y precio en tiendas|Smartphones : prix de lancement et prix en boutique|Smartphones: Startpreis und Shoppreis
+597|How to choose a TV|Cómo elegir una tele|Comment choisir une TV|So wählst du einen Fernseher
+598|What a SIM costs in Italy: prices compared|Cuánto cuesta una SIM en Italia: precios comparados|Combien coûte une SIM en Italie : prix comparés|Was eine SIM in Italien kostet: Preisvergleich
+599|How to choose a smartphone|Cómo elegir un móvil|Comment choisir un smartphone|So wählst du ein Smartphone
+600|How long your smartphone gets updates|Hasta cuándo se actualiza tu móvil|Jusqu'à quand votre smartphone est mis à jour|Wie lange dein Smartphone Updates bekommt
+601|Valentine's tech gifts: ideas by budget|Regalos tecnológicos de San Valentín: ideas por presupuesto|Cadeaux high-tech de Saint-Valentin par budget|Technik zum Valentinstag: Ideen nach Budget
+618|Best price|Mejor precio|Meilleur prix|Bester Preis
+643|Smartphones with the biggest battery|Móviles con más batería|Smartphones à plus grosse batterie|Smartphones mit dem größten Akku
+644|Compact smartphones|Móviles compactos|Smartphones compacts|Kompakte Smartphones
+645|Smartphones with the best camera|Móviles con la mejor cámara|Smartphones au meilleur appareil photo|Smartphones mit der besten Kamera
+646|Smartphones with the longest updates|Móviles con más años de actualizaciones|Smartphones mis à jour le plus longtemps|Smartphones mit den längsten Updates
+647|Fastest smartphones|Móviles más rápidos|Smartphones les plus rapides|Schnellste Smartphones
+648|Smartphones with the fastest charging|Móviles con la carga más rápida|Smartphones à la charge la plus rapide|Smartphones mit dem schnellsten Laden
+649|No sign-up|Sin registro|Sans inscription|Ohne Anmeldung
+662|What is the KQ score?|¿Qué es la puntuación KQ?|Qu'est-ce que la note KQ ?|Was ist der KQ-Wert?
+680|Score|Puntuación|Note|Wertung
+694|Guides|Guías|Guides|Ratgeber
+704|€{1} is an indicative, unverified price: you see the real one at the shop.|{1} € es un precio orientativo, sin verificar: el real lo ves en la tienda.|{1} € est un prix indicatif non vérifié : le vrai est en boutique.|{1} € ist ein ungeprüfter Richtpreis: den echten siehst du im Shop.
+713|Ranking updated on {1} December {2}, using list prices.|Clasificación actualizada el {1} de diciembre de {2}, con precios de lista.|Classement mis à jour le {1} décembre {2}, aux prix catalogue.|Rangliste vom {1}. Dezember {2}, mit Listenpreisen.
+714|Rankings by topic|Clasificaciones por tema|Classements par thème|Ranglisten nach Thema
+715|Other price rankings|Otras clasificaciones por precio|Autres classements par prix|Weitere Preisranglisten
+726|Ranking: the best under €{1}|Clasificación: los mejores por menos de {1} €|Classement : les meilleurs à moins de {1} €|Rangliste: die besten unter {1} €
+727|Best KQ score|Mejor puntuación KQ|Meilleure note KQ|Bester KQ-Wert
+754|Sorted by total cost, delivery included|Ordenados por coste total, envío incluido|Triés par coût total, livraison comprise|Sortiert nach Gesamtkosten inkl. Lieferung
+770|Best value for money|Mejor calidad-precio|Meilleur rapport qualité-prix|Bestes Preis-Leistungs-Verhältnis
+771|It is our rating from {1} to {2}, calculated from spec sheet data. Shops cannot buy a higher rating.|Es nuestra nota de {1} a {2}, calculada con la ficha técnica. Las tiendas no pueden comprar una nota más alta.|C'est notre note de {1} à {2}, calculée d'après la fiche technique. Les boutiques ne peuvent pas acheter une meilleure note.|Unsere Note von {1} bis {2} aus den technischen Daten. Shops können keine bessere Note kaufen.
+772|Which is the best value under €{1}?|¿Cuál es el mejor calidad-precio por menos de {1} €?|Quel est le meilleur rapport qualité-prix à moins de {1} € ?|Was bietet unter {1} € das beste Preis-Leistungs-Verhältnis?
+773|Start with what matters to you:|Empieza por lo que te importa:|Partez de ce qui compte pour vous :|Geh von dem aus, was dir wichtig ist:
+774|Compare shops:|Compara las tiendas:|Comparez les boutiques :|Shops vergleichen:
+775|the product page shows the real prices found, with shop and date. The list price is only indicative.|en la ficha ves los precios reales encontrados, con tienda y fecha. El precio de lista es solo orientativo.|la fiche montre les prix réels trouvés, avec boutique et date. Le prix catalogue n'est qu'indicatif.|auf der Produktseite stehen die echten Preise mit Shop und Datum. Die UVP ist nur ein Richtwert.
+776|Don't look only at price:|No mires solo el precio:|Ne regardez pas que le prix :|Schau nicht nur auf den Preis:
+777|Which is the cheapest under €{1}?|¿Cuál es el más barato por menos de {1} €?|Quel est le moins cher à moins de {1} € ?|Was ist das günstigste unter {1} €?
+778|Security|Seguridad|Sécurité|Sicherheit
+819|Ships from abroad|Envío desde el extranjero|Expédié de l'étranger|Versand aus dem Ausland
+820|Games|Juegos|Jeux|Spiele
+838|· AliExpress Buyer Protection|· Protección al comprador de AliExpress|· Protection acheteur AliExpress|· AliExpress-Käuferschutz
+851|Dimensions|Dimensiones|Dimensions|Abmessungen
+885|Quantity|Cantidad|Quantité|Menge

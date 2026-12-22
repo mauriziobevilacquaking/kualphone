@@ -120,3 +120,11 @@ body.pzon{overflow:hidden}
 
 /* 21/12: codici e parole lunghissime non devono allargare la pagina sul telefono */
 .icsp td,.phero h1,.kvg b,.pzn{overflow-wrap:anywhere}
+
+.foot .lingue{font-weight:700;flex-basis:100%}.foot .lingue a{display:inline-block;padding:6px 2px;text-decoration:underline}
+html:not([lang=it]) .foot::after{display:block;text-align:center;padding:8px 16px;font-size:13px;opacity:.8}
+html[lang=en] .foot::after{content:"Prices come from shops in Italy. Check delivery to your country on the shop site."}
+html[lang=es] .foot::after{content:"Los precios son de tiendas en Italia. Comprueba en la tienda el envío a tu país."}
+html[lang=fr] .foot::after{content:"Les prix viennent de boutiques en Italie. Vérifiez la livraison vers votre pays."}
+html[lang=de] .foot::after{content:"Die Preise stammen von Shops in Italien. Prüfe die Lieferung in dein Land beim Shop."}
+html:not([lang=it]) .ftab{font-size:12.5px;gap:4px;padding-left:6px;padding-right:6px}
