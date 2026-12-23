@@ -8,6 +8,9 @@ const srv=http.createServer((q,s)=>{let u=decodeURIComponent(q.url.split("?")[0]
  let urls=fs.readdirSync(PUB).filter(f=>/^sitemap-.*\.xml$/.test(f)).flatMap(f=>fs.readFileSync(path.join(PUB,f),"utf8").match(/<loc>[^<]+/g)||[]).map(x=>x.replace(/<loc>https?:\/\/[^/]+/,""));
  // schede fuori sitemap (livello C): ci sono comunque, ne provo un campione
  urls=urls.concat(fs.existsSync(path.join(PUB,"prodotto"))?fs.readdirSync(path.join(PUB,"prodotto")).map(d=>"/prodotto/"+d+"/").filter(u=>!urls.includes(u)):[]);
+ // pagine nelle altre lingue: le traduce il server (functions/_lang.js), qui in locale sarebbero solo la pagina italiana: ne provo un campione piccolo
+ // (23/12: con 5.200 indirizzi lingua il controllo superava i 60 minuti e le pagine non uscivano)
+ {const lg=urls.filter(u=>/^\/(en|es|fr|de)\//.test(u));urls=urls.filter(u=>!lg.includes(u)).concat(lg.filter((u,i)=>i%Math.max(1,Math.floor(lg.length/40))===0))}
  // schede del catalogo: ne provo un campione (sono migliaia)
  {const sc=urls.filter(u=>u.startsWith("/prodotto/")||/^\/catalogo\/.+--/.test(u)),st=Math.max(1,Math.floor(sc.length/150));urls=urls.filter(u=>!sc.includes(u)).concat(sc.filter((u,i)=>i%st===0))}
  for(const w of [390,1280]){const ctx=await b.newContext({viewport:{width:w,height:860}});await ctx.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());const p=await ctx.newPage();

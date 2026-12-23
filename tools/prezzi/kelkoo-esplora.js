@@ -19,6 +19,26 @@ const DOMANDE = {
 
 (async () => {
   const { CATEG, scarica, NOTI } = require("./feed-kelkoo.js");
+  if (process.env.RIC) {   // ricondizionati: quanti ce ne sono, quali filtri li tolgono, quali modelli non si abbinano
+    const F = require("./feed-kelkoo.js"), P = F.leggiP(), perMod = new Map();
+    for (const [id, p] of Object.entries(P)) if (/^(telefoni|tablet|smartwatch)$/.test(p.c)) { const m = F.modello({ title: p.n }, p.b, p.c); if (m) perMod.set(p.c + "|" + F.chiave(p.b + " " + m), id); }
+    for (const [c, id] of [["telefoni", 100020213], ["portatili", 113501], ["smartwatch", 100570713]]) {
+      const r = await fetch("https://api.kelkoogroup.net/publisher/shopping/v2/feeds/offers?country=it&format=json&fieldsAlias=all&categoryId=" + id, { ...H, signal: AbortSignal.timeout(180000) }); const L = await r.json();
+      const why = new Map(), neg = new Map(), nomod = new Map(), esempi = []; let ok = 0;
+      for (const o of L) { if (o.condition !== "refurbished") continue; inc(neg, o.merchant && o.merchant.name);
+        if (!F.RICNEG.has(o.merchant && o.merchant.name)) { inc(why, "negozio non in lista"); continue; }
+        if (!/^(in_stock|stock_on_order|available_on_order)$/.test(o.availabilityStatus || "")) { inc(why, "disponibilità " + o.availabilityStatus); continue; }
+        if (F.USATO.test(o.title || "")) { inc(why, "usato"); continue; }
+        if (F.NOTIT_R.test(F.pulito(o.title))) { inc(why, "titolo escluso: " + (F.pulito(o.title).match(F.NOTIT_R) || [""])[0]); continue; }
+        o._c = c; const sc = F.SEZ(o); if (!/^(telefoni|tablet|smartwatch)$/.test(sc)) { inc(why, "sezione " + sc); continue; }
+        if (!(o.price >= F.MINP[sc])) { inc(why, "prezzo basso"); continue; }
+        const b = F.marca(o.brand && o.brand.name, o.title), m = b && F.modello(o, b, sc); if (!m) { inc(why, "modello non letto"); if (esempi.length < 15) esempi.push("NOMOD " + o.title); continue; }
+        const k = sc + "|" + F.chiave(b + " " + m), id = perMod.get(k) || perMod.get(F.senzaRete(k)) || perMod.get(F.senzaRete(k) + "5g") || perMod.get(F.senzaRete(k) + "4g");
+        if (!id) { inc(nomod, b + " " + m); inc(why, "scheda mancante"); continue; } ok++; }
+      console.log(`--- ${c}: ricondizionati per negozio: ${top(neg)}\n   abbinati ${ok} | scartati: ${top(why, 20)}\n   modelli senza scheda: ${top(nomod, 40)}\n   ${esempi.join("\n   ")}`);
+    }
+    return;
+  }
   if (process.env.SIM) {   // quanti prodotti perdiamo con la regola "grande negozio o 2 negozi", per categoria e per negozio
     const { out } = await scarica(), C = {};
     for (const o of out) { const c = (C[o._c] ||= new Map()); (c.get(o._e) || c.set(o._e, new Set()).get(o._e)).add(o.merchant.name); }

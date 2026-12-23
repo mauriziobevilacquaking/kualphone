@@ -295,4 +295,4 @@ async function scarica() {
   const per = {}; for (const id of vive) per[P[id].c] = (per[P[id].c] || 0) + 1;
   log("schede dei negozi:", vive.size, "- nuove", nuove, "- spente", spente, "- tolte", tolte, "- negli elenchi", n, JSON.stringify(per));
 })().catch(e => { console.error("Feed Kelkoo: errore", e.stack); process.exitCode = 1; });
-module.exports = { elenchi, leggiP, modello, nome, marca, campi, CATEG, scarica, NOTI, FIDATI };
+module.exports = { elenchi, leggiP, modello, nome, marca, campi, CATEG, scarica, NOTI, FIDATI, RICNEG, USATO, NOTIT_R, SEZ, MINP, pulito, chiave, senzaRete };
