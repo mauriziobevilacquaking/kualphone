@@ -10,6 +10,11 @@ if (require.main === module) (async () => {
   if (process.argv[2] === "impronta") {
     const f = path.join(__dirname, "..", "..", "functions", "_tgkey.js"); fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/IMPRONTA = "[^"]*"/, `IMPRONTA = "${h(SEGRETO)}"`)); return console.log("Impronta scritta");
   }
+  // prova vera sul sito, con una chat finta: se non risponde bene non collego niente
+  for (const text of ["galaxy a57", "/start a_zzz_1", "/lista", "/stop"]) {
+    const r = await fetch(URL_BOT, { method: "POST", headers: { "Content-Type": "application/json", "x-telegram-bot-api-secret-token": SEGRETO }, body: JSON.stringify({ message: { chat: { id: 1, type: "private" }, text } }) }), t = await r.text();
+    console.log("Prova", text, r.status, t.slice(0, 220)); if (!r.ok || !/sendMessage/.test(t) || /problema/.test(t)) throw Error("il sito non risponde come deve");
+  }
   const api = async (m, b) => { const j = await (await fetch(`https://api.telegram.org/bot${TOKEN}/${m}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b || {}) })).json(); console.log(m, j.ok, j.description || ""); if (!j.ok) process.exitCode = 1; return j.result };
   await api("setWebhook", { url: URL_BOT, secret_token: SEGRETO, allowed_updates: ["message"], max_connections: 20 });
   await api("setMyCommands", { commands: [{ command: "lista", description: "I tuoi avvisi prezzo" }, { command: "stop", description: "Cancella tutti gli avvisi" }, { command: "aiuto", description: "Come funziona" }] });
