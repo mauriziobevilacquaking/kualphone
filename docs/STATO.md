@@ -5,7 +5,9 @@
 - Le 25 schede di quei prodotti hanno il riquadro "Fa per te?" (`sfBox`) con il link alla pagina. Link da home, guide, classifiche e blog.
 - Solo in italiano: fuori da `sitemap-lingue.xml` (`SOLO_IT` in `tools/lang/i18n-build.py`).
 - Misura: Search Console il 28/12, il 4/1 e l'11/1. Pagina con impressioni e posizione 8-20 = migliorare; zero impressioni dopo 3 settimane = cambiare tema.
-- Annunci a pagamento: NON partire senza il permesso scritto di eBay (il traffico a pagamento richiede approvazione) e di Kelkoo.
+- Annunci a pagamento: NON partire senza l'approvazione di eBay (modulo "PLA / Paid Traffic" su partnernetwork.ebay.com/sbm). Kelkoo: nelle regole pubbliche vietati Google/Bing Shopping, niente di scritto sugli annunci di testo.
+- Avvisi prezzo: si salvano (tabella `avvisi`) ma NESSUN lavoro li spedisce. Tolta la frase "Ti scriviamo quando il prezzo scende". Da costruire: invio via Telegram o email.
+- Piano completo (30 pagine, annunci, script, calendario): https://claude.ai/artifact/X3zbk4yK5BDuFihhSs877b
 
 ## 23/12 pranzo – Store ufficiale HONOR nelle schede
 - HONOR ha approvato (mail di A. Meneghelli, 23/12). Link Awin 28533 in `honRow()` (`src/prototipo.html`): compare sopra Amazon per ogni prodotto HONOR, senza prezzo (manca l'accesso al loro elenco prodotti). Provato: il link arriva su honor.com/it e porta il nostro codice.
