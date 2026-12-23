@@ -1,16 +1,15 @@
 {
- "agg": "2026-12-23T16:34:42.327Z",
- "totale_scartati": 29160,
+ "agg": "2026-12-23T19:33:23.171Z",
+ "totale_scartati": 28712,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 206,
-  "eBay | annuncio: venditore con poche recensioni": 32,
-  "eBay | nome: titolo da accessorio/usato": 182,
-  "eBay | nome: modello diverso": 825,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 41,
-  "eBay | nome: marca assente": 49,
-  "eBay | console: edizione o confezione diversa": 74,
-  "Xiaomi IT | non disponibile": 576,
-  "Xiaomi IT | nessun prodotto del catalogo": 360,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 174,
+  "eBay | annuncio: venditore con poche recensioni": 23,
+  "eBay | nome: titolo da accessorio/usato": 105,
+  "eBay | nome: modello diverso": 610,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 29,
+  "eBay | nome: marca assente": 19,
+  "Xiaomi IT | non disponibile": 578,
+  "Xiaomi IT | nessun prodotto del catalogo": 359,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 12,
   "Honor IT | nessun prodotto del catalogo": 102,
@@ -26,7 +25,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 55,
+  "eBay | controllo finale: non è il prodotto": 54,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -40,17 +39,17 @@
   "eBay | verifica: venditore con feedback sotto il 98%": 9,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: non sigillato: Usato": 1,
-  "eBay | verifica: ricambio, non il prodotto": 11,
+  "eBay | verifica: ricambio, non il prodotto": 12,
   "eBay | verifica: altra versione (plus)": 1,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
-  "eBay | verifica: annuncio non trovato (404)": 5,
+  "eBay | verifica: annuncio non trovato (404)": 4,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 10,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 11,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
@@ -92,44 +91,37 @@
   "eBay | annuncio: venditore con poche recensioni": [
    "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
-   "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom",
-   "Apple iPhone 15 Pro Max - 256GB - Titanio Nero (Sbloccato)",
-   "Apple iPhone 15 Pro Max - 256GB - Titanio Nero (Sbloccato)"
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "LCD APPLE IPHONE 15 PRO MAX ORIGINALE SERVICE-PACK",
-   "LCD APPLE IPHONE 15 PRO MAX NERO (SOFT OLED)",
-   "LCD APPLE IPHONE 15 PRO MAX NERO (SOFT OLED 120Hz) AUTODIAGNOSTICABILE",
-   "LCD APPLE IPHONE 15 PRO ORIGINALE SERVICE-PACK",
-   "LCD APPLE IPHONE 15 PRO NERO (SOFT OLED 120Hz) AUTODIAGNOSTICABILE"
+   "LCD APPLE IPHONE 15 PLUS ORIGINALE SERVICE-PACK",
+   "ORIGINALES APPLE IPHONE 15 PLUS OLED LCD DISPLAY SERVICE PACK BILDSCHIRM KEIN FEHLER",
+   "Original LCD Display + Touchscreen Schwarz für Apple iPhone 15 Plus",
+   "LCD APPLE IPHONE 12 PRO MAX ORIGINALE SERVICE-PACK",
+   "Originale Apple IPHONE 12 Pro Max LCD Display Touch Nero RIGENERATO COME NUOVO"
   ],
   "eBay | nome: modello diverso": [
-   "Apple iPhone 15 Pro Max 6,7\" Retina 256GB Titan Natur Smartphone 2023 Neu OVP",
-   "Apple iPhone 13 Pro Max 128GB Graphite iOS Smartphone 6,7 Zoll",
-   "Apple iPhone 13 Pro Max 512GB Sierrablau - Neu in OVP",
-   "Apple iPhone 13 Pro Max 1TB Alpingrün - Neu in OVP",
-   "Apple iPhone 13 Pro Max 512GB Graphite iOS Smartphone 6,7 Zoll"
+   "Apple iPhone 14 Plus 256GB 6.7\" Yellow ITA MR6D3QL/A",
+   "Apple iPhone 14 Plus 256GB 6.7\" Yellow ITA MR6D3QL/A",
+   "Apple iPhone 14 Plus smartphone  Doppia SIM iOS 16 5G",
+   "Neu Apple iPhone 15 Plus 6+128GB/256GB 5G iOS Handys Unlocked Ohne Vertrag 6.7\"",
+   "Neu Apple iPhone 14 Plus 128G/256GB Smartphone Handys Ohne Vertrag Ohne Simlock"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Neu Apple iPhone 15 Pro Max 256GB/512GB Ohne Vertrag Handy Dual SIM Smartphone",
    "Apple iPhone 14 Plus 256GB 6.7\" Midnight ITA MQ533QL/A",
    "Apple iPhone 14 Plus 256GB 6.7\" Midnight ITA MQ533QL/A",
-   "Neuf Apple iPhone 12 Pro Max 6Go+128Go Désimlocké Smartphones Toutes Couleurs",
-   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh"
+   "Neu Apple iPhone 15 Plus 5G 128GB 256GB Ohne Vertrag Smartphone Handy",
+   "Neu Apple iPhone 15 Plus (5G) - 6GB+128GB/256GB - Smartphone Handys Ohne Vertrag",
+   "Neu Apple iPhone 15 Plus (5G) 128GB/256GB Smartphones Ohne Vertrag,All Farben"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,59\" RENO15 5G Aurora white ( 512GB Ram 8GB Batteria 6500mAh ) 1100",
-   "Smartphone 6,57\" RENO16 FS 5G Purple black ( 512GB Ram 8GB Batteria 6500mAh ) 1",
-   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir",
+   "Smartphone 6,32\" RENO16 5G Purple black ( 512GB Ram 8GB Batteria 6000mAh ) 1100",
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   "Galaxy S25 128 GB edición Enterprise, práctico",
    "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE"
-  ],
-  "eBay | console: edizione o confezione diversa": [
-   "Sony PlayStation 5 PS5 Digital Edition E-Chassis 825GB White Console ITA Nuova",
-   "CONSOLE SONY PLAYSTATION 5 825GB EDIZIONE DIGITALE (E-CHASSIS) 1 CONTROLLER",
-   "PlayStation 5 825 GB Digital Edition Sony",
-   "Sony Playstation 5 PS5 Digital Edition 825gb Console - NUOVA garanzia Italia",
-   "Sony PlayStation 5 PS5 825GB Digital Edition Console Nuova Sigillata"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -139,9 +131,9 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
    "Xiaomi Clip Frost Purple",
    "Xiaomi Clip Sand Gold"
   ],
@@ -333,7 +325,6 @@
    "Amazfit Active 3 Premium 45mm Smartwatch GPS Running, AMOLED 1,32” - Argento",
    "PROMOZIONE Samsung TV 43  CRYSTAL UHD Cod. UE43U7000HUXZT",
    "Tablet Samsung Galaxy Tab S10+ X820 WIFI 12.4\" 256GB 12GB RAM, Grey - Nuovo",
-   " Samsung  WW90CGC04DAHET Lavatrice Crystal Clean™ 9 kg WIFI integrato A",
    "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
   ],
   "eBay | verifica: altra versione (play)": [
