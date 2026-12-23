@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 23/12 ore 12:45 – Controllo pagine ricreate
+- Sul sito vero: `/prodotto/indesit-…/` apre la scheda e il vecchio `/scheda/…` porta lì. Sitemap reinviata in Search Console (15.817 pagine rilevate).
+- HONOR: il tasto mancava sui telefoni con prezzi veri (HONOR 400): corretto (`pzPop`), in costruzione. Da verificare sul sito.
+- Da verificare: il giro "Prezzi veri" delle 11:00 (partito con il codice vecchio) non deve togliere pagine.
+
 ## 23/12 pomeriggio – 10 pagine "Quale comprare" (Traffik)
 - Nuove pagine `/come-scegliere/<nome>/` da `SFIDE` in `src/prototipo.html`: Galaxy A57/A37, iPhone 17/16/16e, S26/S26 FE/S25, iPhone 18 Pro/Pro Max, TV 65 TCL, TV 55 Mini LED, lavatrici 9/11/13 kg, frigoriferi Samsung, macchine caffè in grani, tablet Samsung. Testo scritto a mano, dati dalle schede; prezzi sempre da `prezzi.js`, con data e ora e link diretto ai negozi.
 - Le 25 schede di quei prodotti hanno il riquadro "Fa per te?" (`sfBox`) con il link alla pagina. Link da home, guide, classifiche e blog.
