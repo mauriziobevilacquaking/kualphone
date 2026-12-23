@@ -7,7 +7,7 @@ Aggiornato il 23/12/2026. Le azioni vecchie (chiavi eBay, Awin, GitHub, Search C
 - [ ] fatto
 
 ## 2. AdSense: dati di pagamento
-- **Link**: https://adsense.google.com/
+- **Link**: https://adsense.google.com/adsense/u/0/pub-5237390448281733/onboarding/payments (dal telefono, non dal browser di Claude)
 - **Se non lo fai**: la revisione può andare avanti, ma Google non può pagare.
 - [ ] fatto
 

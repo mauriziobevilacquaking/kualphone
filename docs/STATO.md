@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 23/12 mattina (3) – eSIM da viaggio Simbye
+- Simbye (Awin 107814) approvato: provato il link, arriva a simbye.com con il nostro codice publisher.
+- In fondo a `/sim/` nuovo riquadro "eSIM per viaggiare" (`ESIMX`, `esimBox()` in `src/prototipo.html`): 5 mete, prezzi letti dal sito ufficiale il 23/12 (`simbye.com/it/products/<nome>.js`). Dopo 45 giorni i prezzi spariscono e resta il link: **ricontrollare entro fine gennaio** e aggiornare `ESIMV`.
+- Awin blocca il browser cloud di Claude (verifica "umano"): usare il PC di Maurizio. AdSense: il modulo dei pagamenti non si carica nel browser cloud, lo compila Maurizio dal telefono.
+
 ## 23/12 mattina – Confronti: il valore migliore in verde (richiesta di Maurizio)
 - Tutte le tabelle di confronto (telefoni, prodotti scelti, catalogo `/ic-cmp-…/`) colorano di verde la casella migliore. Regola unica in `src/prototipo.html`: `cmpWin`, `rkCat` (filtri del catalogo: `u:"m"` più alto = meglio, `u:"M"` più basso = meglio, testi in `RKTXT`), `rkVoce` (prodotti scelti). Un filtro numerico nuovo si colora da solo; uno di testo va aggiunto a `RKTXT`, un sì/no a `SINO`.
 - Niente verde: valori uguali, dato "non indicato", cose di gusto o di spazio (pollici, sistema, forma, installazione), 50 contro 60 Hz sui TV, etichette energetiche vecchie contro nuove, OLED contro Mini LED.
