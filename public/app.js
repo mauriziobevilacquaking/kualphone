@@ -762,12 +762,49 @@ function fxHtml(){const k=catOf(R());if(!k||k==="phone")return"";const f=fx(k),L
  <div class="f"><label class="t">Ordina per</label><div class="chips">${[["score","KQ"],["price","Prezzo"],["val","Qualità-prezzo"]].map(([v,l])=>`<button class="chip" data-fxs="${v}" aria-pressed="${f.sort===v}">${l}</button>`).join("")}</div></div>
  <div class="f"><label class="t">Marche</label>${bIn()}<div class="chips">${B.map(b=>`<button class="chip"${bHid(b)} data-fxb="${b}" aria-pressed="${f.brands.has(b)}">${b}</button>`).join("")}</div></div>
  <button class="btn" data-close style="width:100%">Mostra ${applyFX(k,L).length} risultati</button></div>`}
+// ===== Confronti: quale valore è migliore (casella verde). Una regola sola per tutto il sito. =====
+// Ogni valore diventa un numero (più alto = meglio) o null = non si può giudicare (gusto, misura della stanza, dato mancante).
+// Verde solo se almeno due prodotti hanno il dato e i valori sono diversi: un dato mancante non vuol dire "No".
+const cmpWin=r=>{const v=r.filter(x=>x!==null&&x===x),b=Math.max(...v);return v.length>1&&Math.min(...v)<b?r.map(x=>x===b):r.map(()=>false)};
+const rkIP=v=>{const m=/IP([\dX])([\dX])/i.exec(v);return m?(+m[2]||0)*10+(+m[1]||0):null};
+const rkRis=v=>{for(const [x,n] of [[/8K/i,33],[/7K/i,26],[/6K/i,20],[/5K/i,14.7],[/Dual UHD/i,16.6],[/WUHD/i,11],[/4K|\bUHD|2160p/i,8.3],[/Dual.*(QHD|Quad HD)/i,7.4],[/\b2K/i,null],[/3K/i,4.6],[/Quad HD\+/i,4.9],[/WQXGA/i,4.1],[/QHD|Quad HD|1440p/i,3.7],[/WFHD|UltraWide Full HD/i,2.8],[/WUXGA|Full HD\+/i,2.3],[/Full HD|1080p/i,2.1],[/HD\+/i,1.4],[/SXGA/i,1.3],[/^XGA/i,.8],[/^HD|800p|720p/i,1]])if(x.test(v))return n;return null};
+const rkPan=(c,v)=>c==="tv"?(/OLED|Mini|Micro RGB|Neo QLED/i.test(v)?3:/QLED|QNED|NanoCell|ULED/i.test(v)?2:/LED|LCD/i.test(v)?1:null):/OLED/i.test(v)?3:/IPS|VA|ADS/i.test(v)?2:/TN|TFT|LCD|PLS|LTPS|STN/i.test(v)?(c==="monitor"?1:2):null;
+const rkCls=v=>{const m=/^([A-G])(\+{0,3})$/.exec(v);return m?71-m[1].charCodeAt(0)+1+m[2].length:null};
+// Due scale energetiche diverse (vecchia A+++…D, nuova A…G): non si confrontano tra loro.
+function clsScala(t,v){if(/\+/.test(v))return"v";let n=0,o=0;for(const [,F] of t.sp||[])for(const [a,b] of F){if(/^Scala di efficienza energetica/.test(a)){if(/\+/.test(b))o=1;else n=2}else if(/scala legacy/.test(a))o=1;else if(/^Classe efficienza energetica$/.test(a))n=n||1}return n===2?"n":o?"v":n||t.fd||!(t.sp||[]).length?"n":""} // scheda nata da un negozio (vendita attuale) = etichetta nuova
+const RKNEU={cassa:1,larg:1,drv:1,sc:1,pr:0};
+const RKTXT={res:(c,v)=>rkRis(v),video:(c,v)=>rkRis(v),tec:rkPan,disp:rkPan,pan:(c,v)=>c==="tv"?(/Mini/.test(v)?3:/Direct/.test(v)?2:/Edge/.test(v)?1:null):rkPan(c,v),
+ rete:(c,v)=>parseInt(v)||null,wifi:(c,v)=>{const m=/Wi-Fi (\d)(E?)/.exec(v);return m?+m[1]+(m[2]?.5:0):null},ip:(c,v)=>rkIP(v),acq:(c,v)=>/ATM/.test(v)?parseInt(v):rkIP(v),
+ clc:(c,v)=>rkCls(v),asc:(c,v)=>rkCls(v),cls2:(c,v)=>rkCls(v),hdmiv:(c,v)=>Math.max(...(v.match(/\d\.\d/g)||[NaN]).map(Number)),
+ sim:(c,v)=>/Tripla/.test(v)?3:/Doppia|Dual/.test(v)?2:/singola/.test(v)?1:null,cam:(c,v)=>parseInt(v)||null,doppia:(c,v)=>/Doppi/.test(v)?2:/Singol/.test(v)?1:null,
+ sist:(c,v)=>c==="asciugatrici"?(/Pompa/.test(v)?3:/Condensa/.test(v)?2:1):c==="altoparlanti"&&/^\d/.test(v)?v.match(/\d/g).reduce((a,b)=>a+ +b,0):null,
+ bat:(c,v)=>/Litio/.test(v)?2:/Nichel/.test(v)?1:null,disco:(c,v)=>/SSD/.test(v)?2:/HDD|eMMC/.test(v)?1:null};
+// Catalogo: un filtro f, i prodotti T e i loro valori
+function rkCat(c,f,T,V){if(RKNEU[f.k])return T.map(()=>null);
+ if(f.k==="cls"){const S=T.map((t,i)=>V[i]===undefined?null:clsScala(t,String(V[i]))),K=[...new Set(S.filter(x=>x!==null))];return K.length===1&&K[0]?V.map(v=>v===undefined?null:rkCls(String(v))):T.map(()=>null)}
+ const R=V.map(v=>{if(v===undefined||v===null||v==="")return null;if(f.u==="x")return v?1:0;if(Array.isArray(v))return f.k==="hdr"||f.k==="snd"?v.length:null;
+  if(typeof v==="number"){if(f.u==="M")return v>0?-v:null;return f.u==="m"&&v>0?(c==="tv"&&f.k==="hz"?Math.max(60,v):v):null}
+  const g=RKTXT[f.k];return g?g(c,String(v)):null});
+ if(["bat","lt","peso"].includes(f.k)){const n=R.filter(x=>x!==null).map(Math.abs);if(n.length&&Math.max(...n)>10*Math.min(...n))return R.map(()=>null)} // dato sbagliato alla fonte
+ return R}
+// Sì/No: nell'elenco c'è solo il "Sì"; il "No" vero sta nella scheda completa
+const SINO={smart:/^Smart TV$/,wifi:/^Wi-Fi$/,gps:/^GPS \(satellitare\)$/,nfc:/NFC/,lte:/^Connessione di rete mobile$/,spo2:/^Sensore di ossigeno nel sangue$/,anc:/^(Cancellazione attiva del rumore|ANC)/i,bt:/^Bluetooth$/,gpu:/^Adattatore di scheda grafica separato$/,touch:/^Touch screen$/,spk:/^Altoparlanti incorporati$/,hub:/^Hub USB integrato$/,diff:/^Partenza differita$/,piega:/^Funzione antipiega$/,nf:/^No Frost \(frigorifero\)$/,mac:/^Macinatore integrato$/,capp:/^Preparazione di cappuccino$/,disp:/^Display incorporato$/,lav:/^(Componenti lavabili in lavastoviglie|Filtro lavabile|Lavabile)$/,grill:/^Grill$/,timer:/^Timer (integrato|digitale)$/,vel:/^Velocità regolabile$/,ric:/^Ricaricabile$/,wd:/^Bagnato e secco$/,wet:/^Bagnato e secco$/,ott:/^Unità ottica integrata$/,wch:/^Ricarica (wireless|senza fili)$/,gioco:/^Modalità gioco$/,alexa:/^Funziona con Amazon Alexa$/,gass:/^Funziona con Google Assistant$/,airp:/^Supporto Apple AirPlay/,ci:/^Common interface Plus/,arc:/^Audio Return Channel/,vesa:/^Montaggio standard VESA$/,earc:/\(eARC\)$/,fsync:/^AMD FreeSync$/,sync:/^AMD FreeSync$/,rec:/^Registrazione USB$/,hbb:/\(HbbTV\)$/,lan:/^Collegamento ethernet LAN$/,eth:/^Collegamento ethernet LAN$/,cam:/^Fotocamera integrata$/,alt:/^Regolazione altezza$/,fp:/^Lettore di impronte digitali$/,numpad:/^Tastiera numerica$/,cardio:/^Cardiofrequenzimetro$/,sonno:/^Qualità del sonno$/,mic:/^Microfono incorporato$/,usb:/^Collegamento del dispositivo USB$/,jack:/^Connettore 3\.5 mm$/,sub:/^Subwoofer incluso$/,wall:/^Montabile a parete$/,kid:/^Protezione per i bambini$/,luce:/^Luce interna cestello$/,half:/^Mezzo carico$/,vap:/^Cottura a vapore$/,conv:/^Cottura a convezione$/,scong:/^Funzione scongelamento$/,giro:/^Piatto girevole$/,esp:/^Preparazione di caffè espresso$/,multi:/^Bevanda multipla$/,caldo:/^Sistema di acqua calda$/,spegn:/^Spegnimento automatico$/,fin:/^Finestra visuale$/,freddo:/^Pareti fredde$/,rapida:/^Ricarica rapida$/,trim:/^Trimmer$/,ind:/^Indicatore livello batteria$/,viag:/^Valigia da viaggio$/,hdmi:/^HDMI$/,game:/^Videogioco incluso$/};
+function sinoNo(t,k){const x=SINO[k];if(!x)return undefined;let no=false;for(const [,F] of t.sp||[])for(const [a,b] of F)if(x.test(a)){if(/^No$/i.test(String(b).trim()))no=true;else return undefined}return no?0:undefined}
+// Prodotti scelti da noi (tabelle con testo libero): regola per nome della voce
+const qta=v=>{const m=/(\d+(?:\.\d{3})*(?:,\d+)?)\s*([^\s\d]*)/.exec(v);if(!m)return null;let n=parseFloat(m[1].replace(/\./g,"").replace(",",".")),u=m[2].toLowerCase();if(u==="kg"){n*=1000;u="g"}else if(u==="tb"){n*=1000;u="gb"}else if(/^giorn/.test(u)){n*=24;u="h"}else if(/^or[ae]$/.test(u))u="h";return [n,u]};
+const VOCI={Pressione:1,"Capacità":1,Potenza:1,Cestelli:1,Aspirazione:1,Autonomia:1,Carico:1,Centrifuga:1,Coperti:1,"Velocità":1,RAM:1,Memoria:1,Archivio:1,Frequenza:1,Peso:-1,Rumore:-1,"Consumo medio":-1};
+function rkVoce(c,l,V){const no=v=>/^No\b|^Non incluso/i.test(v),d=VOCI[l];
+ if(d){const Q=V.map(v=>v?(c==="buds"&&l==="Autonomia"?[(v.match(/\d+/g)||[]).reduce((a,b)=>a+ +b,0),"h"]:qta(v)):null);if(new Set(Q.filter(Boolean).map(q=>q[1])).size>1)return V.map(()=>null);return Q.map(q=>q?q[0]*d:null)}
+ return V.map(v=>{if(!v||v==="–"||v==="—")return null;
+  if(["Finestra","Lavaggio","GPS","Wi-Fi","Cancellazione rumore","Macinacaffè","Montalatte","Pagamenti","Multicolore","Lettore"].includes(l)&&c!=="robot")return no(v)?0:1;
+  if(l==="Stabilizzatore")return no(v)?0:/Gimbal/.test(v)?2:1;if(l==="Classe")return rkCls(v);if(/^Impermeabil/.test(l))return rkIP(v);if(l==="Risoluzione")return rkRis(v);
+  if(l==="Video"){const m=/(\d+)p$/.exec(v),r=rkRis(v);return m&&r?r*1000+ +m[1]:r}if(l==="Ricarica")return /wireless/.test(v)?2:1;if(l==="Pannello")return rkPan(c,v);return null})}
 function cxPage(k,ids){const L=ids.map(i=>catItems(k).find(t=>t.id===i)).filter(Boolean),act=k==="tv"?"tv":"categorie";
  if(L.length<2)return top(act,"Confronto","Scegli almeno 2 prodotti con il pulsante +.")+`<main class="g"><div class="wrap"></div></main>`;
  const keys=[...new Set(L.flatMap(t=>Object.keys(itemSpecs(k,t))))],subs=L[0].subs.map(s=>s[0]);
  const rows=[["KQ",t=>t.score,1,f1],["KQ€ qualità-prezzo",t=>t.val,1,f1],["Prezzo",t=>t.pr,-1,v=>v+" €"],...subs.map((s,i)=>[s,t=>t.subs[i][1],1,f1]),...keys.map(kk=>[kk,t=>itemSpecs(k,t)[kk]||"–",0,v=>esc(v)])];
  return top(act,L.map(t=>esc(t.n)).join(" vs "),"In verde il migliore per ogni voce.",`<div style="display:flex;gap:16px;align-items:flex-end;margin-top:14px;flex-wrap:wrap">${L.map(t=>itemIll(k,t,86)).join("")}</div>`)+
- `<main class="g"><div class="wrap"><div class="box"><div class="scroll"><table class="cmpgrid"><thead><tr><th></th>${L.map(t=>`<th class="n"><a href="${itemHref(k,t)}">${esc(t.n)}</a></th>`).join("")}</tr></thead><tbody>${rows.map(([l,g,d,fm])=>{const v=L.map(g),b=d>0?Math.max(...v):d<0?Math.min(...v):null;return `<tr><th>${l}</th>${L.map(t=>`<td class="n${b!==null&&g(t)===b?" win":""}">${fm(g(t))}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div>
+ `<main class="g"><div class="wrap"><div class="box"><div class="scroll"><table class="cmpgrid"><thead><tr><th></th>${L.map(t=>`<th class="n"><a href="${itemHref(k,t)}">${esc(t.n)}</a></th>`).join("")}</tr></thead><tbody>${rows.map(([l,g,d,fm])=>{const v=L.map(g),w=cmpWin(d?v.map(x=>x*d):rkVoce(k,l,v));return `<tr><th>${l}</th>${L.map((t,i)=>`<td class="n${w[i]?" win":""}">${fm(v[i])}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div>
  <button class="btn ghost" data-cmpclr="${k}">Svuota il confronto</button></div></main>`}
 let HT={k:"",step:0,a:{}};
 // "aggiornato il": data vera dell'ultima modifica della guida (src/guide-date.json, da tools/guide-date.py)
@@ -1129,7 +1166,7 @@ function compare(ids){
  const verdict=`<div class="box"><h2 style="margin-top:0">In breve</h2><p style="margin:0 0 6px;font-size:18px"><b>${esc(best.n)}</b> vince in ${wins[best.id]} cose su ${V.length}.</p>${cheap!==dear?`<p class="st" style="margin:0 0 10px">${esc(dear.n)} costa ${dear.pr-cheap.pr} € in più di ${esc(cheap.n)}${cs.every(c=>c.real)?"":" (listino dove manca il prezzo di un negozio)"}.</p>`:""}${rows}<p class="st" style="margin:10px 0 0">Sotto trovi tutti i numeri, il migliore per ogni voce è in verde.</p></div>`;
  return top("home",cs.map(c=>esc(c.n)).join(" vs "),"Chi vince e in cosa, spiegato semplice.",`<div style="display:flex;gap:22px;align-items:flex-end;margin-top:18px">${cs.map(c=>ph(c,130)).join("")}</div>`)+
  `<main class="g"><div class="wrap">${verdict}<div class="box"><div class="scroll"><table><thead><tr><th></th>${cs.map(c=>`<th class="n"><a href="#p-${c.id}">${esc(c.n)}</a></th>`).join("")}</tr></thead><tbody>
- ${R.map(([l,k,u,d])=>{const v=cs.map(c=>c[k]),b=d>0?Math.max(...v):d<0?Math.min(...v):null;return `<tr><th>${l}</th>${cs.map(c=>`<td class="n${b!==null&&c[k]===b?" win":""}">${esc(c[k])}${u}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div>${cmpText(cs)}</div></main>`;
+ ${R.map(([l,k,u,d])=>{const w=cmpWin(cs.map(c=>k==="ip"?rkIP(c.ip):d?c[k]*d:null));return `<tr><th>${l}</th>${cs.map((c,i)=>`<td class="n${w[i]?" win":""}">${esc(c[k])}${u}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></div>${cmpText(cs)}</div></main>`;
 }
 function offerte(lampo){
  const cardA=(p,inner)=>`<div class="auc">${p.ill(96)}<div>${inner}</div></div>`;
@@ -1253,15 +1290,19 @@ const ICEPG=48;
 const ICMP=[];
 function iceCmp(arg){const ids=arg.split("--").filter(Boolean).slice(0,3);let wait=false;
  for(const id of ids){if(ICE.p[id]===undefined){wait=true;const b=iceBucket(id);iceGet("b"+b,"/data/p/"+b+".json?v="+(ICE.v||""),d=>{if(d)Object.assign(ICE.p,d);if(!ICE.p[id])ICE.p[id]=false})}}
- const hd=top("categorie","Confronto","Le caratteristiche una accanto all'altra.",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a> › <span>Confronto</span></div>`);
+ const hd=top("categorie","Confronto","In verde il migliore per ogni voce.",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a> › <span>Confronto</span></div>`);
  if(wait)return hd+iceLoad();const T=ids.map(id=>ICE.p[id]).filter(Boolean);if(T.length<2)return hd+`<main class="g"><div class="wrap"><p class="empty">Scegli almeno due modelli dall'elenco con il pulsante "+ Confronta". <a href="#catalogo">Torna al catalogo</a></p></div></main>`;
- const C=iceCatsGet(),c=C&&C.find(x=>x.k===T[0].c),F=(c&&c.fil||[]).filter(x=>x.u!=="none"&&x.k!=="tipo"),fv=(f,v)=>v===undefined||v===""||v===null?"non indicato":v===1||v===true?"Sì":typeof v==="number"?v.toLocaleString("it-IT")+(f.k==="sc"?"\"":(f.un||"")):String(v);
- const rows=F.map(f=>[f.l,T.map(t=>fv(f,t.f&&t.f[f.k]))]).filter(r=>r[1].some(x=>x!=="non indicato"));
- return hd+`<main class="g"><div class="wrap"><div class="iccmp"><table><thead><tr><th></th>${T.map(t=>`<th><a href="#sc-${t.id}">${iceImg(t.img,t.n,64)}<b>${esc(t.n)}</b></a><a class="btn" ${AZ(t.n)} style="padding:8px 6px;margin-top:8px;font-size:12px;text-align:center">Vedi su Amazon</a></th>`).join("")}</tr></thead><tbody>${rows.map(([l,v])=>`<tr><th>${esc(l)}</th>${v.map(x=>`<td${x==="non indicato"?' class="st"':""}>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Dove un dato non è indicato dal produttore o dall'elenco, leggi la scheda completa. Il prezzo lo vedi sul sito del negozio.</p></div></main>`}
+ const C=iceCatsGet(),ck=T[0].c,c=C&&C.find(x=>x.k===ck);
+ // i filtri in più (HDR, consumi, porte…) stanno solo nell'elenco della categoria
+ if(C===undefined||(c&&ICE.list[ck]===undefined)){if(c)iceGet("l"+ck,"/data/cat/"+ck+".json?v="+(ICE.v||""),d=>{ICE.list[ck]=d&&icePrezzi(d)});return hd+iceLoad()}
+ const LI=ICE.list[ck]||[],TF=T.map(t=>({...t.f,...((LI.find(x=>x.id===t.id)||{}).f)}));
+ const F=(c&&c.fil||[]).filter(x=>x.u!=="none"&&x.k!=="tipo"),fv=(f,v)=>v===undefined||v===""||v===null?"non indicato":f.u==="x"?(v?"Sì":"No"):v===true?"Sì":Array.isArray(v)?v.join(", "):typeof v==="number"?v.toLocaleString("it-IT")+(f.k==="sc"?"\"":(f.un||"")):String(v);
+ const rows=F.map(f=>{const V=T.map((t,i)=>{const v=TF[i][f.k];return v===undefined&&f.u==="x"?sinoNo(t,f.k):v});return[f.l,V.map(v=>fv(f,v)),cmpWin(rkCat(ck,f,T,V))]}).filter(r=>r[1].some(x=>x!=="non indicato"));
+ return hd+`<main class="g"><div class="wrap"><div class="iccmp"><table><thead><tr><th></th>${T.map(t=>`<th><a href="#sc-${t.id}">${iceImg(t.img,t.n,64)}<b>${esc(t.n)}</b></a><a class="btn" ${AZ(t.n)} style="padding:8px 6px;margin-top:8px;font-size:12px;text-align:center">Vedi su Amazon</a></th>`).join("")}</tr></thead><tbody>${rows.map(([l,v,w])=>`<tr><th>${esc(l)}</th>${v.map((x,i)=>`<td${x==="non indicato"?' class="st"':w[i]?' class="win"':""}>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Dove un dato non è indicato dal produttore o dall'elenco, leggi la scheda completa. Il prezzo lo vedi sul sito del negozio.</p></div></main>`}
 const icePr=id=>{const e=window.KP_PREZZI&&KP_PREZZI.p&&KP_PREZZI.p["scheda:"+id]||ICE.fp[id];if(!e||!e.o||!e.o.length)return null;return e};
 const iceFp=L=>{for(const t of L||[])if(t.pv)ICE.fp[t.id]={o:[{v:t.pv[0],s:""}]};return L};   // prezzo minimo dei prodotti dai negozi, già scritto nell'elenco
 const TVSZ=/(?<!\d)(24|28|32|40|42|43|46|48|49|50|55|58|60|65|70|75|77|80|82|83|85|86|98|100)(?!\d)/;
-function icDeriveSc(t){const f=t.f||(t.f={});if(f.sc!==undefined||!/\bTV\b/i.test(t.n)||/stick|box|apple tv|google tv streamer/i.test(t.n))return;const m=String(t.n).match(TVSZ);if(m)f.sc=+m[1]}
+function icDeriveSc(t){const f=t.f||(t.f={});if(f.tec==="LED"&&/mini[ -]?led/i.test(t.n))f.tec="Mini LED";if(f.sc!==undefined||!/\bTV\b/i.test(t.n)||/stick|box|apple tv|google tv streamer/i.test(t.n))return;const m=String(t.n).match(TVSZ);if(m)f.sc=+m[1]}
 function icePrezzi(L){let n=0;L.pm=0;iceFp(L);for(const t of L){icDeriveSc(t);const e=icePr(t.id);if(e){(t.f=t.f||{}).pr=Math.round(Math.min(...e.o.map(o=>o.v+(o.sp||0))));n++}}L.np=n;return L}
 
 // KQ: punteggio di qualità calcolato solo dalle caratteristiche ufficiali (4–10). Il "qualità-prezzo" aggiunge il prezzo vero quando c'è.
