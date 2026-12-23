@@ -1,18 +1,18 @@
 {
- "agg": "2026-12-23T01:39:38.887Z",
- "totale_scartati": 28160,
+ "agg": "2026-12-23T04:20:56.967Z",
+ "totale_scartati": 28158,
  "per_motivo": {
   "Xiaomi IT | non disponibile": 575,
   "Xiaomi IT | nessun prodotto del catalogo": 362,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 12,
-  "LG IT | nessun prodotto del catalogo": 374,
-  "LG IT | non disponibile": 159,
+  "LG IT | nessun prodotto del catalogo": 376,
+  "LG IT | non disponibile": 163,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25864,
   "Kelkoo | ricambio o usato": 22,
-  "Kelkoo | non nuovo": 425,
+  "Kelkoo | non nuovo": 430,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
@@ -23,7 +23,7 @@
   "LG | controllo finale: non è il prodotto": 3,
   "eBay | verifica: esaurito": 13,
   "eBay | verifica: versione 4G, non 5G": 2,
-  "eBay | verifica: spedito dall'estero": 34,
+  "eBay | verifica: spedito dall'estero": 31,
   "eBay | verifica: venditore con feedback sotto il 98%": 9,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 10,
@@ -38,10 +38,11 @@
   "eBay | verifica: altra versione (a)": 1,
   "eBay | verifica: altra versione (v)": 1,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 10,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
@@ -49,25 +50,17 @@
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 6,
   "eBay | controllo finale: bloccato: iPhone 12 Pro usato (Grado B), non nuovo": 1,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
   "eBay | controllo finale: bloccato: Galaxy A17 4G, non la versione 5G": 1,
-  "eBay | controllo finale: bloccato: LG Velvet per operatori americani (TM/VM/AM), non la version": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
   "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": 1,
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1,
-  "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": 1,
-  "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1,
-  "eBay | controllo finale: bloccato su questa scheda: modello senza sacco, la scheda è quello con sacco": 1,
-  "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": 1,
-  "eBay | controllo finale: bloccato su questa scheda: EP3321/40 del 2023, la scheda è un modello del 201": 1,
-  "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": 1,
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": 1,
   "eBay | controllo finale: bloccato: kit con obiettivo RF 24-105, non il solo corpo EOS RP": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 1,
@@ -167,7 +160,7 @@
    "POLY Voyager 4310 Cuffie PC Wireless Bluetooth 5.2, Microfono Integrato, Adattatore USB-A,",
    "POLY Cuffie Pc Voyager 4310-nero",
    "VIVO MOBILE Smartphone V70 Fe 8+512 Special Pack-ocean Blue",
-   "Samsung Galaxy Tab A11 - 11 pollici - 256GB - Grigio - WiFi - Android Sistema operativo"
+   "HP Cuffie VOYAGER 4310 Nero"
   ],
   "AliExpress | controllo finale: non è il prodotto": [
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
@@ -286,6 +279,7 @@
    "Xiaomi Smart Band 10 Pearl White",
    "REDMI Buds 6 Play Blue"
   ],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
    "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL"
@@ -310,7 +304,6 @@
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
   ],
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "eBay | controllo finale: bloccato: iPhone 12 Pro usato (Grado B), non nuovo": [
    "Apple iPhone 12 Pro 256GB Blu Pacifico 5G Sbloccato Grado B"
@@ -323,9 +316,6 @@
   ],
   "eBay | controllo finale: bloccato: Galaxy A17 4G, non la versione 5G": [
    "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
-  ],
-  "eBay | controllo finale: bloccato: LG Velvet per operatori americani (TM/VM/AM), non la version": [
-   "LG Velvet 5G LM-G900TM G900VM G900AM 6GB+128GB Snapdragon 765G Desbloqueado Sellado"
   ],
   "AliExpress | controllo finale: nome della scheda troppo generico": [
    "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
@@ -344,24 +334,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": [
    "Samsung Odyssey Monitor Gaming G5 - G55C da 32'' QHD Curvo"
-  ],
-  "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": [
-   "ROWENTA Batteria Li-ion 22.2V Originale Aspirapolvere Scopa X-pert 3.60"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": [
-   "Hoover HF1 CORE Flexi Aspirapolvere Scopa Senza Fili | 50 Min Autonomia |"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: modello senza sacco, la scheda è quello con sacco": [
-   "Rowenta Scopa Elettrica con Filo senza Sacco RH8133WA Powerline Extreme Cyclonic"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": [
-   "Scopa elettrica Hoover senza sacco Diva Evo DVE02BL all in one"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: EP3321/40 del 2023, la scheda è un modello del 201": [
-   "Philips Series 3300 EP3321/40 Macchina caffè automatica, 5 bevande, montalatt..."
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": [
-   "Philips Series 2300 LatteGo EP2334/10 Macchina da caffè automatica 4 bevande"
   ],
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": [
    "Braun pettine spessore guida 3-24mm rasoio 5427 HC3050 HC5010 HC5030 HC5050"
