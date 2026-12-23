@@ -120,7 +120,12 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
  // schede nate dai negozi (tools/prezzi/feed-kelkoo.js): migliaia, cambiano ogni giorno. Niente file: la pagina la fa functions/prodotto/[[path]].js.
  const FEED=new Set(),FEEDMAP=[];
  for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8"))))if(p.src==="feed"){FEED.add("/prodotto/"+id+"/");if(p.pz&&p.pz.o.length&&(p.ic||p.pz.o.length>1))FEEDMAP.push({u:"/prodotto/"+id+"/",d:p.vis||""})}   // in sitemap solo con scheda tecnica completa o almeno due negozi
- const seen=new Set(),queue=["/"],pages=[];
+ // 23/12: ogni prodotto del catalogo ha sempre la sua pagina, anche senza prezzo e anche se nessun link porta lì.
+ // Dal 19/12 si creavano solo le pagine raggiunte dai link: migliaia di indirizzi già su Google mostravano la home.
+ const CATIDS=[];
+ for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8"))))if(p.src!=="feed")CATIDS.push(id);
+ const TUTTE=await p.evaluate(ids=>ids.sort().map(id=>toPath("sc-"+id)),CATIDS);
+ const seen=new Set(),queue=["/",...TUTTE],pages=[];
  while(queue.length){if(process.env.KP_MAX&&pages.length>=+process.env.KP_MAX)break;const u=queue.shift();if(seen.has(u))continue;seen.add(u);
   await p.evaluate(u=>go(toRoute(u)),u);await p.waitForTimeout(40);
   try{await p.waitForFunction(()=>!document.querySelector("#app .kload"),null,{timeout:5000})}catch(e){console.log("ancora in caricamento:",u)}

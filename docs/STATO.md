@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 23/12 pranzo – Traffico crollato: 5.000 pagine prodotto ricreate
+- Search Console: picco il 14/12 (circa 1.300 visualizzazioni al giorno), quasi zero dal 17/12. 65 clic in 28 giorni.
+- Guasto trovato: dal 19/12 `prerender.js` creava solo le pagine raggiunte dai link. Migliaia di indirizzi `/prodotto/` mostravano la home (canonical sulla home) e i vecchi `/scheda/` finivano su `/categorie/`.
+- Riparato: tutti i prodotti del catalogo hanno sempre la pagina. In locale: 6.647 pagine, 6.333 vecchi indirizzi su 6.501 portano alla scheda giusta (prima 1.145), sitemap prodotti 5.758 (prima 1.378). `test.js` non completato (rete bloccata).
+- Probabile causa dell'inizio del calo: cambio indirizzi `/scheda/` → `/prodotto/` del 15/12 (non provato).
+- Da fare: controllare sul sito vero dopo la costruzione, reinviare la sitemap in Search Console, ricontrollare i numeri il 28/12 e il 4/1. Non cambiare più indirizzi.
+
 ## 23/12 ore 09:50 – primo giro prezzi dopo la modifica: riuscito
 - "Prezzi veri" delle 08:24 riuscito in 61 minuti, prezzi online, "Controllo sito vero" ok. Pubblicato in "solo dati" perché il sito era cambiato nel frattempo; pagine ricostruite da sole subito dopo.
 - Il caso "pagine fallite, prezzi pubblicati lo stesso" non si è ancora presentato: non provato dal vivo.
