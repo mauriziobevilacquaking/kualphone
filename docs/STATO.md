@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 23/12 mattina (6) – Foto sbagliate: corrette e bloccate
+- Guardate a vista le foto dei 144 prodotti scelti: 37 da scartare (ricambi, altro modello, scatole, pubblicità). Ora 117 hanno una foto giusta, 27 restano col disegno perché non c'è una foto sicura.
+- `tools/icecat/foto-scelte.json`: `scelte` (vince su tutto) e `rifiutate` (mai più usate, con il motivo). `foto-old.py` non confonde più i modelli (Balance/Balance 2, Band 9/Band 9 Pro, X20/X20+).
+- `foto-ebay.js` non pubblica più da solo: scrive proposte in `foto-proposte.json`, da guardare prima di usarle. Per rifare il foglio a vista: ramo `foto-controllo` (modificare `tools/icecat/foto-controllo.js` e fare push; il foglio esce in `ctl/`). eBay si azzera verso le 9:05-9:15.
+- Da decidere con Maurizio (tocca `tools/prezzi`): l'offerta Unieuro da 1.899 € su Sony Bravia 7 55 è del modello nuovo "Bravia 7 II". Kelkoo cambia indirizzo a ogni giro, quindi `bloccati.json` non basta: serve la regola "II" in `match()` di `aggiorna.js`.
+
 ## 23/12 mattina (5) – eSIM in vista (richiesta di Maurizio)
 - Nuova pagina `/esim/` (`esimPage()`). Ci portano: voce in alto e riquadro nella home (`esimBan()`), riquadro tra le categorie (`ESIMT`), riquadro in cima a `/sim/`. Menu e titolo ora "SIM/eSIM" e "Offerte SIM ed eSIM".
 

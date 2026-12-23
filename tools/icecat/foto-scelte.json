@@ -1,0 +1,152 @@
+{
+ "nota": "Foto controllate a vista. scelte = usata sempre; rifiutate = mai piu usata (motivo).",
+ "scelte": {
+  "laptop:acer-aspire-5": [
+   "~gallery_lows/9c31b6943b6526de4aee1070f19bfb4630b64426.jpg"
+  ],
+  "telefono:oppo-reno-13-pro": [
+   "https://i.ebayimg.com/images/g/9QkAAOSwJ0VnSDbt/s-l500.jpg"
+  ],
+  "telefono:redmi-note-17-pro": [
+   "https://i.ebayimg.com/images/g/mH0AAeSw109rBC-r/s-l500.jpg"
+  ],
+  "telefono:xiaomi-15t": [
+   "https://i.ebayimg.com/images/g/ZZ4AAeSwfKdo1RGl/s-l500.jpg"
+  ],
+  "telefono:xiaomi-15": [
+   "https://i.ebayimg.com/images/g/axgAAeSw76xolczK/s-l500.jpg"
+  ],
+  "telefono:pixel-9a": [
+   "https://i.ebayimg.com/images/g/5qkAAeSwL0RoiJ3e/s-l500.jpg"
+  ],
+  "telefono:moto-edge-60-neo": [
+   "https://i.ebayimg.com/images/g/v9cAAeSwckprKXgQ/s-l500.jpg"
+  ],
+  "telefono:nothing-phone-3a": [
+   "https://i.ebayimg.com/images/g/E6IAAeSwWGloYMI1/s-l500.jpg"
+  ],
+  "telefono:cmf-phone-2-pro": [
+   "https://i.ebayimg.com/images/g/DysAAeSwYtNqlTL3/s-l500.jpg"
+  ],
+  "caffe:gaggia-classic-evo-pro": [
+   "https://i.ebayimg.com/images/g/N7oAAeSwQPhq4HtS/s-l500.jpg"
+  ],
+  "friggitrice:ninja-foodi-dual-zone-af300eu": [
+   "https://i.ebayimg.com/images/g/HtMAAeSwzkppzZe6/s-l500.jpg"
+  ],
+  "scopa:xiaomi-vacuum-cleaner-g20": [
+   "https://i.ebayimg.com/images/g/xtAAAeSwNH9nsvVZ/s-l500.jpg"
+  ],
+  "lavatrice:samsung-ww90t534daw": [
+   "https://i.ebayimg.com/images/g/SxYAAeSwhYVp8WHH/s-l500.jpg"
+  ],
+  "stampa:bambu-lab-a1-mini": [
+   "https://i.ebayimg.com/images/g/oCIAAeSwju9rCEeB/s-l500.jpg"
+  ],
+  "stampa:bambu-lab-a1": [
+   "https://i.ebayimg.com/images/g/02kAAeSwLQRrIwAr/s-l500.jpg"
+  ],
+  "stampa:bambu-lab-p1s": [
+   "https://i.ebayimg.com/images/g/IcgAAeSwag5qPnvP/s-l500.jpg"
+  ],
+  "stampa:creality-k1c": [
+   "https://i.ebayimg.com/images/g/LWkAAOSwk2ll3ZmT/s-l500.jpg"
+  ],
+  "foto:nikon-z50-ii": [
+   "https://i.ebayimg.com/images/g/tqIAAOSwhn1njgp9/s-l500.jpg"
+  ],
+  "foto:fujifilm-x-t30-ii": [
+   "https://i.ebayimg.com/images/g/iFgAAOSwR9FiclK1/s-l500.jpg"
+  ],
+  "foto:dji-osmo-pocket-3": [
+   "https://i.ebayimg.com/images/g/mrgAAeSwvnRq9LYt/s-l500.jpg"
+  ],
+  "casse:anker-soundcore-2": [
+   "https://i.ebayimg.com/images/g/TuIAAeSwDRVq~djt/s-l500.jpg"
+  ],
+  "watch:xiaomi-smart-band-9": [
+   "https://i.ebayimg.com/images/g/YAAAAOSw9I5m7Db-/s-l500.jpg"
+  ],
+  "watch:huawei-watch-gt-5": [
+   "https://i.ebayimg.com/images/g/COsAAeSwByhq7i6B/s-l500.jpg"
+  ],
+  "buds:xiaomi-redmi-buds-6-active": [
+   "https://i.ebayimg.com/images/g/EFQAAeSwLGBp2WV1/s-l500.jpg"
+  ],
+  "buds:apple-airpods-pro-2": [
+   "https://i.ebayimg.com/images/g/7noAAOSwGfFlN9rz/s-l500.jpg"
+  ],
+  "buds:bose-quietcomfort-ultra-earbuds": [
+   "https://i.ebayimg.com/images/g/9JAAAeSwo6lq67-h/s-l500.jpg"
+  ],
+  "buds:soundcore-liberty-4-nc": [
+   "https://i.ebayimg.com/images/g/cv4AAeSwnN9qZWlW/s-l500.jpg"
+  ],
+  "buds:xiaomi-redmi-buds-6-pro": [
+   "https://i.ebayimg.com/images/g/5qsAAeSwOUpq~ZhM/s-l500.jpg"
+  ],
+  "tablet:xiaomi-pad-7": [
+   "https://i.ebayimg.com/images/g/s7QAAeSwiYNrGuLx/s-l500.jpg"
+  ],
+  "laptop:apple-macbook-air-m3-13": [
+   "https://i.ebayimg.com/images/g/8rwAAOSwD61oVXN8/s-l500.jpg"
+  ],
+  "console:xbox-series-x": [
+   "https://i.ebayimg.com/images/g/mx4AAeSwWetqyHdC/s-l500.jpg"
+  ],
+  "console:xbox-series-s": [
+   "https://i.ebayimg.com/images/g/llwAAeSw7YdrKLXn/s-l500.jpg"
+  ],
+  "robot:roborock-q7-max": [
+   "https://i.ebayimg.com/images/g/xlMAAeSwZ8BrHlQN/s-l500.jpg"
+  ],
+  "robot:irobot-roomba-combo-i5": [
+   "https://i.ebayimg.com/images/g/0tUAAeSwAT5pRo95/s-l500.jpg"
+  ],
+  "robot:xiaomi-robot-vacuum-x20": [
+   "https://i.ebayimg.com/images/g/2ikAAeSwWphrJT2~/s-l500.jpg"
+  ],
+  "robot:ecovacs-deebot-t30-omni": [
+   "https://i.ebayimg.com/images/g/oaIAAeSwPzBrGrVy/s-l500.jpg"
+  ]
+ },
+ "rifiutate": {
+  "https://i.ebayimg.com/images/g/yCcAAeSwBXNq8ZoX/s-l500.jpg": "telefono:oppo-reno-13-pro - ricambio schermo",
+  "https://i.ebayimg.com/images/g/rPgAAeSwUBVq6Iz2/s-l500.jpg": "telefono:moto-edge-60-neo - ricambio schermo",
+  "https://i.ebayimg.com/images/g/9bAAAeSwz7JrAbjo/s-l500.jpg": "telefono:cmf-phone-2-pro - ricambio schermo",
+  "https://i.ebayimg.com/images/g/RK0AAeSwMk1qgJ6e/s-l500.jpg": "telefono:xiaomi-15t - foto della scatola",
+  "https://i.ebayimg.com/images/g/OK0AAeSw7w9n4AMk/s-l500.jpg": "telefono:honor-magic7-lite - foto della scatola",
+  "^6855123|100020213|.mPWnu03tuSayESNYndaxfnz4cfpX5PwtCLwBUuGUDc-|https%3A%2F%2Fwww.euronics.it%2Fon%2Fdemandware.static%2F-%2FSites-catalog_euronics_master%2Fdefault%2Fhi-res%2F262010397.jpg": "telefono:nothing-phone-3a - Phone (3a) Lite, altro modello",
+  "^100507694|100311823|NW3avCGyVHjguDoLla5PlGvzBgVBQQvYSZs3y9w3Qqs-|https%3A%2F%2Fwww.unieuro.it%2Fmedias%2Fsys_master%2Froot%2Fh17%2Fh4b%2F61752085086238%2F-api-rest-00ed29448a7522f610cac04d7b9ea7e0-assets-861275da4a447dba9faeedc0da6b25eb-preview-sgmConversionBaseFormat-sgmEbayProductFormat.jpg": "tv:sony-bravia-7-55 - Bravia 7 II, altro modello",
+  "https://i.ebayimg.com/images/g/HWIAAeSw6GZrIXmS/s-l500.jpg": "caffe:gaggia-classic-evo-pro - ricambio elettrovalvola",
+  "https://i.ebayimg.com/images/g/e9UAAOSwun9n5nOz/s-l500.jpg": "friggitrice:ninja-foodi-dual-zone-af300eu - pezzi di ricambio",
+  "https://i.ebayimg.com/images/g/NdQAAeSwSApqbL-R/s-l500.jpg": "friggitrice:tefal-easy-fry-grill-xxl - solo il cestello",
+  "https://i.ebayimg.com/images/g/niIAAeSwRZVq-DL8/s-l500.jpg": "friggitrice:de-longhi-multifry-fh1394 - solo la paletta",
+  "https://i.ebayimg.com/images/g/6PkAAeSw4p9pZqiJ/s-l500.jpg": "scopa:rowenta-x-force-flex-11-60 - motore di ricambio",
+  "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai05.appmifile.com%2F386_item_it%2F05%2F11%2F2024%2Fa1f7614dbdb80283629f943d58567ad2.png&feedId=65455&k=da7acfdfb615211c0f7ed5a5841826d2c672adae": "scopa:xiaomi-vacuum-cleaner-g20 - G20 Max, altro modello",
+  "https://i.ebayimg.com/images/g/9YgAAOSw4blnYAPW/s-l500.jpg": "lavatrice:samsung-ww90t534daw - cuscinetti di ricambio",
+  "https://i.ebayimg.com/images/g/iHUAAOSwhHdlduEs/s-l500.jpg": "lavatrice:lg-f4wv309s6e - cuscinetti di ricambio",
+  "https://i.ebayimg.com/images/g/Z0IAAOSwvaVmufj0/s-l500.jpg": "frigo:lg-gbb72pzvcn1 - schema, non il frigorifero",
+  "https://i.ebayimg.com/images/g/sncAAOSwYSpi6nBn/s-l500.jpg": "lavastoviglie:samsung-dw60m6050fs - scheda elettronica",
+  "https://i.ebayimg.com/images/g/rcYAAOSwZV1oKPBT/s-l500.jpg": "lavastoviglie:electrolux-eem48321l - pompa di ricambio",
+  "https://i.ebayimg.com/images/g/UD4AAeSwSL5rDs0X/s-l500.jpg": "stampa:bambu-lab-a1 - A1 mini, altro modello",
+  "https://i.ebayimg.com/images/g/fGQAAeSw9HprIu9f/s-l500.jpg": "stampa:bambu-lab-p1s - solo il piatto",
+  "https://i.ebayimg.com/images/g/cYQAAOSw29lmC7OE/s-l500.jpg": "stampa:creality-k1c - tre modelli insieme",
+  "https://i.ebayimg.com/images/g/HLkAAeSwuhVqDJTG/s-l500.jpg": "stampa:anycubic-kobra-3-combo - solo la testina",
+  "https://i.ebayimg.com/images/g/qV0AAeSwePFrG0Ts/s-l500.jpg": "casse:anker-soundcore-2 - cuffie, altro prodotto",
+  "https://i.ebayimg.com/images/g/cLsAAOSwmRpnfsMx/s-l500.jpg": "casse:anker-soundcore-motion-300 - supporto, non la cassa",
+  "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai05.appmifile.com%2F914_item_it%2F03%2F03%2F2025%2F65a9e16e62578b81ecb8d8f5ed730dc8.png&feedId=65455&k=9d6c49a1cb61d89576323864a7c231e4c14a7c4c": "watch:xiaomi-smart-band-9 - Band 9 Pro, altro modello",
+  "~gallery_lows/5ccbe2716f1f6ada7e1c2fbbca898a66a5789331.jpg": "watch:amazfit-balance - Balance 2, altro modello",
+  "https://i.ebayimg.com/images/g/oS0AAeSwd3ZrCtrS/s-l500.jpg": "buds:apple-airpods-pro-2 - foto della scatola",
+  "https://i.ebayimg.com/images/g/UaEAAeSwNXNqlvPi/s-l500.jpg": "buds:bose-quietcomfort-ultra-earbuds - pubblicita di un negozio",
+  "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai05.appmifile.com%2F956_item_it%2F26%2F02%2F2025%2Fcc374d7613f7a687b7cc5ce193a7cf62.png&feedId=65455&k=a4dc30a14ba377a1459e570d417d91c2674d17f3": "tablet:xiaomi-pad-7 - Pad 7 Pro, altro modello",
+  "https://i.ebayimg.com/images/g/aoIAAeSwfFZoDWHu/s-l500.jpg": "laptop:hp-pavilion-plus-14 - solo il coperchio",
+  "https://i.ebayimg.com/images/g/JuAAAeSw88dp7iDi/s-l500.jpg": "laptop:asus-tuf-gaming-a15 - solo il coperchio",
+  "~gallery_lows/874289ad562919703faa7c72f2d9bb09972f69b8.jpg": "laptop:acer-aspire-5 - Aspire AL15, altro modello",
+  "https://i.ebayimg.com/images/g/03IAAeSwf7hog1LQ/s-l500.jpg": "robot:roborock-s8-maxv-ultra - accessorio",
+  "https://i.ebayimg.com/images/g/IzEAAOSwAQFoPqrM/s-l500.jpg": "robot:irobot-roomba-combo-i5 - solo il panno",
+  "https://i.ebayimg.com/images/g/SjUAAeSwcsdq7Drw/s-l500.jpg": "robot:ecovacs-deebot-t30-omni - solo i ricambi",
+  "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai05.appmifile.com%2F439_item_it%2F23%2F09%2F2024%2F767c4cc06c14add9368957bd59e0e090.png&feedId=65455&k=d7961e2244a649b28c60262c7b101bf6c768275a": "robot:xiaomi-robot-vacuum-x20 - X20 Max, altro modello",
+  "https://i.ebayimg.com/images/g/fDEAAeSwZehrIyXN/s-l500.jpg": "watch:huawei-watch-gt-5 - GT 5 Pro, altro modello"
+ }
+}
