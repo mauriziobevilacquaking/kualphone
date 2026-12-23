@@ -176,9 +176,17 @@ async function ebay() {
   const MINN = { telefoni: 90, tablet: 90, smartwatch: 40, cuffie: 25, console: 150, portatili: 180, monitor: 70, tv: 90, lavatrici: 180, asciugatrici: 200, frigoriferi: 150, lavastoviglie: 180, aspirapolvere: 40, caffe: 40, friggitrici: 25, forni: 40, rasoi: 20, spazzolini: 10, fotocamere: 80, altoparlanti: 15 };
   let nf = 0, nn = 0, eub = 0;
   const EUBUD = 120;
-  for (let i = 0; i < Math.min(NSLICE, LN.length); i++) {
+  // 23/12: prima i telefoni, le console, i tablet e gli orologi del catalogo ancora senza prezzo (max 60 per giro, ognuno al massimo una volta ogni 20 ore),
+  // poi il giro normale di tutto il catalogo. Così i telefoni (il cuore del sito) non aspettano 2 giorni il loro turno.
+  let OLDP = {}; try { const s0 = fs.readFileSync(OUT_F, "utf8"); OLDP = JSON.parse(s0.slice(s0.indexOf("{"), s0.lastIndexOf("}") + 1)).p || {}; } catch (e) {}
+  const PRI = LN.filter(p => /^(telefoni|console|tablet|smartwatch)$/.test(p.c) && !cache.o[p.k] && !(OLDP[p.k] && OLDP[p.k].o && OLDP[p.k].o.length) && !(RIC[p.k] && now - (RIC[p.k].u || 0) < 20 * 36e5)).slice(0, 60);
+  const PRIK = new Set(PRI.map(p => p.k)), ORD = [...PRI];
+  for (let i = 0; ORD.length < Math.min(NSLICE, LN.length) && i < LN.length; i++) { const x = LN[((cache.cur2 || 0) + i) % LN.length]; if (!PRIK.has(x.k)) ORD.push(x); }
+  let nrot = 0;
+  log("eBay (per nome): prima", PRI.length, "telefoni/console/tablet/orologi senza prezzo");
+  for (let i = 0; i < ORD.length; i++) {
     if (stop) break;
-    const p = lite(LN[((cache.cur2 || 0) + i) % LN.length]);
+    const p = lite(ORD[i]); if (!PRIK.has(p.k)) nrot++;
     const b0 = norm(p.b || "").split(" ")[0];
     const nomeQ = String(p.q || p.n).replace(/\([^)]*\)/g, " ").replace(/[®™|]/g, " ").replace(/\b\d+\s?(gb|tb)\b/gi, "").replace(/\b(intel|core|amd|ryzen|windows \d+( pro| home)?)\b/gi, " ").replace(/\s+/g, " ").trim().split(" ").filter((w, i, a) => a.indexOf(w) === i).slice(0, 9).join(" ");
     if (/^(portatili|monitor|tv|lavatrici|asciugatrici|frigoriferi|lavastoviglie|aspirapolvere|caffe|friggitrici|forni|rasoi|spazzolini|fotocamere|altoparlanti)$/.test(p.c)) { p.t = toks(nomeQ); p.mods = new Set(); }   // nomi lunghi del catalogo: contano solo le parole pulite (senza Intel/Core/Windows…)
@@ -215,7 +223,7 @@ async function ebay() {
     cercato(p.k, !!ok[0] || (j.itemSummaries || []).some(it => modelloIntero(p, it.title || "") && !ACC.test(" " + norm(it.title) + " ")));
     await sleep(120);
   }
-  cache.cur2 = ((cache.cur2 || 0) + nf) % Math.max(1, LN.length);
+  cache.cur2 = ((cache.cur2 || 0) + nrot) % Math.max(1, LN.length);
   log("eBay (per nome, catalogo): schede", LN.length, "- questo giro", nf, "- trovati ora", nn);
   let fatti = 0, n2 = 0;
   for (const p of sub) {
