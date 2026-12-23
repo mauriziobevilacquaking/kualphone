@@ -221,10 +221,11 @@ function leggi(sp, D) {
 // schede che nessun negozio vende più (lista scritta da tools/prezzi/aggiorna.js dopo 4 ricerche a vuoto in 7+ giorni)
 let FUORI = new Set();
 // 19/12: tolto il taglio per anno (ANNO_MIN): i telefoni ancora venduti e cercati restano; escono solo se in fuori-vendita.json
-let PZ = {}, VETRINA = false;
-const PREZZATO = id => { const e = PZ["scheda:" + id]; return !!(e && e.o && e.o.some(o => o.v > 0)); };
+let PZ = {}, PZR = {}, VETRINA = false;
+// 23/12: in vetrina anche i prodotti che hanno solo offerte ricondizionate (prezzi.js, campo "r")
+const PREZZATO = id => { const e = PZ["scheda:" + id]; return !!(e && e.o && e.o.some(o => o.v > 0)) || !!(PZR["scheda:" + id] && PZR["scheda:" + id].length); };
 function applica() {
-  try { const s = fs.readFileSync(path.join(PUB, "prezzi.js"), "utf8"); PZ = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1)).p || {}; } catch (e) { PZ = {}; }
+  try { const s = fs.readFileSync(path.join(PUB, "prezzi.js"), "utf8"); const j = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1)); PZ = j.p || {}; PZR = j.r || {}; } catch (e) { PZ = {}; PZR = {}; }
   VETRINA = Object.keys(PZ).filter(k => k.startsWith("scheda:")).length >= 100;   // se i prezzi non sono arrivati (errore, blocco) non nascondo niente
   try { FUORI = new Set(rd(path.join(PUB, "fuori-vendita.json"))); } catch (e) { FUORI = new Set(); }
   const P = {};

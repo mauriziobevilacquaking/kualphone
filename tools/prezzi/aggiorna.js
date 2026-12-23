@@ -50,7 +50,7 @@ const ACC_SHOP = /gsmnet|mobiparts|cover|custodi|ricamb|accessor/i;
 // prezzo minimo credibile per categoria (sotto è quasi sempre un accessorio)
 const MINP = { telefoni: 45, telefono: 45, tv: 90, tablet: 60, portatili: 180, laptop: 180, monitor: 70, lavatrici: 180, asciugatrici: 200, frigoriferi: 150, lavastoviglie: 180, smartwatch: 20, watch: 20, cuffie: 12, buds: 12, console: 120, aspirapolvere: 40, caffe: 30, friggitrici: 30, forni: 50, rasoi: 15, spazzolini: 15, fotocamere: 90, altoparlanti: 15 };
 const GEN = /^(ii|iii|iv)$/;   // generazione del modello, scritta in numeri romani
-function match(title, price) {
+function match(title, price, ric) {   // ric: annuncio ricondizionato (costa molto meno del listino: soglia bassa)
   const lt = toks(title);
   if (!lt.length || NO.test(" " + norm(title) + " ")) return null;
   const set = new Set(lt);
@@ -60,13 +60,22 @@ function match(title, price) {
     if (!p.t.every(w => set.has(w))) continue;
     if (lt.some(w => MOD.has(w) && !p.mods.has(w))) continue;          // "16 Pro" non è il "16"
     if (lt.some((w, i) => GEN.test(w) && !p.t.includes(w) && p.t.includes(/^(mark|mk)$/.test(lt[i - 1]) ? lt[i - 2] : lt[i - 1]))) continue;   // "Bravia 7 II" non è "Bravia 7" (ma "18-55 IS II" è l'obiettivo: va bene)
-    if (p.pr && (price < p.pr * 0.45 || price > p.pr * 1.8)) continue;  // scarta accessori e prezzi assurdi
+    if (p.pr && (price < p.pr * (ric ? 0.15 : 0.45) || price > p.pr * 1.8)) continue;  // scarta accessori e prezzi assurdi
     if (p.ice && p.t.length < 2) continue;                              // nomi troppo corti: solo con il codice a barre
     if (!best || p.t.length > best.t.length) best = p;                  // il nome più specifico vince
   }
   return best;
 }
 const found = {}; // chiave prodotto -> { negozio -> offerta più economica }
+// 23/12 (Maurizio: "anche ricondizionati"): le offerte RICONDIZIONATE stanno a parte (in prezzi.js sotto "r"), mai mescolate al prezzo del nuovo
+const RICO = {}; // chiave prodotto -> { negozio -> offerta ricondizionata più economica }
+const USATO = /\busat[oa]\b|seconda mano|second ?hand|\bgrado c\b|difettos|non funzionant|per (pezzi|ricambi)|bloccat|icloud/i;
+function addR(p, o) {
+  if (!(o.v > 0) || !o.u) return;
+  o.t = o.t || NOW; o.r = 1;
+  const s = (RICO[p.k] ||= {}), cur = s[o.s];
+  if (!cur || o.v + (o.sp || 0) < cur.v + (cur.sp || 0)) s[o.s] = o;
+}
 const NOW = Date.now();
 function add(p, o) {
   if (!(o.v > 0) || !o.u) return;
@@ -503,8 +512,14 @@ async function kelkoo() {
   function usa(p, it, via) {
     const v = +(it.price ?? it.priceWithoutRebate), sp = +(it.deliveryCost || 0), ti = it.title || "", shop = it.merchant?.name || "Negozio";
     if (!(v >= (MINP[p.c] || 15))) return;
-    if (it.condition && !/^(new|unknown)$/i.test(it.condition)) return scarta("Kelkoo", "non nuovo", ti);
     if (/not_in_stock|out_of_stock|pre_order/i.test(it.availabilityStatus || "")) return scarta("Kelkoo", "non disponibile", ti);
+    const ric = /^refurbished$/i.test(it.condition || "") || /ricondizionat|rigenerat|refurbish/i.test(ti + " " + shop);
+    if (ric) {   // ricondizionato: niente usato "così com'è", niente ricambi, stesso modello
+      if (USATO.test(ti) || RICAMBIO.test(ti)) return scarta("Kelkoo", "usato o ricambio", ti);
+      if (via === "ean" && /^(telefoni|tablet|smartwatch|cuffie)$/.test(p.c)) { const tt = toks(ti).join(" "), m = [...p.mods].find(w => /^(pro|plus|max|ultra|lite|fe|mini)$/.test(w) && !tt.includes(w)); if (m) return scarta("Kelkoo", "ricondizionato: manca la versione (" + m + ")", ti); }
+      addR(p, { s: shopName(shop), v, sp, u: it.goUrl || it.offerUrl, it: !/cn|hk/i.test(it.merchant?.country || ""), ti }); conta.ric = (conta.ric || 0) + 1; return;
+    }
+    if (it.condition && !/^(new|unknown)$/i.test(it.condition)) return scarta("Kelkoo", "non nuovo", ti);
     if (via !== "nome" && (RICAMBIO.test(ti) || /ricondizionat|rigenerat|refurbish|\busat[oa]\b|grado [abc]\b|seconda mano/i.test(ti))) return scarta("Kelkoo", "ricambio o usato", ti);
     // codice a barre messo sul modello sbagliato (es. "OpenRun" sulla scheda "OpenRun Pro"): la versione deve essere nel titolo
     if (via === "ean" && /^(telefoni|tablet|smartwatch|cuffie)$/.test(p.c)) { const tt = toks(ti).join(" "), m = [...p.mods].find(w => /^(pro|plus|max|ultra|lite|fe|mini)$/.test(w) && !tt.includes(w)); if (m) return scarta("Kelkoo", "manca la versione (" + m + ")", ti); }
@@ -534,8 +549,15 @@ async function kelkoo() {
   const nomi = PROD.filter(p => !trovati.ean.has(p.k)), nn = nomi.length;
   await insieme(nomi, async p => {
     let q = String(p.q || p.n); if (q.length > 49) q = q.slice(0, 50).replace(/\s+\S*$/, "");
-    for (const it of await chiedi({ query: q, pageSize: "30" }) || []) if (match(it.title, +(it.price ?? it.priceWithoutRebate)) === p) usa(p, it, "nome");
+    for (const it of await chiedi({ query: q, pageSize: "30" }) || []) { const ric = /^refurbished$/i.test(it.condition || "") || /ricondizionat|rigenerat|refurbish/i.test(it.title || ""); if (match(it.title, +(it.price ?? it.priceWithoutRebate), ric) === p) usa(p, it, "nome"); }
   });
+  // ricondizionati dei prodotti già trovati col codice a barre (la ricerca per nome sopra li salta): telefoni, tablet, orologi, console
+  const perRic = PROD.filter(p => trovati.ean.has(p.k) && /^(telefoni|tablet|smartwatch|console)$/.test(p.c)).slice(0, 900);
+  await insieme(perRic, async p => {
+    let q = String(p.q || p.n); if (q.length > 49) q = q.slice(0, 50).replace(/\s+\S*$/, "");
+    for (const it of await chiedi({ query: q, pageSize: "30" }) || []) { if (!(/^refurbished$/i.test(it.condition || "") || /ricondizionat|rigenerat|refurbish/i.test(it.title || ""))) continue; if (match(it.title, +(it.price ?? it.priceWithoutRebate), true) === p) usa(p, it, "nome"); }
+  });
+  log("Kelkoo ricondizionati: offerte", conta.ric || 0, "- prodotti", Object.keys(RICO).length);
   log("Kelkoo nome: cercati", nn, "- offerte", conta.nome, "- prodotti", trovati.nome.size);
   log("Kelkoo: prodotti con offerta", new Set([...trovati.ean, ...trovati.nome]).size, "- errori", JSON.stringify(err));
 }
@@ -655,7 +677,7 @@ async function controlloFinale() {
       if (p && p.pr && tot < p.pr * 0.45 && (s === "eBay" || s === "AliExpress")) { togli(k, by, s, "prezzo troppo basso rispetto al listino"); continue; }
     }
   }
-  // negozi che vendono usato/ricondizionato: mai (Maurizio vuole solo nuovo)
+  // tra le offerte del NUOVO niente negozi o annunci di usato/ricondizionato (i ricondizionati veri stanno a parte, in RICO: 23/12 Maurizio li vuole)
   for (const [k, by] of Object.entries(found)) for (const s of Object.keys(by)) if (/ricondizionat|rehappy|refurb|usato|second ?hand|trendevice|swappie|backmarket|back market/i.test(s + " " + (by[s] && by[s].ti || ""))) togli(k, by, s, "negozio o annuncio di usato/ricondizionato");
   // annunci bloccati a mano o dal controllo giornaliero di Claude: tools/prezzi/bloccati.json = { "eBay|123456789012": "motivo", ... }
   let BL = {}; try { BL = JSON.parse(fs.readFileSync(path.join(__dirname, "bloccati.json"), "utf8")); } catch (e) {}
@@ -770,10 +792,21 @@ async function controlloFinale() {
   try {
     for (const k of keys) delete RIC[k];
     fs.writeFileSync(RIC_F, JSON.stringify(RIC));
-    const fuori = Object.entries(RIC).filter(([k, r]) => k.startsWith("scheda:") && r.n >= 4 && (r.u - r.t) >= 7 * 864e5).map(([k]) => k.slice(7)).sort();
+    const fuori = Object.entries(RIC).filter(([k, r]) => k.startsWith("scheda:") && !RICO[k] && r.n >= 4 && (r.u - r.t) >= 7 * 864e5).map(([k]) => k.slice(7)).sort();
     fs.writeFileSync(path.join(ROOT, "public", "data", "fuori-vendita.json"), JSON.stringify(fuori));
     log("Schede cercate a vuoto:", Object.keys(RIC).length, "- fuori vendita (4+ ricerche a vuoto in 7+ giorni):", fuori.length);
   } catch (e) { log("registro ricerche: errore", e.message); }
-  fs.writeFileSync(OUT_F, "window.KP_PREZZI=" + JSON.stringify({ agg: new Date().toISOString(), p: out }) + ";\n");
+  // ricondizionati: tolti se bloccati, se costano più del nuovo, o se costano meno del 20% del nuovo (quasi sempre errori)
+  const R = {}; let rt = 0, rb = 0;
+  let BLR = {}; try { BLR = JSON.parse(fs.readFileSync(path.join(__dirname, "bloccati.json"), "utf8")); } catch (e) {}
+  for (const [k, by] of Object.entries(RICO)) {
+    const nuovo = out[k] && out[k].o.length ? Math.min(...out[k].o.map(x => x.v + x.sp)) : 0;
+    const L = Object.values(by).filter(o => { const id = o.s + "|" + (String(o.u).match(/(\d{9,19})/) || [, o.u])[1], tot = o.v + (o.sp || 0);
+      if (BLR[id] || BLR[id + "|" + k] || (nuovo && (tot >= nuovo * 0.98 || tot < nuovo * 0.2))) { rb++; scarta(o.s, "ricondizionato: bloccato o prezzo fuori misura", o.ti); return false; } return true; })
+      .sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0))).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, t: new Date(x.t || NOW).toISOString().slice(0, 16), ti: String(x.ti || "").slice(0, 120) }));
+    if (L.length) { R[k] = L; rt += L.length; }
+  }
+  log("Ricondizionati: prodotti", Object.keys(R).length, "- offerte", rt, "- tolte", rb);
+  fs.writeFileSync(OUT_F, "window.KP_PREZZI=" + JSON.stringify({ agg: new Date().toISOString(), p: out, r: R }) + ";\n");
   log("Prodotti con prezzi veri:", keys.length, "su", CAT.length);
 })();
