@@ -1,27 +1,26 @@
 {
- "agg": "2026-12-23T11:19:49.089Z",
- "totale_scartati": 28796,
+ "agg": "2026-12-23T13:41:58.952Z",
+ "totale_scartati": 28976,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 58,
-  "eBay | annuncio: venditore con poche recensioni": 24,
-  "eBay | nome: modello diverso": 314,
-  "eBay | nome: marca assente": 12,
-  "eBay | nome: titolo da accessorio/usato": 5,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 6,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 186,
+  "eBay | annuncio: venditore con poche recensioni": 20,
+  "eBay | nome: titolo da accessorio/usato": 323,
+  "eBay | nome: modello diverso": 618,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 55,
+  "eBay | nome: marca assente": 41,
   "Xiaomi IT | non disponibile": 576,
   "Xiaomi IT | nessun prodotto del catalogo": 360,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 12,
-  "Honor IT | nessun prodotto del catalogo": 101,
+  "Honor IT | nessun prodotto del catalogo": 102,
   "Honor IT | non disponibile": 111,
   "Honor IT | accessorio o ricambio": 3,
   "LG IT | nessun prodotto del catalogo": 376,
   "LG IT | non disponibile": 162,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
-  "GSMnet IT | negozio di accessori": 25864,
-  "Kelkoo | ricambio o usato": 59,
-  "Kelkoo | non nuovo": 351,
+  "GSMnet IT | negozio di accessori": 25607,
+  "Kelkoo | ricambio o usato": 22,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
@@ -36,7 +35,7 @@
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: esaurito": 17,
-  "eBay | verifica: spedito dall'estero": 35,
+  "eBay | verifica: spedito dall'estero": 39,
   "eBay | verifica: venditore con feedback sotto il 98%": 9,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 10,
@@ -48,17 +47,15 @@
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 10,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
-  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 5,
   "eBay | controllo finale: bloccato: iPhone 12 Pro usato (Grado B), non nuovo": 1,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
@@ -87,45 +84,45 @@
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
    "SAMSUNG A266 GALAXY A26 5G DUAL SIM 6.7\" OCTA CORE 128GB MEMORIA ESPANDIBILE RAM",
+   "SAMSUNG A266 GALAXY A26 5G DUAL SIM 6.7\" OCTA CORE 256GB MEMORIA ESPANDIBILE RAM",
+   "Samsung Galaxy A26 17 cm (6.7 ) Hybrid Dual SIM Android 15 5G USB Type-C 8 GB 25",
    "Samsung Galaxy S25 FE S731 5G Dual Sim 8GB RAM 256GB - Icy Blue",
-   "SAMSUNG S731 GALAXY S25 FE 5G DUAL SIM 6.7\" OCTA CORE 256GB RAM 8GB 5G EUROPA JE",
-   "SAMSUNG S731 GALAXY S25 FE 5G DUAL SIM 6.7\" OCTA CORE 256GB RAM 8GB 5G ITALIA JE",
-   "SAMSUNG S731 GALAXY S25 FE 5G DUAL SIM 6.7\" OCTA CORE 256GB RAM 8GB 5G TIM NAVY"
+   "SAMSUNG S731 GALAXY S25 FE 5G DUAL SIM 6.7\" OCTA CORE 256GB RAM 8GB 5G EUROPA JE"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
    "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
-  ],
-  "eBay | nome: modello diverso": [
-   "Lenovo Yoga 7i Notebook Convertibile 2-in-1 14\" Ram 16 GB Memoria 512 GB - Windo",
-   "Lenovo Yoga Slim 7 notebook 14\" WUXGA OLED, Intel Core Ultra 7 256V, 16 GB RAM,",
-   "Lenovo Yoga 7 2-in-1 16ILL10 PC Ultra 5 226V (2 in 1) 16\" Notebook 83JT0000US",
-   "Notebook Lenovo Yoga Slim 7 14IPH11",
-   "Notebook Lenovo Yoga 7 2-in-1 16AGP11 16'' AMD Ryzen AI 7 16GB 512GB SSD Windows"
-  ],
-  "eBay | nome: marca assente": [
-   "2 in 1 Notebook 14\" YOGA BOOK 9 14IAH10 ( Intel Core Ultra 7 255H 32GB 1TB ) Ti",
-   "Notebook YOGA SLIM 7 14IPH11 83QM0071IX 16/512GB",
-   "Yoga Slim 7x Copilot+ PC il primo Next Gen AI PC Notebook 14.5 16GB 1TB Nero",
-   "Notebook 15,3\" IDEAPAD SLIM 3 15IWC11 ( Intel Core 5 315 8GB 512GB ) Cosmic blu",
-   "2 in 1 Notebook 14\" YOGA BOOK 9 14IAH10 ( Intel Core Ultra 7 255H 32GB 1TB ) Ti"
+   "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom",
+   "Apple iPhone 15 Pro Max - 256GB - Titanio Nero (Sbloccato)",
+   "Apple iPhone 15 Pro Max - 256GB - Titanio Nero (Sbloccato)"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Lenovo IdeaPad 3-15ITL6 82H802KSUK 15.6\" LED LCD Notebook Pantalla FHD Pantalla 30P",
-   "Original LCD Display für Samsung Galaxy Book Flex2 13 3 FHD Service Pack",
-   "Pantalla táctil LCD de 13\" con bisagra Samsung Galaxy Book Flex NP930QCG BA96-07809A FHD",
-   "Pantalla táctil LCD Samsung Galaxy Book Flex NT930QCG FHD 13,3\" montaje pantalla",
-   "Repuesto: Lenovo 13.3 Screen for Yoga 13, Display, sin tacto, 18200773, NUEVO"
+   "LCD APPLE IPHONE 15 PRO MAX ORIGINALE SERVICE-PACK",
+   "LCD APPLE IPHONE 15 PRO MAX NERO (SOFT OLED)",
+   "LCD APPLE IPHONE 15 PRO MAX NERO (SOFT OLED 120Hz) AUTODIAGNOSTICABILE",
+   "LCD APPLE IPHONE 15 PRO ORIGINALE SERVICE-PACK",
+   "LCD APPLE IPHONE 15 PRO NERO (SOFT OLED 120Hz) AUTODIAGNOSTICABILE"
+  ],
+  "eBay | nome: modello diverso": [
+   "Apple iPhone 15 Pro Max 6,7\" Retina 256GB Titan Natur Smartphone 2023 Neu OVP",
+   "Apple iPhone 13 Pro Max 128GB Graphite iOS Smartphone 6,7 Zoll",
+   "Apple iPhone 13 Pro Max 512GB Sierrablau - Neu in OVP",
+   "Apple iPhone 13 Pro Max 1TB Alpingrün - Neu in OVP",
+   "Apple iPhone 13 Pro Max 512GB Graphite iOS Smartphone 6,7 Zoll"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   " Lenovo ThinkBook 15 G2 ITL 20VE00FNGE Core i7-1165G7 16Gb 512SSD FHD W10P OVP ",
-   "ASUS Zenbook S 14 UX5406SA-PV530W 14 Zoll Laptop Intel Core Ultra 7 258V 32 G...",
-   "ASUS Zenbook Duo 14 UX8407AA-SN470X 14 Zoll Touch Laptop Intel Core Ultra 9 3...",
-   "Lenovo ThinkPad T14 Gen. 3 (Intel), Intel Core i5-1235U, 8 GB, 256GB LTE W10P",
-   "Lenovo Chromebook 15ITN10 15.3 Zoll Laptop Intel N-Reihe N150 4 GB RAM 128 GB..."
+   "Neu Apple iPhone 15 Pro Max 256GB/512GB Ohne Vertrag Handy Dual SIM Smartphone",
+   "Apple iPhone 14 Plus 256GB 6.7\" Midnight ITA MQ533QL/A",
+   "Apple iPhone 14 Plus 256GB 6.7\" Midnight ITA MQ533QL/A",
+   "Versiegelt Neu Apple iPhone 13 Pro Max (5G) Smartphone 128GB 256GB -Ohne Vertrag",
+   "Neu Versiegelt Apple iPhone 13 Pro Max (5G) 256GB Smartphone - Netlock entsperrt"
+  ],
+  "eBay | nome: marca assente": [
+   "SIM-Lock-freies Mobiltelefon GALAXY XCOVER7 PRO ENTERPRISE EDITION 5G 128GB",
+   "Smartphone 6,59\" RENO15 5G Aurora white ( 512GB Ram 8GB Batteria 6500mAh ) 1100",
+   "Smartphone 6,57\" RENO16 FS 5G Purple black ( 512GB Ram 8GB Batteria 6500mAh ) 1",
+   "Galaxy S21 FE 5G Smartphone Android 128GB SIM Free Display 6.4 Dynamic AMOLED 2X",
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -203,11 +200,11 @@
    "Frigorifero Multidoor | Classe E, 600L | Total No Frost, Cassetto Fresh Switch, Ripiani in"
   ],
   "GSMnet IT | negozio di accessori": [
-   "Custodia per Oppo Reno15 FS / Reno15 F, Techsuit, Magskin Book, Nera",
-   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Verde Scuro",
-   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola",
-   "Custodia per Xiaomi Poco M8 Pro / Redmi Note 15 Pro+ 5G, Techsuit, eFold, Nera"
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro",
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Rossa",
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Verde Scuro",
+   "Custodia per Oppo Reno15 FS / Reno15 F, Techsuit, Magskin Book, Nera"
   ],
   "Kelkoo | ricambio o usato": [
    "Amazfit Bip 6 Black 5 cm (1.97'') AMOLED Digitale 390 x 450 Pixel Touch screen Nero GPS (s",
@@ -215,13 +212,6 @@
    "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
    "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
    "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
-  ],
-  "Kelkoo | non nuovo": [
-   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
-   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
-   "Galaxy S25 Ultra Ricondizionato 1 TB Titanium Black 1 TB Titanium Black Smartphone > Samsu",
-   "Galaxy Z flip 4 5G Ricondizionato 256 GB Graphite 256 GB Graphite Smartphone > Samsung Ric",
-   "Galaxy Fold 4 5G Ricondizionato 256 GB Oro 256 GB Oro Smartphone > Samsung Ricondizionati"
   ],
   "Kelkoo | manca la versione (lite)": [
    "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
@@ -371,7 +361,6 @@
    "Philips 43bfl2214 digital signage tv display 108 cm 43 \" (4k uhd, 3...",
    "Samsung odyssey s32bg750n 81cm (32\") 4kuhd curved monitor hdmi/dp/u..."
   ],
-  "Shopricondizionati.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Indesit Frigorifero 2 Porte In D 2040 E Classe E 205 Lt-bianco"
   ],
@@ -385,7 +374,6 @@
    "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
   "eBay | controllo finale: bloccato: iPhone 12 Pro usato (Grado B), non nuovo": [
    "Apple iPhone 12 Pro 256GB Blu Pacifico 5G Sbloccato Grado B"
   ],
