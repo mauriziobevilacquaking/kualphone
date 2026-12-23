@@ -34,8 +34,6 @@
 /categoria/scopa/ /catalogo/aspirapolvere/ 301
 /aiuto/:k/ /guide/:k/ 301
 /aiuto/:k /guide/:k/ 301
-/migliori-sotto/200 /migliori-sotto/300/ 301
-/migliori-sotto/200/ /migliori-sotto/300/ 301
 /scheda/:k/ /prodotto/:k/ 301
 /scheda/:k /prodotto/:k/ 301
 /confronto/redmi-note-17-pro-vs-redmi-note-15-5g/ /confronto/redmi-note-15-5g-vs-redmi-note-17-pro/ 301
