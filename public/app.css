@@ -496,9 +496,10 @@ textarea{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;border:1px solid va
 .hist2{height:64px;margin-top:12px}
 #budr::-webkit-slider-thumb{width:32px;height:32px;border-width:6px;margin-top:16px}
 .budb.budm{background:var(--card);border:1px solid var(--line);color:var(--ink);margin:0 0 6px;padding:12px 14px;box-shadow:0 6px 18px #14142b12}
+.esb .esi{font-size:26px}.esb{background:light-dark(#effbf6,#12352a)!important;border-color:var(--good)!important;margin-bottom:12px!important}
 .budb.budm em{color:var(--hot);font-weight:800;opacity:1}
 .budb.budm small{color:var(--soft);opacity:1}
-@media(max-width:560px){.cat{min-width:60px;font-size:12.5px}.cico{width:44px;height:44px;border-radius:8px}.ht h1{font-size:27px}}
+@media(max-width:560px){.cat{min-width:60px;flex:none;padding-left:4px;padding-right:4px;font-size:12.5px}.cico{width:44px;height:44px;border-radius:8px}.ht h1{font-size:27px}}
 
 /* carosello offerte con sfondi sfumati */
 .sech{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
