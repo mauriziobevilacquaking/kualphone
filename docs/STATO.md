@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 23/12 ore 14:50 – Verifica finale
+- Sito vero: nel riquadro prezzi di HONOR 400 c'è "Store ufficiale HONOR" con il link Awin.
+- "Prezzi veri" delle 11:00 finito bene; dopo la ricostruzione le pagine prodotto sono 6.658: nessuna persa.
+- Da fare: mail ad Alessandro con i link (serve il sì di Maurizio), post HONOR, numeri il 28/12.
+
 ## 23/12 ore 12:45 – Controllo pagine ricreate
 - Sul sito vero: `/prodotto/indesit-…/` apre la scheda e il vecchio `/scheda/…` porta lì. Sitemap reinviata in Search Console (15.817 pagine rilevate).
 - HONOR: il tasto mancava sui telefoni con prezzi veri (HONOR 400): corretto (`pzPop`), in costruzione. Da verificare sul sito.
