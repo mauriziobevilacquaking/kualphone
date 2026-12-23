@@ -34,8 +34,11 @@ site = json.load(open(os.path.join(ROOT, 'config.json')))['site']
 def alt(p):
     return ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{site}{"" if l == "it" else "/" + l}{p}"/>' for l in ['it'] + LANGS)
 out = ['<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+# pagine "quale comprare" (SFIDE in src/prototipo.html): solo in italiano, quindi fuori dalla sitemap delle lingue
+SOLO_IT = set(re.findall(r'^"([a-z0-9-]+)":\{t:"', open(os.path.join(ROOT, 'src/prototipo.html'), encoding='utf8').read(), re.M))
 for u in dict.fromkeys(urls):
     p = u[len(site):] or '/'
+    if p.startswith('/come-scegliere/') and p.strip('/').split('/')[-1] in SOLO_IT: continue
     for l in ['it'] + LANGS:
         out.append(f'<url><loc>{site}{"" if l == "it" else "/" + l}{p}</loc>{alt(p)}</url>')
 open(os.path.join(ROOT, 'public/sitemap-lingue.xml'), 'w', encoding='utf8').write('\n'.join(out) + '\n</urlset>\n')

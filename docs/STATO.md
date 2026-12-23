@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 23/12 pomeriggio – 10 pagine "Quale comprare" (Traffik)
+- Nuove pagine `/come-scegliere/<nome>/` da `SFIDE` in `src/prototipo.html`: Galaxy A57/A37, iPhone 17/16/16e, S26/S26 FE/S25, iPhone 18 Pro/Pro Max, TV 65 TCL, TV 55 Mini LED, lavatrici 9/11/13 kg, frigoriferi Samsung, macchine caffè in grani, tablet Samsung. Testo scritto a mano, dati dalle schede; prezzi sempre da `prezzi.js`, con data e ora e link diretto ai negozi.
+- Le 25 schede di quei prodotti hanno il riquadro "Fa per te?" (`sfBox`) con il link alla pagina. Link da home, guide, classifiche e blog.
+- Solo in italiano: fuori da `sitemap-lingue.xml` (`SOLO_IT` in `tools/lang/i18n-build.py`).
+- Misura: Search Console il 28/12, il 4/1 e l'11/1. Pagina con impressioni e posizione 8-20 = migliorare; zero impressioni dopo 3 settimane = cambiare tema.
+- Annunci a pagamento: NON partire senza il permesso scritto di eBay (il traffico a pagamento richiede approvazione) e di Kelkoo.
+
 ## 23/12 pranzo – Store ufficiale HONOR nelle schede
 - HONOR ha approvato (mail di A. Meneghelli, 23/12). Link Awin 28533 in `honRow()` (`src/prototipo.html`): compare sopra Amazon per ogni prodotto HONOR, senza prezzo (manca l'accesso al loro elenco prodotti). Provato: il link arriva su honor.com/it e porta il nostro codice.
 - Visto il 23/12: sulla pagina HONOR 400 il tasto dice "Ricevi notifica" (forse non in vendita): ricontrollare.
