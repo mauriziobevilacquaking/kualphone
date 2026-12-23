@@ -564,3 +564,4 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - `feed-kelkoo.js`: 8 negozi in più (vedi DECISIONI 23/12). Workflow manuale "Prova Kelkoo" per vedere cosa c'è nei feed.
 - Da fare: categorie climatizzatori e stampanti (Kelkoo le ha).
 - 23/12 08:45: regola negozi allargata (FIDATI in feed-kelkoo.js): attesi ~6.000 prodotti in più dal giro delle 10:17 italiane. Verifica programmata alle 11:50.
+- 23/12 12:00 verifica: giro Prezzi veri 09:29 UTC riuscito (86 min, di cui 53 a ricostruire le pagine: limite 120, da tenere d'occhio). Schede dei negozi 7.483 → 15.222; prodotti nelle liste 8.890 → 16.696 (frigoriferi 2.927, portatili 1.826, cuffie 1.530, lavastoviglie 1.409, monitor 1.304, lavatrici 1.212, TV 1.048). Console 3: le bundle tolte dalle schede della console sola; PS5 arrivano quando eBay le cerca (giro completo del catalogo ~2 giorni). Repo .git 875 MB.
