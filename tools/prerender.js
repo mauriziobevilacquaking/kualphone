@@ -93,7 +93,8 @@ function seoPagina(x){
  else if(/^\/come-scegliere\/[^/]+\/$/.test(u)){x.title=TT(`${t} | KualPhone`,`${t}: la guida | KualPhone`);if(x.meta)x.desc=cap(x.meta,158)}
  else if(/^\/confronto\/[^/]+\/$/.test(u)){x.title=TT(`${t}: confronto prezzi e caratteristiche | KualPhone`,`${t}: confronto | KualPhone`)}
  else if(u==="/blog/"){x.title="Blog KualPhone: articoli su telefoni, TV e SIM";if(x.meta)x.desc=cap(x.meta,158)}
- else if(u==="/sim/"){x.title="Offerte SIM: confronta giga, 5G e prezzo | KualPhone"}
+ else if(u==="/sim/"){x.title="Offerte SIM ed eSIM: giga, 5G e prezzo | KualPhone"}
+ else if(u==="/esim/"){x.title="eSIM per viaggiare: prezzi e giga a confronto | KualPhone";if(x.meta)x.desc=cap(x.meta,158)}
 }
 const DESCR=(()=>{const D={},g={};for(const id in PD){D[id]=descScheda(id);(g[D[id]]||=[]).push(id)}
  for(const L of Object.values(g))if(L.length>1)for(const id of L){const x=PD[id],c=x.code&&x.code.length<=22?x.code:id.slice(-12);D[id]=descScheda(id,` (${c})`)}

@@ -1,5 +1,8 @@
 # KualPhone – stato del progetto
 
+## 23/12 mattina (5) – eSIM in vista (richiesta di Maurizio)
+- Nuova pagina `/esim/` (`esimPage()`). Ci portano: voce in alto e riquadro nella home (`esimBan()`), riquadro tra le categorie (`ESIMT`), riquadro in cima a `/sim/`. Menu e titolo ora "SIM/eSIM" e "Offerte SIM ed eSIM".
+
 ## 23/12 mattina (4) – colori menu e foto categoria (segnalati da Maurizio)
 - Tasto "Scansiona" ora corallo (`CIC.scan`): prima era verde come "SIM".
 - Foto "Casse e soundbar" sparita da Icecat (404): sostituita con `CATFOTO`; `tools/icecat/importa.js` ora sceglie solo foto che rispondono (da vedere al primo catalogo, lunedì 28/12).
