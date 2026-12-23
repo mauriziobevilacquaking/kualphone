@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 23/12 pranzo – Store ufficiale HONOR nelle schede
+- HONOR ha approvato (mail di A. Meneghelli, 23/12). Link Awin 28533 in `honRow()` (`src/prototipo.html`): compare sopra Amazon per ogni prodotto HONOR, senza prezzo (manca l'accesso al loro elenco prodotti). Provato: il link arriva su honor.com/it e porta il nostro codice.
+- Visto il 23/12: sulla pagina HONOR 400 il tasto dice "Ricevi notifica" (forse non in vendita): ricontrollare.
+- Da fare: controllare sul sito vero; mandare ad Alessandro i link delle pagine (serve il sì di Maurizio); chiedere il feed; post HONOR in Metricool.
+
 ## 23/12 pranzo – Traffico crollato: 5.000 pagine prodotto ricreate
 - Search Console: picco il 14/12 (circa 1.300 visualizzazioni al giorno), quasi zero dal 17/12. 65 clic in 28 giorni.
 - Guasto trovato: dal 19/12 `prerender.js` creava solo le pagine raggiunte dai link. Migliaia di indirizzi `/prodotto/` mostravano la home (canonical sulla home) e i vecchi `/scheda/` finivano su `/categorie/`.
