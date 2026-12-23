@@ -133,7 +133,11 @@ const isL=t=>!!(t.offers&&t.offers[0]&&t.offers[0].est);
 const suS=t=>isL(t)?(t.offers[0].est===1?"di listino":"indicativo"):"su "+t.offers[0].s;
 const nNeg=t=>isL(t)?"":t.offers.length+" negozi";
 // Solo negozi con affiliazione attiva (regola di tools/test.js). Aggiungere qui un negozio solo dopo l'approvazione e dopo averlo verificato.
-const amzRow=n=>`<div class="offer sto amz"><span class="sb amzb" aria-hidden="true">a</span><span><b>Amazon.it</b><br><span class="tag ita">🇮🇹 Italia</span> <span class="tag fast">🚚 Consegna veloce con Prime, dove disponibile</span><br><span class="st">Prezzo di oggi sul sito di Amazon</span></span><a class="btn" ${ext("Amazon",n)} style="padding:9px 14px">Vedi su Amazon</a></div>`;
+// Store ufficiale HONOR: programma Awin 28533 approvato il 23/12. Senza prezzo finché non c'è il loro elenco prodotti.
+const HONP={"honor 400":"phones/honor-400/","honor magic7 lite":"phones/honor-magic7-lite/"};
+const honUrl=n=>"https://www.awin1.com/cread.php?awinmid=28533&awinaffid=3180851&ued="+encodeURIComponent("https://www.honor.com/it/"+(HONP[n.toLowerCase()]||""));
+const honRow=n=>/^honor /i.test(n)?`<div class="offer sto"><span class="sb" aria-hidden="true">H</span><span><b>Store ufficiale HONOR</b><br><span class="tag ita">🇮🇹 Italia</span><br><span class="st">Prezzo di oggi sul sito HONOR</span></span><a class="btn" ${ext("HONOR",n,honUrl(n))} style="padding:9px 14px">Vai allo store</a></div>`:"";
+const amzRow=n=>honRow(n)+`<div class="offer sto amz"><span class="sb amzb" aria-hidden="true">a</span><span><b>Amazon.it</b><br><span class="tag ita">🇮🇹 Italia</span> <span class="tag fast">🚚 Consegna veloce con Prime, dove disponibile</span><br><span class="st">Prezzo di oggi sul sito di Amazon</span></span><a class="btn" ${ext("Amazon",n)} style="padding:9px 14px">Vedi su Amazon</a></div>`;
 const ebRow=n=>`<div class="offer sto"><span class="sb" aria-hidden="true">e</span><span><b>eBay</b><br><span class="st">Il prezzo di oggi, anche usato</span></span><a class="btn ghost" ${ext("eBay",n)} style="padding:9px 14px">Apri</a></div>`;
 const storeRows=n=>amzRow(n)+ebRow(n);
 const lstRow=(t,n)=>storeRows(n)+`<p class="st" style="margin:8px 0 0">${t.offers[0].est===1?`${t.pr} € è il prezzo di listino al lancio: di solito oggi costa meno.`:`${t.pr} € è un prezzo indicativo, non ancora verificato: quello vero lo vedi sul negozio.`}</p>`;
