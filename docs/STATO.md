@@ -1,5 +1,8 @@
 # KualPhone – stato del progetto
 
+## 23/12 sera – Bing non riceveva niente: riparato
+- "IndexNow" era verde ma dal 20/12 mandava 0 indirizzi: il sito risponde 403 ai server di GitHub. Ora `tools/indexnow.py` legge le sitemap dal repo e si ferma con errore se sono vuote. Per mandare tutto: avvio a mano con `tutte`.
+
 ## 23/12 sera – altre 7 pagine "Quale comprare" (Traffik)
 - Anticipate dal calendario: Redmi Note 17 5G/Pro/Pro Max, Xiaomi 17T/17T Pro, Honor Magic8 Lite/Motorola Edge 70 Fusion, Watch9/Watch Ultra2, LG OLED B6/G6, Rowenta X-Force Flex, Canon R100/R50. In tutto 17 pagine in `SFIDE`.
 - Dati mancanti nelle nostre schede (Redmi, Xiaomi 17T, LG) presi da mi.com/it, titoli dei negozi e stampa: ricontrollare se arriva la scheda completa.

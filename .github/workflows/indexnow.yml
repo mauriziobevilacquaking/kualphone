@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
+    inputs:
+      tutte:
+        description: Manda tutte le pagine
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -11,22 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/indexnow.py
+            public/sitemap-*.xml
+          sparse-checkout-cone-mode: false
       - name: Invia gli indirizzi della sitemap a IndexNow
-        run: |
-          set -e
-          HOST=kualphone.com
-          KEY=11c61cd4807073b106e5cfcf4e780061
-          : > urls.txt
-          for s in prodotti categorie guide pagine lingue; do
-            curl -fsS "https://$HOST/sitemap-$s.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' >> urls.txt || true
-          done
-          sort -u urls.txt | head -9000 > u.txt
-          echo "Indirizzi: $(wc -l < u.txt)"
-          python3 - <<'PY'
-          import json
-          urls=[l.strip() for l in open('u.txt') if l.strip()]
-          json.dump({"host":"kualphone.com","key":"11c61cd4807073b106e5cfcf4e780061","keyLocation":"https://kualphone.com/11c61cd4807073b106e5cfcf4e780061.txt","urlList":urls},open('body.json','w'))
-          PY
-          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/IndexNow -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
-          echo "Risposta IndexNow: $code"; cat resp.txt
-          [ "$code" = "200" ] || [ "$code" = "202" ]
+        env:
+          TUTTE: ${{ inputs.tutte && '1' || '0' }}
+        run: python3 tools/indexnow.py
