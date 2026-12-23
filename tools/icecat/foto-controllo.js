@@ -29,3 +29,4 @@ const SEMPRE=new Set(["telefono:oppo-reno-15-f"]);
  rows.forEach(([k,f],i)=>{execFileSync("convert",["(","-size","180x156","-gravity","center","-pointsize","13","caption:"+i+" "+k,")",...f,"+append",`/tmp/i/r${i}.png`])});
  for(let i=0;i<rows.length;i+=9)execFileSync("convert",[...rows.slice(i,i+9).map((_,j)=>`/tmp/i/r${i+j}.png`),"-append","-quality","80",`ctl/${String(i/9).padStart(2,"0")}.jpg`]);
  fs.writeFileSync("ctl/c.json",JSON.stringify(out,null,1))})();
+// giro 1798013555
