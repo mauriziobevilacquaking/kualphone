@@ -591,3 +591,4 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Schede sovrapposte: le schede fuori categoria non avevano un indirizzo proprio e si coprivano tra loro. Corretto in `tools/slug/genera.js` (gli indirizzi di `assegnati.json` valgono per tutte le schede).
 - Indirizzo /prodotto/ inesistente: ora risponde 404 con noindex (prima: copia della home con "ok").
 - Dopo la costruzione: controllare /prodotto/cuffie-da-gaming-hyperx-cloud-stinger-2-6h9b5aa/ e -6h9b6aa/.
+- 23/12 17:45: costruzione riuscita (50af94b6b7); le due cuffie hanno pagine separate; indirizzo inesistente dà errore di pagina non trovata (verificato dal web, codice esatto non leggibile da qui).
