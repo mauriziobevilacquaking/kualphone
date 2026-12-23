@@ -1,5 +1,9 @@
 # KualPhone – stato del progetto
 
+## 23/12 ore 09:50 – primo giro prezzi dopo la modifica: riuscito
+- "Prezzi veri" delle 08:24 riuscito in 61 minuti, prezzi online, "Controllo sito vero" ok. Pubblicato in "solo dati" perché il sito era cambiato nel frattempo; pagine ricostruite da sole subito dopo.
+- Il caso "pagine fallite, prezzi pubblicati lo stesso" non si è ancora presentato: non provato dal vivo.
+
 ## 23/12 mattina (6) – Foto sbagliate: corrette e bloccate
 - Guardate a vista le foto dei 144 prodotti scelti: 37 da scartare (ricambi, altro modello, scatole, pubblicità). Ora 117 hanno una foto giusta, 27 restano col disegno perché non c'è una foto sicura.
 - `tools/icecat/foto-scelte.json`: `scelte` (vince su tutto) e `rifiutate` (mai più usate, con il motivo). `foto-old.py` non confonde più i modelli (Balance/Balance 2, Band 9/Band 9 Pro, X20/X20+).
