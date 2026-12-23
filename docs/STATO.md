@@ -3,7 +3,7 @@
 ## 23/12 mattina – Guardiano automatico e prezzi più robusti
 - `prezzi.yml`: se le pagine non si ricostruiscono, i prezzi escono lo stesso (solo dati) e il giro risulta fallito alla fine, così il guardiano lo vede.
 - `prerender.js`: il rimando `/migliori-sotto/200/` → 300 c'è solo se la pagina dei 200 non esiste (faceva fallire "Controllo sito vero").
-- Compiti programmati di Claude (ok di Maurizio, 23/12): Guardiano (08:10 e 20:10), Report del lunedì (08:47), oltre al Controllo offerte (07:33).
+- Compiti programmati di Claude (ok di Maurizio, 23/12): Guardiano (08:10 e 20:10), oltre al Controllo offerte (07:33). Report del lunedì: proposto, non ancora attivo.
 - In attesa: risposta a HONOR (testo pronto, manca il sì di Maurizio), dati di pagamento AdSense (Maurizio), revisione AdSense (Google), invito Awin Simbye.
 
 ## 22/12 sera – Prezzi fermi: corretto
