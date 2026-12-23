@@ -961,8 +961,18 @@ function simTop(){const A=((window.KP_SIM&&window.KP_SIM.o)||[]).map(simParse).c
   ["Il credito rimasto si perde?","Con la portabilità puoi chiedere il trasferimento del credito residuo: di solito c'è un piccolo costo e non valgono i bonus in omaggio."],
   ["Perché alcune offerte non sono per tutti?","Molti prezzi bassi valgono solo se arrivi da certi operatori: sotto ogni offerta c'è scritto chi può attivarla."]];
  return[box,`<h2 style="margin-top:24px">Domande sulle SIM</h2>${faqH(faq)}`]}
+// eSIM da viaggio Simbye (Awin 107814, approvato 23/12/2026). Prezzi letti a mano dal sito ufficiale il giorno ESIMV:
+// dopo 45 giorni i prezzi spariscono da soli e resta solo il link. min = piano da 1 GB per 7 giorni, m5 = 5 GB per 30 giorni.
+const ESIMV="2026-12-23";
+const ESIMX=[["🇺🇸","Stati Uniti, Canada e Messico","esim-north-america",5.95,17.95],["🇬🇧","Regno Unito","uk-data-esim",1.95,6.95],["🇹🇷","Turchia","esim-turkey",1.95,6.95],["🇯🇵","Giappone","esim-japan",1.95,7.95],["🇪🇺","Europa, 38 paesi","europe-data-esim",4.95,9.95]];
+const ESIML=h=>"https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3180851&ued="+encodeURIComponent("https://simbye.com/it/products/"+h);
+function esimBox(){const ok=(Date.now()-new Date(ESIMV))/864e5<=45,e=v=>v.toFixed(2).replace(".",",")+" €";
+ return `<div class="box" style="margin-top:24px"><h2 style="margin-top:0">eSIM per viaggiare</h2><p class="st" style="margin:-6px 0 10px">Internet all'estero senza cambiare SIM: la installi prima di partire e il tuo numero resta attivo.</p>
+ ${ESIMX.map(([b,n,h,min,m5])=>`<div class="offer"><span><b>${b} <span>${n}</span></b>${ok?`<br><span class="st">1 GB per 7 giorni: ${e(min)}</span><br><span class="st">5 GB per 30 giorni: ${e(m5)}</span>`:""}</span><span></span><a class="btn ghost" href="${esc(ESIML(h))}" target="_blank" rel="noopener sponsored nofollow" style="padding:9px 14px">Vedi</a></div>`).join("")}
+ <p class="st" style="margin:10px 0 0">Nei paesi dell'Unione Europea di solito basta la tua SIM italiana. Il telefono deve essere compatibile con le eSIM. Solo internet, senza chiamate né SMS.</p>
+ <p class="st" style="margin:8px 0 0">Venduta da Simbye.${ok?` <span>Prezzi controllati il ${ESIMV.split("-").reverse().join("/")}.</span>`:""} <span>Se compri da questi link riceviamo una commissione, senza costi in più per te.</span></p></div>`}
 function simPage(){const [box,faq]=simTop();
- return top("sim","Offerte SIM","Iliad, Fastweb, TIM, Vodafone, WindTre, Very, ho., Kena, PosteMobile, CoopVoce, Optima e Lyca: giga, prezzo e chi può averle.")+`<main class="g"><div class="wrap">${box}${simReal()||`<p class="empty">Offerte in aggiornamento, torna tra poco.</p>`}${faq}</div></main>`}
+ return top("sim","Offerte SIM","Iliad, Fastweb, TIM, Vodafone, WindTre, Very, ho., Kena, PosteMobile, CoopVoce, Optima e Lyca: giga, prezzo e chi può averle.")+`<main class="g"><div class="wrap">${box}${simReal()||`<p class="empty">Offerte in aggiornamento, torna tra poco.</p>`}${esimBox()}${faq}</div></main>`}
 
 const ILL={test:`<svg viewBox="0 0 64 64" width="62" height="62"><rect x="16" y="6" width="30" height="52" rx="7" fill="#fff"/><rect x="19" y="11" width="24" height="40" rx="4" fill="#efe7ff"/><circle cx="31" cy="31" r="10" fill="#7b4dff"/><path d="M26 31l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffe066"/><circle cx="10" cy="46" r="3" fill="#ffe066"/></svg>`,
 bolt:`<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="30" cy="32" r="23" fill="#fff" opacity=".22"/><path d="M34 5L15 36h13l-4 23 21-33H33z" fill="#ffe066" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(41 38) rotate(-12)"><rect width="19" height="15" rx="4" fill="#fff"/><text x="9.5" y="11.5" text-anchor="middle" font-size="11" font-weight="800" fill="#ff4d8d" font-family="sans-serif">%</text></g></svg>`,
