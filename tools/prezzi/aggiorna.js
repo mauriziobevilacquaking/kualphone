@@ -33,8 +33,15 @@ const norm = s => String(s || "").toLowerCase().replace(/(^|[^a-z0-9])(\d{1,2})\
 const toks = s => norm(s).split(" ").filter(Boolean);
 const MOD = new Set(["pro", "plus", "max", "ultra", "lite", "fe", "mini", "neo", "se", "fold", "flip", "edge", "air", "slim", "oled", "combo", "active", "smart", "power", "prime", "fusion"]);
 const NO = /\b(protezione|danno accidentale|danni accidentali|danno|xiaomi care|applecare|samsung care|assicurazion|garanzia estesa|estensione (di )?garanzia|furto|ventola|ventole|cooler|raffreddamento|dissipatore|gamepad|joystick|trigger|controller per|pellicola|tastiera per|cuffie per|ricambio|sostituzione|cover|custodia|custodie|pellicol|vetro temperato|case|cavo|caricatore|caricabatter|alimentatore|supporto|ricambi|compatibile|per iphone|per samsung|per xiaomi|staffa|telecomando|cinturino|skin|adesiv|batteria di ricambio|display lcd|scocca|guscio|portafoglio|stand|dock|filtro|sacchett|cialde|capsule|accessori)\b/;
+// console: i nomi Icecat ("Sony Interactive Entertainment PlayStation 5 825 GB Wi-Fi Nero", "... console da gioco portatile") non li scrive nessun venditore:
+// per cercare e riconoscere si usa un nome corto (23/12: prima PS5, PS4, ROG Ally ecc. non trovavano mai un prezzo)
+const COLC = /\b(nero|nera|bianco|bianca|grigio|grigia|grigi|rosso|blu|black|white|grey|glacier white|gamma|turquoise|coral|corallo|turchese)\b/gi;
+const nomeCorto = p => { if (p.c !== "console") return ""; const n0 = String(p.n).replace(/\s+con joy-con\b/i, " "); if (/\s(\+|&|con)\s|bundle/i.test(n0)) return "";   // le confezioni con giochi tengono il loro nome: mai il prezzo della console sola
+  return n0.replace(/sony interactive entertainment/i, "Sony").replace(/\(modello oled\)/i, "OLED").replace(/\(model group\s*[–-]\s*slim\)/i, "Slim").replace(/\[[^\]]*\]|\([^)]*\)/g, " ")
+  .replace(/console da gioco( portatile)?|gioco per computer|\bwi-?fi\b|\b\d+([.,]\d+)?\s?(gb|tb)\b|\b(c|d|e|f) chassis\b|\bmodello\b/gi, " ").replace(COLC, " ").replace(/[,;:]+/g, " ").replace(/\s+/g, " ").trim(); };
 const PROD = CAT.map(p => {
-  const t = toks(p.n).filter(w => w !== "5g" && w !== "4g");
+  const q = nomeCorto(p); if (q) p = { ...p, q };
+  const t = toks(q || p.n).filter(w => w !== "5g" && w !== "4g");
   if (p.b && !t.includes(norm(p.b)) && !/^(apple|google)$/i.test(p.b)) t.unshift(norm(p.b).split(" ")[0]);
   return { ...p, t, mods: new Set(t.filter(w => MOD.has(w))) };
 });
@@ -171,7 +178,7 @@ async function ebay() {
     if (stop) break;
     const p = lite(LN[((cache.cur2 || 0) + i) % LN.length]);
     const b0 = norm(p.b || "").split(" ")[0];
-    const nomeQ = String(p.n).replace(/\([^)]*\)/g, " ").replace(/[®™|]/g, " ").replace(/\b\d+\s?(gb|tb)\b/gi, "").replace(/\b(intel|core|amd|ryzen|windows \d+( pro| home)?)\b/gi, " ").replace(/\s+/g, " ").trim().split(" ").filter((w, i, a) => a.indexOf(w) === i).slice(0, 9).join(" ");
+    const nomeQ = String(p.q || p.n).replace(/\([^)]*\)/g, " ").replace(/[®™|]/g, " ").replace(/\b\d+\s?(gb|tb)\b/gi, "").replace(/\b(intel|core|amd|ryzen|windows \d+( pro| home)?)\b/gi, " ").replace(/\s+/g, " ").trim().split(" ").filter((w, i, a) => a.indexOf(w) === i).slice(0, 9).join(" ");
     if (/^(portatili|monitor|tv|lavatrici|asciugatrici|frigoriferi|lavastoviglie|aspirapolvere|caffe|friggitrici|forni|rasoi|spazzolini|fotocamere|altoparlanti)$/.test(p.c)) { p.t = toks(nomeQ); p.mods = new Set(); }   // nomi lunghi del catalogo: contano solo le parole pulite (senza Intel/Core/Windows…)
     const q = new URLSearchParams({ q: toks(nomeQ).includes(b0) ? nomeQ : (p.b || "") + " " + nomeQ, limit: "50", ...(NAME_CATS[p.c] ? { category_ids: NAME_CATS[p.c] } : {}),
       filter: "buyingOptions:{FIXED_PRICE},conditionIds:{1000},sellerAccountTypes:{BUSINESS},priceCurrency:EUR,deliveryCountry:IT,itemLocationCountry:IT" });
@@ -187,6 +194,7 @@ async function ebay() {
       if (ACC.test(" " + norm(ti) + " ") || NO_EB.test(ti)) { scarta("eBay", "nome: titolo da accessorio/usato", ti); continue; }
       if (!brandOk(b0, ti)) { scarta("eBay", "nome: marca assente", ti); continue; }
       if (!modelloIntero(p, ti) || !stessoModello(p, ti)) { scarta("eBay", "nome: modello diverso", ti); continue; }
+      if (p.c === "console" && (/digital|digitale/i.test(ti) !== /digital/i.test(p.n) || /\b(oled)\b/i.test(ti) !== /oled/i.test(p.n) || p.q && /\s(\+|&|con)\s|bundle/i.test(ti.replace(/con joy-con/i, "")))) { scarta("eBay", "console: edizione o confezione diversa", ti); continue; }
       r.push({ v, sp, ti, u: it.itemAffiliateWebUrl || it.itemWebUrl, it: (it.itemLocation?.country || "IT") === "IT" });
     }
     return r; };
@@ -515,7 +523,7 @@ async function kelkoo() {
   // nome, per chi non è uscito prima
   const nomi = PROD.filter(p => !trovati.ean.has(p.k)), nn = nomi.length;
   await insieme(nomi, async p => {
-    let q = String(p.n); if (q.length > 49) q = q.slice(0, 50).replace(/\s+\S*$/, "");
+    let q = String(p.q || p.n); if (q.length > 49) q = q.slice(0, 50).replace(/\s+\S*$/, "");
     for (const it of await chiedi({ query: q, pageSize: "30" }) || []) if (match(it.title, +(it.price ?? it.priceWithoutRebate)) === p) usa(p, it, "nome");
   });
   log("Kelkoo nome: cercati", nn, "- offerte", conta.nome, "- prodotti", trovati.nome.size);

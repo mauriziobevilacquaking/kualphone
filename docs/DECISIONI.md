@@ -111,3 +111,12 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - Nel pannello nessun logo di terzi disegnato: "Continua con Google" è solo testo; il pulsante ufficiale Google compare nella finestra di accesso.
 - [x] Intestazione controllata a 360, 412 e 1200 px; pannello e ricerca aprono senza errori.
 
+
+## 23/12 – "prodotti pochi, verifica le liste" (Maurizio)
+Verifica fatta (strumento nuovo `tools/prezzi/kelkoo-esplora.js`, workflow manuale "Prova Kelkoo", solo lettura):
+- **Pagine /offerte/: mostravano solo i prodotti con prezzo in `prezzi.js`** (eBay, AliExpress, Xiaomi…), non i ~7.500 prodotti dei negozi (prezzo nell'elenco, campo `pv`). Es. portatili 31 invece di 450, cuffie 92 invece di 1.459. Deciso: `tools/liste.js` conta anche `pv`; al massimo 80 per categoria (prima quelli venduti da più negozi) per tenere `liste.json` leggero (1,2 MB).
+- **Console: solo 5 prodotti.** Kelkoo in Italia non ha console (cercando "PlayStation 5" escono cuffie e router). eBay non trovava le PS5/PS4/ROG Ally perché cercava il nome Icecat intero ("Sony Interactive Entertainment PlayStation 5 825 GB Wi-Fi Nero"). Deciso: in `aggiorna.js` per le console si cerca un nome corto ("Sony PlayStation 5"); le confezioni con giochi tengono il loro nome; scartati gli annunci Digital/OLED/con gioco se la scheda non lo è. I prezzi compaiono man mano che eBay gira (limite ricerche giornaliero).
+- **Tablet**: Kelkoo non ha una categoria tablet separata (stanno con i portatili, già letti): nessuna aggiunta possibile da lì.
+- **Negozi in più** nel catalogo dai negozi: Ecoportatil, Tirolix, Articoitaly, Gedshop, Tecnomat, Obi, Giordanoshop, Megaclima (solo nuovo; un prodotto entra solo se lo vende anche un grande negozio o un secondo negozio). NON aggiunti: Thomann (strumenti musicali/casse professionali, fuori tema), Aosom ed Expondo (articoli generici/professionali).
+- Categorie nuove possibili (Kelkoo le ha): climatizzatori (144801), stampanti multifunzione (100052213). Non fatte oggi: servono pagine, filtri e menu nuovi. Prossimo passo se servono altri prodotti.
+- Build locale non completata (senza accesso alle immagini è troppo lenta): la fa "Costruisci sito" su GitHub.

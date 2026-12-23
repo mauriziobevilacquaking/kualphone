@@ -516,3 +516,10 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 ## 22/12 ore 16 — AdSense
 - ID editore pub-5237390448281733. Verifica sito con meta tag (tools/prerender.js) e public/ads.txt. Nessuno script pubblicitario per ora (niente cookie).
 - Dopo approvazione: codice annunci, CSP in public/_headers, riquadro consenso Google (UE), pagina privacy e cookie.
+
+## 23/12 mattina – liste con pochi prodotti
+- Controllo giornaliero offerte: 481 controllate, 3 bloccate.
+- /offerte/<categoria>: ora include i prodotti dei negozi (campo `pv`), max 80 per categoria (`tools/liste.js`, `listeGet` in prototipo).
+- Console: ricerca eBay con nome corto (`nomeCorto` in `aggiorna.js`); prima PS5/PS4 senza prezzo. Da verificare dopo i prossimi giri: quante console con prezzo.
+- `feed-kelkoo.js`: 8 negozi in più (vedi DECISIONI 23/12). Workflow manuale "Prova Kelkoo" per vedere cosa c'è nei feed.
+- Da fare: categorie climatizzatori e stampanti (Kelkoo le ha).
