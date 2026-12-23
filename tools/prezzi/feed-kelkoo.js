@@ -165,6 +165,7 @@ const RICNEG = new Set([...NEGOZI, "Rehappy.it", "Shopricondizionati.com"]);
 const USATO = /\busat[oa]\b|seconda mano|second ?hand|\bgrado c\b|difettos|non funzionant|per (pezzi|ricambi)|bloccat|icloud/i;
 const NOTIT_R = new RegExp(NOTIT.source.replace("ricondizion|refurbish|rigenerat|\\busat[oa]\\b|\\bgrado [abc]\\b|", ""), "i");
 const RIC_F = path.join(__dirname, "ricond-feed.json");
+const senzaRic = t => String(t || "").replace(/\b(refurbished|ricondizionat[oa]|rigenerat[oa]|renewed)\b/gi, " ").replace(/\bgra?do\s+a\+*(?=\s|$|\))/gi, " ").replace(/\s+/g, " ").trim();
 async function scarica() {
   const T = process.env.KELKOO_TOKEN, out = [], rout = []; let ko = 0, tot = 0;
   for (const [c, ids] of Object.entries(CATEG)) for (const id of ids) {
@@ -251,7 +252,8 @@ async function scarica() {
     for (const [k, v] of perMod) perMod.set(k, v[0]);
     for (const [k, id] of perNome) if (!perMod.has(k)) perMod.set(k, id);
     const R = {}; let ok = 0, no = 0;
-    for (const o of rout || []) {
+    for (const o0 of rout || []) {
+      const o = { ...o0, title: senzaRic(o0.title) };   // "IPHONE REFURBISHED 12 PRO … GRADO A" → "IPHONE 12 PRO …"
       const b = marca(o.brand && o.brand.name, o.title), m = b && modello(o, b, o._c); if (!m) { no++; continue; }
       const k = o._c + "|" + chiave(b + " " + m), id = perMod.get(k) || perMod.get(senzaRete(k)) || perMod.get(senzaRete(k) + "5g") || perMod.get(senzaRete(k) + "4g");
       if (!id) { no++; continue; }
@@ -295,4 +297,4 @@ async function scarica() {
   const per = {}; for (const id of vive) per[P[id].c] = (per[P[id].c] || 0) + 1;
   log("schede dei negozi:", vive.size, "- nuove", nuove, "- spente", spente, "- tolte", tolte, "- negli elenchi", n, JSON.stringify(per));
 })().catch(e => { console.error("Feed Kelkoo: errore", e.stack); process.exitCode = 1; });
-module.exports = { elenchi, leggiP, modello, nome, marca, campi, CATEG, scarica, NOTI, FIDATI, RICNEG, USATO, NOTIT_R, SEZ, MINP, pulito, chiave, senzaRete };
+module.exports = { elenchi, leggiP, modello, nome, marca, campi, CATEG, scarica, NOTI, FIDATI, RICNEG, USATO, NOTIT_R, SEZ, MINP, pulito, chiave, senzaRete, senzaRic };

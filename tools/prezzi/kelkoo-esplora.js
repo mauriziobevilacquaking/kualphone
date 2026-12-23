@@ -32,7 +32,7 @@ const DOMANDE = {
         if (F.NOTIT_R.test(F.pulito(o.title))) { inc(why, "titolo escluso: " + (F.pulito(o.title).match(F.NOTIT_R) || [""])[0]); continue; }
         o._c = c; const sc = F.SEZ(o); if (!/^(telefoni|tablet|smartwatch)$/.test(sc)) { inc(why, "sezione " + sc); continue; }
         if (!(o.price >= F.MINP[sc])) { inc(why, "prezzo basso"); continue; }
-        const b = F.marca(o.brand && o.brand.name, o.title), m = b && F.modello(o, b, sc); if (!m) { inc(why, "modello non letto"); if (esempi.length < 15) esempi.push("NOMOD " + o.title); continue; }
+        o.title = F.senzaRic(o.title); const b = F.marca(o.brand && o.brand.name, o.title), m = b && F.modello(o, b, sc); if (!m) { inc(why, "modello non letto"); if (esempi.length < 15) esempi.push("NOMOD " + o.title); continue; }
         const k = sc + "|" + F.chiave(b + " " + m), id = perMod.get(k) || perMod.get(F.senzaRete(k)) || perMod.get(F.senzaRete(k) + "5g") || perMod.get(F.senzaRete(k) + "4g");
         if (!id) { inc(nomod, b + " " + m); inc(why, "scheda mancante"); continue; } ok++; }
       console.log(`--- ${c}: ricondizionati per negozio: ${top(neg)}\n   abbinati ${ok} | scartati: ${top(why, 20)}\n   modelli senza scheda: ${top(nomod, 40)}\n   ${esempi.join("\n   ")}`);
