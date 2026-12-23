@@ -552,10 +552,13 @@ async function kelkoo() {
     for (const it of await chiedi({ query: q, pageSize: "30" }) || []) { const ric = /^refurbished$/i.test(it.condition || "") || /ricondizionat|rigenerat|refurbish/i.test(it.title || ""); if (match(it.title, +(it.price ?? it.priceWithoutRebate), ric) === p) usa(p, it, "nome"); }
   });
   // ricondizionati dei prodotti già trovati col codice a barre (la ricerca per nome sopra li salta): telefoni, tablet, orologi, console
-  const perRic = PROD.filter(p => trovati.ean.has(p.k) && /^(telefoni|tablet|smartwatch|console)$/.test(p.c)).slice(0, 900);
+  // 23/12 sera: tutti i telefoni/tablet/orologi/console (non solo quelli trovati col codice a barre), cercando "<nome> ricondizionato";
+  // i negozi di ricondizionati spesso non scrivono la marca ("Galaxy Z Flip 4 …"): la aggiungiamo noi prima del confronto
+  const conMarca = t => /^\W*galaxy\b/i.test(t) ? "Samsung " + t : /^\W*(redmi|poco)\b/i.test(t) ? "Xiaomi " + t : /^\W*(iphone|ipad)\b/i.test(t) ? "Apple " + t : t;
+  const perRic = PROD.filter(p => /^(telefoni|tablet|smartwatch|console)$/.test(p.c)).slice(0, 1300);
   await insieme(perRic, async p => {
-    let q = String(p.q || p.n); if (q.length > 49) q = q.slice(0, 50).replace(/\s+\S*$/, "");
-    for (const it of await chiedi({ query: q, pageSize: "30" }) || []) { if (!(/^refurbished$/i.test(it.condition || "") || /ricondizionat|rigenerat|refurbish/i.test(it.title || ""))) continue; if (match(it.title, +(it.price ?? it.priceWithoutRebate), true) === p) usa(p, it, "nome"); }
+    let q = String(p.q || p.n).replace(/\b\d+\s?(gb|tb)\b.*$/i, "").trim(); if (q.length > 35) q = q.slice(0, 36).replace(/\s+\S*$/, "");
+    for (const it of await chiedi({ query: q + " ricondizionato", pageSize: "50" }) || []) { if (!(/^refurbished$/i.test(it.condition || "") || /ricondizionat|rigenerat|refurbish/i.test(it.title || ""))) continue; if (match(conMarca(it.title || ""), +(it.price ?? it.priceWithoutRebate), true) === p) usa(p, { ...it, title: conMarca(it.title || "") }, "nome"); }
   });
   log("Kelkoo ricondizionati: offerte", conta.ric || 0, "- prodotti", Object.keys(RICO).length);
   log("Kelkoo nome: cercati", nn, "- offerte", conta.nome, "- prodotti", trovati.nome.size);
