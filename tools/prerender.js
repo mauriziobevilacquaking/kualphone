@@ -193,5 +193,6 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
  const AIB=["GPTBot","ChatGPT-User","CCBot","ClaudeBot","anthropic-ai","Google-Extended","PerplexityBot","Bytespider","Amazonbot","Applebot-Extended","meta-externalagent","Diffbot","Omgilibot","ImagesiftBot","Claude-Web","cohere-ai","cohere-training-data-crawler","FacebookBot","Meta-ExternalFetcher","PetalBot","Timpibot","AI2Bot","Ai2Bot-Dolma","img2dataset","DuckAssistBot","MistralAI-User","YouBot","GoogleOther","Google-CloudVertexBot","Scrapy","Webzio-Extended","PanguBot","Kangaroo Bot"];
  fs.mkdirSync(path.join(PUB,".well-known"),{recursive:true});fs.writeFileSync(path.join(PUB,".well-known","tdmrep.json"),JSON.stringify([{location:"/*","tdm-reservation":1}]));
  fs.writeFileSync(path.join(PUB,"robots.txt"),`User-agent: *\nDisallow: /vai/\nDisallow: /api/\nDisallow: /cdn-cgi/\n\n${AIB.map(b=>`User-agent: ${b}\nDisallow: /`).join("\n\n")}\n\nSitemap: ${CFG.site}/sitemap.xml\n`);
+ if(!EN)try{require("./telegram/indice.js").crea()}catch(e){console.log("Bot Telegram: elenco non creato",e.message)}
  console.log("pagine:",pages.length,"errori JS:",errs.length?errs.slice(0,5):"nessuno");
 })();

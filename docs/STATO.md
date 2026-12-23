@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 23/12 notte – Bot Telegram: avvisi prezzo e ricerca (Traffik)
+- `functions/api/tg.js` (webhook su `kualphone.pages.dev/api/tg`): scrivi un nome → 3 prodotti con il negozio più economico; `/lista`, `/stop`, avvisi da 30 per persona, scadenza 180 giorni. Tabella D1 `avvisi_tg` (solo numero chat, prodotto, soglia, date).
+- Sicurezza: parola segreta ricavata dal token; nel repo solo l'impronta (`functions/_tgkey.js`). Se cambia il token: workflow "Avvisi e messaggi Telegram" → `impronta`, aspettare la pubblicazione, poi `collega`.
+- Invio: `tools/telegram/avvisi.js` dopo ogni "Prezzi veri". Elenco: `public/data/tg.json` (da `tools/telegram/indice.js`, chiamato da prerender).
+- Sito: riquadro "Avvisami se scende" (`tgBox`) nelle schede con prezzo, link nelle pagine "Quale comprare", tasto WhatsApp. Privacy aggiornata.
+- 7 messaggi approvati da Maurizio in `tools/telegram/programmati.json` (28/12-9/1, verso le 18:30).
+
 ## 23/12 sera – Bing non riceveva niente: riparato
 - "IndexNow" era verde ma dal 20/12 mandava 0 indirizzi: il sito risponde 403 ai server di GitHub. Ora `tools/indexnow.py` legge le sitemap dal repo e si ferma con errore se sono vuote. Per mandare tutto: avvio a mano con `tutte`.
 

@@ -1,0 +1,48 @@
+name: Avvisi e messaggi Telegram
+# Dopo ogni giro "Prezzi veri": manda gli avvisi a chi li ha chiesti al bot.
+# Ogni giorno verso le 18:30: il messaggio programmato di oggi, se c'è. A mano: "collega" registra il bot.
+on:
+  workflow_run:
+    workflows: ["Prezzi veri"]
+    types: [completed]
+  schedule:
+    - cron: "23 17 * * *"
+  workflow_dispatch:
+    inputs:
+      cosa:
+        type: choice
+        options: [avvisi, impronta, collega, programmati]
+        default: avvisi
+permissions:
+  contents: write
+concurrency:
+  group: avvisi-telegram
+  cancel-in-progress: false
+jobs:
+  telegram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Avvisi prezzo
+        if: github.event_name == 'workflow_run' || inputs.cosa == 'avvisi'
+        run: node tools/telegram/avvisi.js
+      - name: Collega il bot
+        if: inputs.cosa == 'collega'
+        run: node tools/telegram/webhook.js collega
+      - name: Impronta della parola segreta
+        if: inputs.cosa == 'impronta'
+        run: node tools/telegram/webhook.js impronta
+      - name: Messaggio programmato
+        if: github.event_name == 'schedule' || inputs.cosa == 'programmati'
+        run: node tools/telegram/programmati.js
+      - name: Salva
+        if: github.event_name == 'schedule' || inputs.cosa == 'programmati' || inputs.cosa == 'impronta'
+        run: tools/pubblica.sh "Bot Telegram, dati aggiornati" tools/telegram/programmati.json functions/_tgkey.js
