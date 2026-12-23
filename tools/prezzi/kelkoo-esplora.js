@@ -18,7 +18,14 @@ const DOMANDE = {
 };
 
 (async () => {
-  const { CATEG } = require("./feed-kelkoo.js");
+  const { CATEG, scarica, NOTI } = require("./feed-kelkoo.js");
+  if (process.env.SIM) {   // quanti prodotti perdiamo con la regola "grande negozio o 2 negozi", per categoria e per negozio
+    const { out } = await scarica(), C = {};
+    for (const o of out) { const c = (C[o._c] ||= new Map()); (c.get(o._e) || c.set(o._e, new Set()).get(o._e)).add(o.merchant.name); }
+    for (const [c, m] of Object.entries(C)) { let ok = 0; const solo = new Map(); for (const s of m.values()) { if ([...s].some(x => NOTI.has(x)) || s.size >= 2) ok++; else inc(solo, [...s][0]); }
+      console.log(`${c}: codici ${m.size}, tenuti ${ok}, persi (un solo negozio piccolo) ${m.size - ok}: ${top(solo, 12)}`); }
+    return;
+  }
   const noti = new Set(Object.values(CATEG).flat().map(String));
   console.log("=== 1) categorie Kelkoo trovate cercando per nome");
   for (const [sez, qq] of Object.entries(DOMANDE)) {

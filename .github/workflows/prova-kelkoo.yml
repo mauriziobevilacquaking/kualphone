@@ -7,6 +7,10 @@ on:
         description: "ID categorie Kelkoo da provare, separati da virgola"
         required: false
         default: ""
+      sim:
+        description: "1 = conta i prodotti persi per la regola dei negozi"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -24,4 +28,5 @@ jobs:
         env:
           KELKOO_TOKEN: ${{ secrets.KELKOO_TOKEN }}
           CAT: ${{ github.event.inputs.cat }}
+          SIM: ${{ github.event.inputs.sim }}
         run: node tools/prezzi/kelkoo-esplora.js
