@@ -2,6 +2,7 @@
 
 ## 23/12 mattina (3) – eSIM da viaggio Simbye
 - Simbye (Awin 107814) approvato: provato il link, arriva a simbye.com con il nostro codice publisher.
+- In alto a `/sim/` il tasto "Vai all'estero? Vedi le eSIM" porta al riquadro.
 - In fondo a `/sim/` nuovo riquadro "eSIM per viaggiare" (`ESIMX`, `esimBox()` in `src/prototipo.html`): 5 mete, prezzi letti dal sito ufficiale il 23/12 (`simbye.com/it/products/<nome>.js`). Dopo 45 giorni i prezzi spariscono e resta il link: **ricontrollare entro fine gennaio** e aggiornare `ESIMV`.
 - Awin blocca il browser cloud di Claude (verifica "umano"): usare il PC di Maurizio. AdSense: il modulo dei pagamenti non si carica nel browser cloud, lo compila Maurizio dal telefono.
 
