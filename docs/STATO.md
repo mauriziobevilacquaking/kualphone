@@ -533,3 +533,4 @@ GSMnet (Awin) vende solo accessori: i suoi prezzi di cover e pellicole (1–30 �
 - Console: ricerca eBay con nome corto (`nomeCorto` in `aggiorna.js`); prima PS5/PS4 senza prezzo. Da verificare dopo i prossimi giri: quante console con prezzo.
 - `feed-kelkoo.js`: 8 negozi in più (vedi DECISIONI 23/12). Workflow manuale "Prova Kelkoo" per vedere cosa c'è nei feed.
 - Da fare: categorie climatizzatori e stampanti (Kelkoo le ha).
+- 23/12 08:45: regola negozi allargata (FIDATI in feed-kelkoo.js): attesi ~6.000 prodotti in più dal giro delle 10:17 italiane. Verifica programmata alle 11:50.
