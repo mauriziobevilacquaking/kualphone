@@ -120,3 +120,9 @@ Verifica fatta (strumento nuovo `tools/prezzi/kelkoo-esplora.js`, workflow manua
 - **Negozi in più** nel catalogo dai negozi: Ecoportatil, Tirolix, Articoitaly, Gedshop, Tecnomat, Obi, Giordanoshop, Megaclima (solo nuovo; un prodotto entra solo se lo vende anche un grande negozio o un secondo negozio). NON aggiunti: Thomann (strumenti musicali/casse professionali, fuori tema), Aosom ed Expondo (articoli generici/professionali).
 - Categorie nuove possibili (Kelkoo le ha): climatizzatori (144801), stampanti multifunzione (100052213). Non fatte oggi: servono pagine, filtri e menu nuovi. Prossimo passo se servono altri prodotti.
 - Build locale non completata (senza accesso alle immagini è troppo lenta): la fa "Costruisci sito" su GitHub.
+
+## 23/12 – più prodotti nelle categorie che ci sono già
+- Misurato con "Prova Kelkoo" (sim=1): dei ~22.000 codici a barre buoni nei feed, **~9.000 venivano scartati** solo perché venduti da un unico negozio non "grande" (Price1 da solo ~7.600: frigoriferi 1.913, portatili 1.383, lavastoviglie 1.023, TV 396…; Notino 280 tra rasoi e spazzolini; Fotokoch 132 fotocamere; Miticoshop 410).
+- Deciso: basta un negozio solo se è in `FIDATI` (Price1, Notino, Fotokoch, Miticoshop, Eudion, Fratelli Mugnaini, Smarterstore, Agrieuro): negozi grandi, con prezzi e spedizione veri, solo prodotti nuovi. Gli altri negozi piccoli restano con la regola "grande negozio o 2 negozi".
+- Restano fuori da Google (noindex) le schede con un solo negozio e senza scheda tecnica completa: si vedono sul sito ma non pesano sulla qualità per Google.
+- Effetto atteso: da ~8.900 a ~15.000 prodotti nelle liste, in 1-2 giri del catalogo negozi (la scheda tecnica Icecat si cerca al massimo 45 minuti per giro, il resto al giro dopo). Il repo cresce (schede in `public/data/p`): da tenere d'occhio.

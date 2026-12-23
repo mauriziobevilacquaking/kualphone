@@ -3,7 +3,7 @@
 //      node tools/prezzi/feed-kelkoo.js --elenchi  rimette solo negli elenchi le schede già create (dopo un'importazione Icecat)
 // Regole (21/12/2026):
 //  - solo prodotti nuovi e disponibili, con codice a barre, di negozi di elettronica conosciuti; mai ricondizionati, accessori, ricambi;
-//  - il prodotto deve essere venduto da almeno un grande negozio italiano (NOTI) oppure da due negozi diversi;
+//  - il prodotto deve essere venduto da almeno un grande negozio italiano (NOTI), da un negozio fidato (FIDATI, dal 23/12) oppure da due negozi diversi;
 //  - scheda tecnica completa da Icecat se il codice a barre c'è; altrimenti solo i dati scritti dai negozi (niente di inventato);
 //  - telefoni, tablet e orologi: colori e memorie dello stesso modello diventano una scheda sola;
 //  - se il modello è già in catalogo, il codice a barre si aggiunge alla scheda esistente (tools/prezzi/gtin-extra.json).
@@ -21,6 +21,8 @@ const TENUTA = 14 * 864e5;   // una scheda senza più offerte resta raggiungibil
 
 const CATEG = { telefoni: [100020213], tv: [100311823], smartwatch: [100570713], cuffie: [120901, 100216423], portatili: [113501], monitor: [114401], lavatrici: [146601, 100283423], asciugatrici: [145401], frigoriferi: [145801, 146401], lavastoviglie: [145101], aspirapolvere: [146501], caffe: [147101], friggitrici: [147201], forni: [146201], rasoi: [147401], spazzolini: [147501], fotocamere: [124901], altoparlanti: [122301, 126701] };
 const NOTI = new Set(["Unieuro.it", "Euronics.it", "Mediaworld.it", "Comet", "Eprice.it"]);
+// 23/12: negozi italiani/europei grandi e affidabili per cui basta un negozio solo (prima servivano un grande negozio o 2 negozi: si perdevano ~9.000 prodotti, 7.600 solo di Price1)
+const FIDATI = new Set(["Price1", "Notino.it", "Fotokoch.it", "Miticoshop.com", "Eudion.it", "Fratellimugnaini.com", "Smarterstore.it", "Agrieuro.com"]);
 const NEGOZI = new Set([...NOTI, "Price1", "Miticoshop.com", "Fotokoch.it", "Eudion.it", "Fratellimugnaini.com", "Agrieuro.com", "Smarterstore.it", "Eurobrico.com", "Notino.it", "Interteria.it", "Dadoshop.it", "Sferaufficio.com", "Eufy.com", "Professionalservicecb.com", "Masterfer.it",
   // 23/12: altri negozi italiani di elettronica/elettrodomestici presenti nei feed (solo offerte nuove; un prodotto entra solo se lo vende anche un grande negozio o un secondo negozio)
   "Ecoportatil.it", "Tirolix.shop", "Articoitaly.com", "Gedshop.it", "Tecnomat.it", "Obi-italia.it", "Giordanoshop.it", "Megaclima.it"]);
@@ -189,7 +191,7 @@ async function scarica() {
   // 1) offerte per codice a barre; si tengono solo i prodotti venduti da un grande negozio o da due negozi
   const E = new Map(); for (const o of out) { (E.get(o._e) || E.set(o._e, []).get(o._e)).push(o); }
   let gia = 0;
-  for (const [e, L] of E) { const s = new Set(L.map(o => o.merchant.name)); if (GT.has(e)) { E.delete(e); gia++; } else if (![...s].some(x => NOTI.has(x)) && s.size < 2) E.delete(e); }
+  for (const [e, L] of E) { const s = new Set(L.map(o => o.merchant.name)); if (GT.has(e)) { E.delete(e); gia++; } else if (![...s].some(x => NOTI.has(x) || FIDATI.has(x)) && s.size < 2) E.delete(e); }
   log("codici a barre nuovi:", E.size, "- già in catalogo:", gia);
   // 2) scheda tecnica da Icecat, per codice a barre (esiti in memoria: i "non trovato" si riprovano dopo 30 giorni)
   const C = rd(CACHE, {}), perIc = new Map(), feedE = new Map();
@@ -268,4 +270,4 @@ async function scarica() {
   const per = {}; for (const id of vive) per[P[id].c] = (per[P[id].c] || 0) + 1;
   log("schede dei negozi:", vive.size, "- nuove", nuove, "- spente", spente, "- tolte", tolte, "- negli elenchi", n, JSON.stringify(per));
 })().catch(e => { console.error("Feed Kelkoo: errore", e.stack); process.exitCode = 1; });
-module.exports = { elenchi, leggiP, modello, nome, marca, campi, CATEG, scarica, NOTI };
+module.exports = { elenchi, leggiP, modello, nome, marca, campi, CATEG, scarica, NOTI, FIDATI };
