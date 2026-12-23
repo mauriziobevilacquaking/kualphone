@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 23/12 mattina (2) – Schede telefono: via i dati non verificati
+- `versHtml`: tolto il prezzo "versione Cina" (era calcolato: listino × 0,82) e "1 negozio" quando il prezzo è solo di listino.
+- Riquadro "Funziona in Italia?" (schede `/telefono/` e `/compat/`): via "4G e 5G" uguale per tutti gli operatori e l'elenco bande mai verificato; ora `netBox()` dice solo cose sicure. Tradotto in 4 lingue (`tools/lang/multi/18.txt`).
+- Da rivedere: `offerte()`, `DL` e `AU` in `src/prototipo.html` sono vecchi dati d'esempio non raggiungibili dal sito (codice morto).
+- `docs/AZIONI-UTENTE.md` ripulito: restano solo le azioni vere.
+
 ## 23/12: intestazione e pannello account (richiesta di Maurizio, ispirata all'ordine di Kimovil, senza copiarne testi o grafica)
 - Intestazione da telefono: logo con nome, pulsante "Cerca" (apre la finestra di ricerca già esistente), campanella avvisi, preferiti/liste, omino con bandierina della lingua. Tolti dall'intestazione: condividi, tema, bandiera separata (spostati nel pannello). Sotto i 385 px Cerca diventa solo lente e la campanella si nasconde.
 - Omino → pannello dal basso: accesso con Google (o profilo/Esci), Paese/valuta/lingua (Italia · Euro · 5 lingue), Preferiti e liste, Avvisi prezzo, Tema chiaro/scuro, Condividi KualPhone.
