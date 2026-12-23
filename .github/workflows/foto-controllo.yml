@@ -1,0 +1,25 @@
+name: Controllo foto a vista
+# Solo sul ramo di lavoro "foto-controllo": prepara un foglio con le foto, non tocca il sito.
+on:
+  push:
+    branches: [foto-controllo]
+    paths: ["tools/icecat/foto-controllo.js"]
+permissions:
+  contents: write
+jobs:
+  foglio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: which convert || (sudo apt-get update -q && sudo apt-get install -yq imagemagick)
+      - env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID || 'MAURIZIO-KualPhon-PRD-c76b53db0-143fbad2' }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+        run: node tools/icecat/foto-controllo.js
+      - run: |
+          git config user.name "KualPhone bot"; git config user.email "info@kualphone.com"
+          git add ctl && git commit -qm "Foglio foto" && git push -q origin HEAD:foto-controllo
