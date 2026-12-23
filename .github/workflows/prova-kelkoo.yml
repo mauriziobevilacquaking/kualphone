@@ -1,0 +1,27 @@
+name: Prova Kelkoo
+# Solo lettura: trova le categorie Kelkoo mancanti (tablet, console...) e conta cosa scartiamo per categoria.
+on:
+  workflow_dispatch:
+    inputs:
+      cat:
+        description: "ID categorie Kelkoo da provare, separati da virgola"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Esplora
+        env:
+          KELKOO_TOKEN: ${{ secrets.KELKOO_TOKEN }}
+          CAT: ${{ github.event.inputs.cat }}
+        run: node tools/prezzi/kelkoo-esplora.js
