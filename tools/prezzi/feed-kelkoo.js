@@ -160,21 +160,28 @@ function elenchi(P) {   // (ri)mette le schede "feed" con un'offerta negli elenc
   return n;
 }
 
+// 23/12: ricondizionati (Maurizio li vuole): presi dagli stessi elenchi, senza richieste in più, solo telefoni/tablet/orologi
+const RICNEG = new Set([...NEGOZI, "Rehappy.it", "Shopricondizionati.com"]);
+const USATO = /\busat[oa]\b|seconda mano|second ?hand|\bgrado c\b|difettos|non funzionant|per (pezzi|ricambi)|bloccat|icloud/i;
+const NOTIT_R = new RegExp(NOTIT.source.replace("ricondizion|refurbish|rigenerat|\\busat[oa]\\b|\\bgrado [abc]\\b|", ""), "i");
+const RIC_F = path.join(__dirname, "ricond-feed.json");
 async function scarica() {
-  const T = process.env.KELKOO_TOKEN, out = []; let ko = 0, tot = 0;
+  const T = process.env.KELKOO_TOKEN, out = [], rout = []; let ko = 0, tot = 0;
   for (const [c, ids] of Object.entries(CATEG)) for (const id of ids) {
     let L = null;
     for (let a = 0; a < 3 && !L; a++) { try { const r = await fetch("https://api.kelkoogroup.net/publisher/shopping/v2/feeds/offers?country=it&format=json&fieldsAlias=all&categoryId=" + id, { headers: { Authorization: "Bearer " + T, "Accept-Encoding": "gzip" }, signal: AbortSignal.timeout(180000) }); if (r.status === 401 || r.status === 403) throw new Error("token non valido " + r.status); if (r.ok) L = await r.json(); else { log("feed", c, id, r.status); await I.sleep(5000); } } catch (e) { log("feed", c, id, e.message); await I.sleep(5000); } }
     if (!L) { ko++; continue; }
     tot += L.length;
-    for (const o of L) { o._c = c; const s = o.merchant && o.merchant.name; if (!NEGOZI.has(s) || o.condition !== "new" || !/^(in_stock|stock_on_order|available_on_order)$/.test(o.availabilityStatus || "") || o.currency !== "EUR") continue;
+    for (const o of L) { o._c = c; if (o.condition === "refurbished" && /^(telefoni|portatili|smartwatch)$/.test(c) && RICNEG.has(o.merchant && o.merchant.name) && /^(in_stock|stock_on_order|available_on_order)$/.test(o.availabilityStatus || "") && o.currency === "EUR" && !USATO.test(o.title || "") && !NOTIT_R.test(pulito(o.title)) && (o.permanentUrl || o.goUrl)) { o._c = SEZ(o); if (/^(telefoni|tablet|smartwatch)$/.test(o._c) && o.price >= MINP[o._c]) rout.push(o); continue; }
+      const s = o.merchant && o.merchant.name; if (!NEGOZI.has(s) || o.condition !== "new" || !/^(in_stock|stock_on_order|available_on_order)$/.test(o.availabilityStatus || "") || o.currency !== "EUR") continue;
       const e = String((o.code && (o.code.ean || o.code.gtin)) || "").replace(/\D/g, "").replace(/^0+/, ""); if (e.length < 8 || e.length > 13) continue;
       if (NOTIT.test(pulito(o.title)) || NOMERC.test((o.merchantProvidedCategory || "").split(">").slice(-1)[0].trim()) && !(c === "spazzolini" && !/testin/i.test(o.title))) continue;
       o._c = SEZ(o); if (!(o.price >= MINP[o._c]) || !immagine(o).length || !(o.permanentUrl || o.goUrl)) continue;
       o._e = e; out.push(o); }
   }
   log("elenchi Kelkoo:", tot, "offerte - buone:", out.length, "- categorie non lette:", ko);
-  return { out, ko };
+  log("ricondizionati negli elenchi:", rout.length);
+  return { out, ko, rout };
 }
 
 (async () => {
@@ -183,7 +190,7 @@ async function scarica() {
   if (!process.env.KELKOO_TOKEN) return log("Feed Kelkoo: token mancante, salto");
   const ST = rd(STATO, {});
   if (!process.argv.includes("--subito") && NOW - (ST.t || 0) < 4.5 * 36e5) { log("Feed Kelkoo: già letto da poco (al massimo 5 volte al giorno), rimetto gli elenchi:", elenchi(leggiP())); return; }
-  const { out, ko } = await scarica();
+  const { out, ko, rout } = await scarica();
   if (ko > 3 || out.length < 3000) { log("Feed Kelkoo: troppo pochi dati, non cambio niente"); elenchi(leggiP()); return; }
   const P = leggiP(), GT = new Map(), extra = rd(EXTRA, {});
   for (const [id, p] of Object.entries(P)) if (p.src !== "feed") for (const g of p.gtin || []) GT.set(String(g).replace(/\D/g, "").replace(/^0+/, ""), id);
@@ -237,6 +244,24 @@ async function scarica() {
     const g = G.get(k) || G.set(k, { c, b, mod: {}, L: [], e: [], s: null }).get(k);
     if (mod) g.mod[mod] = (g.mod[mod] || 0) + 1; g.L.push(...L); g.e.push(e); if (ICE.has(e) && !g.s) g.s = ICE.get(e);
   }
+  // ricondizionati -> scheda dello stesso modello (in catalogo o dei negozi); il resto non si indovina
+  try {
+    const perMod = new Map();
+    for (const [id, p] of Object.entries(P)) if (/^(telefoni|tablet|smartwatch)$/.test(p.c)) { const m = modello({ title: p.n }, p.b, p.c); if (!m) continue; const k = p.c + "|" + chiave(p.b + " " + m), pt = (p.src === "feed" ? 1000 : 0) + p.n.length + (/enterprise|edition|bundle|\+/i.test(p.n) ? 500 : 0); if (!perMod.has(k) || pt < perMod.get(k)[1]) perMod.set(k, [id, pt]); }
+    for (const [k, v] of perMod) perMod.set(k, v[0]);
+    for (const [k, id] of perNome) if (!perMod.has(k)) perMod.set(k, id);
+    const R = {}; let ok = 0, no = 0;
+    for (const o of rout || []) {
+      const b = marca(o.brand && o.brand.name, o.title), m = b && modello(o, b, o._c); if (!m) { no++; continue; }
+      const k = o._c + "|" + chiave(b + " " + m), id = perMod.get(k) || perMod.get(senzaRete(k)) || perMod.get(senzaRete(k) + "5g") || perMod.get(senzaRete(k) + "4g");
+      if (!id) { no++; continue; }
+      const L = (R["scheda:" + id] ||= []), s = SHOP(o.merchant.name), v = +o.price, sp = +(o.deliveryCost || 0), cur = L.find(x => x.s === s);
+      const x = { s, v, sp, u: o.permanentUrl || o.goUrl, it: true, ti: pulito(o.title).slice(0, 120), t: new Date().toISOString().slice(0, 16) };
+      if (!cur) { L.push(x); ok++; } else if (v + sp < cur.v + cur.sp) Object.assign(cur, x);
+    }
+    fs.writeFileSync(RIC_F, JSON.stringify({ t: NOW, r: R }));
+    log("ricondizionati abbinati:", ok, "offerte su", Object.keys(R).length, "schede - senza modello o scheda:", no);
+  } catch (e) { log("ricondizionati: errore", e.message); }
   log("codici a barre aggiunti a schede esistenti:", agganciati, "- senza marca:", senza, "- incerti (rete o generazione non scritta):", incerti, "- prodotti:", G.size);
   // 4) scrivo le schede: indirizzo stabile (chi c'era già lo tiene)
   const ass = rd(ASS, {}), usati = new Set([...Object.keys(P), ...Object.values(ass)]), vive = new Set(), nomi = new Map(); let nuove = 0;

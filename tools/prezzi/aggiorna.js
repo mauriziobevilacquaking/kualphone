@@ -799,6 +799,8 @@ async function controlloFinale() {
     fs.writeFileSync(path.join(ROOT, "public", "data", "fuori-vendita.json"), JSON.stringify(fuori));
     log("Schede cercate a vuoto:", Object.keys(RIC).length, "- fuori vendita (4+ ricerche a vuoto in 7+ giorni):", fuori.length);
   } catch (e) { log("registro ricerche: errore", e.message); }
+  // ricondizionati presi dagli elenchi completi dei negozi (feed-kelkoo.js, ricond-feed.json, validi 30 ore)
+  try { const RF = JSON.parse(fs.readFileSync(path.join(__dirname, "ricond-feed.json"), "utf8")); if (NOW - RF.t < 30 * 36e5) { let n = 0; for (const [k, L] of Object.entries(RF.r || {})) for (const o of L) { addR({ k }, { ...o, t: Date.parse(o.t) || NOW }); n++; } log("Ricondizionati dagli elenchi dei negozi:", n); } } catch (e) {}
   // ricondizionati: tolti se bloccati, se costano più del nuovo, o se costano meno del 20% del nuovo (quasi sempre errori)
   const R = {}; let rt = 0, rb = 0;
   let BLR = {}; try { BLR = JSON.parse(fs.readFileSync(path.join(__dirname, "bloccati.json"), "utf8")); } catch (e) {}
