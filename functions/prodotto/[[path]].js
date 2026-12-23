@@ -16,7 +16,9 @@ export async function onRequest({ request, params, env }) {
   const id = decodeURIComponent(parti[0]).toLowerCase(), base = new URL(request.url).origin;
   let t = null;
   try { const d = await env.ASSETS.fetch(new URL("/data/p/" + bucket(id) + ".json", base)); if (d.ok) t = (await d.json())[id]; } catch (e) {}
-  if (!t || t.src !== "feed") return new Response(html, { status: 200, headers: H });
+  // Indirizzo che non corrisponde a nessun prodotto: 404, non una copia della home con risposta "ok".
+  if (!t) { H.delete("etag"); return new Response(html.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"'), { status: 404, headers: H }); }
+  if (t.src !== "feed") return new Response(html, { status: 200, headers: H });
   const canon = (html.match(/<link rel="canonical" href="(https:\/\/[^/"]+)/) || [, "https://kualphone.com"])[1] + "/prodotto/" + id + "/";
   const L = ((t.pz && t.pz.o) || []).map(o => ({ ...o, tot: +(o.v + (o.sp || 0)).toFixed(2) })).sort((a, b) => a.tot - b.tot), min = L.length ? L[0].tot : 0;
   const SUF = [" — Prezzo e scheda tecnica | KualPhone", " — Prezzo | KualPhone", " | KualPhone"], title = (SUF.map(s => t.n + s).find(s => s.length <= 65)) || taglia(t.n, 53) + " | KualPhone";
