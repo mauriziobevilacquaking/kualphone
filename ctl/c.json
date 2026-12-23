@@ -87,11 +87,6 @@
    {
     "u": "https://ae-pic-a1.aliexpress-media.com/kf/Sec9700235777476eacc1e48a308ba51az.jpg",
     "t": "ORA"
-   },
-   {
-    "u": "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai02.appmifile.com%2F213_operatorx_operatorx_xm%2F25%2F08%2F2026%2F60f2d40dd431935a40de4da9cfc0fbf3.png&feedId=65455&k=db7636c8d4fa2534453e961c57008ce9d55fb175",
-    "raw": "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai02.appmifile.com%2F213_operatorx_operatorx_xm%2F25%2F08%2F2026%2F60f2d40dd431935a40de4da9cfc0fbf3.png&feedId=65455&k=db7636c8d4fa2534453e961c57008ce9d55fb175",
-    "t": "CAT REDMI Note 17 Pro 5G"
    }
   ]
  },
@@ -125,19 +120,22 @@
     "err": "403"
    },
    {
-    "u": "https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=800&hei=800&fmt=jpeg&qlt=90",
-    "raw": "https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=800&hei=800&fmt=jpeg&qlt=90",
-    "t": "CAT Apple iPhone 15"
+    "u": "https://r.kelkoo.com/resize.php?country=it&merchantId=100581039&categoryId=100020213&trackingId=97066533&width=300&height=300&image=https%3A%2F%2Fstatic.comet.it%2Fb2c%2Fpublic%2Fe-cat%2FXIA00520Z%2FXIA00520Z-d8a2755d3d-0.jpg&sign=P8SOghk2nujgWIGOVOv845rMhGUagIJ2M6TpUZNRgZo-",
+    "raw": "^100581039|100020213|P8SOghk2nujgWIGOVOv845rMhGUagIJ2M6TpUZNRgZo-|https%3A%2F%2Fstatic.comet.it%2Fb2c%2Fpublic%2Fe-cat%2FXIA00520Z%2FXIA00520Z-d8a2755d3d-0.jpg",
+    "t": "CAT Xiaomi Redmi 15 4G",
+    "err": "403"
    },
    {
-    "u": "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai05.appmifile.com%2F769_item_it%2F19%2F08%2F2025%2F366389d711a4521b2c75eae29f5776e7.png&feedId=65455&k=473f77852b4f167e7941b5051c173fbac1347cee",
-    "raw": "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai05.appmifile.com%2F769_item_it%2F19%2F08%2F2025%2F366389d711a4521b2c75eae29f5776e7.png&feedId=65455&k=473f77852b4f167e7941b5051c173fbac1347cee",
-    "t": "CAT REDMI 15 5G"
+    "u": "https://r.kelkoo.com/resize.php?country=it&merchantId=100581039&categoryId=100020213&trackingId=97066533&width=300&height=300&image=https%3A%2F%2Fstatic.comet.it%2Fb2c%2Fpublic%2Fproducts%2FWIH00375Y%2F10ca42169c606fa79be90e134df23fdc-6accdce5384be9.94379291-61wKrFyPlVL._AC_SY300_SX300_QL70_ML2_.jpg&sign=02vtT_VTc6UnSwHmEO7nuhhxG.cNPC5KVs_RKPtHbvs-",
+    "raw": "^100581039|100020213|02vtT_VTc6UnSwHmEO7nuhhxG.cNPC5KVs_RKPtHbvs-|https%3A%2F%2Fstatic.comet.it%2Fb2c%2Fpublic%2Fproducts%2FWIH00375Y%2F10ca42169c606fa79be90e134df23fdc-6accdce5384be9.94379291-61wKrFyPlVL._AC_SY300_SX300_QL70_ML2_.jpg",
+    "t": "CAT Xiaomi Redmi Note 15 5G",
+    "err": "403"
    },
    {
-    "u": "https://images.icecat.biz/img/gallery_lows/814c1b67e8078370e8b8a88061818afbd8482727.jpg",
-    "raw": "~gallery_lows/814c1b67e8078370e8b8a88061818afbd8482727.jpg",
-    "t": "CAT Samsung Galaxy A17 5G, Android 15,"
+    "u": "https://r.kelkoo.com/resize.php?country=it&merchantId=100589626&categoryId=100020213&trackingId=97066533&width=300&height=300&image=https%3A%2F%2Fimages.eprice.it%2Fnobrand%2F0%2Flightbox%2F832%2F309400832%2FICECAT_c752f2ef-928c-48ec-b01f-4605f3659fa0-0.jpg&sign=Bj7CvzQmjrVr8jDZpUjhdWA0JRN5XleP38yS2GiEYCQ-",
+    "raw": "^100589626|100020213|Bj7CvzQmjrVr8jDZpUjhdWA0JRN5XleP38yS2GiEYCQ-|https%3A%2F%2Fimages.eprice.it%2Fnobrand%2F0%2Flightbox%2F832%2F309400832%2FICECAT_c752f2ef-928c-48ec-b01f-4605f3659fa0-0.jpg",
+    "t": "CAT Xiaomi 15 5G",
+    "err": "403"
    }
   ]
  },
@@ -218,11 +216,6 @@
     "u": "https://images.icecat.biz/img/gallery_lows/f4c07daa2706346c7795b0f749a9715ca5f80005.jpg",
     "raw": "~gallery_lows/f4c07daa2706346c7795b0f749a9715ca5f80005.jpg",
     "t": "CAT Samsung Galaxy S25"
-   },
-   {
-    "u": "https://images.icecat.biz/img/gallery_lows/4e5a41f25ee16671eed483d7913e21c5cd0cb55c.jpg",
-    "raw": "~gallery_lows/4e5a41f25ee16671eed483d7913e21c5cd0cb55c.jpg",
-    "t": "CAT Samsung Galaxy S25 Edge, Smartphone AI,"
    },
    {
     "u": "https://images.icecat.biz/img/gallery_lows/7179eae37d2f63dae46fa3154d9a905ebd449f8e.jpg",
@@ -530,14 +523,14 @@
     "t": "CAT Krups Vertuo Pop Nespresso by XN9205"
    },
    {
-    "u": "https://images.icecat.biz/img/gallery_lows/e059e00630bdb8cbad6b9564827084cfabe9d929.jpg",
-    "raw": "~gallery_lows/e059e00630bdb8cbad6b9564827084cfabe9d929.jpg",
-    "t": "CAT Krups Vertuo Pop Coconut White con Aeroccino XN9211K"
-   },
-   {
     "u": "https://images.icecat.biz/img/gallery_lows/15496119cca7af0ad5702e17d6d283b4d07b8905.jpg",
     "raw": "~gallery_lows/15496119cca7af0ad5702e17d6d283b4d07b8905.jpg",
     "t": "CAT Krups Vertuo Pop Nespresso by XN9201"
+   },
+   {
+    "u": "https://images.icecat.biz/img/gallery_lows/7d2678b34d871717d9d5fbf7246f39753b635d9c.jpg",
+    "raw": "~gallery_lows/7d2678b34d871717d9d5fbf7246f39753b635d9c.jpg",
+    "t": "CAT Krups Vertuo Pop Nespresso by XN9204K"
    }
   ]
  },
@@ -1430,19 +1423,22 @@
     "err": "403"
    },
    {
-    "u": "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai01.appmifile.com%2Fv1%2FMI_18455B3E4DA706226CF7535A58E875F0267%2Fpms_1548745335.18995436.png&feedId=65455&k=d8ec88465ff4c65a55a982802cff784cb6929b7c",
-    "raw": "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai01.appmifile.com%2Fv1%2FMI_18455B3E4DA706226CF7535A58E875F0267%2Fpms_1548745335.18995436.png&feedId=65455&k=d8ec88465ff4c65a55a982802cff784cb6929b7c",
-    "t": "CAT Mi In-Ear Headphones Basic"
+    "u": "https://r.kelkoo.com/resize.php?country=it&merchantId=6855123&categoryId=120901&trackingId=97066533&width=300&height=300&image=https%3A%2F%2Fwww.euronics.it%2Fon%2Fdemandware.static%2F-%2FSites-catalog_euronics_master%2Fdefault%2Fhi-res%2F252006025.jpg&sign=COnv1FXWsYK_47UmhJlJqhrghDFovJQcZGnd9gCZh.o-",
+    "raw": "^6855123|120901|COnv1FXWsYK_47UmhJlJqhrghDFovJQcZGnd9gCZh.o-|https%3A%2F%2Fwww.euronics.it%2Fon%2Fdemandware.static%2F-%2FSites-catalog_euronics_master%2Fdefault%2Fhi-res%2F252006025.jpg",
+    "t": "CAT Nothing Auricolare Bluetooth Ear",
+    "err": "403"
    },
    {
-    "u": "https://images.icecat.biz/img/gallery_lows/dac7e7e8f6869858ae76e3af45c6c25aeba8dc5e.jpg",
-    "raw": "~gallery_lows/dac7e7e8f6869858ae76e3af45c6c25aeba8dc5e.jpg",
-    "t": "CAT JBL Tune 510BT Cuffie On-Ear Wireless Bluetooth"
+    "u": "https://r.kelkoo.com/resize.php?country=it&merchantId=100572044&categoryId=120901&trackingId=97066533&width=300&height=300&image=https%3A%2F%2Fassets.mmsrg.com%2Fisr%2F166325%2Fc1%2F-%2FASSET_MMS_180621086%2Ffee_1500_1500_png&sign=Ax7F8hILJF3nsKXMH0VP8W3.dKAmYl_Pl..uVuTRHLg-",
+    "raw": "^100572044|120901|Ax7F8hILJF3nsKXMH0VP8W3.dKAmYl_Pl..uVuTRHLg-|https%3A%2F%2Fassets.mmsrg.com%2Fisr%2F166325%2Fc1%2F-%2FASSET_MMS_180621086%2Ffee_1500_1500_png",
+    "t": "CAT Nothing Ear (3a) Cuffie Wireless",
+    "err": "403"
    },
    {
-    "u": "https://images.icecat.biz/img/gallery_lows/e23adbb79ade2b8fe98cb999bd30b4b41ac8570e.jpg",
-    "raw": "~gallery_lows/e23adbb79ade2b8fe98cb999bd30b4b41ac8570e.jpg",
-    "t": "CAT JBL Tune Flex Auricolare True Wireless Stereo (TWS) In-ear Musica e"
+    "u": "https://r.kelkoo.com/resize.php?country=it&merchantId=6855123&categoryId=120901&trackingId=97066533&width=300&height=300&image=https%3A%2F%2Fwww.euronics.it%2Fon%2Fdemandware.static%2F-%2FSites-catalog_euronics_master%2Fdefault%2Fhi-res%2F252012062.jpg&sign=eiEfLQlrDtW8tbrtf10BCETT26Sz5sC7EYQ_o7P7rYU-",
+    "raw": "^6855123|120901|eiEfLQlrDtW8tbrtf10BCETT26Sz5sC7EYQ_o7P7rYU-|https%3A%2F%2Fwww.euronics.it%2Fon%2Fdemandware.static%2F-%2FSites-catalog_euronics_master%2Fdefault%2Fhi-res%2F252012062.jpg",
+    "t": "CAT Nothing Auricolare Bluetooth Ear (3)",
+    "err": "403"
    }
   ]
  },
@@ -1463,11 +1459,6 @@
    {
     "u": "https://ae-pic-a1.aliexpress-media.com/kf/Sed6473b2420644128241974e83fdb4c9l.jpg",
     "t": "ORA"
-   },
-   {
-    "u": "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai05.appmifile.com%2F593_item_it%2F03%2F01%2F2025%2Ff0518e68aa31f047e51de55016b50455.png&feedId=65455&k=9cf80a2262dc650399da1d91bfb28c42eae0781d",
-    "raw": "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai05.appmifile.com%2F593_item_it%2F03%2F01%2F2025%2Ff0518e68aa31f047e51de55016b50455.png&feedId=65455&k=9cf80a2262dc650399da1d91bfb28c42eae0781d",
-    "t": "CAT REDMI Buds 6 Pro"
    }
   ]
  },
@@ -1557,11 +1548,6 @@
    {
     "u": "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai05.appmifile.com%2F956_item_it%2F26%2F02%2F2025%2Fcc374d7613f7a687b7cc5ce193a7cf62.png&feedId=65455&k=a4dc30a14ba377a1459e570d417d91c2674d17f3",
     "t": "ORA"
-   },
-   {
-    "u": "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai05.appmifile.com%2F599_item_it%2F22%2F05%2F2026%2Fc297f374858b5ba8d40969243a54561e.png&feedId=65455&k=0b5bee538f46b8c131bfe54daa36fc2ab15140ba",
-    "raw": "https://images2.productserve.com/?w=200&h=200&bg=white&trim=5&t=letterbox&url=ssl%3Ai05.appmifile.com%2F599_item_it%2F22%2F05%2F2026%2Fc297f374858b5ba8d40969243a54561e.png&feedId=65455&k=0b5bee538f46b8c131bfe54daa36fc2ab15140ba",
-    "t": "CAT REDMI Pad 2 9.7"
    }
   ]
  },
