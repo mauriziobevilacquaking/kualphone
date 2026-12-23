@@ -104,3 +104,10 @@ Numeri da far crescere (non bloccano il turno, guidano la prossima cosa da fare)
 - Titoli, descrizioni e dati strutturati tradotti lato server in `functions/_lang.js` (prima restavano in italiano).
 - Fermato il test completo in locale (`tools/test.js`): troppo lento senza immagini; al suo posto prova mirata su 52 pagine delle 4 lingue e "Controllo sito vero" online.
 - 1.000 clic entro il mattino: non garantibili; fatto solo traffico vero (ricerca, lingue, articoli, messaggi pronti da inoltrare). Nessun clic finto.
+
+## 23/12 – Pannello account
+- Accesso solo con Google: è l'unico già attivo. Niente pulsanti Facebook/Twitter finti; si aggiungono solo se Maurizio crea le app su quei servizi.
+- Valuta: solo Euro (i prezzi arrivano da negozi che spediscono in Italia), mostrata come informazione e non come scelta.
+- Nel pannello nessun logo di terzi disegnato: "Continua con Google" è solo testo; il pulsante ufficiale Google compare nella finestra di accesso.
+- [x] Intestazione controllata a 360, 412 e 1200 px; pannello e ricerca aprono senza errori.
+

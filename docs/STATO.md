@@ -1,5 +1,9 @@
 # KualPhone – stato del progetto
 
+## 23/12: intestazione e pannello account (richiesta di Maurizio, ispirata all'ordine di Kimovil, senza copiarne testi o grafica)
+- Intestazione da telefono: logo con nome, pulsante "Cerca" (apre la finestra di ricerca già esistente), campanella avvisi, preferiti/liste, omino con bandierina della lingua. Tolti dall'intestazione: condividi, tema, bandiera separata (spostati nel pannello). Sotto i 385 px Cerca diventa solo lente e la campanella si nasconde.
+- Omino → pannello dal basso: accesso con Google (o profilo/Esci), Paese/valuta/lingua (Italia · Euro · 5 lingue), Preferiti e liste, Avvisi prezzo, Tema chiaro/scuro, Condividi KualPhone.
+- Sostituisce la modifica del 22/12 mattina (ricerca su seconda riga).
 ## 23/12 mattina – Guardiano automatico e prezzi più robusti
 - `prezzi.yml`: se le pagine non si ricostruiscono, i prezzi escono lo stesso (solo dati) e il giro risulta fallito alla fine, così il guardiano lo vede.
 - `prerender.js`: il rimando `/migliori-sotto/200/` → 300 c'è solo se la pagina dei 200 non esiste (faceva fallire "Controllo sito vero").

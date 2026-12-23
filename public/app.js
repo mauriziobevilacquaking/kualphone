@@ -964,6 +964,15 @@ const LINGUE=[["","Italiano",'<path fill="#009246" d="M0 0h8v24H0z"/><path fill=
  ["fr","Français",'<path fill="#002395" d="M0 0h8v24H0z"/><path fill="#fff" d="M8 0h8v24H8z"/><path fill="#ed2939" d="M16 0h8v24h-8z"/>'],
  ["de","Deutsch",'<path d="M0 0h24v8H0z"/><path fill="#dd0000" d="M0 8h24v8H0z"/><path fill="#ffce00" d="M0 16h24v8H0z"/>']];
 const bandiera=g=>`<svg class="fl" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${g}</svg>`;
+const linguaOra=()=>{const c=(typeof LP!=="undefined"?LP:"").slice(1);return LINGUE.find(l=>l[0]===c)||LINGUE[0]};
+function acctHtml(){const cur=linguaOra(),dark=document.documentElement.dataset.kp==="dark",row=(c,ic,t,s,at)=>`<${at.startsWith("href")?"a":"button"} class="tl" ${at}><span class="ti" style="background:${c}">${ic}</span><span><b>${t}</b><small>${s}</small></span></${at.startsWith("href")?"a":"button"}>`;
+ return `<div class="sp acs" role="dialog" aria-label="Account e impostazioni"><button class="acx" data-close aria-label="Chiudi">✕</button>
+ <div class="acc"><span class="aci">${I.user}</span>${USER?`<b class="acn">Ciao ${esc(USER)}</b><p class="st">Preferiti e avvisi sono salvati sul tuo account.</p><div class="acb"><a class="btn" href="#profilo" data-close>Il tuo profilo</a><button class="btn ghost" data-logout>Esci</button></div>`:`<b class="acn">Accedi a KualPhone</b><p class="st">Salva preferiti e avvisi prezzo su tutti i tuoi dispositivi. Senza password.</p><button class="btn acg" data-login="">Continua con Google</button>`}</div>
+ <h4>Paese, lingua e valuta</h4><div class="acr"><span>${bandiera(LINGUE[0][2])}<b>Italia</b><small>Negozi</small></span><span><i class="eur">€</i><b>Euro</b><small>Valuta</small></span><span>${bandiera(cur[2])}<b>${cur[1]}</b><small>Lingua</small></span></div>
+ <div class="acl">${LINGUE.map(([k,n,g])=>`<a data-lang="${k}" href="${k?"/"+k+"/":"/"}" hreflang="${k||"it"}" lang="${k||"it"}"${k===cur[0]?' class="on" aria-current="true"':""}>${bandiera(g)}<span>${n}</span>${k===cur[0]?"<i>✓</i>":""}</a>`).join("")}</div>
+ <p class="st acm">I prezzi sono in euro, dai negozi che spediscono in Italia.</p>
+ <h4>Le tue cose</h4>${row("#ff4d8d",I.list,"Preferiti e liste","Telefoni salvati, visti e da confrontare","data-lists")}${row("#ffb03d",I.bell,"Avvisi prezzo",ALERTS.length?ALERTS.length+" attivi":"Ti scriviamo quando il prezzo scende",'href="#profilo" data-close')}
+ <h4>Altro</h4>${row("#5b5bd6",dark?I.sun:I.moon,dark?"Tema chiaro":"Tema scuro","Cambia i colori del sito","data-th")}${row("#19c3b3",I.share,"Condividi KualPhone","Manda il sito a un amico",'data-share="/"')}</div>`}
 function sceltaLingua(){const c=(typeof LP!=="undefined"?LP:"").slice(1),cur=LINGUE.find(l=>l[0]===c)||LINGUE[0];
  return `<button class="ic lg" type="button" data-lgm aria-label="Lingua" aria-expanded="false">${bandiera(cur[2])}</button><div class="lmenu" hidden>${LINGUE.map(([k,n,g])=>`<a data-lang="${k}" href="${k?"/"+k+"/":"/"}" hreflang="${k||"it"}" lang="${k||"it"}"${k===cur[0]?' class="on"':""}>${bandiera(g)}<span>${n}</span></a>`).join("")}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lgm]");for(const m of document.querySelectorAll(".lmenu")){const open=!!b&&m.previousElementSibling===b&&m.hidden;m.hidden=!open;m.previousElementSibling.setAttribute("aria-expanded",open)}});
@@ -974,8 +983,8 @@ function top(active,title,sub,extra=""){
  const cats=[["home","Telefoni",CI.phone],["tv","TV",CI.tv],["categorie","Categorie",CI.grid],["guida","Test",CI.quiz],["sim","SIM",CI.sim],["scan","Scansiona",CI.scan],["","Più",CI.more,2]];
  const cico=(h,ic)=>{const c=CIC[h]||CIC[""];return `<span class="cico" style="--c1:${c[0]};--c2:${c[1]};color:${c[1]}">${ic}</span>`};
  return `<header class="mesh g th-${({home:"home",tv:"tv",offerte:"offerte",aste:"aste",guida:"guida",sim:"sim",invita:"invita",profilo:"invita",categorie:"cat"})[active]||"home"}"><svg class="wave" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg1" gradientUnits="userSpaceOnUse" x1="0" x2="800"><stop offset="0" stop-color="#3ddc84"/><stop offset=".5" stop-color="#19c3b3"/><stop offset="1" stop-color="#3ddc84"/></linearGradient><linearGradient id="wg2" gradientUnits="userSpaceOnUse" x1="0" x2="800"><stop offset="0" stop-color="#ff4d8d"/><stop offset=".5" stop-color="#ffb03d"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs><g class="wl wl1"><path class="wglow" d="M0 300 Q 200 190 400 300 T 800 300 T 1200 300 T 1600 300" stroke="url(#wg1)"/><path d="M0 300 Q 200 190 400 300 T 800 300 T 1200 300 T 1600 300" stroke="url(#wg1)" stroke-width="6"/></g><g class="wl wl2"><path class="wglow" d="M0 350 Q 200 420 400 350 T 800 350 T 1200 350 T 1600 350" stroke="url(#wg2)"/><path d="M0 350 Q 200 420 400 350 T 800 350 T 1200 350 T 1600 350" stroke="url(#wg2)" stroke-width="5"/></g><g class="wl wl3"><path d="M0 250 Q 200 150 400 250 T 800 250 T 1200 250 T 1600 250" stroke="#fff" stroke-width="2" opacity=".45"/></g></svg><div class="wrap"><div class="hd"><a class="logo" href="#home" aria-label="KualPhone"><img class="lk" src="/img/logo-k-s.webp" alt="" width="40" height="40"><span class="lw">Kual<b>Phone</b></span></a>
- <label class="search">${I.search}<input id="q" type="search" placeholder="Cerca" value="${esc(F.q)}" aria-label="Cerca"></label>
- <a class="ic xs" href="#profilo" aria-label="Avvisi prezzo">${I.bell}${ALERTS.length?"<i></i>":""}</a><button class="ic" data-share="" aria-label="Condividi">${I.share}</button><button class="ic lst" data-lists aria-label="Le tue liste">${I.list}</button><button class="ic" data-th aria-label="Cambia tema chiaro o scuro">${document.documentElement.dataset.kp==="dark"?I.sun:I.moon}</button>${sceltaLingua()}<a class="ic" href="#profilo" aria-label="Profilo">${I.user}</a></div>
+ <label class="search">${I.search}<span class="sl" aria-hidden="true">Cerca</span><input id="q" type="search" placeholder="Cerca" value="${esc(F.q)}" aria-label="Cerca"></label>
+ <span class="hic"><a class="ic xs" href="#profilo" aria-label="Avvisi prezzo">${I.bell}${ALERTS.length?"<i></i>":""}</a><button class="ic lst" data-lists aria-label="Preferiti e liste">${I.list}</button><button class="ic av" data-acct aria-label="Account, lingua e impostazioni">${I.user}<span class="avf">${bandiera(linguaOra()[2])}</span></button></span></div>
  <nav class="cats">${cats.map(([h,l,ic,soon])=>soon===2?`<button class="cat" data-more>${cico(h,ic)}${l}</button>`:soon?`<button class="cat soon" data-soon="${l}">${cico(h,ic)}${l}<small>presto</small></button>`:`<a class="cat${h===active?" on":""}" href="#${h}">${cico(h,ic)}${l}</a>`).join("")}</nav>
  
  ${active==="home"?(()=>{const hh=R()||"home";return `<nav class="sub">${[["home","Tutti i telefoni"],["blog","📰 Blog KualPhone"],["regali-100","🎁 Regali di Natale"],["marche","Marche"],["top-300","Migliori sotto 300 €"],["top-500","Sotto 500 €"],["top-200","Sotto 200 €"]].map(([k,l])=>`<a href="#${k}" class="${hh===k?"on":""}">${l}</a>`).join("")}</nav>`})():""}<div class="ht">${title?`<h1>${title}</h1>`:""}${sub?`<p>${sub}</p>`:""}${extra}</div></div></header>`;
@@ -1215,7 +1224,7 @@ function fab(){const h=R()||"home",n=filtered().length,k=catOf(h);
  if(ICMP.length&&!h.startsWith("ic-cmp-"))out+=(ICMP.length>1?`<a class="fpill c" href="#ic-cmp-${ICMP.join("--")}">Confronta ${ICMP.length}</a>`:`<span class="fpill c" style="opacity:.85">Scegli un altro modello</span>`)+`<button class="fpill xx" data-icclr aria-label="Svuota confronto">×</button>`;
  $("fab").innerHTML=out;
 }
-function drawSheet(){const s=$("sheet");s.hidden=!SHEET;if(!SHEET)return;if(SHEET!=="f"){s.innerHTML=({v:versHtml,m:moreHtml,l:listsHtml,s:scoreHtml,fx:fxHtml}[SHEET])();return}const brands=[...new Set(P.map(p=>p.b))];
+function drawSheet(){const s=$("sheet");s.hidden=!SHEET;if(!SHEET)return;if(SHEET!=="f"){s.innerHTML=({v:versHtml,m:moreHtml,l:listsHtml,s:scoreHtml,fx:fxHtml,u:acctHtml}[SHEET])();return}const brands=[...new Set(P.map(p=>p.b))];
  s.innerHTML=`<div class="sp" role="dialog" aria-label="Filtri"><h3>Filtra e ordina <button class="btn ghost" data-close style="padding:8px 14px;min-height:0">Chiudi</button></h3>
  <div class="f"><label class="t" for="fMax">Prezzo massimo <span>${F.max>=2000?"nessun limite":F.max+" €"}</span></label><input id="fMax" type="range" min="150" max="2000" step="10" value="${F.max}"></div>
  <div class="f"><label class="t" for="fW">Peso massimo <span>${F.w} g</span></label><input id="fW" type="range" min="160" max="230" value="${F.w}"></div>
@@ -1633,6 +1642,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
 document.addEventListener("input",e=>{if(e.target.id==="spq"){SPQ.q=e.target.value;spDraw()}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&SPQ.open)spClose()});
 addEventListener("hashchange",()=>{if(SPQ.open)spClose()});
+addEventListener("hashchange",()=>{if(SHEET==="u"){SHEET=null;drawSheet()}});
 document.addEventListener("click",e=>{const ca=e.target.closest("a[data-cp]");if(ca){try{navigator.clipboard.writeText(ca.dataset.cp)}catch(x){}}
  const t=e.target.closest("button");
  if(e.target.id==="sheet"){SHEET=null;drawSheet();return}
@@ -1662,6 +1672,8 @@ document.addEventListener("click",e=>{const ca=e.target.closest("a[data-cp]");if
  if(d.have){HAVE.has(d.have)?HAVE.delete(d.have):HAVE.add(d.have);render(true);return}
  if(d.brand){F.brands=new Set([d.brand]);go("home");return}
  if(d.lists!==undefined){SHEET="l";drawSheet();return}
+ if(d.acct!==undefined){SHEET="u";drawSheet();return}
+ if(d.login!==undefined&&SHEET==="u"){SHEET=null;drawSheet()}
  if(d.lt){LTAB=d.lt;drawSheet();return}
  if(d.ht){HTAB=d.ht;render(true);return}
  if(d.score!==undefined){SHEET="s";drawSheet();return}
