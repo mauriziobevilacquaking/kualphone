@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 23/12 mattina – Confronti: il valore migliore in verde (richiesta di Maurizio)
+- Tutte le tabelle di confronto (telefoni, prodotti scelti, catalogo `/ic-cmp-…/`) colorano di verde la casella migliore. Regola unica in `src/prototipo.html`: `cmpWin`, `rkCat` (filtri del catalogo: `u:"m"` più alto = meglio, `u:"M"` più basso = meglio, testi in `RKTXT`), `rkVoce` (prodotti scelti). Un filtro numerico nuovo si colora da solo; uno di testo va aggiunto a `RKTXT`, un sì/no a `SINO`.
+- Niente verde: valori uguali, dato "non indicato", cose di gusto o di spazio (pollici, sistema, forma, installazione), 50 contro 60 Hz sui TV, etichette energetiche vecchie contro nuove, OLED contro Mini LED.
+- Il confronto del catalogo ora mostra anche i filtri in più (HDR, consumi, porte…) e scrive "No" quando la scheda lo dice. Tasto "Vedi su Amazon" corretto con 3 prodotti (il testo si sovrapponeva). TV "Mini LED" nel nome non più indicati come semplici "LED".
+
 ## 23/12 mattina (2) – Schede telefono: via i dati non verificati
 - `versHtml`: tolto il prezzo "versione Cina" (era calcolato: listino × 0,82) e "1 negozio" quando il prezzo è solo di listino.
 - Riquadro "Funziona in Italia?" (schede `/telefono/` e `/compat/`): via "4G e 5G" uguale per tutti gli operatori e l'elenco bande mai verificato; ora `netBox()` dice solo cose sicure. Tradotto in 4 lingue (`tools/lang/multi/18.txt`).
