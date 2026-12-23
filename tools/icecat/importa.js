@@ -456,7 +456,10 @@ if (require.main === module) (async () => {
     if (!L.length) continue;
     fs.writeFileSync(path.join(PUB, "data/cat", s.k + ".json"), JSON.stringify(L.map(p => ({ id: p.id, n: p.n, b: p.b, img: String(p.th || p.img).replace("https://images.icecat.biz/img/", "~"), hl: p.hl, y: p.y, f: p.f }))));
     const fil = filUI(s.k).filter(F => L.filter(p => p.f && p.f[F.k] !== undefined).length >= Math.max(3, L.length * 0.15));
-    cats.push({ k: s.k, n: s.n, cnt: L.length, img: L[0].img, fil });
+    // foto della categoria: la prima che esiste davvero (23/12: quella di "Casse e soundbar" era un 404)
+    let foto = L[0].img;
+    cerca: for (const p of L.slice(0, 15)) for (const u of [p.img, p.th]) { if (!u) continue; try { if ((await fetch(u, { method: "HEAD", signal: AbortSignal.timeout(8000) })).ok) { foto = u; break cerca } } catch (e) {} }
+    cats.push({ k: s.k, n: s.n, cnt: L.length, img: foto, fil });
   }
   const B = {}; for (const p of out) { const b = bucket(p.id); (B[b] = B[b] || {})[p.id] = p }
   for (const [id, p] of Object.entries(FEED)) { if (ids.has(id)) continue; const b = bucket(id); (B[b] = B[b] || {})[id] = p }

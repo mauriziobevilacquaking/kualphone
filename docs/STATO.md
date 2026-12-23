@@ -1,5 +1,9 @@
 # KualPhone – stato del progetto
 
+## 23/12 mattina (4) – colori menu e foto categoria (segnalati da Maurizio)
+- Tasto "Scansiona" ora corallo (`CIC.scan`): prima era verde come "SIM".
+- Foto "Casse e soundbar" sparita da Icecat (404): sostituita con `CATFOTO`; `tools/icecat/importa.js` ora sceglie solo foto che rispondono (da vedere al primo catalogo, lunedì 28/12).
+
 ## 23/12 mattina (3) – eSIM da viaggio Simbye
 - Simbye (Awin 107814) approvato: provato il link, arriva a simbye.com con il nostro codice publisher.
 - In alto a `/sim/` il tasto "Vai all'estero? Vedi le eSIM" porta al riquadro.
