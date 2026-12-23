@@ -1,6 +1,6 @@
 {
- "agg": "2026-12-23T04:20:56.967Z",
- "totale_scartati": 28158,
+ "agg": "2026-12-23T07:41:21.562Z",
+ "totale_scartati": 28169,
  "per_motivo": {
   "Xiaomi IT | non disponibile": 575,
   "Xiaomi IT | nessun prodotto del catalogo": 362,
@@ -12,14 +12,14 @@
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25864,
   "Kelkoo | ricambio o usato": 22,
-  "Kelkoo | non nuovo": 430,
+  "Kelkoo | non nuovo": 433,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
+  "eBay | controllo finale: non è il prodotto": 33,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
-  "eBay | controllo finale: non è il prodotto": 31,
   "LG | controllo finale: non è il prodotto": 3,
   "eBay | verifica: esaurito": 13,
   "eBay | verifica: versione 4G, non 5G": 2,
@@ -37,12 +37,13 @@
   "eBay | verifica: altra sigla (g53f)": 1,
   "eBay | verifica: altra versione (a)": 1,
   "eBay | verifica: altra versione (v)": 1,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
@@ -51,16 +52,19 @@
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": 6,
+  "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": 1,
   "eBay | controllo finale: bloccato: iPhone 12 Pro usato (Grado B), non nuovo": 1,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
   "eBay | controllo finale: bloccato: Galaxy A17 4G, non la versione 5G": 1,
+  "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
   "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": 1,
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1,
+  "eBay | controllo finale: bloccato su questa scheda: Magnifica Evo Next, modello diverso dalla Magnific": 1,
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": 1,
   "eBay | controllo finale: bloccato: kit con obiettivo RF 24-105, non il solo corpo EOS RP": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 1,
@@ -162,6 +166,13 @@
    "VIVO MOBILE Smartphone V70 Fe 8+512 Special Pack-ocean Blue",
    "HP Cuffie VOYAGER 4310 Nero"
   ],
+  "eBay | controllo finale: non è il prodotto": [
+   "Nintendo Switch V1.1 Neon Blu/Rosso + Mario Kart 8 Deluxe ITA Console",
+   "Nintendo Console Switch con Joy-Con Rosso Neon e Blu Neon",
+   "Original 5B21J06394 Lenovo Thinkpad Mainboard  Intel i7-12700H P15v Gen 3 ",
+   "Philips P Line 326P1H/00 LED display 80 cm (31.5\") 2560 x 1440 Pixel Quad HD Ner",
+   "Philips B Line 345B1C/00 Monitor PC 86,4 cm (34\") 3440 x 1440 Pixel Quad HD L..."
+  ],
   "AliExpress | controllo finale: non è il prodotto": [
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
    "POCO F8 Ultra Snapdragon 8 Elite Gen 5 6500mAh 6.9\" 120Hz Display AMOLED POCO Hyper RGB co"
@@ -169,13 +180,6 @@
   "Xiaomi | controllo finale: non è il prodotto": [
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
    "Xiaomi Smart Band 8/9/10 Straps White"
-  ],
-  "eBay | controllo finale: non è il prodotto": [
-   "Original 5B21J06394 Lenovo Thinkpad Mainboard  Intel i7-12700H P15v Gen 3 ",
-   "Philips P Line 326P1H/00 LED display 80 cm (31.5\") 2560 x 1440 Pixel Quad HD Ner",
-   "Philips B Line 345B1C/00 Monitor PC 86,4 cm (34\") 3440 x 1440 Pixel Quad HD L...",
-   "Philips E Line 346E2CUAE/00 Monitor PC 86,4 cm (34\") 3440 x 1440 Pixel Wide Q...",
-   "Philips E Line 241E1SCA/00 Monitor PC 59,9 cm (23.6\") 1920 x 1080 Pixel Full HD"
   ],
   "LG | controllo finale: non è il prodotto": [
    "LG UltraGear evo GX9 39” – Il primo monitor gaming OLED 5K2K da 39” al mondo - 39GX950B-B ",
@@ -269,6 +273,8 @@
    "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti",
    "Samsung Series 6 DV90DG6845LB asciugatrice Libera installazione Caricamento fron"
   ],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung - Galaxy Z Flip7 FE 5G 128GB 8GB Ram Main Display 6,7' Dynamic AMOLED 2X (2640x108"
   ],
@@ -279,7 +285,6 @@
    "Xiaomi Smart Band 10 Pearl White",
    "REDMI Buds 6 Play Blue"
   ],
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
    "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL"
@@ -305,6 +310,9 @@
    "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
   ],
   "Shopricondizionati.com | controllo finale: negozio o annuncio di usato/ricondizionato": [],
+  "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": [
+   "Versione Globale Redmi 17 5G Telefoni Cellulari NFC Sistema Fotocamera Doppia AI da 50MP B"
+  ],
   "eBay | controllo finale: bloccato: iPhone 12 Pro usato (Grado B), non nuovo": [
    "Apple iPhone 12 Pro 256GB Blu Pacifico 5G Sbloccato Grado B"
   ],
@@ -316,6 +324,9 @@
   ],
   "eBay | controllo finale: bloccato: Galaxy A17 4G, non la versione 5G": [
    "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": [
+   "Motorola edge plus edge 70 plus 17,2 cm (6.78\") Doppia SIM Android 16.0 5G USB t"
   ],
   "AliExpress | controllo finale: nome della scheda troppo generico": [
    "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
@@ -334,6 +345,9 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": [
    "Samsung Odyssey Monitor Gaming G5 - G55C da 32'' QHD Curvo"
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: Magnifica Evo Next, modello diverso dalla Magnific": [
+   "De Longhi Magnifica Evo Next Automatica Macchina per espresso 1,8 L"
   ],
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": [
    "Braun pettine spessore guida 3-24mm rasoio 5427 HC3050 HC5010 HC5030 HC5050"

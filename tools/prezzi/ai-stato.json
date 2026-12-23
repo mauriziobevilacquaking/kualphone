@@ -1,6 +1,6 @@
 {
- "quando": "2026-12-23T04:20:56.954Z",
- "daControllare": 479,
+ "quando": "2026-12-23T07:41:21.549Z",
+ "daControllare": 474,
  "controllati": 0,
  "errore": "servizio AI di GitHub chiuso da GitHub il 30/07/2026 (GitHub Models ritirato): risponde solo \"OK\". Il controllo lo fa il giro giornaliero di Claude (bloccati.json)"
 }
