@@ -49,6 +49,7 @@ const PROD = CAT.map(p => {
 const ACC_SHOP = /gsmnet|mobiparts|cover|custodi|ricamb|accessor/i;
 // prezzo minimo credibile per categoria (sotto è quasi sempre un accessorio)
 const MINP = { telefoni: 45, telefono: 45, tv: 90, tablet: 60, portatili: 180, laptop: 180, monitor: 70, lavatrici: 180, asciugatrici: 200, frigoriferi: 150, lavastoviglie: 180, smartwatch: 20, watch: 20, cuffie: 12, buds: 12, console: 120, aspirapolvere: 40, caffe: 30, friggitrici: 30, forni: 50, rasoi: 15, spazzolini: 15, fotocamere: 90, altoparlanti: 15 };
+const GEN = /^(ii|iii|iv)$/;   // generazione del modello, scritta in numeri romani
 function match(title, price) {
   const lt = toks(title);
   if (!lt.length || NO.test(" " + norm(title) + " ")) return null;
@@ -58,6 +59,7 @@ function match(title, price) {
     if (price < (MINP[p.c] || 15)) continue;
     if (!p.t.every(w => set.has(w))) continue;
     if (lt.some(w => MOD.has(w) && !p.mods.has(w))) continue;          // "16 Pro" non è il "16"
+    if (lt.some((w, i) => GEN.test(w) && !p.t.includes(w) && p.t.includes(/^(mark|mk)$/.test(lt[i - 1]) ? lt[i - 2] : lt[i - 1]))) continue;   // "Bravia 7 II" non è "Bravia 7" (ma "18-55 IS II" è l'obiettivo: va bene)
     if (p.pr && (price < p.pr * 0.45 || price > p.pr * 1.8)) continue;  // scarta accessori e prezzi assurdi
     if (p.ice && p.t.length < 2) continue;                              // nomi troppo corti: solo con il codice a barre
     if (!best || p.t.length > best.t.length) best = p;                  // il nome più specifico vince
