@@ -36,14 +36,29 @@ jobs:
       - name: Ci sono novità?
         id: diff
         run: git diff --quiet public/data/prezzi.js public/data/sim.js public/data/cat || echo "si=1" >> "$GITHUB_OUTPUT"
+      - name: Metti da parte i dati nuovi
+        if: steps.diff.outputs.si
+        run: |
+          git add -A public/data tools/prezzi tools/icecat tools/slug
+          echo "DATI=$(git write-tree)" >> "$GITHUB_ENV"
+          git reset -q
+      # 23/12: se le pagine non si costruiscono, i prezzi escono lo stesso (solo dati) e il giro risulta fallito alla fine.
       - name: Ricostruisci le pagine
+        id: pagine
+        continue-on-error: true
+        timeout-minutes: 60
         if: steps.diff.outputs.si
         run: |
           npm i --no-save playwright@1
           npx playwright install --with-deps chromium
           python3 tools/split.py && node tools/prerender.js && node tools/test.js
+      - name: Pagine non riuscite, tengo solo i prezzi nuovi
+        if: steps.diff.outputs.si && steps.pagine.outcome == 'failure'
+        run: |
+          git reset -q --hard && git clean -fdq public
+          git checkout "$DATI" -- public/data tools/prezzi tools/icecat tools/slug
       - name: Offerte sul canale Telegram
-        if: steps.diff.outputs.si
+        if: steps.diff.outputs.si && steps.pagine.outcome == 'success'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: node tools/telegram/posta.js
@@ -55,3 +70,6 @@ jobs:
       - name: Storico su D1 (dopo la pubblicazione, così il sito ha i prezzi nuovi)
         if: always()
         run: sleep 120 && node tools/prezzi/storico-d1.js || true
+      - name: Segnala le pagine non riuscite
+        if: always() && steps.pagine.outcome == 'failure'
+        run: echo "::error::Prezzi pubblicati, ma le pagine non si sono ricostruite. Guardare il passo Ricostruisci le pagine." && exit 1
