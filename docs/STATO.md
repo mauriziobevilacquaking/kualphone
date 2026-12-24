@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 24/12 mattina – Primo spot con ragazza AI, video su Telegram
+- Spot `public/social/video/spot-confronta-prezzi.mp4` (10 s, ragazza fatta con Google Flow, home vera sul telefono). TikTok, Instagram e Facebook li pubblica Maurizio.
+- Nuovo `tools/telegram/video.js`: manda sul canale i video elencati in `tools/telegram/video.json`, una volta sola. Per un video nuovo: aggiungere la voce e pubblicare su main, l'invio parte da solo.
+- Metricool: dal 23/12 i post vanno in errore "account limit" (piano gratuito). I post fino al 31/12 quasi certamente non escono.
+
 ## 24/12 mattina – Numeri letti, prova dei negozi, correzioni (Traffik)
 - Numeri in `docs/RIPARTENZA.md`. Nuovo `functions/api/conta.js`: totali dei clic ai negozi per giorno, negozio e pagina.
 - Prova di 10 offerte aprendo il negozio direttamente: 8 giuste (A57, iPhone 16, S26, Edge 70 Fusion, Z Flip8, Watch9 su eBay; TCL 75T69C su Unieuro e Mediaworld), 2 sbagliate (Switch 2 su eBay già venduta; "Reno16 FS" Mediaworld sulla scheda Reno15 FS). Non controllati dal vivo: Comet, Euronics, Eprice, Smarterstore, Price1.

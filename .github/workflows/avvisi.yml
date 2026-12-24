@@ -7,11 +7,14 @@ on:
     types: [completed]
   schedule:
     - cron: "23 17 * * *"
+  push:
+    branches: [main]
+    paths: [tools/telegram/video.json]
   workflow_dispatch:
     inputs:
       cosa:
         type: choice
-        options: [avvisi, impronta, collega, programmati]
+        options: [avvisi, impronta, collega, programmati, video]
         default: avvisi
 permissions:
   contents: write
@@ -43,6 +46,9 @@ jobs:
       - name: Messaggio programmato
         if: github.event_name == 'schedule' || inputs.cosa == 'programmati'
         run: node tools/telegram/programmati.js
+      - name: Video sul canale
+        if: github.event_name == 'push' || inputs.cosa == 'video'
+        run: node tools/telegram/video.js
       - name: Salva
-        if: github.event_name == 'schedule' || inputs.cosa == 'programmati' || inputs.cosa == 'impronta'
-        run: tools/pubblica.sh "Bot Telegram, dati aggiornati" tools/telegram/programmati.json functions/_tgkey.js
+        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.cosa == 'programmati' || inputs.cosa == 'impronta' || inputs.cosa == 'video'
+        run: tools/pubblica.sh "Bot Telegram, dati aggiornati" tools/telegram/programmati.json tools/telegram/video.json functions/_tgkey.js
