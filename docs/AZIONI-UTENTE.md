@@ -11,10 +11,6 @@ Aggiornato il 23/12/2026. Le azioni vecchie (chiavi eBay, Awin, GitHub, Search C
 - **Se non lo fai**: la revisione può andare avanti, ma Google non può pagare.
 - [ ] fatto
 
-## 3. Abbonamento Claude: scade il 29/12
-- Senza un piano attivo i compiti di Claude (Guardiano, Controllo offerte, Report del lunedì) si possono fermare. I prezzi ogni 3 ore girano su GitHub e continuano.
-- [ ] fatto
-
 ## 4. Tradedoubler: aspettare
 - Rifiutato il 16/12 ("No traffic"). Si riprova quando le visite crescono.
 

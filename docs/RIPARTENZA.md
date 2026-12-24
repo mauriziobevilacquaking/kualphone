@@ -45,7 +45,7 @@ Letti il 24/12 con "Numeri affiliazioni": Awin ieri 1 clic, mese 18 clic, 0 vend
 ## Da fare, in quest'ordine
 1. (24/12: letti Google, eBay, Kelkoo, Awin e Amazon; manca AliExpress) LEGGERE I SOLDI: Kelkoo, eBay Partner Network, Awin, Search Console, conteggio `clic` nel database. Serve il login di Maurizio nel browser. Scrivere i numeri qui.
 2. (FATTO il 24/12 senza cliccare i link Kelkoo, che vieta i clic automatici) PROVARE L'ACQUISTO da telefono, senza comprare: 10 prodotti, tasto → negozio giusto, stesso prodotto, stesso prezzo. Pochi clic: servono solo a controllare. Mai comprare dai nostri link.
-3. PRIME VISITE VERE entro il 5/1: amici e gruppi con il bot. Nei gruppi Facebook solo dove le regole lo permettono, un testo utile e non copie uguali a raffica.
+3. PRIME VISITE VERE entro il 5/1: canali pubblici e gruppi con il bot. Maurizio non manda messaggi diretti a nessuno (24/12): non proporglielo. Nei gruppi Facebook solo dove le regole lo permettono, un testo utile e non copie uguali a raffica.
 4. (FATTO il 24/12: saldi, TV 75, Z Flip8) PAGINE SALDI entro il 4/1 (i saldi partono il 5/1 in quasi tutta Italia), poi TV 75 pollici, Galaxy Z Flip8, Switch 2. Controllare prima `/come-scegliere/saldi/`, che c'è già.
 5. FARSI CITARE: una pagina con dati nostri (cali di prezzo veri, storico disponibile dal 28/12 circa) da proporre a blog e giornali. Email solo con il sì di Maurizio.
 6. Prima di toccare altro nella grafica: vietato finché i punti 1-4 non sono fatti.
@@ -56,12 +56,12 @@ Letti il 24/12 con "Numeri affiliazioni": Awin ieri 1 clic, mese 18 clic, 0 vend
 - 11/1: pagine "Quale comprare" tra 8° e 20° posto → migliorarle; zero visualizzazioni dopo 21 giorni → cambiare tema.
 
 ## Restano a Maurizio
-- Rinnovo Claude: scade il 29/12.
 - Modulo eBay "PLA / Paid Traffic": https://partnernetwork.ebay.com/sbm
 - AdSense, dati di pagamento: https://adsense.google.com/adsense/u/0/pub-5237390448281733/onboarding/payments
 - HONOR: approvato e tasto online; prime schede promesse entro una settimana.
 
 ## Regole
+- La scadenza dell'abbonamento Claude riguarda un altro account: non ricordarla a Maurizio (24/12).
 - Più chat lavorano sullo stesso repo: `git pull --rebase`, mai force push. Modificare solo `src/`, poi "Costruisci sito" pubblica (15-30 minuti) e si controlla la pagina vera.
 - Non toccare config.json, chiavi, orari, regole prezzi, indirizzi delle pagine. Non cancellare prodotti. Niente prezzi o recensioni inventati, niente clic finti.
 - Un lavoro "verde" non basta: guardare il risultato (IndexNow era verde e vuoto).
