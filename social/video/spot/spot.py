@@ -155,6 +155,8 @@ def monta(j):
         k=len(I)//2;ms=round(t/FPS*1000)
         if isinstance(s,Ragazza):I+=['-i',s.file];d=s.n/FPS;G.append(f'[{k}:a]atrim={s.da/FPS}:{s.fine/FPS},asetpts=PTS-STARTPTS,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.05,afade=t=out:st={d-.3}:d=0.28,adelay={ms}:all=1[a{k}]');M.append(f'[a{k}]')
         elif isinstance(s,Finale):I+=['-i',f'{tmp}/c.wav'];G.append(f'[{k}:a]adelay={ms+150}:all=1[a{k}]');M.append(f'[a{k}]')
+    if C.get('musica'):
+        subprocess.run([sys.executable,f'{QUI}/../musica.py',str(N/FPS),f'{tmp}/m.wav'],check=True);k=len(I)//2;I+=['-i',f'{tmp}/m.wav'];G.append(f"[{k}:a]aresample=48000,volume={C['musica']}[m]");M.append('[m]')
     G.append(f"{''.join(M)}amix={len(M)}:normalize=0:duration=longest,apad,atrim=0:{N/FPS},alimiter=limit=0.85,aformat=channel_layouts=stereo[o]")
     ff([*I,'-filter_complex',';'.join(G),'-map','0:v','-map','[o]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',out]);print(f'Pronto: {out} ({N/FPS:.1f} s)')
 def prova(j):
