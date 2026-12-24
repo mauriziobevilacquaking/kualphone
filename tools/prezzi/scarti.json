@@ -1,22 +1,16 @@
 {
- "agg": "2026-12-23T19:33:23.171Z",
- "totale_scartati": 28712,
+ "agg": "2026-12-24T01:40:03.389Z",
+ "totale_scartati": 27704,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 174,
-  "eBay | annuncio: venditore con poche recensioni": 23,
-  "eBay | nome: titolo da accessorio/usato": 105,
-  "eBay | nome: modello diverso": 610,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 29,
-  "eBay | nome: marca assente": 19,
-  "Xiaomi IT | non disponibile": 578,
-  "Xiaomi IT | nessun prodotto del catalogo": 359,
+  "Xiaomi IT | non disponibile": 580,
+  "Xiaomi IT | nessun prodotto del catalogo": 357,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 12,
   "Honor IT | nessun prodotto del catalogo": 102,
-  "Honor IT | non disponibile": 111,
+  "Honor IT | non disponibile": 112,
   "Honor IT | accessorio o ricambio": 3,
   "LG IT | nessun prodotto del catalogo": 377,
-  "LG IT | non disponibile": 166,
+  "LG IT | non disponibile": 165,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25607,
@@ -25,41 +19,38 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 54,
+  "eBay | controllo finale: non è il prodotto": 33,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
   "LG | controllo finale: non è il prodotto": 3,
-  "eBay | verifica: altra versione (v)": 2,
-  "eBay | verifica: altra versione (a)": 2,
-  "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 22,
+  "eBay | verifica: esaurito": 21,
   "eBay | verifica: versione 4G, non 5G": 2,
-  "eBay | verifica: spedito dall'estero": 45,
   "eBay | verifica: venditore con feedback sotto il 98%": 9,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: non sigillato: Usato": 1,
-  "eBay | verifica: ricambio, non il prodotto": 12,
-  "eBay | verifica: altra versione (plus)": 1,
+  "eBay | verifica: ricambio, non il prodotto": 8,
+  "eBay | verifica: spedito dall'estero": 32,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
+  "eBay | verifica: altra versione (gen)": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: annuncio non trovato (404)": 4,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 11,
+  "eBay | verifica: altra versione (a)": 1,
+  "eBay | verifica: altra versione (v)": 1,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 10,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
-  "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": 1,
-  "eBay | controllo finale: bloccato: LG Velvet per operatori americani (TM/VM/AM), non la version": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
   "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": 1,
@@ -81,48 +72,6 @@
   "eBay | controllo finale: bloccato: accessorio (piedistallo per TV), non il televisore": 1
  },
  "esempi": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": [
-   "SAMSUNG A266 GALAXY A26 5G DUAL SIM 6.7\" OCTA CORE 128GB MEMORIA ESPANDIBILE RAM",
-   "SAMSUNG A266 GALAXY A26 5G DUAL SIM 6.7\" OCTA CORE 256GB MEMORIA ESPANDIBILE RAM",
-   "Samsung Galaxy A26 17 cm (6.7 ) Hybrid Dual SIM Android 15 5G USB Type-C 8 GB 25",
-   "Samsung Galaxy S25 FE S731 5G Dual Sim 8GB RAM 256GB - Icy Blue",
-   "SAMSUNG S731 GALAXY S25 FE 5G DUAL SIM 6.7\" OCTA CORE 256GB RAM 8GB 5G EUROPA JE"
-  ],
-  "eBay | annuncio: venditore con poche recensioni": [
-   "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "LCD APPLE IPHONE 15 PLUS ORIGINALE SERVICE-PACK",
-   "ORIGINALES APPLE IPHONE 15 PLUS OLED LCD DISPLAY SERVICE PACK BILDSCHIRM KEIN FEHLER",
-   "Original LCD Display + Touchscreen Schwarz für Apple iPhone 15 Plus",
-   "LCD APPLE IPHONE 12 PRO MAX ORIGINALE SERVICE-PACK",
-   "Originale Apple IPHONE 12 Pro Max LCD Display Touch Nero RIGENERATO COME NUOVO"
-  ],
-  "eBay | nome: modello diverso": [
-   "Apple iPhone 14 Plus 256GB 6.7\" Yellow ITA MR6D3QL/A",
-   "Apple iPhone 14 Plus 256GB 6.7\" Yellow ITA MR6D3QL/A",
-   "Apple iPhone 14 Plus smartphone  Doppia SIM iOS 16 5G",
-   "Neu Apple iPhone 15 Plus 6+128GB/256GB 5G iOS Handys Unlocked Ohne Vertrag 6.7\"",
-   "Neu Apple iPhone 14 Plus 128G/256GB Smartphone Handys Ohne Vertrag Ohne Simlock"
-  ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Apple iPhone 14 Plus 256GB 6.7\" Midnight ITA MQ533QL/A",
-   "Apple iPhone 14 Plus 256GB 6.7\" Midnight ITA MQ533QL/A",
-   "Neu Apple iPhone 15 Plus 5G 128GB 256GB Ohne Vertrag Smartphone Handy",
-   "Neu Apple iPhone 15 Plus (5G) - 6GB+128GB/256GB - Smartphone Handys Ohne Vertrag",
-   "Neu Apple iPhone 15 Plus (5G) 128GB/256GB Smartphones Ohne Vertrag,All Farben"
-  ],
-  "eBay | nome: marca assente": [
-   "Smartphone 6,59\" RENO15 5G Aurora white ( 512GB Ram 8GB Batteria 6500mAh ) 1100",
-   "Smartphone 6,32\" RENO16 5G Purple black ( 512GB Ram 8GB Batteria 6000mAh ) 1100",
-   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128 GB edición Enterprise, práctico",
-   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE"
-  ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
    "Mijia Refrigerator Pro Multi-Door 546L Cross Door",
@@ -131,11 +80,11 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
-   "Xiaomi Clip Frost Purple",
-   "Xiaomi Clip Sand Gold"
+   "Xiaomi Clip Graphite Black",
+   "Xiaomi Clip Frost Purple"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
@@ -231,11 +180,11 @@
    "Samsung Galaxy Tab A11 - 11 pollici - 256GB - Grigio - WiFi - Android Sistema operativo"
   ],
   "eBay | controllo finale: non è il prodotto": [
-   "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
-   "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
-   "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
-   "Philips LatteGo Macchina Caffè Automatica Espresso Nero EP3347/90 Serie 3300",
-   "Xiaomi G20 Vacuum Cleaner 150W 60 Min. Aspirapolvere"
+   "Nintendo Switch V1.1 Neon Blu/Rosso + Mario Kart 8 Deluxe ITA Console",
+   "Nintendo Console Switch con Joy-Con Rosso Neon e Blu Neon",
+   "Original 5B21J06394 Lenovo Thinkpad Mainboard  Intel i7-12700H P15v Gen 3 ",
+   "Philips P Line 326P1H/00 LED display 80 cm (31.5\") 2560 x 1440 Pixel Quad HD Ner",
+   "Philips B Line 345B1C/00 Monitor PC 86,4 cm (34\") 3440 x 1440 Pixel Quad HD L..."
   ],
   "AliExpress | controllo finale: non è il prodotto": [
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
@@ -253,35 +202,16 @@
    "Soundbar SC9S | 3.1.3 canali, 400W | Triplo speaker up-firing, Staffe per OLED C2 e C3, Me",
    "LG UltraGear evo AI GX9 45\" - Il primo monitor gaming OLED 5K2K con AI Upscaling al mondo "
   ],
-  "eBay | verifica: altra versione (v)": [
-   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon",
-   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
-  ],
-  "eBay | verifica: altra versione (a)": [
-   "Nothing Ear (a) Auricolare True Wireless Stereo (TWS) In-ear Musica e Chiamate",
-   "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
-  ],
-  "eBay | verifica: altra versione (gen)": [
-   "Dreame Robot Aspirapolvere L10s Ultra Gen 3 Set 600w White",
-   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
-  ],
   "eBay | verifica: esaurito": [
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
-   "ASUS PA247CV Monitor Computer 60,5 cm (23,8\") 1920 x 1080 Pixel Full HD LED Bla",
    "XIAOMI 17T PRO 5G 256GB 12GB RAM DUAL SIM 5G DISPLAY 6,83'' BLUE GARANZIA 2 ANNI",
-   "APPLE IPHONE 17 PRO MAX 256GB 5G DEEP BLU 256GB 24 MESI GARANZIA"
+   "APPLE IPHONE 17 PRO MAX 256GB 5G DEEP BLU 256GB 24 MESI GARANZIA",
+   "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
   ],
   "eBay | verifica: versione 4G, non 5G": [
    "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' SKY GARANZIA ITALY",
    "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
-  ],
-  "eBay | verifica: spedito dall'estero": [
-   "Lenovo ThinkVision T27i-30 monitor 68,6 cm (27\"\") #Wi",
-   "HP 724pf Series 7 Pro Monitor LED 60.5 cm (23.8\") 8X530AA#ABB Argento",
-   "Viewsonic VX3276-2K-MHD-2 81,3 cm (32\"\") design monitor WQHD 16:9 IPS",
-   "Original Samsung Galaxy S20 FE 5G G781B Amoled Display Rahmen Cloud Mint Grün",
-   "Écran Samsung Galaxy Z Flip4 5G (F721B) Noir + Châssis Origine"
   ],
   "eBay | verifica: venditore con feedback sotto il 98%": [
    "Lenovo ThinkVision P27u-20 Monitor",
@@ -301,13 +231,17 @@
   ],
   "eBay | verifica: ricambio, non il prodotto": [
    "S313_NUOVO! SMARTPHONE APPLE IPHONE 12 128GB 5G NERO BLACK IOS (NO SEGNALE SIM)",
-   "Pantalla Completa Original Samsung Galaxy A34 5G (Service Pack)",
-   "Originales Phantom Green Frontgehäuse für Samsung Galaxy Z Fold3 5G",
-   "DISPLAY ESTERNO ORIGINALE SERVICE HUAWEI HONOR MAGIC V3 5G FCP-N49 TOUCH",
-   "DISPLAY ORIGINALE OPPO A77 5G CPH2339 TOUCH VETRO COMPLETO + FRAME SERVICE PACK"
+   "Pantalla Original Honor 70 + Batería. Service pack ( Verde)",
+   "Original Pantone Display Orient Blue mit Gehäuse für Motorola Razr 70 Ultra",
+   "DISPLAY FRAME ORIGINALE SAMSUNG GALAXY M53 5G SM-M536 SM-M536B TOUCH SCREEN NERO",
+   "Display Motorola Edge 30 Ultra (XT2241)"
   ],
-  "eBay | verifica: altra versione (plus)": [
-   "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys"
+  "eBay | verifica: spedito dall'estero": [
+   "Original Display und Touchscreen ohne Rahmen für Oppo A6 Pro 5G (ReLife)",
+   "MOTOROLA Signature Unlocked PANTONE Martini Olive, 512 16 GB RAM",
+   "Smartphone Motorola Moto e6s XT2053 -1 DualSim Azul Doble Cámara 2GB/32GB Android",
+   "Samsung W129184448 SM-A165FZKBEEE Galaxy A16 Enterprise Edition  17 Cm (6.7) ~E~",
+   "Samsung Galaxy Z Fold8 Enterprise Edition 256 GB, grafito"
   ],
   "eBay | verifica: nome della scheda troppo generico": [
    "MOTOROLA MOTO G17 128GB ANDROID DUAL SIM 4GB RAM DISPLAY 6.72\" EU EVENING BLUE",
@@ -316,6 +250,9 @@
   ],
   "eBay | verifica: versione 5G, non 4G": [
    "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia"
+  ],
+  "eBay | verifica: altra versione (gen)": [
+   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
   ],
   "eBay | verifica: versione Wi-Fi, non 5G": [
    "Samsung Galaxy Tab S10 Lite SM-X400NZSREUE, Wi-Fi 10,9″, 6/128 GB, argento con S",
@@ -333,8 +270,11 @@
   "eBay | verifica: altra sigla (g53f)": [
    "Samsung Monitor Gaming Odyssey G5 - G53F da 27\" QHD Flat"
   ],
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
+  "eBay | verifica: altra versione (a)": [
+   "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
+  ],
+  "eBay | verifica: altra versione (v)": [
+   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
   ],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
@@ -344,11 +284,11 @@
    "HYPERX Cloud Stinger 2 Cuffie Gaming Cablate, Driver 50 mm, Jack 3,5 con DTS Headphone:X, "
   ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Smartphone Desbloqueado Honor 90 5G 6.7\" 256GB/512GB 200MP Cámara Snapdragon 7 Gen 1",
    "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
    "Televisor LG NanoCell 50\" 50NANO753PR LED INTELIGENTE UHD 4K HDR 2021",
    "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol",
-   "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti"
+   "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti",
+   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759"
   ],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "REDMI Buds 6 Play Blue"
@@ -370,18 +310,15 @@
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
   ],
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
+  ],
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": [
    "NUOVO! SMARTPHONE APPLE IPHONE 11 PRO 64GB 256GB 512GB IOS ORIGINALE GAR. ITALIA"
-  ],
-  "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S20 Ultra nuovo": [
-   "Nuovo Sigillato Samsung Galaxy S20 Ultra 5G 128GB+12GB RAM Smartphone Sbloccato"
-  ],
-  "eBay | controllo finale: bloccato: LG Velvet per operatori americani (TM/VM/AM), non la version": [
-   "LG Velvet 5G LM-G900TM G900VM G900AM 6GB+128GB Snapdragon 765G Desbloqueado Sellado"
   ],
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": [
    "Motorola edge plus edge 70 plus 17,2 cm (6.78\") Doppia SIM Android 16.0 5G USB t"
