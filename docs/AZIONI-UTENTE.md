@@ -20,6 +20,6 @@ Aggiornato il 23/12/2026. Le azioni vecchie (chiavi eBay, Awin, GitHub, Search C
 
 
 ## 24/12 – Schermate dei guadagni
-- Awin (rapporto di dicembre) e Amazon Affiliati (clic e ordini di dicembre): il browser di Claude non entra in Awin. Basta uno screenshot in chat.
+- Amazon Affiliati (clic e ordini di dicembre): basta uno screenshot in chat. Awin è fatto: chiave inserita il 24/12.
 - **Se non lo fai**: si continua a lavorare con i dati di Google, eBay e Kelkoo.
 - [ ] fatto

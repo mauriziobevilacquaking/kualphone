@@ -13,6 +13,7 @@ si incollano in GitHub → repository **kualphone** → Settings → Secrets and
 | `ALI_APP_SECRET` | stessa pagina → App Secret |
 | `ALI_TRACKING_ID` | portals.aliexpress.com → Tracking ID (es. `kualphone`) |
 | `AWIN_FEED_KEY` | Awin → Strumenti → **Create-a-Feed** → "Scarica lista Feed": la chiave è il codice lungo nell'indirizzo, dopo `/publisher/3180851/` |
+| `AWIN_API_TOKEN` | Awin → User settings → API credentials → Personal Access Token (legge clic e vendite, inserita il 24/12/2026, dura 1 anno) |
 | `TELEGRAM_BOT_TOKEN` | Telegram → @BotFather → il token di @kualphone_offerte_bot (il bot è già amministratore di @kualphoneofferte) |
 | `KELKOO_TOKEN` | Kelkoo Publisher Center → API / Token (dopo l'approvazione, max 2 giorni lavorativi) |
 

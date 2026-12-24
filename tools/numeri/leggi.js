@@ -24,6 +24,6 @@ async function kelkoo(da, a, nome) {
   const prova = async f => { try { await f(); } catch (e) { ko++; console.log("Errore:", e.message); } };
   if (!T) { ko++; console.log("Errore: AWIN chiave AWIN_API_TOKEN mancante"); }
   else { await prova(() => awin(g(1), g(1), "ieri")); await prova(() => awin(mese, g(0), "questo mese")); }
-  await prova(() => kelkoo(g(1), g(1), "ieri")); await prova(() => kelkoo(mese, g(0), "questo mese"));
+  await prova(() => kelkoo(g(1), g(1), "ieri")); await prova(() => kelkoo(g(1).slice(0, 8) + "01", g(1), "questo mese"));   // Kelkoo non dà la giornata in corso (risponde 501)
   process.exit(ko ? 1 : 0);
 })();
