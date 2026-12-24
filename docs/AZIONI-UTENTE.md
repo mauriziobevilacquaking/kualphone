@@ -17,3 +17,9 @@ Aggiornato il 23/12/2026. Le azioni vecchie (chiavi eBay, Awin, GitHub, Search C
 
 ## 4. Tradedoubler: aspettare
 - Rifiutato il 16/12 ("No traffic"). Si riprova quando le visite crescono.
+
+
+## 24/12 – Schermate dei guadagni
+- Awin (rapporto di dicembre) e Amazon Affiliati (clic e ordini di dicembre): il browser di Claude non entra in Awin. Basta uno screenshot in chat.
+- **Se non lo fai**: si continua a lavorare con i dati di Google, eBay e Kelkoo.
+- [ ] fatto

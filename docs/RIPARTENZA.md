@@ -4,12 +4,22 @@
 Prime vendite, poi 5.000 clic cumulati con almeno il 15% che va a un negozio. Budget 50 €, spesi 0.
 Regola nuova: una cosa conta solo se porta visite o clic ai negozi. Prima i numeri, poi altro lavoro.
 
-## Numeri veri
-- Google: 65 clic in 28 giorni (dato del 23/12, da rileggere).
-- Awin: 17 clic e 0 vendite a dicembre (fino al 18/12). eBay, Kelkoo e AliExpress: guadagni MAI letti nella chat Traffik.
-- Prezzi del 24/12 ore 5:24: 1.520 prodotti con prezzo, 836 con almeno 2 negozi.
-- Link ai negozi controllati nei dati: tutti hanno il codice affiliato (3.581 su 3.581). Offerta più economica: Kelkoo 1.024 prodotti, eBay 298, Awin 182, AliExpress 16.
-- Instagram: 0 follower, 8 visualizzazioni dal 14/12.
+## Numeri veri (letti il 24/12 mattina)
+- Google, ultimi 28 giorni: 66 clic, 3.592 visualizzazioni, posizione media 10,1. Quasi tutto tra il 12 e il 16/12; dal 17/12 quasi zero. Nessuna penalità di Google. 7.003 pagine indicizzate, 2.395 no (dato del 21/12).
+- Clic ai negozi contati dal sito dal 12 al 23/12: 100 in tutto (Amazon 59, eBay 23, AliExpress 6, Kelkoo 6, Awin 6). Dentro ci sono anche clic di prova nostri, non separabili. Dal 20/12: 12 clic in 4 giorni.
+- eBay, 17-23/12: 9 clic, 0 vendite, 0 €.
+- Kelkoo, 1-23/12: 6 clic, 0 vendite, 0,31 €. **Kelkoo paga a clic**: circa 5 centesimi l'uno.
+- Awin: non riletto il 24/12 (la pagina di accesso rifiuta il browser cloud). Ultimo dato: 17 clic, 0 vendite fino al 18/12.
+- Amazon e AliExpress: guadagni mai letti. Amazon riceve più della metà dei clic: è il primo da guardare.
+
+## Numeri ogni giorno
+Clic ai negozi: https://kualphone.com/api/conta?g=30 (solo totali, da browser: robots.txt blocca WebFetch).
+
+| Giorno | Visite Google | Clic ai negozi | Vendite | Pagina del giorno |
+|---|---|---|---|---|
+| 22/12 | circa 1 | 4 | 0 (eBay, Kelkoo) | |
+| 23/12 | non ancora disponibile | 4 | 0 (eBay, Kelkoo) | 17 pagine "Quale comprare" |
+| 24/12 | | | | saldi, TV 75 pollici, Galaxy Z Flip8 o Flip7 |
 
 ## Perché non vende
 1. Visite quasi zero. Con 17 clic ai negozi zero vendite è normale: di solito ne servono 50-100 per una (regola pratica, non un nostro dato).
@@ -27,13 +37,13 @@ Regola nuova: una cosa conta solo se porta visite o clic ai negozi. Prima i nume
 - Nessuna visita o vendita nuova dimostrata: le pagine sono di ieri e i numeri non sono stati riletti.
 - Avvisi del bot: mai provati con una persona vera.
 - Annunci Bing fermi: eBay vuole un'approvazione per il traffico a pagamento.
-- Compito automatico "una pagina al giorno": non creato, manca il sì di Maurizio.
+- Compito automatico "Piano 5000 clic KualPhone": creato il 24/12, ogni giorno alle 11:37.
 
 ## Da fare, in quest'ordine
-1. LEGGERE I SOLDI: Kelkoo, eBay Partner Network, Awin, Search Console, conteggio `clic` nel database. Serve il login di Maurizio nel browser. Scrivere i numeri qui.
-2. PROVARE L'ACQUISTO da telefono, senza comprare: 10 prodotti, tasto → negozio giusto, stesso prodotto, stesso prezzo. Pochi clic: servono solo a controllare. Mai comprare dai nostri link.
+1. (24/12: letti Google, eBay e Kelkoo; mancano Awin e Amazon) LEGGERE I SOLDI: Kelkoo, eBay Partner Network, Awin, Search Console, conteggio `clic` nel database. Serve il login di Maurizio nel browser. Scrivere i numeri qui.
+2. (FATTO il 24/12 senza cliccare i link Kelkoo, che vieta i clic automatici) PROVARE L'ACQUISTO da telefono, senza comprare: 10 prodotti, tasto → negozio giusto, stesso prodotto, stesso prezzo. Pochi clic: servono solo a controllare. Mai comprare dai nostri link.
 3. PRIME VISITE VERE entro il 5/1: amici e gruppi con il bot. Nei gruppi Facebook solo dove le regole lo permettono, un testo utile e non copie uguali a raffica.
-4. PAGINE SALDI entro il 4/1 (i saldi partono il 5/1 in quasi tutta Italia), poi TV 75 pollici, Galaxy Z Flip8, Switch 2. Controllare prima `/come-scegliere/saldi/`, che c'è già.
+4. (FATTO il 24/12: saldi, TV 75, Z Flip8) PAGINE SALDI entro il 4/1 (i saldi partono il 5/1 in quasi tutta Italia), poi TV 75 pollici, Galaxy Z Flip8, Switch 2. Controllare prima `/come-scegliere/saldi/`, che c'è già.
 5. FARSI CITARE: una pagina con dati nostri (cali di prezzo veri, storico disponibile dal 28/12 circa) da proporre a blog e giornali. Email solo con il sì di Maurizio.
 6. Prima di toccare altro nella grafica: vietato finché i punti 1-4 non sono fatti.
 

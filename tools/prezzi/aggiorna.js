@@ -786,7 +786,8 @@ async function controlloFinale() {
   const sto = fs.existsSync(STO_F) ? JSON.parse(fs.readFileSync(STO_F, "utf8")) : {};
   const day = new Date().toISOString().slice(0, 10), out = {};
   for (const k of keys) {
-    const o = Object.values(found[k]).sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0))).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, t: new Date(x.t || NOW).toISOString().slice(0, 16), ...(x.z ? { z: x.z } : {}), ...(x.c ? { c: x.c } : {}), ...(x.im ? { im: x.im } : {}), ...(x.ti ? { ti: String(x.ti).slice(0, 140) } : {}) }));
+    for (const x of Object.values(found[k])) if (x.sp < 0) { x.sp = 0; x.sn = 1; }   // 24/12: -1 = consegna non indicata dal negozio (sul sito usciva "+ -1 € di consegna")
+    const o = Object.values(found[k]).sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0))).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, t: new Date(x.t || NOW).toISOString().slice(0, 16), ...(x.sn ? { sn: 1 } : {}), ...(x.z ? { z: x.z } : {}), ...(x.c ? { c: x.c } : {}), ...(x.im ? { im: x.im } : {}), ...(x.ti ? { ti: String(x.ti).slice(0, 140) } : {}) }));
     const min = Math.min(...o.map(x => x.v + x.sp));
     const st = (sto[k] ||= {}); st[day] = Math.round(Math.min(st[day] ?? Infinity, min));
     const days = Object.keys(st).sort().slice(-183); for (const d of Object.keys(st)) if (!days.includes(d)) delete st[d];
@@ -815,6 +816,7 @@ async function controlloFinale() {
   const R = {}; let rt = 0, rb = 0;
   let BLR = {}; try { BLR = JSON.parse(fs.readFileSync(path.join(__dirname, "bloccati.json"), "utf8")); } catch (e) {}
   for (const [k, by] of Object.entries(RICO)) {
+    for (const x of Object.values(by)) if (x.sp < 0) x.sp = 0;
     const nuovo = out[k] && out[k].o.length ? Math.min(...out[k].o.map(x => x.v + x.sp)) : 0;
     const L = Object.values(by).filter(o => { const id = o.s + "|" + (String(o.u).match(/(\d{9,19})/) || [, o.u])[1], tot = o.v + (o.sp || 0);
       if (BLR[id] || BLR[id + "|" + k] || (nuovo && (tot >= nuovo * 0.98 || tot < nuovo * 0.2))) { rb++; scarta(o.s, "ricondizionato: bloccato o prezzo fuori misura", o.ti); return false; } return true; })

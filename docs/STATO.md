@@ -1,5 +1,14 @@
 # KualPhone – stato del progetto
 
+## 24/12 mattina – Numeri letti, prova dei negozi, correzioni (Traffik)
+- Numeri in `docs/RIPARTENZA.md`. Nuovo `functions/api/conta.js`: totali dei clic ai negozi per giorno, negozio e pagina.
+- Prova di 10 offerte aprendo il negozio direttamente: 8 giuste (A57, iPhone 16, S26, Edge 70 Fusion, Z Flip8, Watch9 su eBay; TCL 75T69C su Unieuro e Mediaworld), 2 sbagliate (Switch 2 su eBay già venduta; "Reno16 FS" Mediaworld sulla scheda Reno15 FS). Non controllati dal vivo: Comet, Euronics, Eprice, Smarterstore, Price1.
+- eBay (`tools/prezzi/aggiorna.js`): l'offerta più economica si ricontrolla ogni 8 ore (prima 2 giorni); annuncio chiuso o quantità zero = tolto; 250 schede cercate per giro invece di 450, perché il limite di 5.000 richieste finiva di sera e di notte i telefoni più cercati restavano senza offerta eBay. **Da guardare nel log dei prossimi giri**: niente "limite giornaliero raggiunto".
+- Numero di serie diverso tra scheda e annuncio (Reno15/Reno16) = offerta scartata, per tutti i negozi.
+- Consegna -1 (non indicata) usciva come "+ -1 € di consegna": ora "Consegna: vedi sul sito" (campo `sn`).
+- L'avviso cookie copriva il tasto "Vedi tutti i prezzi" a chi entrava per la prima volta da telefono: ora sta sopra (`src/extra.css`).
+- Pagine: saldi ampliata (prezzi del 24/12 confrontati con oggi, calendario per Regione), nuove `tv-75-pollici` e `galaxy-z-flip8-o-flip7`.
+
 ## 23/12 notte – Bot Telegram: avvisi prezzo e ricerca (Traffik)
 - `functions/api/tg.js` (webhook su `kualphone.pages.dev/api/tg`): scrivi un nome → 3 prodotti con il negozio più economico; `/lista`, `/stop`, avvisi da 30 per persona, scadenza 180 giorni. Tabella D1 `avvisi_tg` (solo numero chat, prodotto, soglia, date).
 - Sicurezza: parola segreta ricavata dal token; nel repo solo l'impronta (`functions/_tgkey.js`). Se cambia il token: workflow "Avvisi e messaggi Telegram" → `impronta`, aspettare la pubblicazione, poi `collega`.
