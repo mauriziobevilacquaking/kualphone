@@ -1,15 +1,15 @@
 {
- "agg": "2026-12-24T13:39:05.010Z",
- "totale_scartati": 28536,
+ "agg": "2026-12-24T16:22:16.095Z",
+ "totale_scartati": 28627,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 74,
-  "eBay | annuncio: venditore con poche recensioni": 15,
-  "eBay | nome: titolo da accessorio/usato": 72,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 29,
-  "eBay | nome: modello diverso": 255,
-  "eBay | nome: marca assente": 5,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 77,
+  "eBay | annuncio: venditore con poche recensioni": 19,
+  "eBay | nome: modello diverso": 302,
+  "eBay | nome: titolo da accessorio/usato": 110,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 32,
+  "eBay | nome: marca assente": 3,
   "Xiaomi IT | non disponibile": 582,
-  "Xiaomi IT | nessun prodotto del catalogo": 359,
+  "Xiaomi IT | nessun prodotto del catalogo": 357,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 12,
   "Honor IT | nessun prodotto del catalogo": 102,
@@ -33,14 +33,14 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 7,
   "eBay | verifica: esaurito": 24,
   "eBay | verifica: versione 4G, non 5G": 2,
   "eBay | verifica: venditore con feedback sotto il 98%": 9,
+  "eBay | verifica: annuncio chiuso": 5,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: non sigillato: Usato": 1,
   "eBay | verifica: ricambio, non il prodotto": 8,
-  "eBay | verifica: spedito dall'estero": 29,
+  "eBay | verifica: spedito dall'estero": 30,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
@@ -49,7 +49,7 @@
   "eBay | verifica: altra sigla (g53f)": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 13,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
@@ -102,33 +102,31 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
+  "eBay | nome: modello diverso": [
+   "Aglow.it Samsung Galaxy  A137 A13 3+32GB Nero Italia, Smartphone Rete mobile 4G,",
+   "Aglow.it Samsung Galaxy  A137 A13 Black 4+64GB Blue Italia, Rete mobile 4G, Disp",
+   "Aglow.it Samsung Galaxy A137 A13 Bianco 4+64GB White Italia, Rete mobile 4G, Dis",
+   "SMARTPHONE SAMSUNG A13 5G 4GB/64GB EU Blue",
+   "SAMSUNG A13 5G 4GB/64GB EU Blue"
+  ],
   "eBay | nome: titolo da accessorio/usato": [
-   "LCD APPLE IPHONE 13 MINI ORIGINALE SERVICE-PACK",
-   "ORIGINAL OLED LCD DISPLAY SERVICE PACK APPLE IPHONE 13 MINI BILDSCHIRM KEIN FEHLER",
-   "OPPO Reno16 F 6,57″ – 256 GB – Purple Black – 5G – Alimentatore non incluso",
-   "DISPLAY LCD FRAME NERO ORIGINALE OEM OPPO RENO 6 5G PEQM00 CPH2251 TOUCH SCHERMO",
-   "ORIGINALES BLAUES LCD DISPLAY RAHMEN FÜR OPPO RENO 6 5G PEQM00 CPH2251 TOUCHSCREEN"
+   "Samsung Galaxy A13 5G Unlocked Android 128GB 50MP 6.5\" A136B Global version",
+   "New Samsung Galaxy S20 5G SM-G981U1 6.2\" 128GB Unlocked Octa-Core SmartPhone",
+   "Smartphone Samsung Galaxy S20 5G SM-G981U1 128GB+8GB Desbloqueado Andriod Nuevo Sellado",
+   "Nuevo Precintado Samsung Galaxy S20+ Plus (5G) 128GB Móviles Sin Contrato SM-G986U",
+   "NUEVO Samsung Galaxy S20+ Plus 5G 128GB 12GB RAM SM-G986U Smartphone desbloqueado"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Neu Apple iPhone 13 mini (5G) 256GB/128GB 5, Zoll Handy Ohne Vertrag,All Farben",
-   "Neu Apple iphone 13 mini (5G) 128GB/256GB Ohne Vertrag Handy Smartphone 5,4 Zoll",
-   "Neu & Versiegelt Apple iPhone 13 mini (5G) 256GB Smartphone Handy - Ohne Vertrag",
-   "Neu Versiegelt Apple iPhone 13 mini (5G) 256GB 5,4 Zoll Smartphone -Ohne Vertrag",
-   "Neu Versiegelt Apple iPhone 13 mini 256GB Ohne SIM-Lock Smartphones,All Farben"
-  ],
-  "eBay | nome: modello diverso": [
-   "Neu Apple iPhone 13mini 128GB/256GB Dual SIM Smartphone Handys Ohne Vertrag 6,1\"",
-   "Apple iPhone 11 12 13 14 15 16 17 Pro Plus Max Mini Display Glas Reparatur",
-   "Soft OLED Standard Display für Apple iPhone 13 Mini",
-   "Solo Pelle Lederhülle für iPhone 13 Mini 5.4 Zoll inkl. Kartenfächer",
-   "Aglow.it Samsung Galaxy  A137 A13 3+32GB Nero Italia, Smartphone Rete mobile 4G,"
+   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
+   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
+   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
+   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
+   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones"
   ],
   "eBay | nome: marca assente": [
-   "Smartphone 6,59\" RENO15 5G Aurora white ( 512GB Ram 8GB Batteria 6500mAh ) 1100",
-   "Smartphone 6,57\" RENO16 FS 5G Purple black ( 512GB Ram 8GB Batteria 6500mAh ) 1",
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
    "Galaxy S25 128GB Enterprise Edition, Handy",
-   "Frigorifero e congelatore Doppia porta RDSO206K40WN Statico White classe E (54,"
+   "Frigorifero e congelatore Combinato WHK 26403 XP6E1 Total No Frost Pearl inox c"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -272,13 +270,6 @@
    "Dreame Robot Aspirapolvere L10s Ultra Gen 3 Set 600w White",
    "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
   ],
-  "eBay | verifica: annuncio chiuso": [
-   "HyperX Cloud III S Wireless – Gaming Headset (Nero-Rosso)",
-   "HyperX Cloud III S Wireless – Gaming Headset (Nero-Rosso)",
-   "Xiaomi POCO X8 Pro 5G 8+256GB GIALLO VERDE BIANCO NERO",
-   "De’Longhi Piccolo DeLonghi - Nescafé Dolce Gusto XS EDG110.W – Bianco/Nero",
-   "Ariete 4619 Airy Fryer Oven - Friggitrice ad Aria e Forno Elettrico con Girarros"
-  ],
   "eBay | verifica: esaurito": [
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
@@ -296,6 +287,13 @@
    "DELL P Series Monitor 27 Hub 4K USB-C: P2723QE",
    "ASUS ROG Strix XG49VQ Monitor PC 124,5 cm (49\") 3840 x 1080 Pixel UltraWide F...",
    "HP E-Series Monitor E27k G5 4K USB-C"
+  ],
+  "eBay | verifica: annuncio chiuso": [
+   "Xiaomi POCO X8 Pro 5G 8+256GB GIALLO VERDE BIANCO NERO",
+   "De’Longhi Piccolo DeLonghi - Nescafé Dolce Gusto XS EDG110.W – Bianco/Nero",
+   "Ariete 4619 Airy Fryer Oven - Friggitrice ad Aria e Forno Elettrico con Girarros",
+   "Rasoio Philips  All-in-One Trimmer Serie 5000  MG5920/15 Sariel",
+   "TELEVISORE LG 32LQ631C0ZA – Display 32 pollici Led – 1920×1080 FULL-HD – DVB-T2/"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",

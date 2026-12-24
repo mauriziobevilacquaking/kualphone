@@ -241,7 +241,7 @@
 <url><loc>https://kualphone.com/prodotto/apple-iphone-14-pro/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/apple-iphone-14-pro-max/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/apple-iphone-15/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
-<url><loc>https://kualphone.com/prodotto/apple-iphone-15-pro/</loc></url>
+<url><loc>https://kualphone.com/prodotto/apple-iphone-15-pro/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/apple-iphone-15-pro-max/</loc></url>
 <url><loc>https://kualphone.com/prodotto/apple-iphone-16/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/apple-iphone-16-plus/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
@@ -1223,7 +1223,7 @@
 <url><loc>https://kualphone.com/prodotto/epos-adapt-660-auricolare-cavo-e-cavo-a-padiglione-ufficio/</loc></url>
 <url><loc>https://kualphone.com/prodotto/epos-impact-sc-30-usb-ml-auricolare-cablato-a-padiglione/</loc></url>
 <url><loc>https://kualphone.com/prodotto/epos-impact-sc-60-usb-ml-auricolare-cablato-a-padiglione/</loc></url>
-<url><loc>https://kualphone.com/prodotto/epos-impact-sc-75-usb-ms-auricolare-cablato-a-padiglione/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/epos-impact-sc-75-usb-ms-auricolare-cablato-a-padiglione/</loc></url>
 <url><loc>https://kualphone.com/prodotto/epos-sennheiser-pc-8-usb-auricolare-cablato-a-padiglione/</loc></url>
 <url><loc>https://kualphone.com/prodotto/fairphone-3/</loc></url>
 <url><loc>https://kualphone.com/prodotto/fairphone-4/</loc></url>
@@ -2146,7 +2146,7 @@
 <url><loc>https://kualphone.com/prodotto/jabra-elite-85t-auricolare-true-wireless-stereo-tws-in-ear/</loc></url>
 <url><loc>https://kualphone.com/prodotto/jabra-engage-40-auricolare-cablato-a-padiglione-ufficio/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/jabra-engage-50-ii-auricolare-cablato-a-padiglione/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
-<url><loc>https://kualphone.com/prodotto/jabra-engage-55-auricolare-wireless-a-padiglione-ufficio/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/jabra-engage-55-auricolare-wireless-a-padiglione-ufficio/</loc></url>
 <url><loc>https://kualphone.com/prodotto/jabra-engage-55-se-auricolare-wireless-a-padiglione-ufficio/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/jabra-engage-65-se-auricolare-wireless-a-padiglione-ufficio/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/jabra-engage-75-se-auricolare-cavo-e-cavo-a-padiglione/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
@@ -2262,8 +2262,6 @@
 <url><loc>https://kualphone.com/prodotto/jbl-xtreme-4/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/jbl-xtreme/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/kensington-cuffie-classiche-jack-da-3/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
-<url><loc>https://kualphone.com/prodotto/kensington-cuffie-on-ear-usb-c-h1000/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
-<url><loc>https://kualphone.com/prodotto/kensington-cuffie-over-ear-bluetooth-h3000/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/kitchenaid-5kcm1209eob-automatica-manuale-macchina-da-caffe/</loc></url>
 <url><loc>https://kualphone.com/prodotto/krups-arabica-ea819ech-macchina-caffe-automatica-macchina/</loc></url>
 <url><loc>https://kualphone.com/prodotto/krups-dolce-gusto-oblo-macchina-caffe-a-capsule-0/</loc></url>
@@ -3336,7 +3334,7 @@
 <url><loc>https://kualphone.com/prodotto/oppo-a5-pro-5g/</loc></url>
 <url><loc>https://kualphone.com/prodotto/oppo-a52/</loc></url>
 <url><loc>https://kualphone.com/prodotto/oppo-a53/</loc></url>
-<url><loc>https://kualphone.com/prodotto/oppo-a53s/</loc></url>
+<url><loc>https://kualphone.com/prodotto/oppo-a53s/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/oppo-a54-5g-a54-smartphone-5g-193g/</loc></url>
 <url><loc>https://kualphone.com/prodotto/oppo-a54s/</loc></url>
 <url><loc>https://kualphone.com/prodotto/oppo-a57s/</loc></url>
@@ -5867,7 +5865,9 @@
 <url><loc>https://kualphone.com/prodotto/xiaomi-tv-f-55-2026/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/xiaomi-tv-f-65-2026/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/xiaomi-tv-f-pro-32-2026/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/xiaomi-tv-f-pro-43-2026/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/xiaomi-tv-f-pro-50-2026/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/xiaomi-tv-f-pro-55-2026/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/xiaomi-tv-f-pro-65-2026/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/xiaomi-tv-f-pro-75-2026/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/xiaomi-tv-fx-mini-2/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
