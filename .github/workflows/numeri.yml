@@ -1,0 +1,19 @@
+name: Numeri affiliazioni
+# Solo lettura: clic, vendite e commissioni Awin. Stampa solo totali.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  numeri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Leggi
+        env:
+          AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
+        run: node tools/numeri/leggi.js
