@@ -1,13 +1,14 @@
 {
- "agg": "2026-12-24T16:22:16.095Z",
- "totale_scartati": 28627,
+ "agg": "2026-12-24T19:26:49.328Z",
+ "totale_scartati": 28610,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 77,
-  "eBay | annuncio: venditore con poche recensioni": 19,
-  "eBay | nome: modello diverso": 302,
-  "eBay | nome: titolo da accessorio/usato": 110,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 32,
-  "eBay | nome: marca assente": 3,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 90,
+  "eBay | annuncio: venditore con poche recensioni": 20,
+  "eBay | controllo modello in cache: diverso": 1,
+  "eBay | nome: modello diverso": 285,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 23,
+  "eBay | nome: titolo da accessorio/usato": 97,
+  "eBay | nome: marca assente": 14,
   "Xiaomi IT | non disponibile": 582,
   "Xiaomi IT | nessun prodotto del catalogo": 357,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -25,7 +26,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 53,
+  "eBay | controllo finale: non è il prodotto": 52,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -33,9 +34,9 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 24,
+  "eBay | verifica: esaurito": 25,
   "eBay | verifica: versione 4G, non 5G": 2,
-  "eBay | verifica: venditore con feedback sotto il 98%": 9,
+  "eBay | verifica: venditore con feedback sotto il 98%": 6,
   "eBay | verifica: annuncio chiuso": 5,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: non sigillato: Usato": 1,
@@ -47,9 +48,9 @@
   "eBay | verifica: annuncio non trovato (404)": 3,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 12,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
@@ -102,6 +103,9 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
+  "eBay | controllo modello in cache: diverso": [
+   "WHIRLPOOL WHSP70T132 FRIGORIFERO COMBINATO DA INCASSO 70CM TOTAL NO FROST 394LT"
+  ],
   "eBay | nome: modello diverso": [
    "Aglow.it Samsung Galaxy  A137 A13 3+32GB Nero Italia, Smartphone Rete mobile 4G,",
    "Aglow.it Samsung Galaxy  A137 A13 Black 4+64GB Blue Italia, Rete mobile 4G, Disp",
@@ -109,24 +113,26 @@
    "SMARTPHONE SAMSUNG A13 5G 4GB/64GB EU Blue",
    "SAMSUNG A13 5G 4GB/64GB EU Blue"
   ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Samsung Galaxy A13 5G Unlocked Android 128GB 50MP 6.5\" A136B Global version",
-   "New Samsung Galaxy S20 5G SM-G981U1 6.2\" 128GB Unlocked Octa-Core SmartPhone",
-   "Smartphone Samsung Galaxy S20 5G SM-G981U1 128GB+8GB Desbloqueado Andriod Nuevo Sellado",
-   "Nuevo Precintado Samsung Galaxy S20+ Plus (5G) 128GB Móviles Sin Contrato SM-G986U",
-   "NUEVO Samsung Galaxy S20+ Plus 5G 128GB 12GB RAM SM-G986U Smartphone desbloqueado"
-  ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
    "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
-   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones"
+   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
+   "Neu Samsung Galaxy S20 Ultra 5G 128GB Smartphone Ohne Vertrag Handy Smartphone",
+   "Écran Samsung Galaxy Z Flip 3 5G (SM-F711) Original Service Pack avec Châssis -"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
+   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
+   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
+   "Neu Samsung Galaxy S20+ Plus 5G 8GB+128GB SM-G986U Ohne Vertrag Smartphone Handy"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128GB Enterprise Edition, Handy",
-   "Frigorifero e congelatore Combinato WHK 26403 XP6E1 Total No Frost Pearl inox c"
+   "Galaxy S25 128 GB edición Enterprise, práctico",
+   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE",
+   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE",
+   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0009ES"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -136,9 +142,9 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
    "Xiaomi Clip Sand Gold",
    "Xiaomi Clip Pearl White"
   ],
@@ -342,6 +348,7 @@
    "Samsung Monitor Gaming Odyssey G5 - G53F da 27\" QHD Flat"
   ],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Candy RapidÓ CI 4C6F0A A scomparsa totale 14 coperti",
    "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
   ],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
@@ -354,9 +361,9 @@
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
    "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol",
-   "Indesit Lavatrice da incasso BI WMIL 71252 EU N - BI WMIL 71252 EU N",
-   "Candy Rapid CI 4C6F0A lavastoviglie a scomparsa totale 14 coperti classe C",
-   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759"
+   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
+   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
+   "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59"
   ],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "REDMI Buds 6 Play Blue"
