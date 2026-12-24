@@ -3,6 +3,7 @@
 ## 24/12 ore 12 – Pagina del giorno: Redmi 17 o Redmi Note 17 (compito automatico)
 - Nuova `/come-scegliere/redmi-17-o-redmi-note-17/`, con il Galaxy A18 come terza scelta. Collegata dalla guida smartphone; citata nella pagina Redmi Note 17 Pro.
 - Le nostre schede Redmi sono quasi vuote: dati presi da mi.com (pagine e specifiche) e confrontati con altre fonti; A18 da Samsung Newsroom, Notebookcheck e scheda nostra. Xiaomi non dichiara gli anni di aggiornamento del Redmi 17 nella scheda: scritto così.
+- **Attenzione alle traduzioni**: se si aggiunge una frase in `tools/lang/multi/*.txt` va fatto anche `python3 tools/lang/i18n-build.py` e salvato `functions/_i18ncore.js`. Senza, "Costruisci sito" risulta verde ma pubblica solo i dati e nessuna pagina ("cannot rebase: You have unstaged changes"). Successo oggi alle 12:08 e 12:23.
 
 ## 24/12 – Amazon: 118 clic, 0 ordini (Traffik)
 - Schede senza prezzo: riquadro "Si comprano oggi" (`iceAlt` in `src/prototipo.html`), in alto e nel pannello Prezzi. 3 prodotti della stessa categoria con almeno 2 negozi, uno per fascia di prezzo, mai il quarto più caro; TV e monitor solo di grandezza simile. Frasi in `tools/lang/multi/19.txt`.
