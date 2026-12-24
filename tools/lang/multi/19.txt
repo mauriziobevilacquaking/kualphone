@@ -2,3 +2,4 @@ Si comprano oggi|Available to buy today|Disponibles para comprar hoy|Disponibles
 Di questo modello non troviamo offerte sicure. Questi li vendono almeno due negozi, con prezzo controllato.|We can't find safe offers for this model. These are sold by at least two shops, with a checked price.|No encontramos ofertas seguras de este modelo. Estos los venden al menos dos tiendas, con precio comprobado.|Nous ne trouvons pas d'offre sûre pour ce modèle. Ceux-ci sont vendus par au moins deux boutiques, avec un prix vérifié.|Für dieses Modell finden wir keine sicheren Angebote. Diese gibt es bei mindestens zwei Shops, mit geprüftem Preis.
 Vedi i prezzi|See prices|Ver precios|Voir les prix|Preise ansehen
 KQ # · # negozi|KQ {1} · {2} shops|KQ {1} · {2} tiendas|KQ {1} · {2} boutiques|KQ {1} · {2} Shops
+Vuoi spendere poco?|On a tight budget?|¿Quieres gastar poco?|Petit budget ?|Kleines Budget?

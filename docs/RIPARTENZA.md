@@ -15,13 +15,14 @@ Regola nuova: una cosa conta solo se porta visite o clic ai negozi. Prima i nume
 
 ## Numeri ogni giorno
 Awin e Kelkoo: workflow "Numeri affiliazioni" (`numeri.yml`), da avviare a mano o dal compito giornaliero; i totali escono nel log. Chiave `AWIN_API_TOKEN`: scade verso dicembre 2027.
-Clic ai negozi: https://kualphone.com/api/conta?g=30 (solo totali, da browser: robots.txt blocca WebFetch).
+Clic ai negozi: https://kualphone.com/api/conta?g=30 (solo totali, da browser: robots.txt blocca WebFetch). Il 24/12 alle 11:37 il compito automatico non l'ha letto: serve un permesso per il sito e non c'era un browser cloud.
+Letti il 24/12 con "Numeri affiliazioni": Awin ieri 1 clic, mese 18 clic, 0 vendite; Kelkoo ieri 1 clic (0,05 €), mese 11 clic di cui 6 pagati, 0 vendite, 0,31 €.
 
 | Giorno | Visite Google | Clic ai negozi | Vendite | Pagina del giorno |
 |---|---|---|---|---|
 | 22/12 | circa 1 | 4 | 0 (eBay, Kelkoo) | |
 | 23/12 | non ancora disponibile | 4 | 0 (eBay, Kelkoo) | 17 pagine "Quale comprare" |
-| 24/12 | | | | saldi, TV 75 pollici, Galaxy Z Flip8 o Flip7 |
+| 24/12 | non letto | non letto (il compito automatico non riesce ad aprire il contatore) | Awin 0, Kelkoo 0 (mese); eBay e Amazon non letti | saldi, TV 75 pollici, Galaxy Z Flip8 o Flip7, Redmi 17 o Redmi Note 17 |
 
 ## Perché non vende
 1. Visite quasi zero. Con 17 clic ai negozi zero vendite è normale: di solito ne servono 50-100 per una (regola pratica, non un nostro dato).
