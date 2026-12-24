@@ -1,15 +1,15 @@
 {
- "agg": "2026-12-24T10:28:04.664Z",
- "totale_scartati": 28314,
+ "agg": "2026-12-24T13:39:05.010Z",
+ "totale_scartati": 28536,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 78,
-  "eBay | annuncio: venditore con poche recensioni": 25,
-  "eBay | nome: titolo da accessorio/usato": 107,
-  "eBay | nome: modello diverso": 303,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 41,
-  "eBay | nome: marca assente": 9,
-  "Xiaomi IT | non disponibile": 581,
-  "Xiaomi IT | nessun prodotto del catalogo": 357,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 74,
+  "eBay | annuncio: venditore con poche recensioni": 15,
+  "eBay | nome: titolo da accessorio/usato": 72,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 29,
+  "eBay | nome: modello diverso": 255,
+  "eBay | nome: marca assente": 5,
+  "Xiaomi IT | non disponibile": 582,
+  "Xiaomi IT | nessun prodotto del catalogo": 359,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 12,
   "Honor IT | nessun prodotto del catalogo": 102,
@@ -19,13 +19,13 @@
   "LG IT | non disponibile": 159,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
-  "GSMnet IT | negozio di accessori": 25607,
+  "GSMnet IT | negozio di accessori": 25939,
   "Kelkoo | ricambio o usato": 23,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 54,
+  "eBay | controllo finale: non è il prodotto": 53,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -39,8 +39,8 @@
   "eBay | verifica: venditore con feedback sotto il 98%": 9,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: non sigillato: Usato": 1,
-  "eBay | verifica: ricambio, non il prodotto": 7,
-  "eBay | verifica: spedito dall'estero": 30,
+  "eBay | verifica: ricambio, non il prodotto": 8,
+  "eBay | verifica: spedito dall'estero": 29,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
@@ -48,16 +48,17 @@
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 10,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 11,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 13,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "eBay | controllo finale: bloccato: Nintendo Switch 2: annuncio già venduto (visto il 24/12)": 1,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
@@ -102,32 +103,32 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "LCD APPLE IPHONE 15 PRO ORIGINALE SERVICE-PACK",
-   "LCD APPLE IPHONE 15 PRO NERO (SOFT OLED 120Hz) AUTODIAGNOSTICABILE",
-   "LCD APPLE IPHONE 15 PRO MAX ORIGINALE SERVICE-PACK",
-   "LCD APPLE IPHONE 15 PRO MAX NERO (SOFT OLED)",
-   "LCD APPLE IPHONE 15 PRO MAX NERO (SOFT OLED 120Hz) AUTODIAGNOSTICABILE"
-  ],
-  "eBay | nome: modello diverso": [
-   "Apple iPhone 15 Pro Max – 256 GB – Blue Titanium – EU-Modell – Neu & versiegelt",
-   "Apple iPhone 15 Pro Max 6,7\" Retina 256GB Titan Natur Smartphone 2023 Neu OVP",
-   "Apple iPhone 13 Pro 512GB Graphite - Neu in OVP",
-   "Apple iPhone 13 Pro Max 512GB Sierrablau - Neu in OVP",
-   "Gehäuse für Apple iPhone 15 Pro Max mit Kleinteilen Rahmen OEM Farbwahl"
+   "LCD APPLE IPHONE 13 MINI ORIGINALE SERVICE-PACK",
+   "ORIGINAL OLED LCD DISPLAY SERVICE PACK APPLE IPHONE 13 MINI BILDSCHIRM KEIN FEHLER",
+   "OPPO Reno16 F 6,57″ – 256 GB – Purple Black – 5G – Alimentatore non incluso",
+   "DISPLAY LCD FRAME NERO ORIGINALE OEM OPPO RENO 6 5G PEQM00 CPH2251 TOUCH SCHERMO",
+   "ORIGINALES BLAUES LCD DISPLAY RAHMEN FÜR OPPO RENO 6 5G PEQM00 CPH2251 TOUCHSCREEN"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Neu Apple iPhone 15 Pro 128GB/256GB Ohne Vertrag Dual SIM Smartphone Hexa-Core",
-   "🔋 Neu Apple iPhone 15 Pro 128GB / 256GB Ohne Vertrag Smartphone – Alle Farben",
-   "Neuf Apple iPhone SE 3rd Gen (2022) 128Go/256Go Smartphone Sans Contrat 4,7\"",
-   "Neuf Apple iPhone SE 3rd Gen 2022 64GB/128GB/256GB Débloqué Mobile Sans Contrat",
-   "Neu Versiegelt Apple iPhone 12 Pro Max (5G) 256GB 128GB ohne SIM-Lock Smartphone"
+   "Neu Apple iPhone 13 mini (5G) 256GB/128GB 5, Zoll Handy Ohne Vertrag,All Farben",
+   "Neu Apple iphone 13 mini (5G) 128GB/256GB Ohne Vertrag Handy Smartphone 5,4 Zoll",
+   "Neu & Versiegelt Apple iPhone 13 mini (5G) 256GB Smartphone Handy - Ohne Vertrag",
+   "Neu Versiegelt Apple iPhone 13 mini (5G) 256GB 5,4 Zoll Smartphone -Ohne Vertrag",
+   "Neu Versiegelt Apple iPhone 13 mini 256GB Ohne SIM-Lock Smartphones,All Farben"
+  ],
+  "eBay | nome: modello diverso": [
+   "Neu Apple iPhone 13mini 128GB/256GB Dual SIM Smartphone Handys Ohne Vertrag 6,1\"",
+   "Apple iPhone 11 12 13 14 15 16 17 Pro Plus Max Mini Display Glas Reparatur",
+   "Soft OLED Standard Display für Apple iPhone 13 Mini",
+   "Solo Pelle Lederhülle für iPhone 13 Mini 5.4 Zoll inkl. Kartenfächer",
+   "Aglow.it Samsung Galaxy  A137 A13 3+32GB Nero Italia, Smartphone Rete mobile 4G,"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,59\" RENO15 5G Aurora white ( 512GB Ram 8GB Batteria 6500mAh ) 1100",
    "Smartphone 6,57\" RENO16 FS 5G Purple black ( 512GB Ram 8GB Batteria 6500mAh ) 1",
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
    "Galaxy S25 128GB Enterprise Edition, Handy",
-   "BT3103IS IT Asciugatrice 10 Kg con Pompa di calore Libera Installazione Classe"
+   "Frigorifero e congelatore Doppia porta RDSO206K40WN Statico White classe E (54,"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -137,17 +138,17 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
-   "Xiaomi Clip Frost Purple",
-   "Xiaomi Clip Sand Gold"
+   "Xiaomi Clip Sand Gold",
+   "Xiaomi Clip Pearl White"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
    "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover",
-   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T",
    "Protezione danno accidentale Xiaomi Care Xiaomi 17T",
+   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T",
    "Protezione danno accidentale Xiaomi Care Xiaomi 17T Pro"
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
@@ -348,9 +349,9 @@
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
    "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
-   "Candy LAVASTOVIGLIE INCASSO a scomparsa totale,  CI 4C6F0A, Programmi 8, Dimensioni: L 59,",
    "HYPERX Cloud III Cuffie Gaming Over-ear con Microfono Rimovibile, Cuscinetti in Memory Foa",
-   "JBL WAVE BEAM AURICOLARI WIRELESS, Nero"
+   "JBL WAVE BEAM AURICOLARI WIRELESS, Nero",
+   "Trust GXT415 Zirox Cuffie Gaming con Cavo, Jack 3,5 mm, Driver da 50 Microfono Ribaltabile"
   ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
@@ -386,6 +387,9 @@
    "Oppo Reno16 FS 5G, 512 GB, White"
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "AliExpress | controllo finale: ricambio, non il prodotto": [
+   "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
+  ],
   "eBay | controllo finale: bloccato: Nintendo Switch 2: annuncio già venduto (visto il 24/12)": [
    "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI"
   ],
