@@ -10,7 +10,8 @@ Regola nuova: una cosa conta solo se porta visite o clic ai negozi. Prima i nume
 - eBay, 17-23/12: 9 clic, 0 vendite, 0 €.
 - Kelkoo, 1-23/12: 6 clic, 0 vendite, 0,31 €. **Kelkoo paga a clic**: circa 5 centesimi l'uno.
 - Awin, 1-24/12: 18 clic (Lyca 13, Xiaomi 3, Honor 1, GSMnet 1), 0 vendite. Si legge da solo.
-- Amazon e AliExpress: guadagni mai letti. Amazon riceve più della metà dei clic: è il primo da guardare.
+- Amazon, dicembre fino al 24/12 (screenshot di Maurizio): **118 clic, 0 ordini, 0 €**. Dentro ci sono anche prove nostre. Molti clic del sito partono da modelli vecchi senza prezzo (M53, TCL 306, OPPO A74, ROG Phone 3).
+- AliExpress: guadagni mai letti.
 
 ## Numeri ogni giorno
 Awin e Kelkoo: workflow "Numeri affiliazioni" (`numeri.yml`), da avviare a mano o dal compito giornaliero; i totali escono nel log. Chiave `AWIN_API_TOKEN`: scade verso dicembre 2027.
@@ -41,7 +42,7 @@ Clic ai negozi: https://kualphone.com/api/conta?g=30 (solo totali, da browser: r
 - Compito automatico "Piano 5000 clic KualPhone": creato il 24/12, ogni giorno alle 11:37.
 
 ## Da fare, in quest'ordine
-1. (24/12: letti Google, eBay, Kelkoo e Awin; manca Amazon) LEGGERE I SOLDI: Kelkoo, eBay Partner Network, Awin, Search Console, conteggio `clic` nel database. Serve il login di Maurizio nel browser. Scrivere i numeri qui.
+1. (24/12: letti Google, eBay, Kelkoo, Awin e Amazon; manca AliExpress) LEGGERE I SOLDI: Kelkoo, eBay Partner Network, Awin, Search Console, conteggio `clic` nel database. Serve il login di Maurizio nel browser. Scrivere i numeri qui.
 2. (FATTO il 24/12 senza cliccare i link Kelkoo, che vieta i clic automatici) PROVARE L'ACQUISTO da telefono, senza comprare: 10 prodotti, tasto → negozio giusto, stesso prodotto, stesso prezzo. Pochi clic: servono solo a controllare. Mai comprare dai nostri link.
 3. PRIME VISITE VERE entro il 5/1: amici e gruppi con il bot. Nei gruppi Facebook solo dove le regole lo permettono, un testo utile e non copie uguali a raffica.
 4. (FATTO il 24/12: saldi, TV 75, Z Flip8) PAGINE SALDI entro il 4/1 (i saldi partono il 5/1 in quasi tutta Italia), poi TV 75 pollici, Galaxy Z Flip8, Switch 2. Controllare prima `/come-scegliere/saldi/`, che c'è già.

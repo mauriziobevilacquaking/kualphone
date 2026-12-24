@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 24/12 – Amazon: 118 clic, 0 ordini (Traffik)
+- Schede senza prezzo: riquadro "Si comprano oggi" (`iceAlt` in `src/prototipo.html`), in alto e nel pannello Prezzi. 3 prodotti della stessa categoria con almeno 2 negozi, uno per fascia di prezzo, mai il quarto più caro; TV e monitor solo di grandezza simile. Frasi in `tools/lang/multi/19.txt`.
+- Il link "Cerca anche su eBay" non aveva il codice affiliato (`campid`): vendite da lì non pagate. Aggiunto in `ATAG`.
+- Ricerche nei negozi (Amazon, eBay): nome corto con `qCorta` (via parentesi e code, massimo 8 parole). Se il nome corto aumenti gli ordini non è provato: guardare i numeri Amazon.
+
 ## 24/12 mattina – Primo spot con ragazza AI, video su Telegram
 - Spot `public/social/video/spot-confronta-prezzi.mp4` (10 s, ragazza fatta con Google Flow, home vera sul telefono). TikTok, Instagram e Facebook li pubblica Maurizio.
 - Nuovo `tools/telegram/video.js`: manda sul canale i video elencati in `tools/telegram/video.json`, una volta sola. Per un video nuovo: aggiungere la voce e pubblicare su main, l'invio parte da solo.
