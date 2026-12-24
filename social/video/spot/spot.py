@@ -125,9 +125,14 @@ class Schermo:
 class Finale:
     def __init__(s,c,base,bg):
         s.n=round(c.get('sec',3)*FPS);s.bg=bg;s.t=titolo(c.get('titolo',['Confronta i prezzi','prima di comprare']),480);s.p=telefono(apri(c.get('schermo','home.jpg'),base),930,600)
-        b=vuoto();d=ImageDraw.Draw(b);d.rounded_rectangle((210,690,870,830),70,fill=PINK+(255,));d.text((540,757),'kualphone.com',font=F(800,68),fill='white',anchor='mm');s.b=pre(b)
+        b=vuoto();d=ImageDraw.Draw(b);d.rounded_rectangle((210,690,870,830),70,fill=PINK+(255,));d.text((540,757),'kualphone.com',font=F(800,68),fill='white',anchor='mm');s.b=pre(b);s.f=None
+        if c.get('freccia'):
+            b=vuoto();d=ImageDraw.Draw(b);f=F(800,72);w=d.textlength(c['freccia'],font=f);d.rounded_rectangle((540-w/2-48,1330,540+w/2+48,1460),45,fill='white');d.text((540,1393),c['freccia'],font=f,fill=SCURO,anchor='mm');s.f=pre(b)
+            b=Image.new('RGBA',(W*2,H*2),(0,0,0,0));P=[(1000,3000),(1160,3000),(1160,3180),(1270,3180),(1080,3390),(890,3180),(1000,3180)];d=ImageDraw.Draw(b);d.line(P+P[:2],fill='white',width=40,joint='curve');d.polygon(P,fill=PINK);s.g=pre(b.resize((W,H),Image.LANCZOS))
     def frame(s,n):
-        f=s.bg.copy();over(f,s.p,1,int(700*(1-min(1,n/14))**3));over(f,s.t,ease(n/8));over(f,s.b,ease((n-8)/8));return f
+        f=s.bg.copy();over(f,s.p,1,int(700*(1-min(1,n/14))**3));over(f,s.t,ease(n/8));over(f,s.b,ease((n-8)/8))
+        if s.f:over(f,s.f,ease((n-16)/8));over(f,s.g,ease((n-20)/8),int(28*np.sin(n/FPS*2*np.pi*1.3)))
+        return f
 def carica(j):
     C=json.load(open(j));base=os.path.dirname(os.path.abspath(j));g=np.zeros((H,W,4),np.uint8);g[...,:3]=(38,30,110);g[...,3]=(np.clip((np.arange(H)-1480)/440,0,1)**.8*215)[:,None]
     im=Image.fromarray(g);l=logo(104);sh=vuoto();sh.paste((0,0,0,110),(48,156),l.split()[3]);ImageDraw.Draw(sh).text((1032,202),'Video creato con AI',font=F(600,28),fill=(0,0,0,220),anchor='rm')
@@ -156,7 +161,7 @@ def monta(j):
         if isinstance(s,Ragazza):I+=['-i',s.file];d=s.n/FPS;G.append(f'[{k}:a]atrim={s.da/FPS}:{s.fine/FPS},asetpts=PTS-STARTPTS,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.05,afade=t=out:st={d-.3}:d=0.28,adelay={ms}:all=1[a{k}]');M.append(f'[a{k}]')
         elif isinstance(s,Finale):I+=['-i',f'{tmp}/c.wav'];G.append(f'[{k}:a]adelay={ms+150}:all=1[a{k}]');M.append(f'[a{k}]')
     if C.get('musica'):
-        subprocess.run([sys.executable,f'{QUI}/../musica.py',str(N/FPS),f'{tmp}/m.wav'],check=True);k=len(I)//2;I+=['-i',f'{tmp}/m.wav'];G.append(f"[{k}:a]aresample=48000,volume={C['musica']}[m]");M.append('[m]')
+        subprocess.run([sys.executable,f'{QUI}/../musica.py',str(N/FPS),f'{tmp}/m.wav'],check=True);k=len(I)//2;I+=['-i',f'{tmp}/m.wav'];V='+'.join(f'between(t,{t/FPS},{(t+s.n-XF)/FPS})' for s,t in zip(S,st) if isinstance(s,Ragazza)) or '0';G.append(f"[{k}:a]aresample=48000,volume='{C['musica']}*if({V},0.14,1)':eval=frame[m]");M.append('[m]')
     G.append(f"{''.join(M)}amix={len(M)}:normalize=0:duration=longest,apad,atrim=0:{N/FPS},alimiter=limit=0.85,aformat=channel_layouts=stereo[o]")
     ff([*I,'-filter_complex',';'.join(G),'-map','0:v','-map','[o]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',out]);print(f'Pronto: {out} ({N/FPS:.1f} s)')
 def prova(j):
