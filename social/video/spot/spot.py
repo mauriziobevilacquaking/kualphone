@@ -106,7 +106,7 @@ class Ragazza:
         if s.Q is not None:
             q=s.Q[i]*z+tr;c=q.mean(0);q=c+(q-c)*np.float32([1.012,1.006]);x0,y0=np.maximum(q.min(0)-20,0).astype(int);x1,y1=np.minimum(q.max(0)+20,[W,H]).astype(int);hh,hw=s.home.shape[:2]
             h=cv2.warpPerspective(s.home,cv2.getPerspectiveTransform(np.float32([[0,0],[hw,0],[hw,hh],[0,hh]]),np.float32(q-[x0,y0])),(int(x1-x0),int(y1-y0)),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-            R=f[y0:y1,x0:x1].astype(np.float32);m=np.maximum(R[...,0],R[...,2]);al=np.clip((R[...,1]-m-14)/90,0,1)[...,None];R[...,1]=np.minimum(R[...,1],m);f[y0:y1,x0:x1]=np.clip(R*(1-al)+h*.97*al,0,255).astype(np.uint8)
+            R=f[y0:y1,x0:x1].astype(np.float32);m=np.maximum(R[...,0],R[...,2]);zona=np.zeros(m.shape,np.uint8);cv2.fillConvexPoly(zona,np.int32(c+(q-c)*np.float32([1.03,1.015])-[x0,y0]),1);zona=zona>0;al=(np.clip((R[...,1]-m-14)/90,0,1)*zona)[...,None];R[...,1]=np.where(zona,np.minimum(R[...,1],m),R[...,1]);f[y0:y1,x0:x1]=np.clip(R*(1-al)+h*.97*al,0,255).astype(np.uint8)
         over(f,s.sopra)
         for a,b,p in s.testi:
             if a<=t<b:over(f,p,min(1,.4+(t-a)*8),int(18*max(0,1-(t-a)*8)))

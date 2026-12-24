@@ -1,0 +1,6 @@
+{"uscita":"spot-clicca-qui-sotto.mp4","musica":0.9,"scene":[
+{"tipo":"ragazza","file":"b2.mp4","da":0.08,"a":7.7,"tieni":0.35,"schermo":"home.jpg","testi":[[0.1,0.9,"Cerchi un"],[0.9,2.0,"telefono *nuovo?*"],[2.0,3.2,"Prima di comprare"],[3.2,4.8,"confronta i *prezzi*"],[4.8,5.72,"dei negozi"],[5.72,6.22,"sul sito"],[6.22,9,"Kual*Phone*.com!"]]},
+{"tipo":"schermo","sec":4.2,"titolo":["Stesso telefono,","*prezzi diversi*"],"immagini":["prezzi.jpg"]},
+{"tipo":"schermo","sec":3.8,"titolo":["Non sai quale?","*Confrontali*"],"immagini":["confronto.jpg"]},
+{"tipo":"ragazza","file":"b1.mp4","da":0.2,"a":7.6,"tieni":0.35,"schermo":"tvbar.jpg","testi":[[0.25,1.8,"Ci sono anche *TV*"],[1.8,2.44,"*cuffiette*"],[2.44,4.42,"e tanti altri prodotti"],[4.42,6.15,"Scegli tu dove comprare"],[6.15,9,"*Clicca qui sotto!*"]]},
+{"tipo":"finale","sec":3.8,"titolo":["Trova dei prezzi","meravigliosi!"],"schermo":"home.jpg","freccia":"Clicca qui sotto"}]}

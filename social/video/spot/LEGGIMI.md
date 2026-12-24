@@ -10,3 +10,9 @@ Maurizio crea le clip su Google Flow (gratis, 50 crediti al giorno, 10 a clip di
 - `finale`: `sec`, `titolo`, `schermo`, `freccia` (scritta con freccia che si muove, es. "Clicca qui sotto")
 ## File
 `home.jpg` home del sito (24/12/2026, rifarla se la home cambia), `ragazza.jpg` viso da usare come riferimento in Flow, `ragazza-rossa.jpg` seconda ragazza (capelli rossi, maglione lilla), `icona.png` logo, `pj*.ttf` Plus Jakarta Sans (licenza OFL).
+
+## Regole di Maurizio per ogni spot
+- La ragazza deve dire **a voce**, come ultima frase, "Clicca qui sotto!". Scriverlo e basta non vale.
+- Dire sempre "sul sito KualPhone.com": KualPhone non deve sembrare un telefono.
+- La ragazza deve parlare a lungo: due clip da 8 secondi (vedi `esempio-due-clip.json`), stessa ragazza (`ragazza-bionda.jpg`).
+- Prima di consegnare, trascrivere la voce del video finito e controllare che le frasi siano intere.
