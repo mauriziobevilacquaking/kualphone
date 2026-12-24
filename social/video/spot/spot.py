@@ -90,7 +90,7 @@ def angoli(f):
     a,b,c,d=map(linea,(A,B,C,D));return np.array([incrocio(a,d),incrocio(b,d),incrocio(b,c),incrocio(a,c)]),bool(x+w>=f.shape[1]-1 or x<=0)
 class Ragazza:
     def __init__(s,c,base,sopra):
-        s.c=c;s.file=apri(c['file'],base);L=leggi(s.file);s.da=round(c.get('da',0)*FPS);s.fine=min(len(L),round(c.get('a',len(L)/FPS)*FPS));s.L=L;s.n=s.fine-s.da;s.sopra=sopra
+        s.c=c;s.file=apri(c['file'],base);L=leggi(s.file);s.da=round(c.get('da',0)*FPS);s.fine=min(len(L),round(c.get('a',len(L)/FPS)*FPS));s.L=L;s.n=s.fine-s.da+round(c.get('tieni',.4)*FPS);s.sopra=sopra
         s.k=max(W/L[0].shape[1],H/L[0].shape[0]);s.off=np.float32([(W-L[0].shape[1]*s.k)/2,(H-L[0].shape[0]*s.k)/2])
         s.testi=[(a,b,scritta(t)) for a,b,t in c.get('testi',[])];s.Q=None
         if c.get('schermo'):
@@ -158,7 +158,7 @@ def monta(j):
     I=['-i',v];G=[];M=[]
     for s,t in zip(S,st):
         k=len(I)//2;ms=round(t/FPS*1000)
-        if isinstance(s,Ragazza):I+=['-i',s.file];d=s.n/FPS;G.append(f'[{k}:a]atrim={s.da/FPS}:{s.fine/FPS},asetpts=PTS-STARTPTS,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.05,afade=t=out:st={d-.3}:d=0.28,adelay={ms}:all=1[a{k}]');M.append(f'[a{k}]')
+        if isinstance(s,Ragazza):I+=['-i',s.file];d=(s.fine-s.da)/FPS;G.append(f'[{k}:a]atrim={s.da/FPS}:{s.fine/FPS},asetpts=PTS-STARTPTS,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.05,afade=t=out:st={d-.03}:d=0.03,adelay={ms}:all=1[a{k}]');M.append(f'[a{k}]')
         elif isinstance(s,Finale):I+=['-i',f'{tmp}/c.wav'];G.append(f'[{k}:a]adelay={ms+150}:all=1[a{k}]');M.append(f'[a{k}]')
     if C.get('musica'):
         subprocess.run([sys.executable,f'{QUI}/../musica.py',str(N/FPS),f'{tmp}/m.wav'],check=True);k=len(I)//2;I+=['-i',f'{tmp}/m.wav'];V='+'.join(f'between(t,{t/FPS},{(t+s.n-XF)/FPS})' for s,t in zip(S,st) if isinstance(s,Ragazza)) or '0';G.append(f"[{k}:a]aresample=48000,volume='{C['musica']}*if({V},0.14,1)':eval=frame[m]");M.append('[m]')
