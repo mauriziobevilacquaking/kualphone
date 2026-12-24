@@ -181,7 +181,7 @@ async function ebay() {
   };
   for (const [k, o] of Object.entries(cache.o)) if (NO_EB.test(o.ti || "") || !stessoModello(lite(BYK.get(k)), o.ti)) { scarta("eBay", "controllo modello in cache: diverso", o.ti); delete cache.o[k]; }
   // C) ricerca per NOME per telefoni, tablet, smartwatch, cuffie, console del catalogo (resa molto più alta del codice a barre)
-  const LN = PROD.filter(p => p.ice && (p.c in NAME_CATS)), NSLICE = 450;
+  const LN = PROD.filter(p => p.ice && (p.c in NAME_CATS)), NSLICE = 250;   // 24/12: con 450 il limite eBay (5.000 al giorno) finiva verso le 22 e di notte sparivano le offerte dei telefoni più cercati; 250 fa il giro del catalogo in circa 3,5 giorni
   const MINN = { telefoni: 90, tablet: 90, smartwatch: 40, cuffie: 25, console: 150, portatili: 180, monitor: 70, tv: 90, lavatrici: 180, asciugatrici: 200, frigoriferi: 150, lavastoviglie: 180, aspirapolvere: 40, caffe: 40, friggitrici: 25, forni: 40, rasoi: 20, spazzolini: 10, fotocamere: 80, altoparlanti: 15 };
   let nf = 0, nn = 0, eub = 0;
   const EUBUD = 120;
@@ -615,8 +615,11 @@ async function verificaEbay() {
     const id = (String(o.u).match(/\/itm\/(?:[^\/?]*\/)?(\d{9,14})/) || [])[1];
     if (!id) { scarta("eBay", "verifica: link senza numero annuncio", o.ti); delete by.eBay; ko++; continue; }
     let r = vf[id];
-    if (!r || now - r.t > 2 * 864e5) {
-      if (stop) { delete by.eBay; ko++; continue; }
+    // 24/12: l'offerta più economica della scheda è quella che si clicca: la ricontrollo ogni 8 ore (una Switch 2 già venduta restava "prezzo migliore").
+    const costo = x => x.v + Math.max(0, x.sp || 0), prima = Object.values(by).every(x => costo(o) <= costo(x));
+    const vecchia = !r || now - r.t > 2 * 864e5;
+    if (vecchia || (prima && !stop && now - r.t > 8 * 36e5)) {
+      if (stop) { delete by.eBay; ko++; if (!Object.keys(by).length) delete found[k]; continue; }
       nuovi++;
       let j = null, st = 0;
       for (let a = 0; a < 3; a++) {
@@ -628,8 +631,9 @@ async function verificaEbay() {
         if (x.status >= 500) { await new Promise(z => setTimeout(z, 1500)); continue; }
         break;
       }
-      if (stop) { delete by.eBay; ko++; continue; }
-      if (!j) { errori++; r = { t: now, ok: st === 404 ? 0 : -1, why: "annuncio non trovato (" + st + ")" }; }
+      if (stop && vecchia) { delete by.eBay; ko++; if (!Object.keys(by).length) delete found[k]; continue; }
+      if (stop) { /* limite finito: vale il controllo di meno di 2 giorni fa */ }
+      else if (!j) { errori++; r = { t: now, ok: st === 404 ? 0 : -1, why: "annuncio non trovato (" + st + ")" }; }
       else if (j.variazioni) r = { t: now, ok: 1, var: 1 };
       else {
         const sv = j.seller || {}, av = (j.estimatedAvailabilities || [])[0] || {};
@@ -639,7 +643,8 @@ async function verificaEbay() {
         else if (!(+sv.feedbackScore >= 50)) why = "venditore con poche recensioni";
         else if (+sv.feedbackPercentage < 98) why = "venditore con feedback sotto il 98%";
         else if (!(j.shippingOptions || []).length) why = "senza spedizione (ritiro in zona)";
-        else if (/OUT_OF_STOCK/.test(av.estimatedAvailabilityStatus || "")) why = "esaurito";
+        else if (/OUT_OF_STOCK/.test(av.estimatedAvailabilityStatus || "") || av.estimatedAvailableQuantity === 0) why = "esaurito";
+        else if (j.itemEndDate && Date.parse(j.itemEndDate) < now) why = "annuncio chiuso";
         else if (j.itemLocation && j.itemLocation.country && j.itemLocation.country !== "IT" && !o.eu) why = "spedito dall'estero";
         const v = +(j.price && j.price.value), sp = +((j.shippingOptions || [])[0]?.shippingCost?.value || 0);
         r = { t: now, ok: why ? 0 : 1, why, v, sp };
@@ -666,6 +671,10 @@ async function verificaEbay() {
 //    per ogni annuncio nuovo chiede "questo titolo è proprio QUEL prodotto, nuovo, intero?". Il giudizio resta 20 giorni in ai-verdetti.json.
 //    Se il servizio non risponde, il giro va avanti con le sole regole.
 const AI_F = path.join(__dirname, "ai-verdetti.json");
+// 24/12: numero di serie diverso tra scheda e annuncio (es. "Reno16 FS" di un negozio sulla scheda "Reno15 FS", per un codice a barre sbagliato)
+const SERIE = /\b(galaxy (?:s|a|m|z fold|z flip|tab s|tab a|watch)|iphone|reno|redmi note|find x|magic|honor|pixel|edge|razr)\s?(\d{1,3})(?=[a-z]{0,2}\b)/g;
+const serie = s => { const m = {}; for (const x of norm(s).matchAll(SERIE)) (m[x[1]] ||= new Set()).add(x[2]); return m; };
+function altraSerie(p, ti) { const a = serie(p.n), b = serie(ti); for (const k in a) if (b[k] && ![...a[k]].some(z => b[k].has(z))) return "altra serie (" + k + " " + [...b[k]][0] + ")"; return ""; }
 async function controlloFinale() {
   const PK = new Map(PROD.map(p => [p.k, p]));
   const mot = {}; let tolti = 0;
@@ -674,6 +683,7 @@ async function controlloFinale() {
     const p = PK.get(k);
     for (const s of Object.keys(by)) {
       if (!by[s]) continue;
+      if (p && by[s].ti && /^(telefoni|tablet|smartwatch)$/.test(p.c)) { const why = altraSerie(p, by[s].ti); if (why) { togli(k, by, s, why); continue; } }
       const tot = by[s].v + (by[s].sp || 0);
       const altri = Object.entries(by).filter(([x]) => x !== s).map(([, o]) => o.v + (o.sp || 0)).filter(v => v > 0).sort((a, b) => a - b);
       if (altri.length && tot < altri[Math.floor(altri.length / 2)] * 0.55) { togli(k, by, s, "prezzo troppo basso rispetto agli altri negozi"); continue; }
