@@ -11,8 +11,19 @@ async function awin(da, a, nome) {
   console.log(`AWIN ${nome} (${da} - ${a}): clic ${S("clicks")}, vendite ${S("totalNo")} (in attesa ${S("pendingNo")}, confermate ${S("confirmedNo")}, rifiutate ${S("declinedNo")}), valore ${S("totalValue").toFixed(2)}, commissioni ${S("totalComm").toFixed(2)} EUR`);
   for (const x of L.filter(x => n(x.clicks) || n(x.totalNo)).sort((p, q) => n(q.clicks) - n(p.clicks)).slice(0, 15)) console.log(`   ${x.advertiserName}: clic ${n(x.clicks)}, vendite ${n(x.totalNo)}, commissioni ${n(x.totalComm).toFixed(2)}`);
 }
+async function kelkoo(da, a, nome) {
+  const K = (process.env.KELKOO_TOKEN || "").trim(); if (!K) throw Error("KELKOO: chiave mancante");
+  const r = await fetch("https://api.kelkoogroup.net/publisher/reports/v1/aggregated?" + new URLSearchParams({ start: da, end: a, groupBy: "day" }), { headers: { Authorization: "Bearer " + K, Accept: "application/json" }, signal: AbortSignal.timeout(60000) });
+  if (!r.ok) throw Error("Kelkoo risponde " + r.status + (r.status === 401 || r.status === 403 ? " (la chiave non ha il permesso per i rapporti)" : ""));
+  const t = await r.text(); let L = t.trim() ? JSON.parse(t) : []; if (!Array.isArray(L)) L = Object.values(L).find(Array.isArray) || [];
+  const S = k => L.reduce((s, x) => s + n(x[k]), 0);
+  console.log(`KELKOO ${nome} (${da} - ${a}): clic ${S("clickCount")}, clic pagati ${S("leadCount")}, vendite ${S("saleCount")}, guadagno stimato ${S("leadEstimatedRevenueInEur").toFixed(2)} EUR`);
+}
 (async () => {
-  if (!T) { console.log("AWIN: chiave AWIN_API_TOKEN mancante"); process.exit(1); }
-  await awin(g(1), g(1), "ieri");
-  await awin(g(0).slice(0, 8) + "01", g(0), "questo mese");
-})().catch(e => { console.log("Errore:", e.message); process.exit(1); });
+  const mese = g(0).slice(0, 8) + "01"; let ko = 0;
+  const prova = async f => { try { await f(); } catch (e) { ko++; console.log("Errore:", e.message); } };
+  if (!T) { ko++; console.log("Errore: AWIN chiave AWIN_API_TOKEN mancante"); }
+  else { await prova(() => awin(g(1), g(1), "ieri")); await prova(() => awin(mese, g(0), "questo mese")); }
+  await prova(() => kelkoo(g(1), g(1), "ieri")); await prova(() => kelkoo(mese, g(0), "questo mese"));
+  process.exit(ko ? 1 : 0);
+})();

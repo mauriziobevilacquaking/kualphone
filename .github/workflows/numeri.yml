@@ -1,5 +1,5 @@
 name: Numeri affiliazioni
-# Solo lettura: clic, vendite e commissioni Awin. Stampa solo totali.
+# Solo lettura: clic, vendite e commissioni Awin e Kelkoo. Stampa solo totali.
 on:
   workflow_dispatch:
 permissions:
@@ -16,4 +16,5 @@ jobs:
       - name: Leggi
         env:
           AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
+          KELKOO_TOKEN: ${{ secrets.KELKOO_TOKEN }}
         run: node tools/numeri/leggi.js
