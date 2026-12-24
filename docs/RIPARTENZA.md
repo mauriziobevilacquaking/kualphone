@@ -1,3 +1,61 @@
+# KualPhone – ripartenza (24/12/2026, ore 8)
+
+## Obiettivo
+Prime vendite, poi 5.000 clic cumulati con almeno il 15% che va a un negozio. Budget 50 €, spesi 0.
+Regola nuova: una cosa conta solo se porta visite o clic ai negozi. Prima i numeri, poi altro lavoro.
+
+## Numeri veri
+- Google: 65 clic in 28 giorni (dato del 23/12, da rileggere).
+- Awin: 17 clic e 0 vendite a dicembre (fino al 18/12). eBay, Kelkoo e AliExpress: guadagni MAI letti nella chat Traffik.
+- Prezzi del 24/12 ore 5:24: 1.520 prodotti con prezzo, 836 con almeno 2 negozi.
+- Link ai negozi controllati nei dati: tutti hanno il codice affiliato (3.581 su 3.581). Offerta più economica: Kelkoo 1.024 prodotti, eBay 298, Awin 182, AliExpress 16.
+- Instagram: 0 follower, 8 visualizzazioni dal 14/12.
+
+## Perché non vende
+1. Visite quasi zero. Con 17 clic ai negozi zero vendite è normale: di solito ne servono 50-100 per una (regola pratica, non un nostro dato).
+2. Dal 17 al 23/12 migliaia di schede mostravano la home: visite crollate. Riparato il 23/12.
+3. Bing non riceveva le pagine dal 20/12 (avviso vuoto ma "verde"). Riparato il 23/12: 11.128 pagine inviate.
+4. Le schede nuove hanno poca fiducia su Google: nessun sito ci cita.
+
+## Fatto il 23/12 (chat Traffik)
+- 17 pagine "Quale comprare" (`SFIDE` in `src/prototipo.html`) con prezzi dal vivo.
+- Bot Telegram @kualphone_offerte_bot: cerca il prezzo e avvisa se scende. Tasto su 1.454 schede.
+- 7 messaggi Telegram programmati, 28/12-9/1.
+- Tasto WhatsApp nelle 17 pagine. Piano: https://claude.ai/artifact/X3zbk4yK5BDuFihhSs877b
+
+## Cosa non è riuscito
+- Nessuna visita o vendita nuova dimostrata: le pagine sono di ieri e i numeri non sono stati riletti.
+- Avvisi del bot: mai provati con una persona vera.
+- Annunci Bing fermi: eBay vuole un'approvazione per il traffico a pagamento.
+- Compito automatico "una pagina al giorno": non creato, manca il sì di Maurizio.
+
+## Da fare, in quest'ordine
+1. LEGGERE I SOLDI: Kelkoo, eBay Partner Network, Awin, Search Console, conteggio `clic` nel database. Serve il login di Maurizio nel browser. Scrivere i numeri qui.
+2. PROVARE L'ACQUISTO da telefono, senza comprare: 10 prodotti, tasto → negozio giusto, stesso prodotto, stesso prezzo. Pochi clic: servono solo a controllare. Mai comprare dai nostri link.
+3. PRIME VISITE VERE entro il 5/1: amici e gruppi con il bot. Nei gruppi Facebook solo dove le regole lo permettono, un testo utile e non copie uguali a raffica.
+4. PAGINE SALDI entro il 4/1 (i saldi partono il 5/1 in quasi tutta Italia), poi TV 75 pollici, Galaxy Z Flip8, Switch 2. Controllare prima `/come-scegliere/saldi/`, che c'è già.
+5. FARSI CITARE: una pagina con dati nostri (cali di prezzo veri, storico disponibile dal 28/12 circa) da proporre a blog e giornali. Email solo con il sì di Maurizio.
+6. Prima di toccare altro nella grafica: vietato finché i punti 1-4 non sono fatti.
+
+## Soglie
+- 4/1: visite Bing ancora zero → cercare cosa blocca.
+- 6/1: bot sotto 5 avvisi → cambiare posizione e testo del tasto; 20 = promosso.
+- 11/1: pagine "Quale comprare" tra 8° e 20° posto → migliorarle; zero visualizzazioni dopo 21 giorni → cambiare tema.
+
+## Restano a Maurizio
+- Rinnovo Claude: scade il 29/12.
+- Modulo eBay "PLA / Paid Traffic": https://partnernetwork.ebay.com/sbm
+- AdSense, dati di pagamento: https://adsense.google.com/adsense/u/0/pub-5237390448281733/onboarding/payments
+- HONOR: approvato e tasto online; prime schede promesse entro una settimana.
+
+## Regole
+- Più chat lavorano sullo stesso repo: `git pull --rebase`, mai force push. Modificare solo `src/`, poi "Costruisci sito" pubblica (15-30 minuti) e si controlla la pagina vera.
+- Non toccare config.json, chiavi, orari, regole prezzi, indirizzi delle pagine. Non cancellare prodotti. Niente prezzi o recensioni inventati, niente clic finti.
+- Un lavoro "verde" non basta: guardare il risultato (IndexNow era verde e vuoto).
+- Automatici attivi: Prezzi ogni 3 ore, Controllo offerte 7:33, Guardiano 8:10 e 20:10, Report lunedì 8:47, Telegram 4 post al giorno.
+
+---
+# Archivio: quadro del 17/12 (superato)
 # KualPhone – quadro e ripartenza (17/12/2026 pomeriggio)
 
 ## Chi e come
