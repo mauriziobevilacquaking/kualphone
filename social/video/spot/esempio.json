@@ -1,0 +1,9 @@
+{
+ "uscita": "spot-confronta-prezzi.mp4",
+ "scene": [
+  {"tipo": "ragazza", "file": "clip1.mp4", "da": 0.29, "a": 7.7, "schermo": "home.jpg", "zoom": [4.4, 6.6, 1.16],
+   "testi": [[0.38, 1.24, "Stai per comprare"], [1.24, 2.3, "un *telefono?*"], [2.32, 3.75, "*Aspetta!*"], [4.34, 5.86, "Prima confronta"], [5.86, 6.38, "*i prezzi* su"], [6.38, 9, "Kual*Phone*"]]},
+  {"tipo": "schermo", "sec": 5, "titolo": ["Scegli quanto", "vuoi *spendere*"], "immagini": ["home.jpg", "home.jpg"]},
+  {"tipo": "finale", "sec": 3, "titolo": ["Confronta i prezzi", "prima di comprare"], "schermo": "home.jpg"}
+ ]
+}

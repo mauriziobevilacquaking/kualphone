@@ -3,6 +3,8 @@
 ## 24/12 mattina – Primo spot con ragazza AI, video su Telegram
 - Spot `public/social/video/spot-confronta-prezzi.mp4` (10 s, ragazza fatta con Google Flow, home vera sul telefono). TikTok, Instagram e Facebook li pubblica Maurizio.
 - Nuovo `tools/telegram/video.js`: manda sul canale i video elencati in `tools/telegram/video.json`, una volta sola. Per un video nuovo: aggiungere la voce e pubblicare su main, l'invio parte da solo.
+- Montaggio riutilizzabile in `social/video/spot/` (leggere LEGGIMI.md): clip di Flow con schermo verde + schermate vere + finale, da un file json. Skill di Maurizio: `video-kualphone`.
+- Lo spot è uscito su Telegram (messaggio 60) ed è programmato su Pinterest il 2/1 alle 10:00.
 - Metricool: dal 23/12 i post vanno in errore "account limit" (piano gratuito). I post fino al 31/12 quasi certamente non escono.
 
 ## 24/12 mattina – Numeri letti, prova dei negozi, correzioni (Traffik)
