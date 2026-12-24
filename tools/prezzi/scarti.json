@@ -1,6 +1,6 @@
 {
- "agg": "2026-12-24T01:40:03.389Z",
- "totale_scartati": 27704,
+ "agg": "2026-12-24T04:24:00.770Z",
+ "totale_scartati": 27700,
  "per_motivo": {
   "Xiaomi IT | non disponibile": 580,
   "Xiaomi IT | nessun prodotto del catalogo": 357,
@@ -9,7 +9,7 @@
   "Honor IT | nessun prodotto del catalogo": 102,
   "Honor IT | non disponibile": 112,
   "Honor IT | accessorio o ricambio": 3,
-  "LG IT | nessun prodotto del catalogo": 377,
+  "LG IT | nessun prodotto del catalogo": 379,
   "LG IT | non disponibile": 165,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
@@ -29,8 +29,8 @@
   "eBay | verifica: venditore con feedback sotto il 98%": 9,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: non sigillato: Usato": 1,
-  "eBay | verifica: ricambio, non il prodotto": 8,
-  "eBay | verifica: spedito dall'estero": 32,
+  "eBay | verifica: ricambio, non il prodotto": 5,
+  "eBay | verifica: spedito dall'estero": 29,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: altra versione (gen)": 1,
@@ -231,17 +231,17 @@
   ],
   "eBay | verifica: ricambio, non il prodotto": [
    "S313_NUOVO! SMARTPHONE APPLE IPHONE 12 128GB 5G NERO BLACK IOS (NO SEGNALE SIM)",
-   "Pantalla Original Honor 70 + Batería. Service pack ( Verde)",
-   "Original Pantone Display Orient Blue mit Gehäuse für Motorola Razr 70 Ultra",
-   "DISPLAY FRAME ORIGINALE SAMSUNG GALAXY M53 5G SM-M536 SM-M536B TOUCH SCREEN NERO",
-   "Display Motorola Edge 30 Ultra (XT2241)"
+   "Display Motorola Edge 30 Ultra (XT2241)",
+   "Samsung TV The Frame AI  50\" QE50LS03FAUXZT 4K, ean 8806097108818",
+   "Original Apple Akku für iPhone 15 Pro Max Service Pack inkl. Klebestreifen – Neu",
+   "Original Display komplett für Motorola Edge 30 (Service Pack). Mit Rahmen"
   ],
   "eBay | verifica: spedito dall'estero": [
    "Original Display und Touchscreen ohne Rahmen für Oppo A6 Pro 5G (ReLife)",
    "MOTOROLA Signature Unlocked PANTONE Martini Olive, 512 16 GB RAM",
-   "Smartphone Motorola Moto e6s XT2053 -1 DualSim Azul Doble Cámara 2GB/32GB Android",
-   "Samsung W129184448 SM-A165FZKBEEE Galaxy A16 Enterprise Edition  17 Cm (6.7) ~E~",
-   "Samsung Galaxy Z Fold8 Enterprise Edition 256 GB, grafito"
+   "(5G) Xiaomi Redmi Pad 2 Pro 5G 8GB+256GB SILVER Octa Core Android PC Tablet NEW",
+   "NEW Xiaomi Redmi Pad 2 4G 4GB+128GB GREY Octa Core Android PC Tablet (Wi-Fi+4G)",
+   "Placa madre 5B28C18978 Lenovo Tab P11 5G (TB-J607Z) 6+128G ~D~"
   ],
   "eBay | verifica: nome della scheda troppo generico": [
    "MOTOROLA MOTO G17 128GB ANDROID DUAL SIM 4GB RAM DISPLAY 6.72\" EU EVENING BLUE",
