@@ -1,16 +1,15 @@
 {
- "agg": "2026-12-24T19:26:49.328Z",
- "totale_scartati": 28610,
+ "agg": "2026-12-24T22:15:25.758Z",
+ "totale_scartati": 28617,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 90,
-  "eBay | annuncio: venditore con poche recensioni": 20,
-  "eBay | controllo modello in cache: diverso": 1,
-  "eBay | nome: modello diverso": 285,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 23,
-  "eBay | nome: titolo da accessorio/usato": 97,
-  "eBay | nome: marca assente": 14,
-  "Xiaomi IT | non disponibile": 582,
-  "Xiaomi IT | nessun prodotto del catalogo": 357,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 85,
+  "eBay | annuncio: venditore con poche recensioni": 17,
+  "eBay | nome: modello diverso": 315,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 21,
+  "eBay | nome: titolo da accessorio/usato": 89,
+  "eBay | nome: marca assente": 8,
+  "Xiaomi IT | non disponibile": 584,
+  "Xiaomi IT | nessun prodotto del catalogo": 356,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 12,
   "Honor IT | nessun prodotto del catalogo": 102,
@@ -26,7 +25,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 52,
+  "eBay | controllo finale: non è il prodotto": 54,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -34,7 +33,7 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 25,
+  "eBay | verifica: esaurito": 24,
   "eBay | verifica: versione 4G, non 5G": 2,
   "eBay | verifica: venditore con feedback sotto il 98%": 6,
   "eBay | verifica: annuncio chiuso": 5,
@@ -103,9 +102,6 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
-  "eBay | controllo modello in cache: diverso": [
-   "WHIRLPOOL WHSP70T132 FRIGORIFERO COMBINATO DA INCASSO 70CM TOTAL NO FROST 394LT"
-  ],
   "eBay | nome: modello diverso": [
    "Aglow.it Samsung Galaxy  A137 A13 3+32GB Nero Italia, Smartphone Rete mobile 4G,",
    "Aglow.it Samsung Galaxy  A137 A13 Black 4+64GB Blue Italia, Rete mobile 4G, Disp",
@@ -115,9 +111,9 @@
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
    "Neu Samsung Galaxy S20 Ultra 5G 128GB Smartphone Ohne Vertrag Handy Smartphone",
+   "Écran Samsung Galaxy Z Flip 3 5G (SM-F711) Original Service Pack avec Châssis -",
    "Écran Samsung Galaxy Z Flip 3 5G (SM-F711) Original Service Pack avec Châssis -"
   ],
   "eBay | nome: titolo da accessorio/usato": [
@@ -125,7 +121,7 @@
    "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
    "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
    "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Neu Samsung Galaxy S20+ Plus 5G 8GB+128GB SM-G986U Ohne Vertrag Smartphone Handy"
+   "Neu Samsung Galaxy S20+ Plus (5G) SM-G986U 12GB+128GB Smartphone Ohne Vertrag"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
@@ -142,11 +138,11 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
-   "Xiaomi Clip Sand Gold",
-   "Xiaomi Clip Pearl White"
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
+   "Xiaomi Clip Frost Purple",
+   "Xiaomi Clip Sand Gold"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
@@ -246,7 +242,7 @@
    "Samsung Galaxy S25 FE 17 cm (6.7\") Doppia SIM Android 16.0 5G USB tipo-C 8 GB",
    "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
    "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
-   "Philips LatteGo Macchina Caffè Automatica Espresso Nero EP3347/90 Serie 3300"
+   "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB"
   ],
   "AliExpress | controllo finale: non è il prodotto": [
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
