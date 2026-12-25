@@ -53,6 +53,8 @@ def sfondo():
     for col,ph,y0 in (((135,72,255),.4,1050),((128,222,62),3.2,1000)):
         l=bg.copy();x=np.arange(0,W+9,8);cv2.polylines(l,[np.int32(np.c_[x,y0+170*np.sin(x/W*2*np.pi*.9+ph)])],False,col,10,cv2.LINE_AA);cv2.addWeighted(l,.75,bg,.25,0,bg)
     return bg
+def sfocato(p):
+    im=ImageOps.fit(foto(p),(W//4,H//4)).filter(ImageFilter.GaussianBlur(9)).resize((W,H),Image.BICUBIC);return (cv2.cvtColor(np.array(im),cv2.COLOR_RGB2BGR)*.5).astype(np.uint8)
 def telefono(img,y0,pw,alto=None):
     """cornice con la schermata; alto = altezza dello schermo (se manca, tutta la schermata)"""
     sc=foto(img);sc=sc.resize((pw,int(sc.height*pw/sc.width)),Image.LANCZOS)
@@ -88,13 +90,35 @@ def angoli(f):
         if len(q):D.append((c,q[0]))
     if min(map(len,(A,B,C,D)))<4:return None
     a,b,c,d=map(linea,(A,B,C,D));return np.array([incrocio(a,d),incrocio(b,d),incrocio(b,c),incrocio(a,c)]),bool(x+w>=f.shape[1]-1 or x<=0)
+def angoli_mossi(f):
+    """come angoli(), ma regge il telefono inclinato, girato o in movimento ("mosso": true nella scena)"""
+    g=f.astype(int);m=((g[...,1]-np.maximum(g[...,0],g[...,2]))>45).astype(np.uint8);m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((3,3),np.uint8));C,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+    if not C:return None
+    h=cv2.convexHull(max(C,key=cv2.contourArea))
+    if cv2.contourArea(h)<.004*m.size:return None
+    P=None
+    for e in np.arange(.01,.12,.004):
+        a=cv2.approxPolyDP(h,e*cv2.arcLength(h,True),True)
+        if len(a)<=4:P=a[:,0].astype(np.float32) if len(a)==4 else None;break
+    if P is None:P=cv2.boxPoints(cv2.minAreaRect(h))
+    z=np.zeros(m.shape,np.uint8);cv2.fillConvexPoly(z,h,1);K=cv2.findContours(z,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0][0][:,0].astype(np.float32)
+    for _ in range(2):
+        R=[]
+        for i in range(4):
+            a,b=P[i],P[(i+1)%4];v=b-a;n=np.hypot(*v)+1e-6;u=((K-a)@v)/n**2;d=np.abs((K-a)@np.float32([-v[1],v[0]])/n);q=K[(u>.15)&(u<.85)&(d<max(4,.05*n))];R.append(linea(q) if len(q)>5 else linea(np.float32([a,b])))
+        P=np.float32([incrocio(R[i-1],R[i]) for i in range(4)])
+    l=[np.hypot(*(P[(i+1)%4]-P[i])) for i in range(4)]
+    if l[0]+l[2]>l[1]+l[3]:P=np.roll(P,-1,0)
+    a,b=P[:2],P[2:]
+    if a[:,1].mean()>b[:,1].mean():a,b=b,a
+    a=a[a[:,0].argsort()];b=b[b[:,0].argsort()];return np.array([a[0],a[1],b[1],b[0]]),False
 class Ragazza:
     def __init__(s,c,base,sopra):
         s.c=c;s.file=apri(c['file'],base);L=leggi(s.file);s.da=round(c.get('da',0)*FPS);s.fine=min(len(L),round(c.get('a',len(L)/FPS)*FPS));s.L=L;s.n=s.fine-s.da+round(c.get('tieni',.4)*FPS);s.sopra=sopra
         s.k=max(W/L[0].shape[1],H/L[0].shape[0]);s.off=np.float32([(W-L[0].shape[1]*s.k)/2,(H-L[0].shape[0]*s.k)/2])
         s.testi=[(a,b,scritta(t)) for a,b,t in c.get('testi',[])];s.Q=None
         if c.get('schermo'):
-            Q=[angoli(f) for f in L];ok=[i for i,q in enumerate(Q) if q is not None]
+            Q=[(angoli_mossi if c.get('mosso') else angoli)(f) for f in L];ok=[i for i,q in enumerate(Q) if q is not None]
             if not ok:sys.exit(f"{c['file']}: schermo verde non trovato (togli 'schermo' o rifai la clip)")
             A=np.array([[np.interp(range(len(L)),ok,[Q[i][0][j,z] for i in ok]) for z in (0,1)] for j in range(4)]).transpose(2,0,1)
             r=np.arange(-4,5);w=np.exp(-r**2/4.);w/=w.sum();P=np.pad(A,((4,4),(0,0),(0,0)),'edge');s.Q=(sum(P[4+i:4+i+len(L)]*x for i,x in zip(r,w))*s.k+s.off).astype(np.float32)
@@ -104,9 +128,9 @@ class Ragazza:
         p=np.float32([s.Q[i][:,0].mean(),1500]) if s.Q is not None else np.float32([W/2,H*.4]);tr=p*(1-z)
         f=cv2.warpAffine(s.L[i],np.float32([[s.k*z,0,s.off[0]*z+tr[0]],[0,s.k*z,s.off[1]*z+tr[1]]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
         if s.Q is not None:
-            q=s.Q[i]*z+tr;c=q.mean(0);q=c+(q-c)*np.float32([1.012,1.006]);x0,y0=np.maximum(q.min(0)-20,0).astype(int);x1,y1=np.minimum(q.max(0)+20,[W,H]).astype(int);hh,hw=s.home.shape[:2]
+            q=s.Q[i]*z+tr;c=q.mean(0);q=c+(q-c)*np.float32([1.012,1.006]);x0,y0=np.maximum(q.min(0)-36,0).astype(int);x1,y1=np.minimum(q.max(0)+36,[W,H]).astype(int);hh,hw=s.home.shape[:2]
             h=cv2.warpPerspective(s.home,cv2.getPerspectiveTransform(np.float32([[0,0],[hw,0],[hw,hh],[0,hh]]),np.float32(q-[x0,y0])),(int(x1-x0),int(y1-y0)),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-            R=f[y0:y1,x0:x1].astype(np.float32);m=np.maximum(R[...,0],R[...,2]);zona=np.zeros(m.shape,np.uint8);cv2.fillConvexPoly(zona,np.int32(c+(q-c)*np.float32([1.03,1.015])-[x0,y0]),1);zona=zona>0;al=(np.clip((R[...,1]-m-14)/90,0,1)*zona)[...,None];R[...,1]=np.where(zona,np.minimum(R[...,1],m),R[...,1]);f[y0:y1,x0:x1]=np.clip(R*(1-al)+h*.97*al,0,255).astype(np.uint8)
+            R=f[y0:y1,x0:x1].astype(np.float32);m=np.maximum(R[...,0],R[...,2]);zona=np.zeros(m.shape,np.uint8);cv2.fillConvexPoly(zona,np.int32(c+(q-c)*np.float32([1.12,1.05] if s.c.get('mosso') else [1.03,1.015])-[x0,y0]),1);zona=zona>0;al=(np.clip((R[...,1]-m-14)/90,0,1)*zona)[...,None];R[...,1]=np.where(zona,np.minimum(R[...,1],m),R[...,1]);f[y0:y1,x0:x1]=np.clip(R*(1-al)+h*.97*al,0,255).astype(np.uint8)
         over(f,s.sopra)
         for a,b,p in s.testi:
             if a<=t<b:over(f,p,min(1,.4+(t-a)*8),int(18*max(0,1-(t-a)*8)))
@@ -114,7 +138,7 @@ class Ragazza:
 class Schermo:
     """le schermate vere del sito in un telefono grande, una dopo l'altra"""
     def __init__(s,c,base,bg):
-        s.n=round(c.get('sec',5)*FPS);s.bg=bg;s.t=titolo(c.get('titolo',[]),250,84,False) if c.get('titolo') else None;s.p=[telefono(apri(i,base),520,620,1180) for i in c['immagini']]
+        s.n=round(c.get('sec',5)*FPS);s.bg=sfocato(apri(c['sfondo'],base)) if c.get('sfondo') else bg;s.t=titolo(c.get('titolo',[]),250,84,False) if c.get('titolo') else None;s.p=[telefono(apri(i,base),520,620,1180) for i in c['immagini']]
     def frame(s,n):
         f=s.bg.copy();m=s.n/len(s.p)
         for i,p in enumerate(s.p):
@@ -134,7 +158,7 @@ class Foto:
 class Filmato:
     """registrazione dello schermo: cartella di fotogrammi (avanti e indietro), dentro il telefono"""
     def __init__(s,c,base,bg):
-        s.n=round(c.get('sec',3)*FPS);s.bg=bg;s.t=titolo(c['titolo'],250,84,False);d=apri(c['cartella'],base);s.p=[telefono(os.path.join(d,x),520,620,1180) for x in sorted(os.listdir(d))];s.v=c.get('ogni',3)
+        s.n=round(c.get('sec',3)*FPS);s.bg=sfocato(apri(c['sfondo'],base)) if c.get('sfondo') else bg;s.t=titolo(c['titolo'],250,84,False);d=apri(c['cartella'],base);s.p=[telefono(os.path.join(d,x),520,620,1180) for x in sorted(os.listdir(d))];s.v=c.get('ogni',3)
     def frame(s,n):
         f=s.bg.copy();m=len(s.p);i=(n//s.v)%(2*m-2);over(f,s.p[i if i<m else 2*m-2-i]);over(f,s.t,ease(n/8));return f
 class Confronto:
@@ -166,7 +190,8 @@ class Finale:
         if s.f:over(f,s.f,ease((n-16)/8));over(f,s.g,ease((n-20)/8),int(28*np.sin(n/FPS*2*np.pi*1.3)))
         return f
 def carica(j):
-    C=json.load(open(j));base=os.path.dirname(os.path.abspath(j));g=np.zeros((H,W,4),np.uint8);g[...,:3]=(38,30,110);g[...,3]=(np.clip((np.arange(H)-1480)/440,0,1)**.8*215)[:,None]
+    global XF
+    C=json.load(open(j));XF=C.get('dissolvenza',XF);base=os.path.dirname(os.path.abspath(j));g=np.zeros((H,W,4),np.uint8);g[...,:3]=(38,30,110);g[...,3]=(np.clip((np.arange(H)-1480)/440,0,1)**.8*215)[:,None]
     im=Image.fromarray(g);l=logo(104);sh=vuoto();sh.paste((0,0,0,110),(48,156),l.split()[3]);ImageDraw.Draw(sh).text((1032,202),'Video creato con AI',font=F(600,28),fill=(0,0,0,220),anchor='rm')
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)));im.alpha_composite(l,(48,150));ImageDraw.Draw(im).text((1032,202),'Video creato con AI',font=F(600,28),fill=(255,255,255,240),anchor='rm');sopra=pre(im);bg=sfondo()
     S=[{'ragazza':lambda c:Ragazza(c,base,sopra),'schermo':lambda c:Schermo(c,base,bg),'finale':lambda c:Finale(c,base,bg),'foto':lambda c:Foto(c,base,sopra),'filmato':lambda c:Filmato(c,base,bg),'confronto':lambda c:Confronto(c,base,bg)}[c['tipo']](c) for c in C['scene']]
@@ -190,13 +215,14 @@ def monta(j):
     I=['-i',v];G=[];M=[]
     for s,t in zip(S,st):
         k=len(I)//2;ms=round(t/FPS*1000)
-        if isinstance(s,Ragazza):I+=['-i',s.file];d=(s.fine-s.da)/FPS;G.append(f'[{k}:a]atrim={s.da/FPS}:{s.fine/FPS},asetpts=PTS-STARTPTS,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.05,afade=t=out:st={d-.03}:d=0.03,adelay={ms}:all=1[a{k}]');M.append(f'[a{k}]')
+        if isinstance(s,Ragazza) and s.c.get('muto'):pass
+        elif isinstance(s,Ragazza):I+=['-i',s.file];fv=s.c.get('voce_fino',s.fine/FPS);d=fv-s.da/FPS;G.append(f'[{k}:a]atrim={s.da/FPS}:{fv},asetpts=PTS-STARTPTS,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.05,afade=t=out:st={d-.03}:d=0.03,adelay={ms}:all=1[a{k}]');M.append(f'[a{k}]')
         elif isinstance(s,Finale):I+=['-i',f'{tmp}/c.wav'];G.append(f'[{k}:a]adelay={ms+150}:all=1[a{k}]');M.append(f'[a{k}]')
     u=np.arange(int(sr*.16))/sr;w=wave.open(f'{tmp}/b.wav','wb');w.setparams((1,2,sr,0,'NONE',''));w.writeframes((.22*np.sin(2*np.pi*1760*u)*np.minimum(1,np.minimum(u/.004,(.16-u)/.03))*32767).astype('<i2').tobytes());w.close()
     for c,t in zip(C['scene'],st):
         if 'bip' in c:k=len(I)//2;I+=['-i',f'{tmp}/b.wav'];G.append(f"[{k}:a]adelay={round((t/FPS+c['bip'])*1000)}:all=1[a{k}]");M.append(f'[a{k}]')
     if C.get('musica'):
-        subprocess.run([sys.executable,f'{QUI}/../musica.py',str(N/FPS),f'{tmp}/m.wav'],check=True);k=len(I)//2;I+=['-i',f'{tmp}/m.wav'];V='+'.join(f'between(t,{t/FPS},{(t+s.n-XF)/FPS})' for s,t in zip(S,st) if isinstance(s,Ragazza)) or '0';G.append(f"[{k}:a]aresample=48000,volume='{C['musica']}*if({V},0.14,1)':eval=frame[m]");M.append('[m]')
+        subprocess.run([sys.executable,f'{QUI}/../musica.py',str(N/FPS),f'{tmp}/m.wav'],check=True);k=len(I)//2;I+=['-i',f'{tmp}/m.wav'];V='+'.join(f'between(t,{t/FPS},{max(t+s.n-XF,t+(s.c.get('voce_fino',0)*FPS-s.da))/FPS})' for s,t in zip(S,st) if isinstance(s,Ragazza) and not s.c.get('muto')) or '0';G.append(f"[{k}:a]aresample=48000,volume='{C['musica']}*if({V},0.14,1)':eval=frame[m]");M.append('[m]')
     G.append(f"{''.join(M)}amix={len(M)}:normalize=0:duration=longest,apad,atrim=0:{N/FPS},alimiter=limit=0.85,aformat=channel_layouts=stereo[o]")
     ff([*I,'-filter_complex',';'.join(G),'-map','0:v','-map','[o]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',out]);print(f'Pronto: {out} ({N/FPS:.1f} s)')
 def prova(j):

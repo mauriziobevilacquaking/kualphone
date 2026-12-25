@@ -1,0 +1,10 @@
+{"uscita":"spot-scansiona.mp4","musica":0.7,"dissolvenza":3,"scene":[
+{"tipo":"ragazza","file":"clip1.mp4","da":0.25,"a":6.8,"tieni":0,"voce_fino":7.9,"testi":[[0.5,2.7,"Che bello l'*iPhone 17!*"],[3.45,5.7,"*999 euro?*"],[6.2,9,"Guardo il *codice*"]]},
+{"tipo":"foto","file":"cartellino.jpg","sec":2.0,"zoom":[1.0,1.1],"centro":[0.5,0.56],"testi":[[0.35,9,"e *controllo!*"]]},
+{"tipo":"ragazza","file":"clip2.mp4","da":0.1,"a":4.55,"tieni":0,"testi":[[0.3,2.55,"Apro *KualPhone.com*"],[2.65,9,"e *scansiono* il codice"]]},
+{"tipo":"filmato","sec":2.2,"titolo":["Scansiona il","*codice a barre*"],"cartella":"rec","ogni":2,"sfondo":"negozio.jpg"},
+{"tipo":"schermo","sec":2.4,"bip":0.05,"titolo":["Trovato online","a *924 €*"],"immagini":["trovato.jpg"],"sfondo":"negozio.jpg"},
+{"tipo":"ragazza","file":"clip2.mp4","da":6.1,"a":7.9,"tieni":0,"muto":true},
+{"tipo":"ragazza","file":"clip3.mp4","da":0.42,"a":7.5,"tieni":0.1,"mosso":true,"schermo":"mano.jpg","testi":[[0.85,2.8,"Ho trovato un *prezzo migliore!*"],[2.95,4.2,"Andate anche voi"],[4.2,6.25,"su *KualPhone.com*"],[6.3,9,"*Clicca qui sotto!*"]]},
+{"tipo":"confronto","sec":3.8,"titolo":["iPhone 17, 256 GB"],"negozio":["In negozio","999 €"],"sito":["Su KualPhone.com","924 €"],"meno":"75 € in meno","note":["Prezzo in negozio di esempio. Prezzo KualPhone visto","il 25/12/2026, consegna compresa. Può cambiare."]},
+{"tipo":"finale","sec":3.2,"titolo":["Controlla il prezzo","prima di pagare"],"schermo":"scan.jpg","freccia":"Clicca qui sotto"}]}

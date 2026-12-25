@@ -23,3 +23,5 @@ Maurizio crea le clip su Google Flow (gratis, 50 crediti al giorno, 10 a clip di
 
 ## Spot Scansiona (25/12/2026)
 `scansiona/spot.json`: ragazza mora (`ragazza-mora.jpg`), schermate vere di /scan/. Quando arrivano le 2 clip di Flow, sostituire le due scene `foto` con `ragazza` (schermo `scansiona/scan.jpg` nella prima, `scansiona/trovato.jpg` nella seconda). Prima di rifarlo ricontrollare il prezzo.
+- **Versione finale con 3 clip**: `scansiona/spot-video.json` (32,6 s). Le clip di Flow non sono nel progetto. Opzioni nuove per `ragazza`: `mosso` (telefono inclinato o in movimento), `muto`, `voce_fino` (la voce continua sulla scena dopo); `sfondo` per `schermo` e `filmato`; `dissolvenza` (fotogrammi, fuori dalle scene). In Flow funziona dare come Riferimenti la foto della ragazza e un fotogramma della clip prima: stesso negozio, stesso viso.
+- Maurizio (25/12/2026): fare la scena esattamente come la descrive; vuole la ragazza che si muove e parla, mai una foto ferma.

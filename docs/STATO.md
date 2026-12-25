@@ -1,7 +1,7 @@
 # KualPhone – stato del progetto
 
 ## 25/12 – Spot "Scansiona" (chat video)
-- Pronta e consegnata a Maurizio la versione con foto ferma e musica (24 s); file in `social/video/spot/scansiona/`. In attesa: suo ok e 2 clip di Flow con la ragazza che parla. Non ancora su Telegram.
+- Pronta e consegnata a Maurizio la versione con foto ferma e musica (24 s); file in `social/video/spot/scansiona/`. Poi montata la versione vera con 3 clip di Flow (32,6 s, `spot-video.json`), consegnata il 25/12. In attesa del suo ok: non ancora su Telegram.
 - Prezzi: 924 € da KualPhone del 25/12; 999 € scritto come "Esempio in negozio".
 
 ## 25/12 – Scansiona: due guasti riparati (chat video)
