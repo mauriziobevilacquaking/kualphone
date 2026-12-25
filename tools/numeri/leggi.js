@@ -19,11 +19,21 @@ async function kelkoo(da, a, nome) {
   const S = k => L.reduce((s, x) => s + n(x[k]), 0);
   console.log(`KELKOO ${nome} (${da} - ${a}): clic ${S("clickCount")}, clic pagati ${S("leadCount")}, vendite ${S("saleCount")}, guadagno stimato ${S("leadEstimatedRevenueInEur").toFixed(2)} EUR`);
 }
+// Clic ai negozi contati dal nostro sito (functions/api/conta.js): solo totali. Stessa pubblicazione su pages.dev, come tools/controllo-live.js.
+async function sito() {
+  const r = await fetch("https://kualphone.pages.dev/api/conta?g=30", { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(60000) });
+  if (!r.ok) throw Error("SITO risponde " + r.status);
+  const d = await r.json(), riga = (L, k) => (L || []).map(x => `${x[k]}: ${n(x.n)}`).join(" | ");
+  console.log(`SITO clic ai negozi, 30 giorni: ${n(d.totale)}`);
+  console.log("SITO per giorno: " + riga(d.giorni, "g")); console.log("SITO per negozio: " + riga(d.negozi, "negozio"));
+  console.log("SITO per pagina: " + riga((d.pagine || []).slice(0, 20), "pagina"));
+}
 (async () => {
   const mese = g(0).slice(0, 8) + "01"; let ko = 0;
   const prova = async f => { try { await f(); } catch (e) { ko++; console.log("Errore:", e.message); } };
   if (!T) { ko++; console.log("Errore: AWIN chiave AWIN_API_TOKEN mancante"); }
   else { await prova(() => awin(g(1), g(1), "ieri")); await prova(() => awin(mese, g(0), "questo mese")); }
   await prova(() => kelkoo(g(1), g(1), "ieri")); await prova(() => kelkoo(g(1).slice(0, 8) + "01", g(1), "questo mese"));   // Kelkoo non dà la giornata in corso (risponde 501)
+  await prova(sito);
   process.exit(ko ? 1 : 0);
 })();
