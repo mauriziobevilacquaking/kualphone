@@ -1,15 +1,15 @@
 {
- "agg": "2026-12-25T19:23:06.794Z",
- "totale_scartati": 29116,
+ "agg": "2026-12-25T22:14:54.958Z",
+ "totale_scartati": 28815,
  "per_motivo": {
   "eBay | annuncio: venditore con feedback sotto il 98%": 96,
-  "eBay | annuncio: venditore con poche recensioni": 29,
-  "eBay | nome: modello diverso": 615,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 60,
-  "eBay | nome: titolo da accessorio/usato": 71,
-  "eBay | nome: marca assente": 17,
-  "Xiaomi IT | non disponibile": 589,
-  "Xiaomi IT | nessun prodotto del catalogo": 352,
+  "eBay | annuncio: venditore con poche recensioni": 15,
+  "eBay | nome: modello diverso": 307,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 66,
+  "eBay | nome: titolo da accessorio/usato": 92,
+  "eBay | nome: marca assente": 7,
+  "Xiaomi IT | non disponibile": 590,
+  "Xiaomi IT | nessun prodotto del catalogo": 354,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
   "Honor IT | nessun prodotto del catalogo": 102,
@@ -25,7 +25,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 37,
+  "eBay | controllo finale: non è il prodotto": 38,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -33,7 +33,7 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 19,
+  "eBay | verifica: esaurito": 20,
   "eBay | verifica: annuncio chiuso": 7,
   "eBay | verifica: versione 4G, non 5G": 2,
   "eBay | verifica: altra serie (redmi)": 4,
@@ -67,7 +67,6 @@
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1,
-  "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1,
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1,
   "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": 1,
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": 1,
@@ -118,17 +117,17 @@
   ],
   "eBay | nome: titolo da accessorio/usato": [
    "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
-   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
    "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
+   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
    "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
-   "Samsung Bloc Complet pour Samsung Galaxy S20 Plus Écran LCD Vitre Tactile Noir"
+   "Original Ecran LCD + Vitre tactile Black Beauty pour Motorola Edge 50 Pro"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
    "Smartphone 6,78\" EDGE 70 FUSION 5G Pantone silhouette ( 512GB Ram 8GB Batteria",
-   "Écran Externe pour  Razr 40 avec Vitre Tactile Noir",
-   "Rasoio barba ONEBLADE PRO 360 Face & Body (Ricaricabile) Black e Lime QP6542 15"
+   ", Außendislay Komplett-Set für Razr 40 Ultra",
+   "Fotocamera mirrorless 24,1Mpx APS C EOS R100 Kit RF S 18 45mm F4.5. 6.3 IS STM"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -412,9 +411,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": [
    "Samsung Odyssey Monitor Gaming G5 - G55C da 32'' QHD Curvo"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": [
-   "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti"
   ],
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": [
    "Indesit S 12 A1 D/I 2 frigorifero Da incasso 209 L E Acciaio inox Made in Italy"
