@@ -49,8 +49,8 @@
 <url><loc>https://kualphone.com/marca/hisense/</loc></url>
 <url><loc>https://kualphone.com/marca/asus/</loc></url>
 <url><loc>https://kualphone.com/marca/acer/</loc></url>
-<url><loc>https://kualphone.com/marca/sony/</loc></url>
 <url><loc>https://kualphone.com/marca/neff/</loc></url>
+<url><loc>https://kualphone.com/marca/sony/</loc></url>
 <url><loc>https://kualphone.com/marca/jbl/</loc></url>
 <url><loc>https://kualphone.com/marca/cellularline/</loc></url>
 <url><loc>https://kualphone.com/marca/apple/</loc></url>
@@ -103,10 +103,10 @@
 <url><loc>https://kualphone.com/marca/honor/</loc></url>
 <url><loc>https://kualphone.com/marca/otl/</loc></url>
 <url><loc>https://kualphone.com/marca/oppo/</loc></url>
+<url><loc>https://kualphone.com/marca/sennheiser/</loc></url>
 <url><loc>https://kualphone.com/marca/bertazzoni/</loc></url>
 <url><loc>https://kualphone.com/marca/garmin/</loc></url>
 <url><loc>https://kualphone.com/marca/logitech/</loc></url>
-<url><loc>https://kualphone.com/marca/sennheiser/</loc></url>
 <url><loc>https://kualphone.com/marca/jvc/</loc></url>
 <url><loc>https://kualphone.com/marca/bauknecht/</loc></url>
 <url><loc>https://kualphone.com/marca/jura/</loc></url>
@@ -145,11 +145,11 @@
 <url><loc>https://kualphone.com/marca/yamaha/</loc></url>
 <url><loc>https://kualphone.com/marca/electroline/</loc></url>
 <url><loc>https://kualphone.com/marca/domo/</loc></url>
-<url><loc>https://kualphone.com/marca/mova/</loc></url>
 <url><loc>https://kualphone.com/marca/eureka/</loc></url>
 <url><loc>https://kualphone.com/marca/girmi/</loc></url>
 <url><loc>https://kualphone.com/marca/amazfit/</loc></url>
 <url><loc>https://kualphone.com/marca/smartway/</loc></url>
+<url><loc>https://kualphone.com/marca/mova/</loc></url>
 <url><loc>https://kualphone.com/marca/black-decker/</loc></url>
 <url><loc>https://kualphone.com/marca/shokz/</loc></url>
 <url><loc>https://kualphone.com/marca/krups/</loc></url>
@@ -173,9 +173,9 @@
 <url><loc>https://kualphone.com/marca/music-sound/</loc></url>
 <url><loc>https://kualphone.com/marca/dcg/</loc></url>
 <url><loc>https://kualphone.com/marca/google/</loc></url>
-<url><loc>https://kualphone.com/marca/saba/</loc></url>
 <url><loc>https://kualphone.com/marca/celly/</loc></url>
 <url><loc>https://kualphone.com/marca/irobot/</loc></url>
+<url><loc>https://kualphone.com/marca/saba/</loc></url>
 <url><loc>https://kualphone.com/marca/toshiba/</loc></url>
 <url><loc>https://kualphone.com/marca/ernitec/</loc></url>
 <url><loc>https://kualphone.com/marca/ignis/</loc></url>
@@ -386,8 +386,8 @@
 <url><loc>https://kualphone.com/categoria/laptop--apple-macbook-air-m3-13/</loc></url>
 <url><loc>https://kualphone.com/categoria/laptop--asus-vivobook-15/</loc></url>
 <url><loc>https://kualphone.com/categoria/laptop--asus-tuf-gaming-a15/</loc></url>
-<url><loc>https://kualphone.com/categoria/laptop--lenovo-ideapad-slim-5-14/</loc></url>
 <url><loc>https://kualphone.com/categoria/laptop--hp-pavilion-plus-14/</loc></url>
+<url><loc>https://kualphone.com/categoria/laptop--lenovo-ideapad-slim-5-14/</loc></url>
 <url><loc>https://kualphone.com/categoria/laptop--acer-aspire-5/</loc></url>
 <url><loc>https://kualphone.com/categoria/console--nintendo-switch-2/</loc></url>
 <url><loc>https://kualphone.com/categoria/console--nintendo-switch-oled/</loc></url>
@@ -677,7 +677,6 @@
 <url><loc>https://kualphone.com/catalogo/cuffie--26/</loc></url>
 <url><loc>https://kualphone.com/catalogo/portatili--26/</loc></url>
 <url><loc>https://kualphone.com/catalogo/monitor--26/</loc></url>
-<url><loc>https://kualphone.com/catalogo/lavatrici--26/</loc></url>
 <url><loc>https://kualphone.com/catalogo/frigoriferi--26/</loc></url>
 <url><loc>https://kualphone.com/catalogo/lavastoviglie--26/</loc></url>
 <url><loc>https://kualphone.com/catalogo/cuffie--27/</loc></url>

@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-24T22:15:25.758Z",
- "totale_scartati": 28617,
+ "agg": "2026-12-25T01:48:34.549Z",
+ "totale_scartati": 29039,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 85,
-  "eBay | annuncio: venditore con poche recensioni": 17,
-  "eBay | nome: modello diverso": 315,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 21,
-  "eBay | nome: titolo da accessorio/usato": 89,
-  "eBay | nome: marca assente": 8,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 160,
+  "eBay | annuncio: venditore con poche recensioni": 34,
+  "eBay | nome: modello diverso": 507,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 53,
+  "eBay | nome: titolo da accessorio/usato": 159,
+  "eBay | nome: marca assente": 46,
   "Xiaomi IT | non disponibile": 584,
   "Xiaomi IT | nessun prodotto del catalogo": 356,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -25,7 +25,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 54,
+  "eBay | controllo finale: non è il prodotto": 55,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -33,23 +33,23 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 24,
+  "eBay | verifica: esaurito": 21,
+  "eBay | verifica: annuncio chiuso": 6,
   "eBay | verifica: versione 4G, non 5G": 2,
-  "eBay | verifica: venditore con feedback sotto il 98%": 6,
-  "eBay | verifica: annuncio chiuso": 5,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: non sigillato: Usato": 1,
-  "eBay | verifica: ricambio, non il prodotto": 8,
+  "eBay | verifica: ricambio, non il prodotto": 9,
   "eBay | verifica: spedito dall'estero": 30,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
-  "eBay | verifica: annuncio non trovato (404)": 3,
+  "eBay | verifica: annuncio non trovato (404)": 5,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
+  "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 12,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 13,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
@@ -72,7 +72,6 @@
   "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1,
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1,
   "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": 1,
-  "eBay | controllo finale: bloccato: ricambio batteria, non la scopa elettrica": 1,
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1,
   "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": 1,
   "eBay | controllo finale: bloccato su questa scheda: EP3321/40 del 2023, la scheda è un modello del 201": 1,
@@ -80,7 +79,7 @@
   "eBay | controllo finale: bloccato su questa scheda: Magnifica Evo Next, modello diverso dalla Magnific": 1,
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": 1,
   "eBay | controllo finale: bloccato: kit con obiettivo RF 24-105, non il solo corpo EOS RP": 1,
-  "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 1,
+  "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 2,
   "eBay | controllo finale: bloccato: accessorio (piedistallo per TV), non il televisore": 1,
   "eBay | controllo finale: bloccato: iPhone 13 Pro Max a 472 euro da annuncio estero generico: pr": 1,
   "eBay | controllo finale: bloccato: iPhone 13 Pro a 458 euro da annuncio estero generico: prezzo": 1,
@@ -111,9 +110,9 @@
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
+   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
    "Neu Samsung Galaxy S20 Ultra 5G 128GB Smartphone Ohne Vertrag Handy Smartphone",
-   "Écran Samsung Galaxy Z Flip 3 5G (SM-F711) Original Service Pack avec Châssis -",
    "Écran Samsung Galaxy Z Flip 3 5G (SM-F711) Original Service Pack avec Châssis -"
   ],
   "eBay | nome: titolo da accessorio/usato": [
@@ -276,26 +275,19 @@
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "XIAOMI 17T PRO 5G 256GB 12GB RAM DUAL SIM 5G DISPLAY 6,83'' BLUE GARANZIA 2 ANNI",
-   "APPLE IPHONE 17 PRO MAX 256GB 5G DEEP BLU 256GB 24 MESI GARANZIA",
-   "MOTOROLA RAZR 50 256GB ANDROID DUAL SIM 8GB RAM DISPLAY 6.9\" BEACH SAND"
+   "MOTOROLA RAZR 50 256GB ANDROID DUAL SIM 8GB RAM DISPLAY 6.9\" BEACH SAND",
+   "Samsung Galaxy A26 5G Black 128GB Memoria 6GB Ram Display 6.7\" 5000mAh 50MP Nero"
+  ],
+  "eBay | verifica: annuncio chiuso": [
+   "Xiaomi POCO X8 5G 12GB+256GB BIANCO",
+   "Xiaomi POCO X8 Pro 5G 8+256GB GIALLO VERDE BIANCO NERO",
+   "De’Longhi Piccolo DeLonghi - Nescafé Dolce Gusto XS EDG110.W – Bianco/Nero",
+   "Ariete 4619 Airy Fryer Oven - Friggitrice ad Aria e Forno Elettrico con Girarros",
+   "Rasoio Philips  All-in-One Trimmer Serie 5000  MG5920/15 Sariel"
   ],
   "eBay | verifica: versione 4G, non 5G": [
    "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' SKY GARANZIA ITALY",
    "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
-  ],
-  "eBay | verifica: venditore con feedback sotto il 98%": [
-   "Lenovo ThinkVision P27u-20 Monitor",
-   "HP P34hc G4 WQHD USB-C Curved Monitor",
-   "DELL P Series Monitor 27 Hub 4K USB-C: P2723QE",
-   "ASUS ROG Strix XG49VQ Monitor PC 124,5 cm (49\") 3840 x 1080 Pixel UltraWide F...",
-   "HP E-Series Monitor E27k G5 4K USB-C"
-  ],
-  "eBay | verifica: annuncio chiuso": [
-   "Xiaomi POCO X8 Pro 5G 8+256GB GIALLO VERDE BIANCO NERO",
-   "De’Longhi Piccolo DeLonghi - Nescafé Dolce Gusto XS EDG110.W – Bianco/Nero",
-   "Ariete 4619 Airy Fryer Oven - Friggitrice ad Aria e Forno Elettrico con Girarros",
-   "Rasoio Philips  All-in-One Trimmer Serie 5000  MG5920/15 Sariel",
-   "TELEVISORE LG 32LQ631C0ZA – Display 32 pollici Led – 1920×1080 FULL-HD – DVB-T2/"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -334,6 +326,8 @@
   ],
   "eBay | verifica: annuncio non trovato (404)": [
    "Tablet Samsung Galaxy Tab S12 Ultra X940 WiFi 14.6\" 256GB 12 RAM Silver - Nuovo",
+   "Samsung Galaxy Watch Ultra L705 (2025) 47mm LTE, Titanium White - Nuovo",
+   "Smartwatch Samsung Galaxy Watch 8 L320 40mm BT Silver Argento - Nuovo",
    "Amazfit Active 3 Premium 45mm Smartwatch GPS Running, AMOLED 1,32” - Argento",
    "Tablet Samsung Galaxy Tab S10+ X820 WIFI 12.4\" 256GB 12GB RAM, Grey - Nuovo"
   ],
@@ -342,6 +336,9 @@
   ],
   "eBay | verifica: altra sigla (g53f)": [
    "Samsung Monitor Gaming Odyssey G5 - G53F da 27\" QHD Flat"
+  ],
+  "eBay | verifica: venditore con feedback sotto il 98%": [
+   "HP E-Series Monitor E27k G5 4K USB-C"
   ],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Candy RapidÓ CI 4C6F0A A scomparsa totale 14 coperti",
@@ -430,9 +427,6 @@
   "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": [
    "ROWENTA Batteria Li-ion 22.2V Originale Aspirapolvere Scopa X-pert 3.60"
   ],
-  "eBay | controllo finale: bloccato: ricambio batteria, non la scopa elettrica": [
-   "Rowenta Batteria Originale X-Force Flex 12.60 da 22,5 Volts ZR009712"
-  ],
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": [
    "Hoover HF1 CORE Flexi Aspirapolvere Scopa Senza Fili | 50 Min Autonomia |"
   ],
@@ -455,6 +449,7 @@
    "Canon EOS RP Body + RF 24-105mm F 4-7.1 IS STM Fotocamera digitale Garanzia Uffi"
   ],
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": [
+   "Neu Samsung Galaxy S22+ Plus (5G) 128GB/256GB+8GB Smartphone Handys Ohne Vertrag",
    "Neu Samsung Galaxy S22+ Plus (5G) 128GB/256GB+8GB Smartphone Handys Ohne Vertrag"
   ],
   "eBay | controllo finale: bloccato: accessorio (piedistallo per TV), non il televisore": [
