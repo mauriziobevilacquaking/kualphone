@@ -1,5 +1,9 @@
 # KualPhone – stato del progetto
 
+## 25/12 – Scansiona: due guasti riparati (chat video)
+- **Nessun iPhone trovato**: `ean.json` prendeva solo i codici delle schede, non quelli dei negozi in `tools/prezzi/gtin-extra.json`. Ora `prerender.js` li aggiunge: +819 codici, 275 di iPhone.
+- **Fotocamera dal vivo**: ZXing restava bloccata sull'immagine in negativo e non leggeva mai (la foto invece funzionava). Corretto in `scanReader()` (`src/prototipo.html`). Provato in locale con fotocamera finta e codice vero 0195950644104: apre subito la scheda iPhone 17. Da riprovare su un telefono vero dopo la pubblicazione.
+
 ## 25/12 mattina – "Controllo sito vero" rosso: 3 schede vuote (guardiano)
 - Tre schede "dal negozio" LG scadute (TV 32LQ63006LA, soundbar S60TR, kit TV 55" + SC9S) non avevano più dati né pagina, ma `tools/icecat/filtri-extra.js` le ripescava ogni volta dall'archivio `cat-completo`: nel catalogo portavano a "Scheda non trovata". Ora restano solo in archivio e tornano da sole se il negozio le rimanda. Provato: catalogo e pagine ricostruiti, 0 schede senza pagina. Sul sito dal primo "Prezzi veri" partito dopo questa modifica.
 - Da valutare: finché sono in archivio, `aggiorna.js` abbina ancora a loro le offerte LG con lo stesso nome (TV 228,99 €, soundbar 198,99 €), che così non si vedono sotto quel nome.

@@ -30,6 +30,8 @@ const PZ=(()=>{try{const s=fs.readFileSync(path.join(PUB,"data/prezzi.js"),"utf8
 const PD={};for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8")))){
  const n=(p.sp||[]).reduce((a,g)=>a+(Array.isArray(g[1])?g[1].length:1),0);PD[id]={n:p.n,code:p.code||"",c:p.c,full:n>=30&&!!p.img,A:!!(PZ.p["scheda:"+id]&&PZ.p["scheda:"+id].o.length),b:p.b||"",y:p.y||0,hl:(p.hl||[]).filter(h=>Array.isArray(h)&&h[0]&&h[1]),ns:n,img:p.img||""}}
 {const E={};for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8"))))for(const g of [].concat(p.gtin||[])){const k=String(g).replace(/\D/g,"").replace(/^0+/,"");if(k.length>=8&&!E[k])E[k]=id}
+ // codici aggiunti dai negozi (gtin-extra.json): senza questi la Scansiona non trovava nessun iPhone (25/12/2026)
+ try{for(const [g,id] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT,"tools/prezzi/gtin-extra.json"),"utf8")))){const k=String(g).replace(/\D/g,"").replace(/^0+/,"");if(k.length>=8&&!E[k]&&PD[id])E[k]=id}}catch(e){}
  fs.writeFileSync(path.join(PUB,"data/ean.json"),JSON.stringify(E))}   // codice a barre -> scheda, per la pagina Scansiona
 const ACNT={};for(const x of Object.values(PD))if(x.A)ACNT[x.c]=(ACNT[x.c]||0)+1;
 const {nomeBreve}=require("./slug/normalizza");

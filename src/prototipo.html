@@ -2408,7 +2408,10 @@ function scanPage(){
  <p class="st" id="scanRes" aria-live="polite">Il codice a barre è sulla scatola o sull'etichetta del prodotto. Non salviamo nessuna foto.</p></div>`)+`<main class="g"><div class="wrap"><p class="st">Come funziona: leggiamo i numeri del codice a barre, li cerchiamo nel catalogo e ti portiamo alla scheda con il prezzo più basso trovato nei negozi online.</p></div></main>`}
 function scanMsg(m){const r=$("scanRes");if(r)r.textContent=m}
 function scanLoadZx(){return window.ZXing?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement("script");s.src="/vendor/zxing.min.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
-function scanReader(){const Z=window.ZXing,h=new Map();h.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]);h.set(Z.DecodeHintType.TRY_HARDER,true);return new Z.BrowserMultiFormatReader(h)}
+function scanReader(){const Z=window.ZXing,h=new Map();h.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]);h.set(Z.DecodeHintType.TRY_HARDER,true);const R=new Z.BrowserMultiFormatReader(h);
+ // 25/12/2026: dal vivo ZXing alterna immagine normale e "in negativo", ma con TRY_HARDER resta bloccata sul negativo e non legge mai. Qui sempre immagine normale.
+ R.createBinaryBitmap=t=>{R.getCaptureCanvasContext(t);t instanceof HTMLVideoElement?R.drawFrameOnCanvas(t):R.drawImageOnCanvas(t);return new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(R.getCaptureCanvas(t),false)))};
+ R.timeBetweenDecodingAttempts=120;return R}
 function scanStop(){if(SCN){try{SCN.reset()}catch(x){}SCN=null}const v=$("scanV");if(v)v.hidden=true}
 async function scanFind(code){
  const k=eanKey(code);if(k.length<8){scanMsg("Il codice deve avere almeno 8 numeri.");return}
