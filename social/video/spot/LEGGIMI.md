@@ -7,6 +7,10 @@ Maurizio crea le clip su Google Flow (gratis, 50 crediti al giorno, 10 a clip di
 - `ragazza`: `file`, `da`/`a` (secondi della clip; `a` va messo DOPO l'ultima sillaba, guardando anche i suoni brevi finali che `analizza` elenca), `tieni` (secondi in cui l'ultimo fotogramma resta fermo, 0.4), `schermo` (screenshot messo sul verde; toglierlo se non c'è verde), `zoom` [inizio, fine, quanto], `testi` [[da, a, "parole *rosa*"]] in secondi della clip originale
 - `schermo`: `sec`, `titolo` (righe corte), `immagini` (screenshot veri del telefono, scorrono uno dopo l'altro)
 - fuori dalle scene, `musica`: volume della musica originale (0.9 va bene; si abbassa da sola quando parla la ragazza); si può non mettere
+- `foto`: `file`, `sec`, `centro` [x, y], `zoom` [inizio, fine], `testi` (foto ferma, se manca la clip)
+- `filmato`: `sec`, `titolo`, `cartella` di fotogrammi dello schermo (avanti e indietro), `ogni`
+- `confronto`: `titolo`, `negozio` e `sito` [scritta, prezzo], `meno`, `note` (sempre data del prezzo e "Esempio" per il negozio)
+- `bip`: secondi dall'inizio della scena, suono dello scanner (vale per ogni scena)
 - `finale`: `sec`, `titolo`, `schermo`, `freccia` (scritta con freccia che si muove, es. "Clicca qui sotto")
 ## File
 `home.jpg` home del sito (24/12/2026, rifarla se la home cambia), `ragazza.jpg` viso da usare come riferimento in Flow, `ragazza-rossa.jpg` seconda ragazza (capelli rossi, maglione lilla), `icona.png` logo, `pj*.ttf` Plus Jakarta Sans (licenza OFL).
@@ -16,3 +20,6 @@ Maurizio crea le clip su Google Flow (gratis, 50 crediti al giorno, 10 a clip di
 - Dire sempre "sul sito KualPhone.com": KualPhone non deve sembrare un telefono.
 - La ragazza deve parlare a lungo: due clip da 8 secondi (vedi `esempio-due-clip.json`), stessa ragazza (`ragazza-bionda.jpg`).
 - Prima di consegnare, trascrivere la voce del video finito e controllare che le frasi siano intere.
+
+## Spot Scansiona (25/12/2026)
+`scansiona/spot.json`: ragazza mora (`ragazza-mora.jpg`), schermate vere di /scan/. Quando arrivano le 2 clip di Flow, sostituire le due scene `foto` con `ragazza` (schermo `scansiona/scan.jpg` nella prima, `scansiona/trovato.jpg` nella seconda). Prima di rifarlo ricontrollare il prezzo.

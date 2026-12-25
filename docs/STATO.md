@@ -1,5 +1,9 @@
 # KualPhone – stato del progetto
 
+## 25/12 – Spot "Scansiona" (chat video)
+- Pronta e consegnata a Maurizio la versione con foto ferma e musica (24 s); file in `social/video/spot/scansiona/`. In attesa: suo ok e 2 clip di Flow con la ragazza che parla. Non ancora su Telegram.
+- Prezzi: 924 € da KualPhone del 25/12; 999 € scritto come "Esempio in negozio".
+
 ## 25/12 – Scansiona: due guasti riparati (chat video)
 - **Nessun iPhone trovato**: `ean.json` prendeva solo i codici delle schede, non quelli dei negozi in `tools/prezzi/gtin-extra.json`. Ora `prerender.js` li aggiunge: +819 codici, 275 di iPhone.
 - **Fotocamera dal vivo**: ZXing restava bloccata sull'immagine in negativo e non leggeva mai (la foto invece funzionava). Corretto in `scanReader()` (`src/prototipo.html`). Provato in locale con fotocamera finta e codice vero 0195950644104: apre subito la scheda iPhone 17. Da riprovare su un telefono vero dopo la pubblicazione.

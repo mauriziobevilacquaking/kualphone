@@ -122,6 +122,38 @@ class Schermo:
             if abs(dx)<W:over(f,p,1,int(500*(1-ease(n/12))) if i==0 else 0,dx)
         if s.t:over(f,s.t,ease(n/8))
         return f
+class Foto:
+    """foto ferma della ragazza con zoom lento e scritte (quando non c'è ancora la clip)"""
+    def __init__(s,c,base,sopra):
+        s.n=round(c.get('sec',3)*FPS);s.sopra=sopra;im=cv2.cvtColor(np.array(foto(apri(c['file'],base))),cv2.COLOR_RGB2BGR);s.im=im;s.k=max(W/im.shape[1],H/im.shape[0]);s.c=c.get('centro',[.5,.5]);s.z=c.get('zoom',[1,1.08]);s.testi=[(a,b,scritta(t)) for a,b,t in c.get('testi',[])]
+    def frame(s,n):
+        k=s.k*(s.z[0]+(s.z[1]-s.z[0])*n/s.n);h,w=s.im.shape[:2];x=min(0,max(W-w*k,W/2-s.c[0]*w*k));y=min(0,max(H-h*k,H/2-s.c[1]*h*k));f=cv2.warpAffine(s.im,np.float32([[k,0,x],[0,k,y]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE);over(f,s.sopra);t=n/FPS
+        for a,b,p in s.testi:
+            if a<=t<b:over(f,p,min(1,.4+(t-a)*8),int(18*max(0,1-(t-a)*8)))
+        return f
+class Filmato:
+    """registrazione dello schermo: cartella di fotogrammi (avanti e indietro), dentro il telefono"""
+    def __init__(s,c,base,bg):
+        s.n=round(c.get('sec',3)*FPS);s.bg=bg;s.t=titolo(c['titolo'],250,84,False);d=apri(c['cartella'],base);s.p=[telefono(os.path.join(d,x),520,620,1180) for x in sorted(os.listdir(d))];s.v=c.get('ogni',3)
+    def frame(s,n):
+        f=s.bg.copy();m=len(s.p);i=(n//s.v)%(2*m-2);over(f,s.p[i if i<m else 2*m-2-i]);over(f,s.t,ease(n/8));return f
+class Confronto:
+    """prezzo del negozio contro prezzo trovato sul sito"""
+    def __init__(s,c,base,bg):
+        s.n=round(c.get('sec',4)*FPS);s.bg=bg;s.t=titolo(c['titolo'],480,96)
+        def carta(y,h,sopra,prezzo,fondo,col,col2,dim,barra=False):
+            im=vuoto();d=ImageDraw.Draw(im);d.rounded_rectangle((110,y,970,y+h),60,fill=fondo);d.text((170,y+38),sopra,font=F(800,46),fill=col2);f=F(800,dim);d.text((165,y+h-34),prezzo,font=f,fill=col,anchor='ld')
+            if barra:w=d.textlength(prezzo,font=f);d.line((155,y+h-34-dim*.60,185+w,y+h-34-dim*.66),fill=PINK,width=14)
+            return pre(im)
+        s.a=carta(740,270,*c['negozio'],'white',SCURO,(110,112,125),130);s.a2=carta(740,270,*c['negozio'],'white',(130,132,145),(110,112,125),130,True)
+        s.b=carta(1050,350,*c['sito'],(14,160,112),'white',(214,255,238),190);im=vuoto();d=ImageDraw.Draw(im);f=F(800,64);w=d.textlength(c['meno'],font=f);d.rounded_rectangle((540-w/2-46,1450,540+w/2+46,1566),44,fill=(255,224,92));d.text((540,1506),c['meno'],font=f,fill=SCURO,anchor='mm');s.m=pre(im)
+        im=vuoto();d=ImageDraw.Draw(im)
+        for i,t in enumerate(c.get('note',[])):d.text((540,1650+i*44),t,font=F(600,32),fill='white',anchor='mm')
+        s.nota=pre(im) if c.get('note') else None
+    def frame(s,n):
+        f=s.bg.copy();over(f,s.t,ease(n/8));over(f,s.a if n<32 else s.a2,ease(n/8));over(f,s.b,ease((n-18)/8),int(120*(1-ease((n-18)/10))));over(f,s.m,ease((n-36)/7),int(-60*(1-ease((n-36)/8))))
+        if s.nota:over(f,s.nota,ease(n/8))
+        return f
 class Finale:
     def __init__(s,c,base,bg):
         s.n=round(c.get('sec',3)*FPS);s.bg=bg;s.t=titolo(c.get('titolo',['Confronta i prezzi','prima di comprare']),480);s.p=telefono(apri(c.get('schermo','home.jpg'),base),930,600)
@@ -137,7 +169,7 @@ def carica(j):
     C=json.load(open(j));base=os.path.dirname(os.path.abspath(j));g=np.zeros((H,W,4),np.uint8);g[...,:3]=(38,30,110);g[...,3]=(np.clip((np.arange(H)-1480)/440,0,1)**.8*215)[:,None]
     im=Image.fromarray(g);l=logo(104);sh=vuoto();sh.paste((0,0,0,110),(48,156),l.split()[3]);ImageDraw.Draw(sh).text((1032,202),'Video creato con AI',font=F(600,28),fill=(0,0,0,220),anchor='rm')
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)));im.alpha_composite(l,(48,150));ImageDraw.Draw(im).text((1032,202),'Video creato con AI',font=F(600,28),fill=(255,255,255,240),anchor='rm');sopra=pre(im);bg=sfondo()
-    S=[{'ragazza':lambda c:Ragazza(c,base,sopra),'schermo':lambda c:Schermo(c,base,bg),'finale':lambda c:Finale(c,base,bg)}[c['tipo']](c) for c in C['scene']]
+    S=[{'ragazza':lambda c:Ragazza(c,base,sopra),'schermo':lambda c:Schermo(c,base,bg),'finale':lambda c:Finale(c,base,bg),'foto':lambda c:Foto(c,base,sopra),'filmato':lambda c:Filmato(c,base,bg),'confronto':lambda c:Confronto(c,base,bg)}[c['tipo']](c) for c in C['scene']]
     st=[0]
     for s in S[:-1]:st.append(st[-1]+s.n-XF)
     return C,S,st,st[-1]+S[-1].n,base
@@ -160,6 +192,9 @@ def monta(j):
         k=len(I)//2;ms=round(t/FPS*1000)
         if isinstance(s,Ragazza):I+=['-i',s.file];d=(s.fine-s.da)/FPS;G.append(f'[{k}:a]atrim={s.da/FPS}:{s.fine/FPS},asetpts=PTS-STARTPTS,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.05,afade=t=out:st={d-.03}:d=0.03,adelay={ms}:all=1[a{k}]');M.append(f'[a{k}]')
         elif isinstance(s,Finale):I+=['-i',f'{tmp}/c.wav'];G.append(f'[{k}:a]adelay={ms+150}:all=1[a{k}]');M.append(f'[a{k}]')
+    u=np.arange(int(sr*.16))/sr;w=wave.open(f'{tmp}/b.wav','wb');w.setparams((1,2,sr,0,'NONE',''));w.writeframes((.22*np.sin(2*np.pi*1760*u)*np.minimum(1,np.minimum(u/.004,(.16-u)/.03))*32767).astype('<i2').tobytes());w.close()
+    for c,t in zip(C['scene'],st):
+        if 'bip' in c:k=len(I)//2;I+=['-i',f'{tmp}/b.wav'];G.append(f"[{k}:a]adelay={round((t/FPS+c['bip'])*1000)}:all=1[a{k}]");M.append(f'[a{k}]')
     if C.get('musica'):
         subprocess.run([sys.executable,f'{QUI}/../musica.py',str(N/FPS),f'{tmp}/m.wav'],check=True);k=len(I)//2;I+=['-i',f'{tmp}/m.wav'];V='+'.join(f'between(t,{t/FPS},{(t+s.n-XF)/FPS})' for s,t in zip(S,st) if isinstance(s,Ragazza)) or '0';G.append(f"[{k}:a]aresample=48000,volume='{C['musica']}*if({V},0.14,1)':eval=frame[m]");M.append('[m]')
     G.append(f"{''.join(M)}amix={len(M)}:normalize=0:duration=longest,apad,atrim=0:{N/FPS},alimiter=limit=0.85,aformat=channel_layouts=stereo[o]")
