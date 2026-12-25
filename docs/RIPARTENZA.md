@@ -14,15 +14,15 @@ Regola nuova: una cosa conta solo se porta visite o clic ai negozi. Prima i nume
 - AliExpress: guadagni mai letti.
 
 ## Numeri ogni giorno
-Awin e Kelkoo: workflow "Numeri affiliazioni" (`numeri.yml`), da avviare a mano o dal compito giornaliero; i totali escono nel log. Chiave `AWIN_API_TOKEN`: scade verso dicembre 2027.
-Clic ai negozi: https://kualphone.com/api/conta?g=30 (solo totali, da browser: robots.txt blocca WebFetch). Il 24/12 alle 11:37 il compito automatico non l'ha letto: serve un permesso per il sito e non c'era un browser cloud.
-Letti il 24/12 con "Numeri affiliazioni": Awin ieri 1 clic, mese 18 clic, 0 vendite; Kelkoo ieri 1 clic (0,05 €), mese 11 clic di cui 6 pagati, 0 vendite, 0,31 €.
+Awin, Kelkoo e **clic ai negozi contati dal sito**: workflow "Numeri affiliazioni" (`numeri.yml`), da avviare a mano o dal compito giornaliero; i totali escono nel log (righe AWIN, KELKOO, SITO). Dal 25/12 non serve più aprire `/api/conta` dal browser. Chiave `AWIN_API_TOKEN`: scade verso dicembre 2027.
+Letti il 25/12 alle 8: SITO 100 clic in 30 giorni (Amazon 59, eBay 23, AliExpress 6, Kelkoo 6, Awin 6), **0 il 24/12**. Awin ieri 0, mese 18, 0 vendite. Kelkoo ieri 14 clic ma 0 pagati; mese 25, pagati 6, 0 vendite, 0,31 €.
+I 14 clic Kelkoo del 24/12 non passano dal nostro contatore, che in prova funziona: origine non nota (possibili link diretti nei post Telegram o programmi automatici). Non contarli come crescita.
 
 | Giorno | Visite Google | Clic ai negozi | Vendite | Pagina del giorno |
 |---|---|---|---|---|
 | 22/12 | circa 1 | 4 | 0 (eBay, Kelkoo) | |
 | 23/12 | non ancora disponibile | 4 | 0 (eBay, Kelkoo) | 17 pagine "Quale comprare" |
-| 24/12 | non letto | non letto (il compito automatico non riesce ad aprire il contatore) | Awin 0, Kelkoo 0 (mese); eBay e Amazon non letti | saldi, TV 75 pollici, Galaxy Z Flip8 o Flip7, Redmi 17 o Redmi Note 17 |
+| 24/12 | non letto | 0 | Awin 0, Kelkoo 0 (mese); eBay e Amazon non letti | saldi, TV 75 pollici, Galaxy Z Flip8 o Flip7, Redmi 17 o Redmi Note 17 |
 
 ## Perché non vende
 1. Visite quasi zero. Con 17 clic ai negozi zero vendite è normale: di solito ne servono 50-100 per una (regola pratica, non un nostro dato).
