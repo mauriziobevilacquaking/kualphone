@@ -24,6 +24,11 @@ I 14 clic Kelkoo del 24/12 non passano dal nostro contatore, che in prova funzio
 | 23/12 | non ancora disponibile | 4 | 0 (eBay, Kelkoo) | 17 pagine "Quale comprare" |
 | 24/12 | non letto | 0 | Awin 0, Kelkoo 0 (mese); eBay e Amazon non letti | saldi, TV 75 pollici, Galaxy Z Flip8 o Flip7, Redmi 17 o Redmi Note 17 |
 
+## Temi suggeriti per le prossime pagine (25/12)
+Dalle ricerche più frequenti su Trovaprezzi (pagina senza data) e dai clic idealo ottobre-novembre. Il primo senza pagina nostra è il Moto G57:
+1. Moto G57 5G contro un rivale vicino di prezzo (5 negozi). 2. Moto G05 o G06 (6-7 negozi; il G05 era il più cercato su idealo). 3. Pixel 10a, solo se ha prezzi in almeno 2 negozi.
+Già coperti: iPhone 17, 18 Pro/Pro Max, Galaxy S26, A57 (con A27), Redmi Note 17, Honor Magic8 Lite.
+
 ## Perché non vende
 1. Visite quasi zero. Con 17 clic ai negozi zero vendite è normale: di solito ne servono 50-100 per una (regola pratica, non un nostro dato).
 2. Dal 17 al 23/12 migliaia di schede mostravano la home: visite crollate. Riparato il 23/12.
