@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 25/12 ore 12 – Pagina del giorno: Moto G57, G67 o G77 (compito automatico)
+- Nuova `/come-scegliere/moto-g57-g67-o-g77/`, collegata dalla guida smartphone.
+- Dati dalle nostre schede, confrontati con Notebookcheck, SmartWorld e la pagina Motorola del G67. Date degli aggiornamenti (G57 giugno 2028, G67 e G77 gennaio 2030) da endoflife.date e Androidpure, che dichiarano di riprendere quelle di Motorola: la pagina Motorola non è leggibile da qui.
+- Numeri: `/api/conta` non si apre dal compito automatico; usato il lavoro "Numeri affiliazioni".
+
 ## 25/12 – Spot "Scansiona" (chat video)
 - Pronta e consegnata a Maurizio la versione con foto ferma e musica (24 s); file in `social/video/spot/scansiona/`. Poi montata la versione vera con 3 clip di Flow (32,6 s, `spot-video.json`), consegnata il 25/12. In attesa del suo ok: non ancora su Telegram.
 - Prezzi: 924 € da KualPhone del 25/12; 999 € scritto come "Esempio in negozio".
