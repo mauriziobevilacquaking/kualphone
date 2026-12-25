@@ -2,18 +2,10 @@
 const fs = require("fs");
 const UA = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36", "Accept-Language": "it-IT,it;q=0.9" };
 const BASE = "https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/";
-const pagine = {
-  "17": ["https://www.apple.com/it/shop/buy-iphone/iphone-17", "https://www.apple.com/it/iphone-17/"],
-  "17e": ["https://www.apple.com/it/shop/buy-iphone/iphone-17e", "https://www.apple.com/it/iphone-17e/"],
-  "18pro": ["https://www.apple.com/it/shop/buy-iphone/iphone-18-pro", "https://www.apple.com/it/iphone-18-pro/"],
-  "duo": ["https://www.apple.com/it/shop/buy-iphone/iphone-duo", "https://www.apple.com/it/iphone-duo/"],
-};
-const ipotesi = [];
-for (const c of ["black", "white", "mistblue", "lavender", "sage"]) for (const d of ["6-3inch", "6-1inch"]) ipotesi.push(`iphone-17-finish-select-202509-${d}-${c}`);
-for (const c of ["black", "white", "softpink", "pink"]) for (const m of ["202602", "202603", "202502"]) ipotesi.push(`iphone-17e-finish-select-${m}-6-1inch-${c}`, `iphone-17e-finish-unselect-gallery-1-${m}_GEO_EMEA`);
-ipotesi.push("iphone-17-finish-unselect-gallery-1-202509_GEO_EMEA", "iphone-17-finish-unselect-gallery-1-202509");
-for (const c of ["black", "white", "purple", "green", "yellow", "red"]) ipotesi.push(`iphone-11-${c}-select-2019`);
-for (const m of ["iphone-12-pro", "iphone-12-pro-max"]) for (const c of ["blue", "pacificblue", "graphite", "gold", "silver"]) ipotesi.push(`${m}-${c}-hero`, `${m}-${c}-select-2020`, `${m}-${c}-hero-2020`);
+const pagine = {};
+const ipotesi = ["iphone-duo-finish-select-night-sky-202609_GEO_EMEA","iphone-duo-finish-select-night-sky-202609","iphone-duo-finish-select-star-white-202609_GEO_EMEA","iphone-12-pro-blue-hero","iphone-12-pro-max-blue-hero","iphone-12-pro-graphite-hero","iphone-12-pro-max-graphite-hero","iphone-17e-finish-select-softpink-202603","iphone-17-finish-select-mistblue-202509_GEO_EMEA","iphone-18-pro-finish-select-black-202609","iphone-18-pro-max-finish-select-black-202609","iphone-17e-finish-select-black-202603"];
+for (const c of ["black","white","purple","green","yellow","red","product-red"]) ipotesi.push(`iphone11-${c}-select-2019`, `iphone-11-${c}-hero`, `iphone11-${c}-hero`, `iphone-11-${c}-select`);
+ipotesi.push("iphone11-select-2019-family","iphone-11-select-2019-family","iphone11-family-select-2019");
 (async () => {
   fs.rmSync("ctl", { recursive: true, force: true }); fs.mkdirSync("ctl");
   const log = []; const trovati = new Set();
