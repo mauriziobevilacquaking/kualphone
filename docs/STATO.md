@@ -4,6 +4,11 @@
 - Tre schede "dal negozio" LG scadute (TV 32LQ63006LA, soundbar S60TR, kit TV 55" + SC9S) non avevano più dati né pagina, ma `tools/icecat/filtri-extra.js` le ripescava ogni volta dall'archivio `cat-completo`: nel catalogo portavano a "Scheda non trovata". Ora restano solo in archivio e tornano da sole se il negozio le rimanda. Provato: catalogo e pagine ricostruiti, 0 schede senza pagina. Sul sito dal primo "Prezzi veri" partito dopo questa modifica.
 - Da valutare: finché sono in archivio, `aggiorna.js` abbina ancora a loro le offerte LG con lo stesso nome (TV 228,99 €, soundbar 198,99 €), che così non si vedono sotto quel nome.
 
+## 25/12 mattina – foto vere iPhone (segnalato da Maurizio: 17 e 17e disegnati)
+- Trovati i nomi delle foto ufficiali Apple con un giro sul ramo `foto-controllo` (le pagine apple.com/it/shop/buy-iphone/... si leggono da GitHub, non da qui). Guardate a vista prima di usarle.
+- Ora hanno la foto vera tutti i 34 iPhone: aggiunti 17 (blu nebbia), 17e (rosa), 18 Pro e 18 Pro Max (nero), Duo (night sky), 12 Pro e 12 Pro Max (blu), 11 (viola). Dati in `tools/icecat/foto-iphone.json`.
+- Controllo giornaliero offerte: 651 controllate, 6 bloccate (`tools/prezzi/bloccati.json`).
+
 ## 24/12 ore 12 – Pagina del giorno: Redmi 17 o Redmi Note 17 (compito automatico)
 - Nuova `/come-scegliere/redmi-17-o-redmi-note-17/`, con il Galaxy A18 come terza scelta. Collegata dalla guida smartphone; citata nella pagina Redmi Note 17 Pro.
 - Le nostre schede Redmi sono quasi vuote: dati presi da mi.com (pagine e specifiche) e confrontati con altre fonti; A18 da Samsung Newsroom, Notebookcheck e scheda nostra. Xiaomi non dichiara gli anni di aggiornamento del Redmi 17 nella scheda: scritto così.
