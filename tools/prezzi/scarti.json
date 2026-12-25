@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-25T10:22:09.664Z",
- "totale_scartati": 28511,
+ "agg": "2026-12-25T13:32:30.875Z",
+ "totale_scartati": 29105,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 56,
-  "eBay | annuncio: venditore con poche recensioni": 28,
-  "eBay | nome: modello diverso": 190,
-  "eBay | nome: titolo da accessorio/usato": 116,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 146,
+  "eBay | annuncio: venditore con poche recensioni": 64,
+  "eBay | nome: modello diverso": 472,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 61,
+  "eBay | nome: titolo da accessorio/usato": 120,
   "eBay | nome: marca assente": 12,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 18,
   "Xiaomi IT | non disponibile": 586,
   "Xiaomi IT | nessun prodotto del catalogo": 355,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -19,13 +19,13 @@
   "LG IT | non disponibile": 154,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
-  "GSMnet IT | negozio di accessori": 25939,
+  "GSMnet IT | negozio di accessori": 26099,
   "Kelkoo | ricambio o usato": 23,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 54,
+  "eBay | controllo finale: non è il prodotto": 36,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -33,7 +33,7 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 23,
+  "eBay | verifica: esaurito": 20,
   "eBay | verifica: annuncio chiuso": 7,
   "eBay | verifica: versione 4G, non 5G": 2,
   "eBay | verifica: altra serie (redmi)": 4,
@@ -41,25 +41,26 @@
   "eBay | verifica: ricambio, non il prodotto": 9,
   "eBay | verifica: spedito dall'estero": 34,
   "eBay | verifica: nome della scheda troppo generico": 3,
-  "eBay | verifica: versione 5G, non 4G": 1,
+  "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: annuncio non trovato (404)": 5,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
+  "eBay | verifica: altra versione (plus)": 1,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 16,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "eBay | controllo finale: bloccato: Nintendo Switch 2: annuncio già venduto (visto il 24/12)": 1,
-  "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": 1,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
@@ -110,26 +111,26 @@
    "SMARTPHONE SAMSUNG A13 5G 4GB/64GB EU Blue",
    "SAMSUNG A13 5G 4GB/64GB EU Blue"
   ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "OPPO Reno16 F 6,57″ – 256 GB – Purple Black – 5G – Alimentatore non incluso",
-   "DISPLAY LCD FRAME NERO ORIGINALE OEM OPPO RENO 6 5G PEQM00 CPH2251 TOUCH SCHERMO",
-   "PANTALLA LCD MARCO AZUL ORIGINAL PARA OPPO RENO 6 5G PEQM00 CPH2251 PANTALLA TÁCTIL",
-   "PANTALLA LCD MARCO AZUL ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
-   "PANTALLA LCD MARCO GRIS ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA"
-  ],
-  "eBay | nome: marca assente": [
-   "Smartphone 6,59\" RENO15 5G Aurora white ( 512GB Ram 8GB Batteria 6500mAh ) 1100",
-   "Smartphone 6,57\" RENO16 FS 5G Purple black ( 512GB Ram 8GB Batteria 6500mAh ) 1",
-   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128 GB edición Enterprise, práctico",
-   "MACCHINA DA CAFFÈ SUPERAUTOMATICA PERFETTA MAGNIFICA S ECAM21.110.B"
-  ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
-   "Samsung Galaxy A36 5G Enterprise Edition 128 GB Awesome Black Smartphone",
-   "Samsung Galaxy A35 5G Enterprise Edition 128 GB 6 GB Awesome Navy Smartphone",
-   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA"
+   "Neu Samsung Galaxy S20 Ultra 5G 128GB Smartphone Ohne Vertrag Handy Smartphone",
+   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
+   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
+   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Neu Samsung Galaxy S20+ Plus (5G) SM-G986U 12GB+128GB Smartphone Ohne Vertrag",
+   "Neu & Versiegelt Samsung Galaxy S20+ 5G 128GB G986U Ohne Vertrag Smartphone 6,7\"",
+   "Neu Samsung Galaxy S20 5G 128GB G981U Smartphone Handys Ohne Vertrag Alle Farben",
+   "Neu Samsung Galaxy S20+ Plus 5G 8GB+128GB SM-G986U Ohne Vertrag Smartphone Handy",
+   "Neu Versiegelt Samsung Galaxy S20+ Plus (5G) 128GB Handys Ohne Vertrag SM-G986U"
+  ],
+  "eBay | nome: marca assente": [
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   "AIRFRYER SERIE 3000 FRIGGITRICE AD ARIA DOPPIO CESTELLO 9L RAPID NERO",
+   "FRIGGITRICE AIRY FRYER OVEN 11 LT (ARI4619) NERO",
+   "FRIGGITRICE FORNO FRIGGITRICE ARIOSA 11 LT (ARI4619) NERO",
+   "Easy Fry Mega, Friggitrice Ad Aria Versatile 7,5L/2Kg per 8 Persone, 1700-2020W,"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -148,9 +149,9 @@
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
    "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover",
-   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T",
    "Protezione danno accidentale Xiaomi Care Xiaomi 17T",
-   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T Pro"
+   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T",
+   "Protezione danno accidentale Xiaomi Care Xiaomi 17T Pro"
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
@@ -283,8 +284,8 @@
   "eBay | verifica: annuncio chiuso": [
    "Xiaomi POCO X8 5G 12GB+256GB BIANCO",
    "Xiaomi POCO X8 Pro 5G 8+256GB GIALLO VERDE BIANCO NERO",
+   "Xiaomi Smart Band 10 Pro Silver EU BHR08WBGL Smartwatch",
    "De’Longhi Piccolo DeLonghi - Nescafé Dolce Gusto XS EDG110.W – Bianco/Nero",
-   "Ariete 4619 Airy Fryer Oven - Friggitrice ad Aria e Forno Elettrico con Girarros",
    "Rasoio Philips  All-in-One Trimmer Serie 5000  MG5920/15 Sariel"
   ],
   "eBay | verifica: versione 4G, non 5G": [
@@ -320,7 +321,8 @@
    "OPPO RENO 8 PRO 5G 256GB ANDROID DUAL SIM DISPLAY 6.7\" 8GB RAM BLACK"
   ],
   "eBay | verifica: versione 5G, non 4G": [
-   "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia"
+   "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia",
+   "Desbloqueado OPPO A78 5G 8GB+256GB 50MP AI Cámara Altavoz Estéreo IPX4 Teléfono Móvil"
   ],
   "eBay | verifica: versione Wi-Fi, non 5G": [
    "Samsung Galaxy Tab S10 Lite SM-X400NZSREUE, Wi-Fi 10,9″, 6/128 GB, argento con S",
@@ -342,23 +344,21 @@
   "eBay | verifica: venditore con feedback sotto il 98%": [
    "HP E-Series Monitor E27k G5 4K USB-C"
   ],
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Candy RapidÓ CI 4C6F0A A scomparsa totale 14 coperti",
-   "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
+  "eBay | verifica: altra versione (plus)": [
+   "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys"
+  ],
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Macchina da caffè VERTUO POP ENV90.A Nespresso",
+   "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
+   "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol",
+   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
+   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V"
   ],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
    "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
    "HYPERX Cloud III Cuffie Gaming Over-ear con Microfono Rimovibile, Cuscinetti in Memory Foa",
-   "JBL WAVE BEAM AURICOLARI WIRELESS, Nero",
-   "Trust GXT415 Zirox Cuffie Gaming con Cavo, Jack 3,5 mm, Driver da 50 Microfono Ribaltabile"
-  ],
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
-   "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol",
-   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
-   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V",
-   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
+   "JBL WAVE BEAM AURICOLARI WIRELESS, Nero"
   ],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "REDMI Buds 6 Play Blue"
@@ -374,6 +374,10 @@
    "Philips 43bfl2214 digital signage tv display 108 cm 43 \" (4k uhd, 3...",
    "Samsung odyssey s32bg750n 81cm (32\") 4kuhd curved monitor hdmi/dp/u..."
   ],
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Candy RapidÓ CI 4C6F0A A scomparsa totale 14 coperti",
+   "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
+  ],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Indesit Frigorifero 2 Porte In D 2040 E Classe E 205 Lt-bianco"
   ],
@@ -387,11 +391,11 @@
    "Oppo Reno16 FS 5G, 512 GB, White"
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "AliExpress | controllo finale: ricambio, non il prodotto": [
+   "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
+  ],
   "eBay | controllo finale: bloccato: Nintendo Switch 2: annuncio già venduto (visto il 24/12)": [
    "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI"
-  ],
-  "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": [
-   "Redmi 17 5G NFC Batteria da 7500mAh Processore Snapdragon 4 Gen 5 con Sistema di Doppia Fo"
   ],
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": [
    "NUOVO! SMARTPHONE APPLE IPHONE 11 PRO 64GB 256GB 512GB IOS ORIGINALE GAR. ITALIA"
