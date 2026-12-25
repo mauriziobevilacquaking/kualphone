@@ -22,4 +22,4 @@ jobs:
         run: node tools/icecat/foto-controllo.js
       - run: |
           git config user.name "KualPhone bot"; git config user.email "info@kualphone.com"
-          git add ctl && git commit -qm "Foglio foto" && git push -q origin HEAD:foto-controllo
+          git add -A ctl && git commit -qm "Foglio foto" && git push -q origin HEAD:foto-controllo
