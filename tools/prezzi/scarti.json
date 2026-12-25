@@ -1,13 +1,14 @@
 {
- "agg": "2026-12-25T01:48:34.549Z",
- "totale_scartati": 29039,
+ "agg": "2026-12-25T04:32:13.331Z",
+ "totale_scartati": 28694,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 160,
-  "eBay | annuncio: venditore con poche recensioni": 34,
-  "eBay | nome: modello diverso": 507,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 53,
-  "eBay | nome: titolo da accessorio/usato": 159,
-  "eBay | nome: marca assente": 46,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 94,
+  "eBay | annuncio: venditore con poche recensioni": 29,
+  "eBay | controllo modello in cache: diverso": 1,
+  "eBay | nome: modello diverso": 292,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 29,
+  "eBay | nome: titolo da accessorio/usato": 148,
+  "eBay | nome: marca assente": 19,
   "Xiaomi IT | non disponibile": 584,
   "Xiaomi IT | nessun prodotto del catalogo": 356,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -15,8 +16,8 @@
   "Honor IT | nessun prodotto del catalogo": 102,
   "Honor IT | non disponibile": 112,
   "Honor IT | accessorio o ricambio": 3,
-  "LG IT | nessun prodotto del catalogo": 386,
-  "LG IT | non disponibile": 159,
+  "LG IT | nessun prodotto del catalogo": 391,
+  "LG IT | non disponibile": 154,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25939,
@@ -25,7 +26,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 55,
+  "eBay | controllo finale: non è il prodotto": 54,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -33,13 +34,13 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 21,
+  "eBay | verifica: esaurito": 22,
   "eBay | verifica: annuncio chiuso": 6,
   "eBay | verifica: versione 4G, non 5G": 2,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: non sigillato: Usato": 1,
   "eBay | verifica: ricambio, non il prodotto": 9,
-  "eBay | verifica: spedito dall'estero": 30,
+  "eBay | verifica: spedito dall'estero": 32,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
@@ -101,6 +102,9 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
+  "eBay | controllo modello in cache: diverso": [
+   "Ariete 2757 22V Lithium scopa elettrica senza fili 2 in 1 rossa e grigia"
+  ],
   "eBay | nome: modello diverso": [
    "Aglow.it Samsung Galaxy  A137 A13 3+32GB Nero Italia, Smartphone Rete mobile 4G,",
    "Aglow.it Samsung Galaxy  A137 A13 Black 4+64GB Blue Italia, Rete mobile 4G, Disp",
@@ -120,7 +124,7 @@
    "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
    "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
    "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Neu Samsung Galaxy S20+ Plus (5G) SM-G986U 12GB+128GB Smartphone Ohne Vertrag"
+   "Samsung Bloc Complet pour Samsung Galaxy S20 FE 5G Écran LCD Vitre Tactile"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
@@ -355,8 +359,8 @@
    "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
    "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol",
    "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
-   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
-   "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59"
+   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V",
+   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
   ],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "REDMI Buds 6 Play Blue"
