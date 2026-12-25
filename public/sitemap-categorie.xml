@@ -79,9 +79,9 @@
 <url><loc>https://kualphone.com/marca/rowenta/</loc></url>
 <url><loc>https://kualphone.com/marca/braun/</loc></url>
 <url><loc>https://kualphone.com/marca/bomann/</loc></url>
-<url><loc>https://kualphone.com/marca/indesit/</loc></url>
 <url><loc>https://kualphone.com/marca/dreame/</loc></url>
 <url><loc>https://kualphone.com/marca/ariete/</loc></url>
+<url><loc>https://kualphone.com/marca/indesit/</loc></url>
 <url><loc>https://kualphone.com/marca/aaamaze/</loc></url>
 <url><loc>https://kualphone.com/marca/gaggenau/</loc></url>
 <url><loc>https://kualphone.com/marca/pkm/</loc></url>
@@ -97,9 +97,9 @@
 <url><loc>https://kualphone.com/marca/fujifilm/</loc></url>
 <url><loc>https://kualphone.com/marca/hotpoint-ariston/</loc></url>
 <url><loc>https://kualphone.com/marca/aoc/</loc></url>
+<url><loc>https://kualphone.com/marca/oppo/</loc></url>
 <url><loc>https://kualphone.com/marca/techlife/</loc></url>
 <url><loc>https://kualphone.com/marca/bose/</loc></url>
-<url><loc>https://kualphone.com/marca/oppo/</loc></url>
 <url><loc>https://kualphone.com/marca/san-giorgio/</loc></url>
 <url><loc>https://kualphone.com/marca/honor/</loc></url>
 <url><loc>https://kualphone.com/marca/otl/</loc></url>
@@ -164,7 +164,6 @@
 <url><loc>https://kualphone.com/marca/xtreme/</loc></url>
 <url><loc>https://kualphone.com/marca/music-hero/</loc></url>
 <url><loc>https://kualphone.com/marca/monitor/</loc></url>
-<url><loc>https://kualphone.com/marca/hotpoint/</loc></url>
 <url><loc>https://kualphone.com/marca/triangle/</loc></url>
 <url><loc>https://kualphone.com/marca/lg/</loc></url>
 <url><loc>https://kualphone.com/marca/bissell/</loc></url>
@@ -184,6 +183,7 @@
 <url><loc>https://kualphone.com/marca/kitchenaid/</loc></url>
 <url><loc>https://kualphone.com/marca/nilfisk/</loc></url>
 <url><loc>https://kualphone.com/marca/mediacom/</loc></url>
+<url><loc>https://kualphone.com/marca/hotpoint/</loc></url>
 <url><loc>https://kualphone.com/marca/yashica/</loc></url>
 <url><loc>https://kualphone.com/marca/om-system/</loc></url>
 <url><loc>https://kualphone.com/marca/audio-pro/</loc></url>
@@ -393,7 +393,6 @@
 <url><loc>https://kualphone.com/categoria/console--xbox-series-s/</loc></url>
 <url><loc>https://kualphone.com/categoria/console--playstation-5-slim/</loc></url>
 <url><loc>https://kualphone.com/categoria/console--xbox-series-x/</loc></url>
-<url><loc>https://kualphone.com/categoria/console--steam-deck-oled/</loc></url>
 <url><loc>https://kualphone.com/categoria/robot--ecovacs-deebot-t30-omni/</loc></url>
 <url><loc>https://kualphone.com/categoria/robot--xiaomi-robot-vacuum-x20/</loc></url>
 <url><loc>https://kualphone.com/categoria/robot--dreame-l10s-ultra/</loc></url>
@@ -414,6 +413,7 @@
 <url><loc>https://kualphone.com/catalogo/cuffie--3/</loc></url>
 <url><loc>https://kualphone.com/catalogo/portatili--3/</loc></url>
 <url><loc>https://kualphone.com/catalogo/monitor--3/</loc></url>
+<url><loc>https://kualphone.com/categoria/console--steam-deck-oled/</loc></url>
 <url><loc>https://kualphone.com/categoria/lavatrice--electrolux-perfectcare-700-ew7f494uby/</loc></url>
 <url><loc>https://kualphone.com/catalogo/lavatrici--3/</loc></url>
 <url><loc>https://kualphone.com/catalogo/asciugatrici--3/</loc></url>
@@ -693,7 +693,6 @@
 <url><loc>https://kualphone.com/catalogo/cuffie--30/</loc></url>
 <url><loc>https://kualphone.com/catalogo/portatili--30/</loc></url>
 <url><loc>https://kualphone.com/catalogo/frigoriferi--30/</loc></url>
-<url><loc>https://kualphone.com/catalogo/lavastoviglie--30/</loc></url>
 <url><loc>https://kualphone.com/catalogo/cuffie--31/</loc></url>
 <url><loc>https://kualphone.com/catalogo/portatili--31/</loc></url>
 <url><loc>https://kualphone.com/catalogo/frigoriferi--31/</loc></url>

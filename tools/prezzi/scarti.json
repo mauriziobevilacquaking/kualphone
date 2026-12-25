@@ -1,12 +1,12 @@
 {
- "agg": "2026-12-25T13:32:30.875Z",
- "totale_scartati": 29105,
+ "agg": "2026-12-25T16:17:55.072Z",
+ "totale_scartati": 28784,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 146,
-  "eBay | annuncio: venditore con poche recensioni": 64,
-  "eBay | nome: modello diverso": 472,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 61,
-  "eBay | nome: titolo da accessorio/usato": 120,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 78,
+  "eBay | annuncio: venditore con poche recensioni": 24,
+  "eBay | nome: modello diverso": 323,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 36,
+  "eBay | nome: titolo da accessorio/usato": 83,
   "eBay | nome: marca assente": 12,
   "Xiaomi IT | non disponibile": 586,
   "Xiaomi IT | nessun prodotto del catalogo": 355,
@@ -33,7 +33,7 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 20,
+  "eBay | verifica: esaurito": 19,
   "eBay | verifica: annuncio chiuso": 7,
   "eBay | verifica: versione 4G, non 5G": 2,
   "eBay | verifica: altra serie (redmi)": 4,
@@ -47,19 +47,18 @@
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
-  "eBay | verifica: altra versione (plus)": 1,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 16,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
+  "eBay | verifica: altra versione (plus)": 2,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "AliExpress | controllo finale: ricambio, non il prodotto": 1,
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "eBay | controllo finale: bloccato: Nintendo Switch 2: annuncio già venduto (visto il 24/12)": 1,
   "eBay | controllo finale: bloccato: iPhone 11 Pro 'nuovo' a 280 euro: prezzo non credibile, quas": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
@@ -113,24 +112,24 @@
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Neu Samsung Galaxy S20 Ultra 5G 128GB Smartphone Ohne Vertrag Handy Smartphone",
-   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh"
+   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
+   "8806097201540 Smartfon GALAXY S25 5G 12/256GB DS Enterprise Edition Srebrny Sams",
+   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
+   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Neu Samsung Galaxy S20+ Plus (5G) SM-G986U 12GB+128GB Smartphone Ohne Vertrag",
-   "Neu & Versiegelt Samsung Galaxy S20+ 5G 128GB G986U Ohne Vertrag Smartphone 6,7\"",
-   "Neu Samsung Galaxy S20 5G 128GB G981U Smartphone Handys Ohne Vertrag Alle Farben",
-   "Neu Samsung Galaxy S20+ Plus 5G 8GB+128GB SM-G986U Ohne Vertrag Smartphone Handy",
-   "Neu Versiegelt Samsung Galaxy S20+ Plus (5G) 128GB Handys Ohne Vertrag SM-G986U"
+   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
+   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
+   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
+   "Original Ecran LCD + Vitre tactile Black Beauty pour Motorola Edge 50 Pro"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "AIRFRYER SERIE 3000 FRIGGITRICE AD ARIA DOPPIO CESTELLO 9L RAPID NERO",
-   "FRIGGITRICE AIRY FRYER OVEN 11 LT (ARI4619) NERO",
-   "FRIGGITRICE FORNO FRIGGITRICE ARIOSA 11 LT (ARI4619) NERO",
-   "Easy Fry Mega, Friggitrice Ad Aria Versatile 7,5L/2Kg per 8 Persone, 1700-2020W,"
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   "Smartphone 6,78\" EDGE 70 FUSION 5G Pantone silhouette ( 512GB Ram 8GB Batteria",
+   ", Außendislay Komplett-Set für Razr 40 Ultra",
+   "Microonde 900W (33Lt) SUPREME CHEF Mwp 337 Sb Grill Silver e Black 859991537690"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -345,6 +344,7 @@
    "HP E-Series Monitor E27k G5 4K USB-C"
   ],
   "eBay | verifica: altra versione (plus)": [
+   "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys",
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys"
   ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
@@ -358,7 +358,8 @@
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
    "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
    "HYPERX Cloud III Cuffie Gaming Over-ear con Microfono Rimovibile, Cuscinetti in Memory Foa",
-   "JBL WAVE BEAM AURICOLARI WIRELESS, Nero"
+   "JBL WAVE BEAM AURICOLARI WIRELESS, Nero",
+   "Trust GXT415 Zirox Cuffie Gaming con Cavo, Jack 3,5 mm, Driver da 50 Microfono Ribaltabile"
   ],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "REDMI Buds 6 Play Blue"
@@ -378,9 +379,6 @@
    "Candy RapidÓ CI 4C6F0A A scomparsa totale 14 coperti",
    "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
   ],
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Indesit Frigorifero 2 Porte In D 2040 E Classe E 205 Lt-bianco"
-  ],
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
   ],
@@ -391,9 +389,7 @@
    "Oppo Reno16 FS 5G, 512 GB, White"
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "AliExpress | controllo finale: ricambio, non il prodotto": [
-   "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
-  ],
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "eBay | controllo finale: bloccato: Nintendo Switch 2: annuncio già venduto (visto il 24/12)": [
    "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI"
   ],
