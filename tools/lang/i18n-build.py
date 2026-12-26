@@ -41,6 +41,7 @@ try: SOLO_IT |= set(json.load(open(os.path.join(ROOT, 'public/data/confronti.jso
 except Exception: pass
 for u in dict.fromkeys(urls):
     p = u[len(site):] or '/'
+    if p.startswith('/schede-tecniche/'): continue  # per ora solo in italiano
     if p.startswith(('/come-scegliere/', '/confronto/')) and p.strip('/').split('/')[-1] in SOLO_IT: continue
     for l in ['it'] + LANGS:
         out.append(f'<url><loc>{site}{"" if l == "it" else "/" + l}{p}</loc>{alt(p)}</url>')

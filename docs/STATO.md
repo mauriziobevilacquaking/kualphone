@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 26/12 ore 12 – Archivio schede tecniche (pagine senza link)
+- Trovato: ~4.600 schede erano nella sitemap ma **nessuna pagina del sito portava lì** (senza prezzo, quindi fuori dalle liste).
+- Fatto: `/schede-tecniche/` e una pagina per categoria (120 modelli l'una, 51 pagine): 4.666 modelli collegati. Dati creati da `prerender.js` (`data/schede.json`, `data/schede-<cat>.json`), pagine `schedeHub()`/`schedeCat()` in `src/prototipo.html`. Link da Categorie e da tutte le liste del catalogo. Solo in italiano nella sitemap.
+- Da guardare con Windsor dal 9/1: visualizzazioni delle schede `/prodotto/` senza prezzo.
+- `robots.txt` blocca anche i robot di risposta di ChatGPT e Perplexity (scelta di Maurizio del 16/12, "massima protezione dall'IA"): non cambiato.
+- Plugin "claude-seo" (AgriciDaniel): non installato da Claude; lo aggiunge Maurizio se vuole.
+
 ## 26/12 ore 12 – Pagina del giorno: friggitrici ad aria Philips (compito automatico)
 - Nuova `/come-scegliere/friggitrice-ad-aria-philips/` (NA221, NA231, NA150, NA352), collegata da `/guide/friggitrice/` e dalle quattro schede.
 - Scelta dai dati di Search Console: NA221/00 aveva 19 visualizzazioni in posizione 10. Moto G05 o G06 scartato: ha già il suo confronto.

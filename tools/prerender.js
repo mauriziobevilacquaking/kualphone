@@ -28,7 +28,7 @@ ${BODY.replace('<div id="app"></div>',`<div id="app">${app}</div>`).replace('<di
 const TIT=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"tools/slug/titoli.json"),"utf8"))}catch(e){return{}}})();
 const PZ=(()=>{try{const s=fs.readFileSync(path.join(PUB,"data/prezzi.js"),"utf8");return JSON.parse(s.slice(s.indexOf("{"),s.lastIndexOf("}")+1))}catch(e){return{agg:"",p:{}}}})();
 const PD={};for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8")))){
- const n=(p.sp||[]).reduce((a,g)=>a+(Array.isArray(g[1])?g[1].length:1),0);PD[id]={n:p.n,code:p.code||"",c:p.c,full:n>=30&&!!p.img,A:!!(PZ.p["scheda:"+id]&&PZ.p["scheda:"+id].o.length),b:p.b||"",y:p.y||0,hl:(p.hl||[]).filter(h=>Array.isArray(h)&&h[0]&&h[1]),ns:n,img:p.img||""}}
+ const n=(p.sp||[]).reduce((a,g)=>a+(Array.isArray(g[1])?g[1].length:1),0);PD[id]={feed:p.src==="feed",n:p.n,code:p.code||"",c:p.c,full:n>=30&&!!p.img,A:!!(PZ.p["scheda:"+id]&&PZ.p["scheda:"+id].o.length),b:p.b||"",y:p.y||0,hl:(p.hl||[]).filter(h=>Array.isArray(h)&&h[0]&&h[1]),ns:n,img:p.img||""}}
 {const E={};for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8"))))for(const g of [].concat(p.gtin||[])){const k=String(g).replace(/\D/g,"").replace(/^0+/,"");if(k.length>=8&&!E[k])E[k]=id}
  // codici aggiunti dai negozi (gtin-extra.json): senza questi la Scansiona non trovava nessun iPhone (25/12/2026)
  try{for(const [g,id] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT,"tools/prezzi/gtin-extra.json"),"utf8")))){const k=String(g).replace(/\D/g,"").replace(/^0+/,"");if(k.length>=8&&!E[k]&&PD[id])E[k]=id}}catch(e){}
@@ -97,6 +97,8 @@ function seoPagina(x){
  else if(/^\/come-scegliere\/[^/]+\/$/.test(u)){x.title=TT(`${t} | KualPhone`,`${t}: la guida | KualPhone`);if(x.meta)x.desc=cap(x.meta,158)}
  else if(/^\/confronto\/[^/]+\/$/.test(u)&&x.meta){x.title=TT(`${t}: differenze e prezzi | KualPhone`,`${t}: differenze | KualPhone`,`${t} | KualPhone`);x.desc=cap(x.meta,158)}
  else if(/^\/confronto\/[^/]+\/$/.test(u)){x.title=TT(`${t}: confronto prezzi e caratteristiche | KualPhone`,`${t}: confronto | KualPhone`)}
+ else if(u==="/schede-tecniche/"){x.title="Archivio schede tecniche: telefoni, TV e altro | KualPhone";x.desc="Schede tecniche complete di telefoni, TV, portatili ed elettrodomestici, divise per categoria e marca. Anche i modelli meno recenti."}
+ else if(/^\/schede-tecniche\/[^/]+\/$/.test(u)){const pg=(t.match(/pagina (\d+)/)||[])[1],c=t.replace(/: schede tecniche.*/,"");x.title=TT(`${c}: archivio schede tecniche${pg?", pagina "+pg:""} | KualPhone`,`${c}: schede tecniche${pg?", pag. "+pg:""} | KualPhone`);x.desc=cap(`${c}: elenco delle schede tecniche complete in ordine di marca${pg?", pagina "+pg:""}. Apri il modello che cerchi e trova misure, consumi e caratteristiche.`,158)}
  else if(u==="/blog/"){x.title="Blog KualPhone: articoli su telefoni, TV e SIM";if(x.meta)x.desc=cap(x.meta,158)}
  else if(u==="/sim/"){x.title="Offerte SIM ed eSIM: giga, 5G e prezzo | KualPhone"}
  else if(u==="/esim/"){x.title="eSIM per viaggiare: prezzi e giga a confronto | KualPhone";if(x.meta)x.desc=cap(x.meta,158)}
@@ -108,6 +110,12 @@ const GD=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"src/guide-d
 const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html)};
 try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname,"confronti.js")),{stdio:"inherit"})}catch(e){console.log("confronti.js non riuscito:",e.message)}
 try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname,"liste.js")),{stdio:"inherit"})}catch(e){console.log("liste.js non riuscito:",e.message)}
+// 26/12: archivio /schede-tecniche/: le schede indicizzabili che nessun elenco mostra (senza prezzo). Prima Google le trovava solo nella sitemap.
+try{const C=JSON.parse(fs.readFileSync(path.join(PUB,"data/catalogo.json"),"utf8")).cats,hub=[];
+ for(const c of C){const inl=new Set(JSON.parse(fs.readFileSync(path.join(PUB,"data/cat",c.k+".json"),"utf8")).map(x=>x.id));
+  const l=Object.keys(PD).filter(id=>PD[id].c===c.k&&!PD[id].feed&&!inl.has(id)&&livello(id)!=="C").map(id=>[id,(nomeBreve(PD[id].n,70)+(codeUsa(PD[id])?" "+codeUsa(PD[id]):"")).trim(),PD[id].b]).sort((a,b)=>a[2].localeCompare(b[2],"it")||a[1].localeCompare(b[1],"it",{numeric:true}));
+  const f=path.join(PUB,"data/schede-"+c.k+".json");if(l.length){fs.writeFileSync(f,JSON.stringify({n:c.n,l}));hub.push({k:c.k,n:c.n,t:l.length})}else fs.rmSync(f,{force:true})}
+ fs.writeFileSync(path.join(PUB,"data/schede.json"),JSON.stringify(hub));console.log("archivio schede:",hub.reduce((a,x)=>a+x.t,0),"modelli in",hub.length,"categorie")}catch(e){console.log("archivio schede non riuscito:",e.message)}
 // un solo indirizzo per coppia: "B vs A" rimanda a "A vs B"
 function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/confronto\/(.+?)-vs-(.+?)\/$/);return m&&!m[2].includes("-vs-")?`/confronto/${m[2]}-vs-${m[1]}/ ${x.u} 301\n`:""}).join("")}
 (async()=>{
@@ -186,7 +194,7 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
  const today=new Date().toISOString().slice(0,10);
  // sitemap divise per tipo; lastmod solo quando è una data vera (prezzi per le schede A, modifica per le guide)
  const pagg=(PZ.agg||"").slice(0,10),U=x=>{const lm=x.liv==="A"?pagg:/^\/guide\//.test(x.u)?(GD[x.u==="/guide/"?"_test":x.u.split("/")[2]]||""):"";return `<url><loc>${CFG.site}${x.u}</loc>${lm?`<lastmod>${lm}</lastmod>`:""}${x.liv==="A"?"<priority>0.9</priority>":""}</url>`};
- const ok=pages.filter(x=>!/^\/(profilo|scan)\/$/.test(x.u)&&x.liv!=="C"),grp={prodotti:ok.filter(x=>x.id),categorie:ok.filter(x=>/^\/(catalogo|categoria|categorie|marche|marca|migliori|offerte|confronti-popolari)\//.test(x.u)),guide:ok.filter(x=>/^\/guide\//.test(x.u))};
+ const ok=pages.filter(x=>!/^\/(profilo|scan)\/$/.test(x.u)&&x.liv!=="C"),grp={prodotti:ok.filter(x=>x.id),categorie:ok.filter(x=>/^\/(catalogo|categoria|categorie|marche|marca|migliori|offerte|confronti-popolari|schede-tecniche)\//.test(x.u)),guide:ok.filter(x=>/^\/guide\//.test(x.u))};
  grp.pagine=ok.filter(x=>!grp.prodotti.includes(x)&&!grp.categorie.includes(x)&&!grp.guide.includes(x));
  for(const f of fs.readdirSync(PUB))if(/^sitemap.*\.xml$/.test(f))fs.rmSync(path.join(PUB,f));
  for(const [k,L] of Object.entries(grp))fs.writeFileSync(path.join(PUB,`sitemap-${k}.xml`),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${L.map(U).join("\n")}\n</urlset>\n`);

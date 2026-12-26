@@ -57,3 +57,9 @@ Sono lo stesso telefono: secondo le schede di OPPO Italia cambia solo la memoria
 spendere meno (# € contro # €)|spending less (€{1} vs €{2})|gastar menos ({1} € frente a {2} €)|dépenser moins ({1} € contre {2} €)|weniger ausgeben ({1} € statt {2} €)
 # core fino a # GHz|{1} cores up to {2} GHz|{1} núcleos hasta {2} GHz|{1} cœurs jusqu'à {2} GHz|{1} Kerne bis {2} GHz
 Confronti|Comparisons|Comparativas|Comparatifs|Vergleiche
+Archivio schede tecniche|Spec sheet archive|Archivo de fichas técnicas|Archives des fiches techniques|Datenblatt-Archiv
+Modelli con scheda tecnica completa, anche se oggi nessun negozio ci dà un prezzo.|Models with a full spec sheet, even if no shop gives us a price today.|Modelos con ficha técnica completa, aunque hoy ninguna tienda nos dé un precio.|Modèles avec fiche technique complète, même si aucune boutique ne nous donne de prix aujourd'hui.|Modelle mit vollständigem Datenblatt, auch wenn uns heute kein Shop einen Preis nennt.
+Schede tecniche|Spec sheets|Fichas técnicas|Fiches techniques|Datenblätter
+{*}: schede tecniche|[1]: spec sheets|[1]: fichas técnicas|[1] : fiches techniques|[1]: Datenblätter
+# modelli in archivio, in ordine di marca.|{1} models in the archive, sorted by brand.|{1} modelos en el archivo, ordenados por marca.|{1} modèles dans les archives, classés par marque.|{1} Modelle im Archiv, nach Marke sortiert.
+{*} con prezzo di oggi|[1] with today's price|[1] con precio de hoy|[1] avec le prix du jour|[1] mit heutigem Preis
