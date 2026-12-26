@@ -51,7 +51,7 @@
 - Numeri: `/api/conta` non si apre dal compito automatico; usato il lavoro "Numeri affiliazioni".
 
 ## 25/12 – Spot "Scansiona" (chat video)
-- Pronta e consegnata a Maurizio la versione con foto ferma e musica (24 s); file in `social/video/spot/scansiona/`. Poi montata la versione vera con 3 clip di Flow (32,6 s, `spot-video.json`), consegnata il 25/12. In attesa del suo ok: non ancora su Telegram.
+- Pronta e consegnata a Maurizio la versione con foto ferma e musica (24 s); file in `social/video/spot/scansiona/`. Poi montata la versione vera con 3 clip di Flow (32,6 s, `spot-video.json`), consegnata il 25/12, approvata il 26/12 e messa in uscita su Telegram (`tools/telegram/video.json`). Metodo a scene scritto in `social/video/spot/LEGGIMI.md`.
 - Prezzi: 924 € da KualPhone del 25/12; 999 € scritto come "Esempio in negozio".
 
 ## 25/12 – Scansiona: due guasti riparati (chat video)

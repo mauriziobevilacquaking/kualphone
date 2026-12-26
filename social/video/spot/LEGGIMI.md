@@ -25,3 +25,12 @@ Maurizio crea le clip su Google Flow (gratis, 50 crediti al giorno, 10 a clip di
 `scansiona/spot.json`: ragazza mora (`ragazza-mora.jpg`), schermate vere di /scan/. Quando arrivano le 2 clip di Flow, sostituire le due scene `foto` con `ragazza` (schermo `scansiona/scan.jpg` nella prima, `scansiona/trovato.jpg` nella seconda). Prima di rifarlo ricontrollare il prezzo.
 - **Versione finale con 3 clip**: `scansiona/spot-video.json` (32,6 s). Le clip di Flow non sono nel progetto. Opzioni nuove per `ragazza`: `mosso` (telefono inclinato o in movimento), `muto`, `voce_fino` (la voce continua sulla scena dopo); `sfondo` per `schermo` e `filmato`; `dissolvenza` (fotogrammi, fuori dalle scene). In Flow funziona dare come Riferimenti la foto della ragazza e un fotogramma della clip prima: stesso negozio, stesso viso.
 - Maurizio (25/12/2026): fare la scena esattamente come la descrive; vuole la ragazza che si muove e parla, mai una foto ferma.
+
+## Metodo a scene (approvato da Maurizio il 26/12/2026: "Perfetto")
+1. Lui descrive la scena: non cambiarla. Dividerla in 3 clip da 8 s e dargli **un testo di Flow alla volta**; il successivo solo dopo aver guardato la clip arrivata.
+2. Clip 1: Riferimenti = foto della ragazza. Dalla clip 1 estrarre un fotogramma nitido e senza scritte (`negozio.jpg`) e mandarglielo: per le clip 2 e 3 i Riferimenti sono foto della ragazza + quel fotogramma. Così viso, vestito e luogo restano uguali.
+3. Schermo verde solo nella clip in cui mostra il telefono a noi (`"mosso": true`). Quando usa il telefono si vede il retro.
+4. Nei testi di Flow: vestito e capelli descritti sempre uguali, "Absolutely no text on screen, no subtitles, no captions", frase massimo 18 parole, "Kual Phone punto com", ultima frase "Clicca qui sotto!".
+5. Difetti di Flow (scritte finte, oggetti che compaiono): tagliare lì e coprire con un primo piano o con lo schermo del sito, lasciando continuare la voce (`voce_fino`).
+6. Schermate vere del sito in locale con Chrome (`/opt/npm-tools/node_modules/playwright`), larghezza 300 per il telefono in mano: i numeri si leggono meglio.
+7. Prezzi: solo veri, letti in `public/data/prezzi.js`, con data e "può cambiare"; il prezzo del negozio con "esempio".
