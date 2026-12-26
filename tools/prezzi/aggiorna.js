@@ -675,6 +675,8 @@ const AI_F = path.join(__dirname, "ai-verdetti.json");
 const SERIE = /\b(galaxy (?:s|a|m|z fold|z flip|tab s|tab a|watch)|iphone|reno|redmi note|find x|magic|honor|pixel|edge|razr)\s?(\d{1,3})(?=[a-z]{0,2}\b)/g;
 const serie = s => { const m = {}; for (const x of norm(s).matchAll(SERIE)) (m[x[1]] ||= new Set()).add(x[2]); return m; };
 function altraSerie(p, ti) { const a = serie(p.n), b = serie(ti); for (const k in a) if (b[k] && ![...a[k]].some(z => b[k].has(z))) return "altra serie (" + k + " " + [...b[k]][0] + ")"; return ""; }
+// 26/12: numero dell'annuncio per bloccati.json. I link Kelkoo iniziano con un orario (.ts=...) che cambia a ogni giro: lì si usa offerId.
+function idAnn(u) { u = String(u || ""); const k = u.match(/[?&]offerId=([0-9a-z]+)/i); if (k) return k[1]; return (u.match(/(\d{9,19})/) || [, u])[1]; }
 async function controlloFinale() {
   const PK = new Map(PROD.map(p => [p.k, p]));
   const mot = {}; let tolti = 0;
@@ -696,7 +698,7 @@ async function controlloFinale() {
   let BL = {}; try { BL = JSON.parse(fs.readFileSync(path.join(__dirname, "bloccati.json"), "utf8")); } catch (e) {}
   for (const [k, by] of Object.entries(found)) for (const s of Object.keys(by)) {
     const o = by[s]; if (!o) continue;
-    const id = s + "|" + (String(o.u).match(/(\d{9,19})/) || [, o.u])[1];
+    const id = s + "|" + idAnn(o.u);
     if (BL[id]) { togli(k, by, s, "bloccato: " + String(BL[id]).slice(0, 60)); continue; }
     if (BL[id + "|" + k]) { togli(k, by, s, "bloccato su questa scheda: " + String(BL[id + "|" + k]).slice(0, 50)); continue; }
     if (s === "AliExpress") { const why = coerente(PK.get(k) || PK.get(String(k).replace(/^scheda:/, "")), o.ti || ""); if (why) togli(k, by, s, why); }
@@ -707,7 +709,7 @@ async function controlloFinale() {
   const now = Date.now(), daFare = [];
   for (const [k, by] of Object.entries(found)) for (const s of ["eBay", "AliExpress"]) {
     const o = by[s], p = PK.get(k); if (!o || !p || !o.ti) continue;
-    const id = s + "|" + (String(o.u).match(/(\d{9,19})/) || [, o.u])[1];
+    const id = s + "|" + idAnn(o.u);
     if (V[id] && now - V[id].t < 20 * 864e5) continue;
     daFare.push({ k, s, id, nome: (p.b && !norm(p.n).startsWith(norm(p.b).split(" ")[0]) ? p.b + " " : "") + p.n, cat: p.c, ti: String(o.ti).slice(0, 160), prezzo: Math.round(o.v) });
   }
@@ -745,7 +747,7 @@ async function controlloFinale() {
   }
   for (const [k, by] of Object.entries(found)) for (const s of ["eBay", "AliExpress"]) {
     const o = by[s]; if (!o) continue;
-    const id = s + "|" + (String(o.u).match(/(\d{9,19})/) || [, o.u])[1];
+    const id = s + "|" + idAnn(o.u);
     if (V[id] && V[id].ok === 0) togli(k, by, s, "AI: " + V[id].why.slice(0, 60));
   }
   for (const [id, r] of Object.entries(V)) if (now - r.t > 40 * 864e5) delete V[id];
@@ -779,6 +781,13 @@ async function controlloFinale() {
     const dst = (found[cand] ||= {});
     for (const [s, o] of Object.entries(found[k])) { const c = dst[s]; if (!c || o.v + (o.sp || 0) < c.v + (c.sp || 0)) dst[s] = { ...o, via: "alias" }; }   // già controllata sul prodotto di origine
     log("Collegato alla scheda:", k, "→", cand);
+  }
+  // 26/12: dopo il collegamento alle schede rifaccio il confronto tra negozi (Switch 2 a 179,99 € da Mediaworld era rimasto perché sulla scheda, al controllo finale, non c'erano altri negozi)
+  for (const [k, by] of Object.entries(found)) for (const s of Object.keys(by)) {
+    const tot = by[s].v + (by[s].sp || 0);
+    const altri = Object.entries(by).filter(([x]) => x !== s).map(([, o]) => o.v + (o.sp || 0)).filter(v => v > 0).sort((a, b) => a - b);
+    if (altri.length && tot < altri[Math.floor(altri.length / 2)] * 0.55) { scarta(s, "dopo collegamento: prezzo troppo basso rispetto agli altri negozi", by[s].ti); delete by[s]; }
+    if (!Object.keys(by).length) delete found[k];
   }
   salvaScarti();
   const keys = Object.keys(found);
@@ -818,7 +827,7 @@ async function controlloFinale() {
   for (const [k, by] of Object.entries(RICO)) {
     for (const x of Object.values(by)) if (x.sp < 0) x.sp = 0;
     const nuovo = out[k] && out[k].o.length ? Math.min(...out[k].o.map(x => x.v + x.sp)) : 0;
-    const L = Object.values(by).filter(o => { const id = o.s + "|" + (String(o.u).match(/(\d{9,19})/) || [, o.u])[1], tot = o.v + (o.sp || 0);
+    const L = Object.values(by).filter(o => { const id = o.s + "|" + idAnn(o.u), tot = o.v + (o.sp || 0);
       if (BLR[id] || BLR[id + "|" + k] || (nuovo && (tot >= nuovo * 0.98 || tot < nuovo * 0.2))) { rb++; scarta(o.s, "ricondizionato: bloccato o prezzo fuori misura", o.ti); return false; } return true; })
       .sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0))).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, t: new Date(x.t || NOW).toISOString().slice(0, 16), ti: String(x.ti || "").slice(0, 120) }));
     if (L.length) { R[k] = L; rt += L.length; }

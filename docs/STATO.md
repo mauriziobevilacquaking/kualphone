@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 26/12 mattina – Controllo offerte + controllo del sito per Google (chat Traffik)
+- Controllo giornaliero: 644 offerte eBay/AliExpress, 4 bloccate solo sulla scheda sbagliata (chiave `Negozio|numero|scheda`): Galaxy A18 sulla scheda generica "Samsung Galaxy", S20+ 4G sulla scheda S20+ 5G, due monitor AOC di altro modello.
+- **Guasto trovato**: Switch 2 a 179,99 € (Mediaworld via Kelkoo, senza titolo) era il prezzo più basso della scheda. Causa: il collegamento delle offerte alle schede (`alias`) avviene DOPO il controllo finale, quindi sulla scheda il confronto con gli altri negozi non era mai stato fatto. Ora `aggiorna.js` rifà il confronto dopo il collegamento. Oggi era l'unico caso. Bloccata anche a mano.
+- I blocchi sui link Kelkoo non funzionavano (il "numero" era un orario): ora si usa `offerId` (`idAnn` in `aggiorna.js`).
+- Controllo dello stampo su 7.899 pagine generate: 0 titoli doppi, 0 descrizioni doppie, canonical tutte giuste, nessuna pagina noindex nella sitemap, nessuna pagina mancante; 894 schede di livello C in noindex (voluto). Lo stampo è a posto: il crollo dal 17/12 era il guasto già riparato il 23/12, ora serve tempo perché Google ripassi.
+- Windsor.ai (per leggere Search Console da solo): Maurizio lo sta collegando; oggi risultava "incompleto". Le attività programmate useranno Windsor quando c'è.
+
 ## 25/12 ore 12 – Pagina del giorno: Moto G57, G67 o G77 (compito automatico)
 - Nuova `/come-scegliere/moto-g57-g67-o-g77/`, collegata dalla guida smartphone.
 - Dati dalle nostre schede, confrontati con Notebookcheck, SmartWorld e la pagina Motorola del G67. Date degli aggiornamenti (G57 giugno 2028, G67 e G77 gennaio 2030) da endoflife.date e Androidpure, che dichiarano di riprendere quelle di Motorola: la pagina Motorola non è leggibile da qui.
