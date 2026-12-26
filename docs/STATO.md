@@ -7,6 +7,9 @@
 - **Guide utili** nei confronti (`cfGuide`): prima nessuno dei 363 confronti portava a una guida.
 - **Foto della home**: dove il riquadro è piccolo si usa la foto piccola di Icecat (`MINI`, creata da `tools/split.py`): 26 foto grandi in meno. PageSpeed prima: 72, parte principale a 7,4 s.
 - I 5 link a classifiche mancanti (`/migliori-sotto/watch-500/` ecc.) stanno solo in pagine `/categoria/...` che già rimandano al catalogo: niente da correggere.
+- **Codice del modello nel titolo** (`tools/slug/codice.js`, copia in `functions/_codice.js`): accorciando il nome il codice spariva ("Whirlpool Microonde da incasso - AMW 858760701900" invece di "AMW 9607"). Le ricerche che ci trovano sono codici. Corrette circa 330 schede e 700 dei negozi; non si tocca telefoni, portatili, tablet e orologi (si cercano per nome).
+- **Vecchi indirizzi** (`tools/seo/vecchi-indirizzi.json` → `public/vecchi-indirizzi.xml`): i 1.535 `/scheda/` visti su Google. Controllo a campione: Google ne ha ancora in elenco uno riletto l'ultima volta il 12/12 e non conosce il nuovo indirizzo. In sitemap finché non li ripassa; controllare il 5/1, togliere verso fine gennaio.
+- Le guide `/come-scegliere/` hanno la data vera in sitemap (dove c'è in `src/guide-date.json`).
 - Nessun indirizzo cambiato.
 - Da guardare con Windsor dal 5/1: titoli visti da Google, pagine lette, visualizzazioni.
 

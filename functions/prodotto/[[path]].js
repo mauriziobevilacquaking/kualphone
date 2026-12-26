@@ -1,6 +1,7 @@
 // Pagina delle schede nate dai negozi (tools/prezzi/feed-kelkoo.js): sono migliaia e cambiano ogni giorno, quindi non hanno un file .html.
 // Se il file esiste (schede del catalogo) si usa quello. Altrimenti si legge /data/p/<n>.json e si prepara la pagina completa
 // (titolo, descrizione, prezzi, caratteristiche, dati strutturati): Google la legge subito, poi l'app la ridisegna uguale a tutte le altre.
+import { conCodice } from "../_codice.js";
 const bucket = id => { let h = 5381; for (let i = 0; i < id.length; i++) h = ((h * 33) ^ id.charCodeAt(i)) >>> 0; return h % 512; };
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const img = u => !u ? "" : u[0] === "~" ? "https://images.icecat.biz/img/" + u.slice(1) : u[0] === "^" ? (p => "https://r.kelkoo.com/resize.php?country=it&merchantId=" + p[0] + "&categoryId=" + p[1] + "&trackingId=97066533&width=300&height=300&image=" + p.slice(3).join("|") + "&sign=" + p[2])(u.slice(1).split("|")) : u;
@@ -21,7 +22,7 @@ export async function onRequest({ request, params, env }) {
   if (t.src !== "feed") return new Response(html, { status: 200, headers: H });
   const canon = (html.match(/<link rel="canonical" href="(https:\/\/[^/"]+)/) || [, "https://kualphone.com"])[1] + "/prodotto/" + id + "/";
   const L = ((t.pz && t.pz.o) || []).map(o => ({ ...o, tot: +(o.v + (o.sp || 0)).toFixed(2) })).sort((a, b) => a.tot - b.tot), min = L.length ? L[0].tot : 0;
-  const SUF = [" — Prezzo e scheda tecnica | KualPhone", " — Prezzo | KualPhone", " | KualPhone"], title = (SUF.map(s => t.n + s).find(s => s.length <= 65)) || taglia(t.n, 53) + " | KualPhone";
+  const SUF = [" — Prezzo e scheda tecnica | KualPhone", " — Prezzo | KualPhone", " | KualPhone"], title = conCodice(t.n, (SUF.map(s => t.n + s).find(s => s.length <= 65)) || taglia(t.n, 53) + " | KualPhone", t.c);
   const hl = (t.hl || []).filter(h => Array.isArray(h) && h[0] && h[1]);
   const desc = taglia(`${t.n}: ${L.length ? `prezzi da ${eur(min)} in ${L.length} ${L.length > 1 ? "negozi" : "negozio"} italiani. ` : ""}${hl.slice(0, 3).map(h => h[0] + ": " + h[1]).join(", ")}${hl.length ? ". " : ""}Confronta e scegli su KualPhone.`, 158);
   const foto = (t.imgs && t.imgs.length ? t.imgs : [t.img]).filter(Boolean).map(img);
