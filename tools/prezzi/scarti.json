@@ -1,22 +1,22 @@
 {
- "agg": "2026-12-26T19:24:03.483Z",
- "totale_scartati": 28624,
+ "agg": "2026-12-26T22:10:59.297Z",
+ "totale_scartati": 28658,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 112,
-  "eBay | annuncio: venditore con poche recensioni": 12,
-  "eBay | nome: marca assente": 9,
-  "eBay | nome: modello diverso": 276,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 22,
-  "eBay | nome: titolo da accessorio/usato": 77,
-  "Xiaomi IT | non disponibile": 590,
-  "Xiaomi IT | nessun prodotto del catalogo": 353,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 94,
+  "eBay | annuncio: venditore con poche recensioni": 15,
+  "eBay | nome: modello diverso": 341,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 8,
+  "eBay | nome: titolo da accessorio/usato": 58,
+  "eBay | nome: marca assente": 21,
+  "Xiaomi IT | non disponibile": 594,
+  "Xiaomi IT | nessun prodotto del catalogo": 352,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
   "Honor IT | nessun prodotto del catalogo": 102,
   "Honor IT | non disponibile": 112,
   "Honor IT | accessorio o ricambio": 3,
   "LG IT | nessun prodotto del catalogo": 391,
-  "LG IT | non disponibile": 154,
+  "LG IT | non disponibile": 155,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25993,
@@ -25,7 +25,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 39,
+  "eBay | controllo finale: non è il prodotto": 40,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -34,21 +34,20 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 9,
+  "eBay | verifica: esaurito": 10,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 11,
-  "eBay | verifica: spedito dall'estero": 39,
+  "eBay | verifica: spedito dall'estero": 41,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
-  "eBay | verifica: annuncio chiuso": 5,
+  "eBay | verifica: annuncio chiuso": 4,
   "eBay | verifica: annuncio non trovato (404)": 3,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 16,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
@@ -56,6 +55,7 @@
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": 1,
@@ -78,7 +78,6 @@
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": 1,
   "eBay | controllo finale: bloccato: kit con obiettivo RF 24-105, non il solo corpo EOS RP": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 1,
-  "eBay | controllo finale: bloccato: accessorio (piedistallo per TV), non il televisore": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor diverso: AOC AG246FK6 24\", non C27G2ZU": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor diverso: AOC curvo 34\" WQHD, non U27P2CA": 1,
   "eBay | controllo finale: bloccato: PS5 Slim 1TB chassis E, non il modello originale 825 GB": 2,
@@ -100,33 +99,33 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
-  "eBay | nome: marca assente": [
-   "GALAXY A13 5G 64GB BLACK",
-   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128GB Enterprise Edition, Handy",
-   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Smartphone 6,78\" EDGE 70 FUSION 5G Pantone silhouette ( 512GB Ram 8GB Batteria"
-  ],
   "eBay | nome: modello diverso": [
-   "Aglow.it Samsung Galaxy  A137 A13 3+32GB Nero Italia, Smartphone Rete mobile 4G,",
-   "Aglow.it Samsung Galaxy  A137 A13 Black 4+64GB Blue Italia, Rete mobile 4G, Disp",
-   "Aglow.it Samsung Galaxy A137 A13 Bianco 4+64GB White Italia, Rete mobile 4G, Dis",
-   "SMARTPHONE SAMSUNG A13 5G 4GB/64GB EU Blue",
-   "SAMSUNG A13 5G 4GB/64GB EU Blue"
+   "Oppo Voda A16S Black",
+   "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
+   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO "
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Neu Samsung Galaxy S20 Ultra 5G 128GB Smartphone Ohne Vertrag Handy Smartphone",
-   "Neu Samsung Galaxy S20+ Plus 5G 12+128GB Ohne Simlock Smartphone Ohne Vertrag",
-   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag",
-   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones"
+   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
+   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue",
+   "Honor Magic6 Lite Dual-SIM Smartphone 256GB Schwarz Midnight Black - NEU & OVP",
+   "Philips 55OLED849/12 139 cm (55 Zoll) Fernseher (4K UHD, OLED, HDR10+"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Neu Samsung Galaxy S20+ Plus (5G) SM-G986U 12GB+128GB Smartphone Ohne Vertrag",
-   "Neu Samsung Galaxy S20+ PLUS (5G) SM-G986U 12+128GB 5G Ohne Simlock Smartphone",
-   "Neu Samsung Galaxy S20+ Plus 5G 8GB+128GB SM-G986U Ohne Vertrag Smartphone Handy",
-   "Neu & Versiegelt Samsung Galaxy S20+ 5G 128GB G986U Ohne Vertrag Smartphone 6,7\"",
-   "Neu Samsung Galaxy S20 5G 128GB G981U Smartphone Handys Ohne Vertrag Alle Farben"
+   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
+   "Samsung Galaxy S20 ✔128GB ✔5G SM-G981U✔Negro ✔SMARTPHONE ✔NUEVO Y EMBALAJE ORIGINAL",
+   "Nuevo Precintado Samsung Galaxy S20+ Plus (5G) 128GB Móviles Sin Contrato SM-G986U",
+   "PANTALLA LCD MARCO ORIGINAL SAMSUNG S20 SM-G980 G981 PANTALLA TÁCTIL GRIS",
+   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO"
+  ],
+  "eBay | nome: marca assente": [
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   "Galaxy S25 128 GB edición Enterprise, práctico",
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   "Smartphone 6,78\" EDGE 70 FUSION 5G Pantone silhouette ( 512GB Ram 8GB Batteria",
+   "Écran Externe pour  Razr 40 avec Vitre Tactile Noir"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -145,16 +144,16 @@
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
    "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover",
-   "Protezione danno accidentale Xiaomi Care Xiaomi 17T",
    "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T",
+   "Protezione danno accidentale Xiaomi Care Xiaomi 17T",
    "Protezione danno accidentale Xiaomi Care Xiaomi 17T Pro"
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
    "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones Black",
-   "Xiaomi Type-C Earphones White"
+   "Xiaomi Type-C Earphones White",
+   "Xiaomi Type-C Earphones Black"
   ],
   "Honor IT | nessun prodotto del catalogo": [
    "HONOR Magic V2 16GB+512GB Purple Dual Card",
@@ -276,11 +275,11 @@
    "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
   ],
   "eBay | verifica: esaurito": [
+   "Xiaomi Monitor G27i",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
-   "XIAOMI Smart Band 10 Ceramic Edition (Sport Tracker), 1.72\" AMOLED Display, auto",
-   "ASUS ROG Strix XG49VQ Monitor PC 124,5 cm (49\") 3840 x 1080 Pixel UltraWide F..."
+   "XIAOMI Smart Band 10 Ceramic Edition (Sport Tracker), 1.72\" AMOLED Display, auto"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -318,7 +317,6 @@
   ],
   "eBay | verifica: annuncio chiuso": [
    "Xiaomi Smart Band 10 Pro Silver EU BHR08WBGL Smartwatch",
-   "TELEVISORE LG 32LQ631C0ZA – Display 32 pollici Led – 1920×1080 FULL-HD – DVB-T2/",
    "HyperX Cloud Alpha – Cuffie da gaming (nero-rosso)",
    "Original 50MP Ultraweitwinkel Kamera Modul für Oppo Find X5",
    "Original 108MP Rückfahrkamera Modul für Samsung SM-G988 Galaxy S20 Ultra 5G"
@@ -348,7 +346,6 @@
    "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
    "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V"
   ],
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
    "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
@@ -376,6 +373,7 @@
   "Mediaworld | controllo finale: altra serie (reno 16)": [
    "Oppo Reno16 FS 5G, 512 GB, White"
   ],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: ricambio, non il prodotto": [
    "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
@@ -437,9 +435,6 @@
   ],
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": [
    "Neu Samsung Galaxy S22+ Plus (5G) 128GB/256GB+8GB Smartphone Handys Ohne Vertrag"
-  ],
-  "eBay | controllo finale: bloccato: accessorio (piedistallo per TV), non il televisore": [
-   "PEDESTAL ORIGINAL CON TORNILLOS TV SAMSUNG QE75Q950TST (C)"
   ],
   "eBay | controllo finale: bloccato su questa scheda: monitor diverso: AOC AG246FK6 24\", non C27G2ZU": [
    "AOC G2 AG246FK6 Monitor PC 61,2 cm (24.1\") 1920 x 1080 Pixel Full HD LED Nero, G"
