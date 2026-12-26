@@ -95,6 +95,7 @@ function seoPagina(x){
   x.desc=x.meta?cap(x.meta,158):cap(`${t}: classifica per punteggio KQ qualità-prezzo con i prezzi di listino${dt?`, aggiornata il ${dt}`:""}.`,158)}
  else if(/^\/migliori-per\/[^/]+\/$/.test(u)){x.title=TT(`${t}: classifica | KualPhone`,`${t} | KualPhone`);if(x.meta)x.desc=cap(x.meta,158)}
  else if(/^\/come-scegliere\/[^/]+\/$/.test(u)){x.title=TT(`${t} | KualPhone`,`${t}: la guida | KualPhone`);if(x.meta)x.desc=cap(x.meta,158)}
+ else if(/^\/confronto\/[^/]+\/$/.test(u)&&x.meta){x.title=TT(`${t}: differenze e prezzi | KualPhone`,`${t}: differenze | KualPhone`,`${t} | KualPhone`);x.desc=cap(x.meta,158)}
  else if(/^\/confronto\/[^/]+\/$/.test(u)){x.title=TT(`${t}: confronto prezzi e caratteristiche | KualPhone`,`${t}: confronto | KualPhone`)}
  else if(u==="/blog/"){x.title="Blog KualPhone: articoli su telefoni, TV e SIM";if(x.meta)x.desc=cap(x.meta,158)}
  else if(u==="/sim/"){x.title="Offerte SIM ed eSIM: giga, 5G e prezzo | KualPhone"}
@@ -105,6 +106,7 @@ const DESCR=(()=>{const D={},g={};for(const id in PD){D[id]=descScheda(id);(g[D[
  return D})();
 const GD=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"src/guide-date.json"),"utf8"))}catch(e){return{}}})();
 const write=(p,html)=>{const f=path.join(PUB,p==="/"?"":p,"index.html");fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html)};
+try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname,"confronti.js")),{stdio:"inherit"})}catch(e){console.log("confronti.js non riuscito:",e.message)}
 try{require("child_process").execSync("node "+JSON.stringify(path.join(__dirname,"liste.js")),{stdio:"inherit"})}catch(e){console.log("liste.js non riuscito:",e.message)}
 // un solo indirizzo per coppia: "B vs A" rimanda a "A vs B"
 function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/confronto\/(.+?)-vs-(.+?)\/$/);return m&&!m[2].includes("-vs-")?`/confronto/${m[2]}-vs-${m[1]}/ ${x.u} 301\n`:""}).join("")}

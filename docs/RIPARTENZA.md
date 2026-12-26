@@ -25,7 +25,8 @@ Maurizio sta collegando il connettore Windsor.ai (fonte: Google Search Console d
 - Le ricerche che ci trovano sono codici modello e "scheda tecnica" (TV, elettrodomestici, telefoni): il traffico viene dalle schede prodotto, non dalla home o dai social.
 - Pagine inviate a Google: 19.707 (sitemap scaricata il 25/12, 0 errori). Schede con pagina fissa 6.817 (6.105 in sitemap); schede "dai negozi" 15.746, di cui 7.332 in sitemap e quasi tutte collegate dalle pagine del catalogo.
 - Al picco (13-16/12, ~1.200 visualizzazioni al giorno, posizione 9-10) arrivavano 16-28 clic al giorno. Per 5.000 clic al mese servono circa 170 clic al giorno: più schede indicizzate, posizioni migliori e citazioni da altri siti.
-- Confronti "X vs Y": 38 pagine con visualizzazioni in posizione ~6-10 (es. "differenza oppo reno 15 f e fs"). Oggi esistono solo tra i 25 telefoni vecchi (`TEL`/`byId`): estenderli ai telefoni 2026 è il prossimo lavoro grande sui contenuti.
+- Confronti "X vs Y": 38 pagine con 169 visualizzazioni, 3 clic, posizione media 7,7 (28 giorni fino al 24/12). **FATTO il 26/12**: 214 pagine nuove per i telefoni di oggi (vedi `docs/STATO.md`). Da guardare con Windsor dal 9/1: quante sono viste e in che posizione.
+- Pagine doppie `/telefono/` + `/prodotto/` (letto il 26/12): `/telefono/` 8 pagine, 17 visualizzazioni, posizione 40; le schede degli stessi modelli poche unità, con il vecchio indirizzo `/scheda/`. Troppo poco per scegliere: rileggere il 4/1.
 
 ## Numeri ogni giorno
 Awin, Kelkoo e **clic ai negozi contati dal sito**: workflow "Numeri affiliazioni" (`numeri.yml`), da avviare a mano o dal compito giornaliero; i totali escono nel log (righe AWIN, KELKOO, SITO). Dal 25/12 non serve più aprire `/api/conta` dal browser. Chiave `AWIN_API_TOKEN`: scade verso dicembre 2027.

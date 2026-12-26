@@ -142,3 +142,8 @@ Verifica fatta (strumento nuovo `tools/prezzi/kelkoo-esplora.js`, workflow manua
 - Un prodotto con SOLO offerte ricondizionate entra nelle liste (prezzo "da X € ricondizionato") e non va più in "fuori vendita": tornano molti iPhone e Galaxy degli anni passati.
 - Non ancora: eBay ricondizionato certificato e schede nuove dai feed dei negozi di ricondizionati (modelli non in archivio). Da fare dopo aver visto il primo giro.
 - 23/12 sera, miglioria: i ricondizionati si prendono anche dagli elenchi completi dei negozi (feed Kelkoo: ~1.300 offerte di telefoni ricondizionati da Rehappy, Shopricondizionati, Ecoportatil…), senza richieste in più. Abbinati alla scheda dello stesso modello (iPhone 13 Pro, Galaxy S23 Ultra, Z Flip4, A54…); se ci sono più schede dello stesso modello vince quella col nome più semplice (non "Enterprise Edition"). Modelli che non abbiamo in archivio (es. Redmi Note 13 Pro): non abbinati, per ora.
+
+## 26/12 – confronti tra telefoni
+- Solo 214 coppie scelte a mano (stessa fascia, modello nuovo contro vecchio, fratelli di gamma), non tutte le ~3.000 possibili: pagine quasi uguali in massa possono far perdere fiducia a Google.
+- Niente voti nostri nelle pagine nuove: il verde solo dove un numero lo dice. RAM, memoria e megapixel si mostrano ma non fanno vincere nessuno.
+- Se dopo 21 giorni (16/1) sono senza visualizzazioni: non aggiungerne altre.

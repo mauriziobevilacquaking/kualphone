@@ -1,5 +1,15 @@
 # KualPhone – stato del progetto
 
+## 26/12 ore 11 – Confronti "X contro Y" dei telefoni di oggi (chat Traffik)
+- **214 pagine nuove** `/confronto/a-vs-b/` tra 78 telefoni (S26, A57, A37, iPhone 17/18, Redmi Note 17, Reno 16, Edge 70, Honor 600, pieghevoli…). Elenco e coppie scelte a mano in `tools/confronti/telefoni.json`; `tools/confronti.js` (parte da solo in `prerender.js`) crea `public/data/confronti.json`; la pagina è `cfPage()` in `src/prototipo.html`.
+- Dati solo dalle schede del catalogo; Xiaomi/Redmi 17 letti il 26/12 su mi.com/it (campo `x`). Dove manca un dato: "non indicato". Prezzi veri di 3 negozi per telefono, con link.
+- Le coppie già trattate in una pagina "Quale comprare" non hanno un secondo confronto. Per aggiungere un telefono o una coppia: modificare solo `telefoni.json` (e poi avviare "Costruisci sito": il file non è in `src/`).
+- 27 confronti vecchi (es. Reno 15 F contro FS, Reno 15 F contro Redmi Note 17 Pro) usano la pagina nuova, stesso indirizzo.
+- **Dati sbagliati corretti** nei 25 telefoni vecchi (`D`): Reno 15 F (6.500 mAh, 80 W, 189 g), Reno 15 FS (80 W), Redmi Note 17 Pro (Snapdragon 6s Gen 4, 67 W), Edge 60 Neo (5.000 mAh), Honor 400 (IP65). Gli altri modelli Xiaomi, Poco, Pixel, Nothing e OnePlus di quell'elenco NON sono stati ricontrollati.
+- Collegati da `/confronti-popolari/` e dal riquadro "Confrontalo con" nelle schede. Tradotti (`tools/lang/multi/20.txt`), ma le pagine nuove sono fuori dalla sitemap delle lingue finché non si vede se rendono in italiano.
+- Non ci sono Pixel, Nothing, OnePlus e realme del 2026: le loro schede vengono dai negozi, sono senza dati tecnici e possono sparire.
+- Provato: 363 confronti aperti su schermo da telefono, 0 errori. Costruzione completa non fatta in locale (troppo lenta): la fa "Costruisci sito".
+
 ## 26/12 mattina – Controllo offerte + controllo del sito per Google (chat Traffik)
 - Controllo giornaliero: 644 offerte eBay/AliExpress, 4 bloccate solo sulla scheda sbagliata (chiave `Negozio|numero|scheda`): Galaxy A18 sulla scheda generica "Samsung Galaxy", S20+ 4G sulla scheda S20+ 5G, due monitor AOC di altro modello.
 - **Guasto trovato**: Switch 2 a 179,99 € (Mediaworld via Kelkoo, senza titolo) era il prezzo più basso della scheda. Causa: il collegamento delle offerte alle schede (`alias`) avviene DOPO il controllo finale, quindi sulla scheda il confronto con gli altri negozi non era mai stato fatto. Ora `aggiorna.js` rifà il confronto dopo il collegamento. Oggi era l'unico caso. Bloccata anche a mano.

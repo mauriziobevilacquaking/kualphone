@@ -1,0 +1,772 @@
+{
+ "_": "Telefoni e coppie delle pagine /confronto/ (26/12/2026). id = scheda del catalogo da cui si leggono i dati; x = dati letti sul sito del produttore quando la scheda non li ha. Le coppie già trattate in una guida 'Quale comprare' (SFIDE) si saltano da sole.",
+ "telefoni": {
+  "galaxy-s26": {
+   "n": "Galaxy S26",
+   "id": "samsung-galaxy-s26"
+  },
+  "galaxy-s26-fe": {
+   "n": "Galaxy S26 FE",
+   "id": "samsung-galaxy-s26-fe"
+  },
+  "galaxy-s26-ultra": {
+   "n": "Galaxy S26 Ultra",
+   "id": "samsung-galaxy-s26-ultra"
+  },
+  "galaxy-s25": {
+   "n": "Galaxy S25",
+   "id": "samsung-galaxy-s25"
+  },
+  "galaxy-s25-fe": {
+   "n": "Galaxy S25 FE",
+   "id": "samsung-galaxy-s25-fe"
+  },
+  "galaxy-s25-ultra": {
+   "n": "Galaxy S25 Ultra",
+   "id": "samsung-galaxy-s25-ultra"
+  },
+  "galaxy-s24-fe": {
+   "n": "Galaxy S24 FE",
+   "id": "samsung-galaxy-s24-fe"
+  },
+  "galaxy-a57-5g": {
+   "n": "Galaxy A57 5G",
+   "id": "samsung-galaxy-a57-5g"
+  },
+  "galaxy-a37-5g": {
+   "n": "Galaxy A37 5G",
+   "id": "samsung-galaxy-a37-5g"
+  },
+  "galaxy-a27-5g": {
+   "n": "Galaxy A27 5G",
+   "id": "samsung-galaxy-a27-5g"
+  },
+  "galaxy-a56-5g": {
+   "n": "Galaxy A56 5G",
+   "id": "samsung-galaxy-a56-5g"
+  },
+  "galaxy-a36-5g": {
+   "n": "Galaxy A36 5G",
+   "id": "samsung-galaxy-a36-5g"
+  },
+  "galaxy-a26-5g": {
+   "n": "Galaxy A26 5G",
+   "id": "samsung-galaxy-a26-5g"
+  },
+  "galaxy-a17-5g": {
+   "n": "Galaxy A17 5G",
+   "id": "samsung-galaxy-a17-5g"
+  },
+  "galaxy-a18": {
+   "n": "Galaxy A18",
+   "id": "samsung-galaxy-a18",
+   "x": {
+    "chip": "Samsung Exynos 1610",
+    "hz": 90,
+    "ip": "IP64"
+   }
+  },
+  "galaxy-z-flip8": {
+   "n": "Galaxy Z Flip8",
+   "id": "samsung-galaxy-z-flip8"
+  },
+  "galaxy-z-flip7": {
+   "n": "Galaxy Z Flip7",
+   "id": "samsung-galaxy-z-flip-7-enterprise-edition",
+   "x": {
+    "chip": "Samsung Exynos 2500"
+   }
+  },
+  "galaxy-z-fold8": {
+   "n": "Galaxy Z Fold8",
+   "id": "samsung-galaxy-z-fold8"
+  },
+  "galaxy-z-fold8-ultra": {
+   "n": "Galaxy Z Fold8 Ultra",
+   "id": "samsung-galaxy-z-fold8-ultra"
+  },
+  "galaxy-z-fold7": {
+   "n": "Galaxy Z Fold7",
+   "id": "samsung-galaxy-z-fold7-smartphone-ai",
+   "x": {
+    "chip": "Snapdragon 8 Elite"
+   }
+  },
+  "iphone-15": {
+   "n": "iPhone 15",
+   "id": "apple-iphone-15"
+  },
+  "iphone-16": {
+   "n": "iPhone 16",
+   "id": "apple-iphone-16"
+  },
+  "iphone-16e": {
+   "n": "iPhone 16e",
+   "id": "apple-iphone-16e"
+  },
+  "iphone-17": {
+   "n": "iPhone 17",
+   "id": "apple-iphone-17"
+  },
+  "iphone-17e": {
+   "n": "iPhone 17e",
+   "id": "apple-iphone-17e"
+  },
+  "iphone-16-pro": {
+   "n": "iPhone 16 Pro",
+   "id": "apple-iphone-16-pro"
+  },
+  "iphone-17-pro": {
+   "n": "iPhone 17 Pro",
+   "id": "apple-iphone-17-pro"
+  },
+  "iphone-17-pro-max": {
+   "n": "iPhone 17 Pro Max",
+   "id": "apple-iphone-17-pro-max"
+  },
+  "iphone-18-pro": {
+   "n": "iPhone 18 Pro",
+   "id": "apple-iphone-18-pro"
+  },
+  "iphone-18-pro-max": {
+   "n": "iPhone 18 Pro Max",
+   "id": "apple-iphone-18-pro-max"
+  },
+  "iphone-air": {
+   "n": "iPhone Air",
+   "id": "apple-iphone-air"
+  },
+  "redmi-note-17-pro": {
+   "n": "Redmi Note 17 Pro",
+   "id": "redmi-note-17-pro-5g",
+   "x": {
+    "fonte": "mi.com/it",
+    "sc": 6.83,
+    "pan": "AMOLED",
+    "hz": 120,
+    "chip": "Snapdragon 6s Gen 4",
+    "ram": "6 / 8 / 12 GB",
+    "mem": "256 / 512 GB",
+    "cam": "50 + 8 MP",
+    "front": "16 MP",
+    "bat": 8340,
+    "ch": 67,
+    "ip": "IP66, IP68",
+    "w": 223,
+    "esim": 1,
+    "g": 5
+   }
+  },
+  "redmi-note-17-pro-max": {
+   "n": "Redmi Note 17 Pro Max",
+   "id": "redmi-note-17-pro-max-5g",
+   "x": {
+    "fonte": "mi.com/it",
+    "sc": 6.83,
+    "pan": "AMOLED",
+    "hz": 120,
+    "chip": "Snapdragon 6 Gen 5",
+    "ram": "8 GB",
+    "mem": "256 / 512 GB",
+    "cam": "50 + 8 MP",
+    "front": "32 MP",
+    "bat": 9210,
+    "ch": 100,
+    "ip": "IP66, IP68",
+    "w": 225,
+    "esim": 1,
+    "g": 5
+   }
+  },
+  "redmi-note-17-5g": {
+   "n": "Redmi Note 17 5G",
+   "id": "redmi-note-17-5g",
+   "x": {
+    "fonte": "mi.com/it",
+    "sc": 6.99,
+    "pan": "AMOLED",
+    "hz": 120,
+    "chip": "Snapdragon 4 Gen 4",
+    "ram": "6 / 8 GB",
+    "mem": "128 / 256 GB",
+    "cam": "50 MP",
+    "front": "16 MP",
+    "bat": 7700,
+    "ch": 45,
+    "ip": "IP65",
+    "w": 225,
+    "sd": 1,
+    "g": 5
+   }
+  },
+  "redmi-note-17": {
+   "n": "Redmi Note 17",
+   "id": "redmi-note-17",
+   "x": {
+    "fonte": "mi.com/it",
+    "sc": 6.99,
+    "pan": "AMOLED",
+    "hz": 120,
+    "chip": "Snapdragon 6s 4G Gen 2",
+    "ram": "4 / 6 / 8 GB",
+    "mem": "128 / 256 GB",
+    "cam": "50 MP",
+    "front": "16 MP",
+    "bat": 7700,
+    "ch": 45,
+    "ip": "IP65",
+    "w": 224,
+    "sd": 1,
+    "g": 4
+   }
+  },
+  "redmi-17": {
+   "n": "Redmi 17",
+   "id": "redmi-17",
+   "x": {
+    "fonte": "mi.com/it",
+    "sc": 6.9,
+    "pan": "LCD",
+    "hz": 120,
+    "chip": "MediaTek Helio G91-Ultra",
+    "ram": "4 GB",
+    "mem": "128 / 256 GB",
+    "cam": "50 MP",
+    "front": "8 MP",
+    "bat": 7500,
+    "ch": 45,
+    "ip": "IP64",
+    "w": 232,
+    "sd": 1,
+    "g": 4,
+    "jack": 1
+   }
+  },
+  "xiaomi-17t": {
+   "n": "Xiaomi 17T",
+   "id": "xiaomi-17t",
+   "x": {
+    "fonte": "mi.com/it",
+    "sc": 6.59,
+    "pan": "AMOLED",
+    "hz": 120,
+    "chip": "MediaTek Dimensity 8500-Ultra",
+    "ram": "12 GB",
+    "mem": "256 / 512 GB",
+    "cam": "50 + 50 + 12 MP",
+    "front": "32 MP",
+    "bat": 6500,
+    "ch": 67,
+    "ip": "IP68",
+    "w": 200,
+    "esim": 1,
+    "g": 5,
+    "wch": 0
+   }
+  },
+  "xiaomi-17t-pro": {
+   "n": "Xiaomi 17T Pro",
+   "id": "xiaomi-17t-pro",
+   "x": {
+    "fonte": "mi.com/it",
+    "sc": 6.83,
+    "pan": "AMOLED",
+    "hz": 144,
+    "chip": "MediaTek Dimensity 9500",
+    "ram": "12 GB",
+    "mem": "256 GB / 512 GB / 1 TB",
+    "cam": "50 + 50 + 12 MP",
+    "front": "32 MP",
+    "bat": 7000,
+    "ch": 100,
+    "ip": "IP68",
+    "w": 219,
+    "esim": 1,
+    "g": 5,
+    "wch": 1
+   }
+  },
+  "oppo-reno-15": {
+   "n": "Oppo Reno 15",
+   "id": "oppo-reno15-5g-ai"
+  },
+  "oppo-reno-15-f": {
+   "n": "Oppo Reno 15 F",
+   "id": "oppo-reno15-f-5g-ai"
+  },
+  "oppo-reno-15-fs": {
+   "n": "Oppo Reno 15 FS",
+   "id": "oppo-reno15-fs-5g-ai"
+  },
+  "oppo-reno-16": {
+   "n": "Oppo Reno 16",
+   "id": "oppo-reno16-5g-ai"
+  },
+  "oppo-reno-16-pro": {
+   "n": "Oppo Reno 16 Pro",
+   "id": "oppo-reno16-pro-5g-pop-white-box"
+  },
+  "oppo-reno-16-f": {
+   "n": "Oppo Reno 16 F",
+   "id": "oppo-reno16-f-5g-ai"
+  },
+  "oppo-reno-16-fs": {
+   "n": "Oppo Reno 16 FS",
+   "id": "oppo-reno16-fs-5g-pop-white-box"
+  },
+  "oppo-find-x10": {
+   "n": "Oppo Find X10",
+   "id": "oppo-find-x10-5g-256-grey-box"
+  },
+  "oppo-find-x10-pro-max": {
+   "n": "Oppo Find X10 Pro Max",
+   "id": "oppo-find-x10-pro-max-5g-titanium-box"
+  },
+  "oppo-a6": {
+   "n": "Oppo A6",
+   "id": "oppo-a6-ai"
+  },
+  "oppo-a6-5g": {
+   "n": "Oppo A6 5G",
+   "id": "oppo-a6-5g-ai"
+  },
+  "oppo-a7-pro": {
+   "n": "Oppo A7 Pro",
+   "id": "oppo-a7-pro-5g"
+  },
+  "oppo-a7-pro-max": {
+   "n": "Oppo A7 Pro Max",
+   "id": "oppo-a7-pro-max-5g-ai"
+  },
+  "moto-g05": {
+   "n": "Moto G05",
+   "id": "motorola-moto-g05"
+  },
+  "moto-g06": {
+   "n": "Moto G06",
+   "id": "motorola-moto-g06"
+  },
+  "moto-g17": {
+   "n": "Moto G17",
+   "id": "motorola-moto-g17"
+  },
+  "moto-g47": {
+   "n": "Moto G47",
+   "id": "motorola-moto-g47"
+  },
+  "moto-g67": {
+   "n": "Moto G67",
+   "id": "motorola-moto-g67"
+  },
+  "moto-g87": {
+   "n": "Moto G87",
+   "id": "motorola-moto-g87"
+  },
+  "moto-g56": {
+   "n": "Moto G56",
+   "id": "motorola-moto-g56-5g"
+  },
+  "moto-g57": {
+   "n": "Moto G57",
+   "id": "motorola-moto-g57-camera-50mp-doppia-sim-android-16-0-5g-usb-tipo-c-8"
+  },
+  "moto-g77": {
+   "n": "Moto G77",
+   "id": "motorola-moto-g77-camera-108mp"
+  },
+  "moto-edge-60-neo": {
+   "n": "Moto Edge 60 Neo",
+   "id": "motorola-edge-60-neo"
+  },
+  "moto-edge-70": {
+   "n": "Moto Edge 70",
+   "id": "motorola-edge-70-12-512-gadget-grey"
+  },
+  "moto-edge-70-fusion": {
+   "n": "Moto Edge 70 Fusion",
+   "id": "motorola-edge-70-fusion"
+  },
+  "moto-edge-70-max": {
+   "n": "Moto Edge 70 Max",
+   "id": "motorola-edge-70-max"
+  },
+  "moto-signature": {
+   "n": "Motorola Signature",
+   "id": "motorola-signature"
+  },
+  "moto-razr-70": {
+   "n": "Motorola Razr 70",
+   "id": "motorola-razr-70-8-256gb"
+  },
+  "moto-razr-70-plus": {
+   "n": "Motorola Razr 70 Plus",
+   "id": "motorola-razr-70-plus"
+  },
+  "moto-razr-fold": {
+   "n": "Motorola Razr Fold",
+   "id": "motorola-razr-fold"
+  },
+  "honor-400": {
+   "n": "Honor 400",
+   "id": "honor-400-5g",
+   "x": {
+    "ch": 66
+   }
+  },
+  "honor-600": {
+   "n": "Honor 600",
+   "id": "honor-600-5g"
+  },
+  "honor-600-lite": {
+   "n": "Honor 600 Lite",
+   "id": "honor-600-lite"
+  },
+  "honor-600-pro": {
+   "n": "Honor 600 Pro",
+   "id": "honor-600-pro"
+  },
+  "honor-600-smart": {
+   "n": "Honor 600 Smart",
+   "id": "honor-600-smart-5g"
+  },
+  "honor-magic8-lite": {
+   "n": "Honor Magic8 Lite",
+   "id": "honor-magic8-lite-5g"
+  },
+  "honor-magic-v6": {
+   "n": "Honor Magic V6",
+   "id": "honor-magic-v6"
+  },
+  "vivo-v70": {
+   "n": "Vivo V70",
+   "id": "vivo-v70"
+  },
+  "vivo-v70-lite": {
+   "n": "Vivo V70 Lite",
+   "id": "vivo-v70-lite-5g"
+  },
+  "vivo-y31": {
+   "n": "Vivo Y31 5G",
+   "id": "vivo-y31-5g"
+  }
+ },
+ "coppie": {
+  "galaxy-s26": [
+   "iphone-17",
+   "galaxy-s26-ultra",
+   "xiaomi-17t",
+   "xiaomi-17t-pro",
+   "oppo-reno-16-pro",
+   "honor-600-pro",
+   "galaxy-s25-fe",
+   "galaxy-a57-5g",
+   "galaxy-s25-ultra",
+   "oppo-find-x10",
+   "moto-edge-70",
+   "iphone-18-pro"
+  ],
+  "galaxy-s26-fe": [
+   "iphone-16",
+   "iphone-17e",
+   "iphone-16e",
+   "iphone-17",
+   "galaxy-s25-fe",
+   "galaxy-a57-5g",
+   "xiaomi-17t",
+   "honor-600",
+   "oppo-reno-16",
+   "moto-edge-70-max",
+   "honor-600-pro",
+   "oppo-reno-15",
+   "galaxy-s24-fe",
+   "moto-edge-70"
+  ],
+  "galaxy-s26-ultra": [
+   "iphone-18-pro-max",
+   "iphone-17-pro-max",
+   "galaxy-s25-ultra",
+   "oppo-find-x10-pro-max",
+   "galaxy-z-fold8",
+   "xiaomi-17t-pro",
+   "iphone-18-pro"
+  ],
+  "galaxy-s25": [
+   "iphone-17",
+   "iphone-17e",
+   "xiaomi-17t",
+   "moto-edge-70",
+   "oppo-reno-16",
+   "honor-600-pro",
+   "galaxy-s25-ultra"
+  ],
+  "galaxy-s25-fe": [
+   "galaxy-a57-5g",
+   "xiaomi-17t",
+   "galaxy-s24-fe",
+   "honor-600",
+   "iphone-17e",
+   "moto-edge-70-fusion",
+   "oppo-reno-15"
+  ],
+  "galaxy-a57-5g": [
+   "galaxy-a56-5g",
+   "galaxy-a36-5g",
+   "moto-edge-70-fusion",
+   "moto-edge-70",
+   "oppo-reno-15-f",
+   "oppo-reno-15-fs",
+   "oppo-reno-15",
+   "oppo-reno-16-f",
+   "oppo-reno-16-fs",
+   "redmi-note-17-pro",
+   "redmi-note-17-pro-max",
+   "honor-600",
+   "honor-600-lite",
+   "honor-magic8-lite",
+   "iphone-16e",
+   "iphone-17e",
+   "vivo-v70-lite",
+   "moto-g87",
+   "xiaomi-17t"
+  ],
+  "galaxy-a37-5g": [
+   "galaxy-a36-5g",
+   "galaxy-a56-5g",
+   "galaxy-a26-5g",
+   "redmi-note-17-pro",
+   "redmi-note-17-5g",
+   "honor-600-lite",
+   "honor-magic8-lite",
+   "oppo-reno-15-f",
+   "moto-g87",
+   "moto-edge-70-fusion",
+   "vivo-v70-lite",
+   "moto-g77"
+  ],
+  "galaxy-a27-5g": [
+   "galaxy-a26-5g",
+   "galaxy-a17-5g",
+   "galaxy-a18",
+   "galaxy-a36-5g",
+   "redmi-note-17",
+   "redmi-note-17-5g",
+   "moto-g67",
+   "moto-g77",
+   "moto-g57",
+   "honor-600-lite",
+   "honor-600-smart",
+   "oppo-a6-5g"
+  ],
+  "galaxy-a18": [
+   "galaxy-a17-5g",
+   "moto-g06",
+   "moto-g17",
+   "oppo-a6",
+   "honor-600-smart",
+   "vivo-y31"
+  ],
+  "galaxy-a17-5g": [
+   "redmi-17",
+   "redmi-note-17",
+   "moto-g06",
+   "moto-g17",
+   "oppo-a6",
+   "galaxy-a26-5g"
+  ],
+  "galaxy-a56-5g": [
+   "galaxy-a36-5g",
+   "moto-edge-70-fusion",
+   "honor-magic8-lite"
+  ],
+  "galaxy-a26-5g": [
+   "galaxy-a36-5g",
+   "redmi-note-17"
+  ],
+  "iphone-17": [
+   "iphone-17-pro",
+   "iphone-17e",
+   "iphone-18-pro",
+   "iphone-air",
+   "iphone-15",
+   "xiaomi-17t-pro",
+   "oppo-find-x10"
+  ],
+  "iphone-17e": [
+   "iphone-16",
+   "iphone-16e",
+   "iphone-15"
+  ],
+  "iphone-18-pro": [
+   "iphone-17-pro",
+   "iphone-16-pro",
+   "iphone-air"
+  ],
+  "iphone-18-pro-max": [
+   "iphone-17-pro-max",
+   "oppo-find-x10-pro-max"
+  ],
+  "iphone-17-pro": [
+   "iphone-17-pro-max",
+   "iphone-16-pro",
+   "iphone-air"
+  ],
+  "iphone-16": [
+   "iphone-15"
+  ],
+  "iphone-16e": [
+   "iphone-15"
+  ],
+  "redmi-note-17-pro": [
+   "honor-magic8-lite",
+   "oppo-reno-16-fs",
+   "oppo-reno-16-f",
+   "moto-g87",
+   "moto-edge-70-fusion",
+   "honor-600-lite",
+   "xiaomi-17t",
+   "oppo-a7-pro"
+  ],
+  "redmi-note-17-pro-max": [
+   "oppo-reno-16-f",
+   "honor-600",
+   "moto-edge-70-fusion",
+   "xiaomi-17t",
+   "honor-magic8-lite",
+   "oppo-reno-15-f",
+   "oppo-a7-pro-max"
+  ],
+  "redmi-note-17": [
+   "honor-600-lite",
+   "moto-g67",
+   "oppo-a6",
+   "honor-600-smart"
+  ],
+  "redmi-note-17-5g": [
+   "moto-g77",
+   "honor-600-smart",
+   "oppo-a6-5g"
+  ],
+  "redmi-17": [
+   "moto-g06",
+   "moto-g17",
+   "oppo-a6"
+  ],
+  "xiaomi-17t": [
+   "oppo-reno-16",
+   "honor-600",
+   "honor-600-pro",
+   "moto-edge-70-max",
+   "oppo-reno-15",
+   "vivo-v70"
+  ],
+  "xiaomi-17t-pro": [
+   "oppo-find-x10",
+   "moto-edge-70-max",
+   "honor-600-pro"
+  ],
+  "oppo-reno-16": [
+   "oppo-reno-15",
+   "oppo-reno-16-pro",
+   "oppo-reno-16-f",
+   "honor-600",
+   "vivo-v70"
+  ],
+  "oppo-reno-16-f": [
+   "oppo-reno-16-fs",
+   "oppo-reno-15-f",
+   "oppo-a7-pro",
+   "honor-magic8-lite"
+  ],
+  "oppo-reno-16-fs": [
+   "oppo-reno-15-fs"
+  ],
+  "oppo-reno-15": [
+   "oppo-reno-15-f",
+   "oppo-reno-15-fs",
+   "honor-600"
+  ],
+  "oppo-reno-15-f": [
+   "honor-magic8-lite",
+   "moto-edge-70-fusion",
+   "oppo-a7-pro",
+   "honor-600-lite"
+  ],
+  "oppo-reno-15-fs": [
+   "moto-edge-70-fusion"
+  ],
+  "oppo-a6": [
+   "oppo-a6-5g"
+  ],
+  "oppo-a7-pro": [
+   "oppo-a6-5g",
+   "oppo-a7-pro-max"
+  ],
+  "oppo-find-x10": [
+   "oppo-find-x10-pro-max"
+  ],
+  "moto-edge-70": [
+   "moto-edge-70-fusion",
+   "moto-edge-70-max",
+   "moto-edge-60-neo",
+   "vivo-v70"
+  ],
+  "moto-edge-70-max": [
+   "moto-signature"
+  ],
+  "moto-edge-70-fusion": [
+   "moto-g87",
+   "moto-edge-60-neo"
+  ],
+  "moto-g87": [
+   "moto-g77",
+   "moto-g67"
+  ],
+  "moto-g17": [
+   "moto-g06",
+   "moto-g47"
+  ],
+  "moto-g57": [
+   "moto-g47",
+   "moto-g56"
+  ],
+  "moto-g06": [
+   "moto-g05"
+  ],
+  "moto-razr-70": [
+   "moto-razr-70-plus",
+   "galaxy-z-flip8",
+   "galaxy-z-flip7"
+  ],
+  "moto-razr-fold": [
+   "galaxy-z-fold8",
+   "galaxy-z-fold8-ultra"
+  ],
+  "galaxy-z-fold8": [
+   "galaxy-z-fold8-ultra",
+   "galaxy-z-fold7",
+   "honor-magic-v6"
+  ],
+  "honor-600": [
+   "honor-600-lite",
+   "honor-600-pro",
+   "honor-400",
+   "vivo-v70"
+  ],
+  "honor-600-lite": [
+   "honor-magic8-lite",
+   "honor-600-smart"
+  ],
+  "honor-magic8-lite": [
+   "vivo-v70-lite"
+  ],
+  "vivo-v70": [
+   "vivo-v70-lite"
+  ],
+  "vivo-y31": [
+   "oppo-a6-5g"
+  ]
+ },
+ "note": {
+  "oppo-reno-15-f-vs-oppo-reno-15-fs": "Sono lo stesso telefono: secondo le schede di OPPO Italia cambia solo la memoria, 256 GB sul Reno 15 F e 512 GB sul Reno 15 FS. Se ti bastano 256 GB, prendi quello che costa meno. Tutti e due accettano una scheda di memoria."
+ }
+}

@@ -34,6 +34,8 @@ for (const [b, v] of Object.entries(brand)) {
 }
 const cd = path.join(__dirname, "..", "public", "confronto");
 if (fs.existsSync(cd)) out.confronti = [...new Set(fs.readdirSync(cd).filter(x => x.includes("-vs-")).map(x => x.split("-vs-").sort().join("-vs-")))].sort();
+// 26/12: coppie dei telefoni di oggi (tools/confronti.js)
+try { out.confronti = [...new Set(out.confronti.concat(JSON.parse(fs.readFileSync(path.join(D, "confronti.json"), "utf8")).c))].sort(); } catch (e) {}
 out.cali = cali.sort((a, b) => b.cv.p - a.cv.p);
 fs.writeFileSync(path.join(D, "liste.json"), JSON.stringify(out));
 console.log("liste:", Object.keys(out.migliori).length, "categorie,", Object.keys(out.offerte).length, "con offerte,", Object.keys(out.marche).length, "marche,", out.confronti.length, "confronti");

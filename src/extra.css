@@ -129,3 +129,5 @@ html[lang=es] .foot::after{content:"Los precios son de tiendas en Italia. Compru
 html[lang=fr] .foot::after{content:"Les prix viennent de boutiques en Italie. Vérifiez la livraison vers votre pays."}
 html[lang=de] .foot::after{content:"Die Preise stammen von Shops in Italien. Prüfe die Lieferung in dein Land beim Shop."}
 html:not([lang=it]) .ftab{font-size:12.5px;gap:4px;padding-left:6px;padding-right:6px}
+/* confronti a due: le tre colonne stanno sempre nello schermo */
+.cft{width:100%;min-width:0!important;table-layout:fixed}.cft th,.cft td{white-space:normal!important;overflow-wrap:break-word;padding:9px 5px;min-width:0!important}.cft tr>:first-child{width:32%}
