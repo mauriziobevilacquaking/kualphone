@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-26T10:16:21.559Z",
- "totale_scartati": 29955,
+ "agg": "2026-12-26T13:25:17.005Z",
+ "totale_scartati": 29899,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 269,
-  "eBay | annuncio: venditore con poche recensioni": 68,
-  "eBay | nome: marca assente": 37,
-  "eBay | nome: modello diverso": 1041,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 75,
-  "eBay | nome: titolo da accessorio/usato": 234,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 200,
+  "eBay | annuncio: venditore con poche recensioni": 117,
+  "eBay | nome: marca assente": 60,
+  "eBay | nome: modello diverso": 1159,
+  "eBay | nome: titolo da accessorio/usato": 137,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 104,
   "Xiaomi IT | non disponibile": 590,
   "Xiaomi IT | nessun prodotto del catalogo": 353,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -19,13 +19,13 @@
   "LG IT | non disponibile": 154,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
-  "GSMnet IT | negozio di accessori": 26099,
+  "GSMnet IT | negozio di accessori": 25993,
   "Kelkoo | ricambio o usato": 23,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 40,
+  "eBay | controllo finale: non è il prodotto": 39,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -34,12 +34,12 @@
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: esaurito": 12,
-  "eBay | verifica: annuncio chiuso": 7,
+  "eBay | verifica: annuncio chiuso": 6,
   "eBay | verifica: versione 4G, non 5G": 2,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 10,
-  "eBay | verifica: spedito dall'estero": 40,
-  "eBay | verifica: nome della scheda troppo generico": 3,
+  "eBay | verifica: spedito dall'estero": 41,
+  "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: annuncio non trovato (404)": 5,
@@ -57,7 +57,6 @@
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
@@ -70,7 +69,6 @@
   "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1,
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1,
   "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": 1,
-  "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": 1,
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1,
   "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": 1,
   "eBay | controllo finale: bloccato su questa scheda: EP3321/40 del 2023, la scheda è un modello del 201": 1,
@@ -78,7 +76,7 @@
   "eBay | controllo finale: bloccato su questa scheda: Magnifica Evo Next, modello diverso dalla Magnific": 1,
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": 1,
   "eBay | controllo finale: bloccato: kit con obiettivo RF 24-105, non il solo corpo EOS RP": 1,
-  "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 2,
+  "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 1,
   "eBay | controllo finale: bloccato: accessorio (piedistallo per TV), non il televisore": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor diverso: AOC AG246FK6 24\", non C27G2ZU": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor diverso: AOC curvo 34\" WQHD, non U27P2CA": 1,
@@ -106,9 +104,9 @@
   "eBay | nome: marca assente": [
    "GALAXY A13 5G 64GB BLACK",
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "GALAXY Z FLIP7 12+512GB BLACK",
-   "GALAXY Z FLIP7 FE 8+128GB BLACK",
-   "GALAXY Z FLIP7 12+256GB BLACK EE"
+   "Galaxy S25 128GB Enterprise Edition, Handy",
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   "Smartphone 6,78\" EDGE 70 FUSION 5G Pantone silhouette ( 512GB Ram 8GB Batteria"
   ],
   "eBay | nome: modello diverso": [
    "Aglow.it Samsung Galaxy  A137 A13 3+32GB Nero Italia, Smartphone Rete mobile 4G,",
@@ -117,19 +115,19 @@
    "SMARTPHONE SAMSUNG A13 5G 4GB/64GB EU Blue",
    "SAMSUNG A13 5G 4GB/64GB EU Blue"
   ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Samsung Galaxy A13 5G Unlocked Android 128GB 50MP 6.5\" A136B Global version",
+   "Neu Samsung Galaxy S20+ Plus (5G) SM-G986U 12GB+128GB Smartphone Ohne Vertrag",
+   "Neu Samsung Galaxy S20+ Plus 5G 8GB+128GB SM-G986U Ohne Vertrag Smartphone Handy",
+   "Neu & Versiegelt Samsung Galaxy S20+ 5G 128GB G986U Ohne Vertrag Smartphone 6,7\"",
+   "Neu Samsung Galaxy S20 5G 128GB G981U Smartphone Handys Ohne Vertrag Alle Farben"
+  ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
-   "8806097201540 Smartfon GALAXY S25 5G 12/256GB DS Enterprise Edition Srebrny Sams",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
-   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
-   "Original Ecran LCD + Vitre tactile Black Beauty pour Motorola Edge 50 Pro",
-   "GENUINE SAMSUNG GALAXY A41 A415 SM-A415F LCD SCREEN DISPLAY SERVICE PACK A415"
+   "Neu Samsung Galaxy S20 Ultra 5G 128GB Smartphone Ohne Vertrag Handy Smartphone",
+   "Neu Samsung Galaxy S20+ Plus 5G 12+128GB Ohne Simlock Smartphone Ohne Vertrag",
+   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag",
+   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -142,8 +140,8 @@
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Frost Purple",
-   "Xiaomi Clip Sand Gold"
+   "Xiaomi Clip Pearl White",
+   "Xiaomi Clip Graphite Black"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
@@ -156,8 +154,8 @@
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
    "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones Black",
-   "Xiaomi Type-C Earphones White"
+   "Xiaomi Type-C Earphones White",
+   "Xiaomi Type-C Earphones Black"
   ],
   "Honor IT | nessun prodotto del catalogo": [
    "HONOR Magic V2 16GB+512GB Purple Dual Card",
@@ -207,11 +205,11 @@
    "Frigorifero Multidoor | Classe E, 600L | Total No Frost, Cassetto Fresh Switch, Ripiani in"
   ],
   "GSMnet IT | negozio di accessori": [
-   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Rossa",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Verde Scuro",
-   "Custodia per Oppo Reno15 FS / Reno15 F, Techsuit, Magskin Book, Nera"
+   "Custodia per Oppo Reno15 FS / Reno15 F, Techsuit, Magskin Book, Nera",
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola"
   ],
   "Kelkoo | ricambio o usato": [
    "Amazfit Bip 6 Black 5 cm (1.97'') AMOLED Digitale 390 x 450 Pixel Touch screen Nero GPS (s",
@@ -239,7 +237,7 @@
    "Samsung Galaxy Tab A11 - 11 pollici - 256GB - Grigio - WiFi - Android Sistema operativo"
   ],
   "eBay | controllo finale: non è il prodotto": [
-   "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
+   "SMARTPHONE XIAOMI 15T 12/256GB BLACK",
    "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
    "Samsung Galaxy S25 FE 17 cm (6.7\") Doppia SIM Android 16.0 5G USB tipo-C 8 GB",
    "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
@@ -278,14 +276,14 @@
    "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "Samsung Galaxy Z Flip7 FE Smartphone AI  8GB 128GB 3,4/6,7pollici White",
-   "SAMSUNG GALAXY A17 LTE SMARTPHONE 4GB RAM 128GB NERO, DISPLAY 6.5\""
+   "Vivo V70 Smartphone 6.6\" RAM 8 GB Capacità 512 GB Risoluzione 50 MP Android Nero"
   ],
   "eBay | verifica: annuncio chiuso": [
    "Xiaomi POCO X8 5G 12GB+256GB BIANCO",
    "Xiaomi POCO X8 Pro 5G 8+256GB GIALLO VERDE BIANCO NERO",
    "Xiaomi Smart Band 10 Pro Silver EU BHR08WBGL Smartwatch",
-   "De’Longhi Piccolo DeLonghi - Nescafé Dolce Gusto XS EDG110.W – Bianco/Nero",
-   "Rasoio Philips  All-in-One Trimmer Serie 5000  MG5920/15 Sariel"
+   "Rasoio Philips  All-in-One Trimmer Serie 5000  MG5920/15 Sariel",
+   "TELEVISORE LG 32LQ631C0ZA – Display 32 pollici Led – 1920×1080 FULL-HD – DVB-T2/"
   ],
   "eBay | verifica: versione 4G, non 5G": [
    "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' NERO GARANZIA ITALY",
@@ -314,7 +312,8 @@
   "eBay | verifica: nome della scheda troppo generico": [
    "MOTOROLA MOTO G17 128GB ANDROID DUAL SIM 4GB RAM DISPLAY 6.72\" EU EVENING BLUE",
    "MOTOROLA MOTO G06 64GB DUAL SIM 4GB RAM ANDROID DISPLAY 6.8\" TIM TAPESTRY",
-   "OPPO RENO 8 PRO 5G 256GB ANDROID DUAL SIM DISPLAY 6.7\" 8GB RAM BLACK"
+   "OPPO RENO 8 PRO 5G 256GB ANDROID DUAL SIM DISPLAY 6.7\" 8GB RAM BLACK",
+   "OPPO 14 5G Reno14 5G 16,7 cm (6.59\") Doppia SIM Android 15 USB tipo-C 12 GB"
   ],
   "eBay | verifica: versione 5G, non 4G": [
    "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia",
@@ -380,9 +379,6 @@
    "Oppo Reno16 FS 5G, 512 GB, White"
   ],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "AliExpress | controllo finale: ricambio, non il prodotto": [
-   "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
-  ],
   "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": [],
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": [
    "Motorola edge plus edge 70 plus 17,2 cm (6.78\") Doppia SIM Android 16.0 5G USB t"
@@ -417,9 +413,6 @@
   "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": [
    "ROWENTA Batteria Li-ion 22.2V Originale Aspirapolvere Scopa X-pert 3.60"
   ],
-  "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": [
-   "MOTORE ORIGINALE ROWENTA SCOPA ELETTRICA RH98xx -X-FORCE FLEX 12.60"
-  ],
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": [
    "Hoover HF1 CORE Flexi Aspirapolvere Scopa Senza Fili | 50 Min Autonomia |"
   ],
@@ -442,7 +435,6 @@
    "Canon EOS RP Body + RF 24-105mm F 4-7.1 IS STM Fotocamera digitale Garanzia Uffi"
   ],
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": [
-   "Neu Samsung Galaxy S22+ Plus (5G) 128GB/256GB+8GB Smartphone Handys Ohne Vertrag",
    "Neu Samsung Galaxy S22+ Plus (5G) 128GB/256GB+8GB Smartphone Handys Ohne Vertrag"
   ],
   "eBay | controllo finale: bloccato: accessorio (piedistallo per TV), non il televisore": [
