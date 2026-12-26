@@ -94,12 +94,12 @@ addEventListener("click",viaOut,true);addEventListener("auxclick",viaOut,true);
 {
 const D=[
 ["Oppo Reno 14 F","Oppo",2025,6.57,180,8,256,6000,45,"Snapdragon 6 Gen 1",6,6,380,"IP69",158,75],
-["Oppo Reno 15 F","Oppo",2026,6.6,195,8,256,7000,45,"Snapdragon 6 Gen 1",6,6,400,"IP69",158,75],
-["Oppo Reno 15 FS","Oppo",2026,6.6,189,8,512,6500,45,"Snapdragon 6 Gen 1",6,7,470,"IP69",158,75],
+["Oppo Reno 15 F","Oppo",2026,6.57,189,8,256,6500,80,"Snapdragon 6 Gen 1",6,6,400,"IP69",158,75],
+["Oppo Reno 15 FS","Oppo",2026,6.57,189,8,512,6500,80,"Snapdragon 6 Gen 1",6,6,470,"IP69",158,75],
 ["Oppo Reno 13 Pro","Oppo",2025,6.83,195,12,512,5800,80,"Dimensity 8350",8,8,800,"IP69",162,76],
 ["Redmi Note 15 5G","Xiaomi",2026,6.77,178,8,256,5520,45,"Snapdragon 6 Gen 3",7,6,300,"IP65",164,75],
 ["Redmi Note 15 Pro 5G","Xiaomi",2025,6.83,204,8,256,6580,45,"Dimensity 7400",7,8,380,"IP68",164,78],
-["Redmi Note 17 Pro","Xiaomi",2026,6.8,226,12,256,8340,90,"Dimensity 7400",7,8,550,"IP68",163,77],
+["Redmi Note 17 Pro","Xiaomi",2026,6.83,223,12,256,8340,67,"Snapdragon 6s Gen 4",7,8,550,"IP68",163,77],
 ["Poco X7 Pro","Xiaomi",2025,6.67,195,12,512,6000,90,"Dimensity 8400",9,6,400,"IP68",160,75],
 ["Xiaomi 15T","Xiaomi",2025,6.83,194,12,256,5500,67,"Dimensity 8400",8,8,650,"IP68",163,78],
 ["Xiaomi 15","Xiaomi",2025,6.36,191,12,256,5240,90,"Snapdragon 8 Elite",10,9,1000,"IP68",152,72],
@@ -110,10 +110,10 @@ const D=[
 ["iPhone 16e","Apple",2025,6.1,167,8,128,4005,20,"A18",9,8,729,"IP68",147,72],
 ["iPhone 16","Apple",2024,6.1,170,8,128,3561,25,"A18",10,9,979,"IP68",148,72],
 ["Pixel 9a","Google",2025,6.3,186,8,128,5100,23,"Tensor G4",8,9,549,"IP68",154,73],
-["Moto Edge 60 Neo","Motorola",2025,6.36,172,8,256,4500,68,"Dimensity 7400",7,7,399,"IP69",154,72],
+["Moto Edge 60 Neo","Motorola",2025,6.36,174,8,256,5000,68,"Dimensity 7400",7,7,399,"IP69",154,72],
 ["Moto G85","Motorola",2024,6.67,172,12,256,5000,30,"Snapdragon 6s Gen 3",6,6,349,"IP52",161,74],
 ["Honor Magic7 Lite","Honor",2025,6.78,189,8,256,6600,66,"Snapdragon 6 Gen 1",6,6,369,"IP64",162,75],
-["Honor 400","Honor",2025,6.55,184,8,256,5300,66,"Snapdragon 7 Gen 3",8,8,499,"IP66",157,74],
+["Honor 400","Honor",2025,6.55,184,8,256,5300,66,"Snapdragon 7 Gen 3",8,8,499,"IP65",157,74],
 ["Nothing Phone (3a)","Nothing",2025,6.77,201,12,256,5000,50,"Snapdragon 7s Gen 3",7,7,379,"IP64",164,78],
 ["CMF Phone 2 Pro","Nothing",2025,6.77,185,8,256,5000,33,"Dimensity 7300",6,6,279,"IP54",164,78],
 ["OnePlus Nord 5","OnePlus",2025,6.83,211,8,256,6800,80,"Snapdragon 8s Gen 3",9,7,449,"IP65",164,76],
@@ -1338,7 +1338,58 @@ function cmpText(cs){
  const [a,b]=cs,faq=[[`Quanto costano ${a.n} e ${b.n}?`,`${a.n}: ${prezzoFrase(a)} ${b.n}: ${prezzoFrase(b)}`]];
  const altri=cs.map(c=>P.filter(x=>!cs.includes(x)&&Math.abs(x.pr-c.pr)<90).sort((x,y)=>Math.abs(x.pr-c.pr)-Math.abs(y.pr-c.pr)).slice(0,2).map(x=>`<a href="${cmpH([c.id,x.id])}"><span>${esc(c.n)} vs ${esc(x.n)}</span><b>${x.pr} €</b></a>`).join("")).join("");
  return `<div class="box">${side(a,b)}${side(b,a)}${faqH(faq)}</div>${altri?`<div class="box"><h2 style="margin-top:0">Altri confronti</h2><div class="sug">${altri}</div></div>`:""}`}
+// ---- confronti tra i telefoni di oggi (26/12/2026): dati da public/data/confronti.json (tools/confronti.js), prezzi dal vivo ----
+const cfGet=()=>{if(ICE.cf===undefined)iceGet("cf","/data/confronti.json?t="+Math.floor(Date.now()/3600000),d=>{ICE.cf=d||false});return ICE.cf};
+const cfNum=v=>(+v).toLocaleString("it-IT",{useGrouping:"always",maximumFractionDigits:2});
+const cfIp=s=>Math.max(0,...[...String(s||"").matchAll(/IP[X\d](\d)/g)].map(m=>Math.min(8,+m[1])));
+const cfUe=v=>cfNum(v)+" €";
+// vantaggi di a su b: solo differenze che si notano davvero
+function cfPro(a,b){const L=[],k=x=>a[x]!==undefined&&b[x]!==undefined;
+ if(k("bat")&&a.bat>=b.bat*1.04)L.push(`una batteria più grande (${cfNum(a.bat)} contro ${cfNum(b.bat)} mAh)`);
+ if(k("vid")&&a.vid>b.vid)L.push(`più autonomia (${a.vid} contro ${b.vid} ore di video dichiarate)`);
+ if(k("ch")&&a.ch>=b.ch*1.2)L.push(`una ricarica più veloce (${a.ch} contro ${b.ch} W)`);
+ if(k("w")&&b.w-a.w>=8)L.push(`un telefono più leggero (${cfNum(Math.round(a.w))} contro ${cfNum(Math.round(b.w))} g)`);
+ if(k("sc")&&a.sc-b.sc>=.2)L.push(`uno schermo più grande (${cfNum(a.sc)}" contro ${cfNum(b.sc)}")`);
+ if(k("sc")&&b.sc-a.sc>=.2)L.push(`un telefono più compatto (schermo da ${cfNum(a.sc)}" contro ${cfNum(b.sc)}")`);
+ if(k("hz")&&a.hz>b.hz)L.push(`uno schermo più fluido (${a.hz} contro ${b.hz} Hz)`);
+ if(k("pan")&&/OLED/.test(a.pan)&&b.pan==="LCD")L.push("uno schermo AMOLED, con neri più profondi");
+ if(k("ip")&&cfIp(a.ip)>=7&&cfIp(b.ip)<7)L.push(`resistenza all'immersione in acqua (${a.ip} contro ${b.ip})`);
+ const mp=x=>String(x||"").split("+").map(z=>parseFloat(z.replace(",","."))||0),ca=mp(a.cam),cb=mp(b.cam),na=ca.filter(z=>z>=8).length,nb=cb.filter(z=>z>=8).length;
+ if(ca[0]&&cb[0]&&na>nb)L.push(`più fotocamere utili dietro (${na} contro ${nb})`);
+ else if(ca[1]&&cb[1]&&na===nb&&ca[1]>=cb[1]*1.4)L.push(`una seconda fotocamera con più megapixel (${ca[1]} contro ${cb[1]} MP)`);
+ if(k("front")&&mp(a.front)[0]>=mp(b.front)[0]*1.3)L.push(`selfie con più megapixel (${mp(a.front)[0]} contro ${mp(b.front)[0]} MP)`);
+ if(a.wch===1&&b.wch===0)L.push("la ricarica senza fili");
+ if(a.sd===1&&b.sd===0)L.push("la scheda microSD per aggiungere memoria");
+ if(a.g===5&&b.g===4)L.push("il 5G");
+ return L}
+function cfPage(sa,sb){const F=ICE.cf,A=F.t[sa],B=F.t[sb],key=[sa,sb].sort().join("-vs-"),X=[A,B],O=X.map(x=>sfOff(x.id)),no="non indicato",si=v=>v===1?"Sì":v===0?"No":no;
+ const W=[cfPro(A,B),cfPro(B,A)],note=F.no&&F.no[key],pa=O[0][0]&&O[0][0].tt,pb=O[1][0]&&O[1][0].tt,ag=window.KP_PREZZI&&KP_PREZZI.agg?new Date(KP_PREZZI.agg).toLocaleString("it-IT",{timeZone:"Europe/Rome",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"";
+ const less=pa&&pb&&Math.abs(pa-pb)>=1?(pa<pb?[A,B,pb-pa]:[B,A,pa-pb]):null,pf=less?`${less[1].n} costa ${cfNum(Math.round(less[2]))} € in più di ${less[0].n}.`:pa&&pb?"Oggi costano uguale.":"";
+ const short=W.map(l=>l.slice(0,3));
+ const R=[["Prezzo più basso oggi",O.map(o=>o.length?"da "+sfEu(o[0].tt):"vedi scheda"),pa&&pb?[-pa,-pb]:null],["Schermo",X.map(x=>x.sc?`${cfNum(x.sc)}" ${x.pan||""}`.trim():no)],["Fluidità massima",X.map(x=>x.hz?x.hz+" Hz":no),X.map(x=>x.hz)],["Processore",X.map(x=>x.chip||no)],["RAM della versione in scheda",X.map(x=>x.ram||no)],["Memoria della versione in scheda",X.map(x=>x.mem||no)],["microSD",X.map(x=>si(x.sd))],["Fotocamere dietro",X.map(x=>x.cam||no)],["Fotocamera davanti",X.map(x=>x.front||no)],["Batteria",X.map(x=>x.bat?cfNum(x.bat)+" mAh":no),X.map(x=>x.bat)],["Video in riproduzione",X.map(x=>x.vid?`fino a ${x.vid} ore`:no),X.map(x=>x.vid)],["Ricarica massima",X.map(x=>x.ch?x.ch+" W":no),X.map(x=>x.ch)],["Ricarica senza fili",X.map(x=>si(x.wch))],["Rete",X.map(x=>x.g?x.g+"G":no)],["eSIM",X.map(x=>si(x.esim))],["Acqua e polvere",X.map(x=>x.ip||no)],["Peso",X.map(x=>x.w?cfNum(Math.round(x.w))+" g":no),X.map(x=>x.w?-Math.round(x.w):undefined)]].filter(r=>r[1].some(v=>v!==no));
+ const same=R.slice(1).filter(r=>r[1][0]===r[1][1]&&r[1][0]!==no).map(r=>[r[0],r[1][0]]);
+ const camb=R.filter(z=>/^(Processore|RAM|Memoria|Fotocam|Acqua|Peso)/.test(z[0])&&z[1][0]!==z[1][1]&&!z[1].includes(no)).map(z=>`${z[0]}: ${z[1][0]} / ${z[1][1]}`);
+ const tab=`<div class="scroll"><table class="cft"><thead><tr><th></th>${X.map(x=>`<th class="n"><a href="#sc-${x.id}">${esc(x.n)}</a></th>`).join("")}</tr></thead><tbody>${R.map(([l,v,k])=>{const w=k&&k.every(z=>z!==undefined)?cmpWin(k):[0,0];return `<tr><th>${l}</th>${v.map((z,i)=>`<td class="n${w[i]?" win":""}">${esc(z)}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>`;
+ const ap=X.map(x=>x.b==="Apple"),os=ap[0]===ap[1]?[[],[]]:ap.map(z=>[z?"usarlo insieme a Mac, iPad o AirPods":"restare su Android"]);
+ const chi=X.map((x,i)=>`<h3>Scegli ${esc(x.n)} se vuoi</h3>${W[i].length||os[i].length||less&&less[0]===x?`<ul class="tipl">${(less&&less[0]===x?[`spendere meno (${sfEu(Math.min(pa,pb))} contro ${sfEu(Math.max(pa,pb))})`]:[]).concat(W[i],os[i]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"<p>Nei dati non ha vantaggi netti: conviene solo se ti piace di più o se lo trovi in offerta.</p>"}`).join("");
+ const prezzi=X.map((x,i)=>`<h3>${esc(x.n)}</h3>${O[i].slice(0,3).map((o,j)=>`<div class="pzr${j?"":" best"}">${j?"":'<span class="pzk">Il più economico</span>'}<div class="pzn"><b>${esc(o.s)}</b><span class="st">${o.sp>0?`${sfEu(o.v)} + ${sfEu(o.sp)} di consegna`:o.sn||o.sp<0?"Consegna: vedi sul sito":"Consegna inclusa"}</span>${o.ti?`<span class="st">Annuncio: «${esc(String(o.ti).slice(0,90))}»</span>`:""}</div><a class="pzg" href="${esc(o.u)}" target="_blank" rel="noopener sponsored nofollow">${sfEu(o.tt)}<small>Vai al negozio</small></a></div>`).join("")||`<p>Oggi non troviamo un prezzo sicuro. <a ${AZ(x.n)}>Vedi su Amazon</a></p>`}<p><a href="#sc-${x.id}">Scheda e tutti i prezzi: ${esc(x.n)}</a></p>`).join("");
+ const dif=X.map((x,i)=>W[i].length?`${x.n}: ${short[i].join(", ")}`:"").filter(Boolean).join(". ")||note||["Nei dati delle schede non ci sono differenze importanti."].concat(camb.map(z=>z+".")).join(" ");
+ const faq=[[`Che differenza c'è tra ${A.n} e ${B.n}?`,dif]];
+ if(pa&&pb)faq.push([`Quale costa meno tra ${A.n} e ${B.n}?`,`${A.n} parte da ${sfEu(pa)}, ${B.n} da ${sfEu(pb)}, consegna compresa. I prezzi cambiano spesso: controlla che la memoria sia la stessa.`]);
+ if(A.bat&&B.bat)faq.push([`Quale ha la batteria più grande?`,A.bat===B.bat?`Sono pari: ${cfNum(A.bat)} mAh tutti e due.`:`${A.bat>B.bat?A.n:B.n}: ${cfNum(Math.max(A.bat,B.bat))} mAh contro ${cfNum(Math.min(A.bat,B.bat))} mAh.`]);
+ const nm=k=>k.split("-vs-").map(x=>F.t[x]?F.t[x].n:x),altri=F.c.filter(k=>k!==key&&k.split("-vs-").some(x=>x===sa||x===sb)).slice(0,14);
+ const meta=`${A.n} o ${B.n}? Differenze su batteria, schermo, fotocamere e peso, con il prezzo più basso trovato oggi nei negozi.`;
+ return top("home",esc(A.n)+" vs "+esc(B.n),"Differenze vere, prezzi di oggi e quale scegliere.",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#confpop">Confronti</a></div><div style="display:flex;gap:22px;align-items:flex-end;margin-top:18px">${X.map(x=>`<span class="icbg" style="background:#fff;border-radius:18px;padding:8px">${iceImg(x.img,x.n,120)}</span>`).join("")}</div>`)+
+ `<main class="g"><div class="wrap"><span data-meta="${esc(meta)}" hidden></span><div class="box"><h2 style="margin-top:0">In breve</h2>${note?`<p>${esc(note)}</p>`:W[0].length||W[1].length?X.map((x,i)=>W[i].length?`<p><b>${esc(x.n)}</b>: ${short[i].map(t=>`<span>${esc(t)}</span>`).join(", ")}</p>`:"").join(""):`<p>Nei dati delle schede non ci sono differenze importanti.</p>${camb.length?`<p>Piccole cose che cambiano:</p><ul class="tipl">${camb.map(z=>`<li>${esc(z)}</li>`).join("")}</ul>`:""}`}${pf?`<p><b>${esc(pf)}</b></p>`:""}</div>
+ <div class="box"><h2 style="margin-top:0">Tutti i dati a confronto</h2>${tab}<p class="st" style="margin:10px 0 0">In verde il valore migliore, dove si può dire con un numero. I megapixel da soli non dicono quale telefono fa foto migliori. RAM e memoria cambiano da una versione all'altra.</p></div>
+ <div class="box"><h2 style="margin-top:0">Prezzi nei negozi</h2><p class="st">${ag?`Prezzi controllati il ${ag}. `:""}In ordine di costo totale, consegna compresa. Alcuni negozi vendono tagli o colori diversi: leggi il titolo dell'annuncio. Se compri da questi link possiamo ricevere una commissione, senza costi per te.</p>${prezzi}</div>
+ <div class="box">${chi}${same.length?`<h3>In cosa sono uguali</h3><ul class="tipl">${same.map(([l,v])=>`<li><span>${esc(l)}</span>: <span>${esc(v)}</span></li>`).join("")}</ul>`:""}${faqH(faq)}</div>
+ ${altri.length?`<div class="box"><h2 style="margin-top:0">Altri confronti</h2><ul class="lst">${altri.map(k=>`<li><a href="#cmp-${k}">${nm(k).map(esc).join(" vs ")}</a></li>`).join("")}</ul></div>`:""}<p class="note">Dati dalle schede ufficiali dei produttori. Dove un dato non è indicato lo scriviamo.</p></div></main>`}
+// link ai confronti dentro la scheda del telefono
+function cfBox(id){const F=ICE.cf;if(!F)return"";const s=Object.keys(F.t).find(k=>F.t[k].id===id);if(!s)return"";const L=F.c.filter(k=>k.split("-vs-").includes(s)).slice(0,12);
+ return L.length?`<div class="box"><h2 style="margin-top:0">Confrontalo con</h2><ul class="lst">${L.map(k=>`<li><a href="#cmp-${k}">${k.split("-vs-").map(x=>esc(F.t[x].n)).join(" vs ")}</a></li>`).join("")}</ul></div>`:""}
 function compare(ids){
+ if(ids.length===2){const F=cfGet();if(F===undefined)return top("home","Confronto","")+iceLoad();if(F&&F.t[ids[0]]&&F.t[ids[1]]&&ids[0]!==ids[1])return cfPage(ids[0],ids[1])}
  const cs=ids.map(i=>byId[i]).filter(Boolean);
  if(cs.length<2)return top("home","Confronto","Scegli almeno 2 telefoni con il pulsante +.")+`<main class="g"><div class="wrap"></div></main>`;
  const R=[["KQ","score","",1],["KQ€ qualità-prezzo","val","",1],[cs.every(c=>c.real)?"Prezzo migliore":"Prezzo (listino se manca il negozio)","pr"," €",-1],["Peso","w"," g",-1],["Schermo","s",'"',0],["RAM","r"," GB",1],["Memoria","m"," GB",1],["Batteria","bat"," mAh",1],["Ricarica","ch"," W",1],["Prestazioni","perf","/10",1],["Fotocamera","cam","/10",1],["Aggiornamenti fino al","upd","",1],["Valore tra 2 anni","res2"," €",1],["Processore","chip","",0],["Resistenza","ip","",0]];
@@ -1680,8 +1731,8 @@ function listaOfferte(k){const C=iceCatsGet(),L=listeGet();if(!C||L===undefined)
  return top("categorie",`Offerte: ${nm}`,all.length?`${all.length} prodotti con un prezzo vero oggi.`:"Per ora nessuna offerta verificata.",lstCrumb("Offerte"))+`<main class="g"><div class="wrap">${all.length?"":'<span data-noindex hidden></span>'}${!k&&L.cali&&L.cali.length?`<h2>Cali veri di prezzo</h2><p class="st">Prezzo di oggi più basso di almeno il 5% rispetto alla mediana degli ultimi 30 giorni. Lo sconto lo calcoliamo noi dallo storico, non è quello dichiarato dal negozio.</p><div class="iclist">${L.cali.map(t=>lstCard(t).replace('<span class="ichl">',`<span class="icpr" style="color:#0a7d32">−${t.cv.p}% rispetto alla mediana (${t.cv.m} €)</span><span class="ichl">`)).join("")}</div><h2>Tutte le offerte</h2>`:""}<p class="st">Ordinate per costo totale (prodotto + spedizione). Gli sconti veri, rispetto alla mediana dei 30 giorni, compaiono dopo 14 giorni di storico: non mostriamo sconti dichiarati dai negozi.</p>${all.length?`<div class="iclist">${all.map(x=>lstCard(x.t)).join("")}</div>`:`<p class="empty">Nessuna offerta verificata in questa categoria. <a href="#ct-${k||"telefoni"}">Guarda il catalogo</a></p>`}${k?catLinks(k):""}<p class="st" style="margin-top:14px">${(L?Object.keys(L.offerte):[]).filter(x=>x!==k).map(x=>`<a href="#off-${x}">${esc((C.find(y=>y.k===x)||{}).n||x)}</a>`).join(" · ")}</p></div></main>`}
 function listaMarca(sl){const L=listeGet();if(L===undefined)return top("categorie","","",lstCrumb("…"))+iceLoad();const m=L&&L.marche[sl];if(!m)return top("categorie","Marca non trovata","")+iceErr();const C=iceCatsGet()||[];
  return top("categorie",`${m.b}: modelli e prezzi`,`${m.n} modelli con scheda tecnica.`,lstCrumb(m.b))+`<main class="g"><div class="wrap"><p class="st">Le categorie di ${esc(m.b)}: ${Object.entries(m.cats).map(([k,n])=>`<a href="#ct-${k}">${esc((C.find(y=>y.k===k)||{}).n||k)} (${n})</a>`).join(" · ")}</p><div class="iclist">${m.top.map(lstCard).join("")}</div></div></main>`}
-function listaConfronti(){const L=listeGet();if(L===undefined)return top("categorie","","",lstCrumb("…"))+iceLoad();if(!L||!L.confronti.length)return top("categorie","Pagina non trovata","")+iceErr();
- const nm=s=>{const p=byId[s]||(P.find(x=>x.id===s));return p?p.n:s.replace(/-/g," ")};
+function listaConfronti(){const L=listeGet(),F=cfGet();if(L===undefined||F===undefined)return top("categorie","","",lstCrumb("…"))+iceLoad();if(!L||!L.confronti.length)return top("categorie","Pagina non trovata","")+iceErr();
+ const nm=s=>{const p=F&&F.t[s]||byId[s];return p?p.n:s.replace(/-/g," ")};
  return top("categorie","Confronti più cercati","Telefoni messi uno accanto all'altro, con KQ, prezzo e caratteristiche.",lstCrumb("Confronti"))+`<main class="g"><div class="wrap"><div class="box"><ul class="lst">${L.confronti.map(c=>{const [a,b]=c.split("-vs-");return `<li><a href="#cmp-${c}">${esc(nm(a))} vs ${esc(nm(b))}</a></li>`}).join("")}</ul></div></div></main>`}
 function iceList(arg){const m=arg.split("--"),k=m[0],pg=Math.max(1,+m[1]||1);const C=iceCatsGet(),c=C&&C.find(x=>x.k===k);
  if(ICE.list[k]===undefined&&C!==undefined)iceGet("l"+k,"/data/cat/"+k+".json?v="+(ICE.v||""),d=>{ICE.list[k]=d&&icePrezzi(d)});
@@ -1716,6 +1767,7 @@ function iceSheet(id){const C0=iceCatsGet();if(ICE.p[id]===undefined&&C0!==undef
  const c=C&&C.find(x=>x.k===t.c),cn=c?c.n:"Catalogo";
  // KQ: serve la lista della categoria (si scarica una volta; finché non c'è la pagina resta "in caricamento")
  let kq=0,kl="";
+ if(t.c==="telefoni"&&cfGet()===undefined)kl=`<i class="kload" style="display:none" aria-hidden="true"></i>`;
  if(ICE.list[t.c]===undefined&&C!==undefined){iceGet("l"+t.c,"/data/cat/"+t.c+".json?v="+(ICE.v||""),d=>{ICE.list[t.c]=d&&icePrezzi(d)});kl=`<i class="kload" style="display:none" aria-hidden="true"></i>`}
  else if(ICE.list[t.c]){const LL=iceKQ(ICE.list[t.c],t.c),r=LL.find(x=>x.id===t.id);if(r&&r.q&&r.qk>=.5)kq=r.q}
  const IM=[...new Set((t.imgs&&t.imgs.length?t.imgs:[t.img]).filter(Boolean).map(icU))],lb=esc(JSON.stringify(IM));
@@ -1745,7 +1797,7 @@ function iceSheet(id){const C0=iceCatsGet();if(ICE.p[id]===undefined&&C0!==undef
  const hl=(t.c==="tv"&&tvHl(t).length>=6?tvHl(t):(t.hl||[])).filter(h=>Array.isArray(h)&&h[0]&&h[1]),bp=t.bp&&t.bp.length?t.bp:null;
  const sum=`<h2 class="kvh2">Sommario</h2><div class="kvs">${kq?`<div class="kvc kq" style="--c:${kqCol(kq)}"><small>KQ Qualità-prezzo</small><b>${f1(kq)}</b><span class="kvm"><i style="width:${Math.max(4,Math.min(100,Math.round((kq-4)/6*100)))}%"></i></span><span class="st">Voto da 4 a 10 sulla scheda ufficiale${L.length?" e sul prezzo":""}</span></div>`:""}<button class="kvc pr" type="button" data-pz><small>${L.length?"Prezzo migliore":"Prezzi"}</small><b${L.length?"":` class="sm"`}>${L.length?eu(bt):"Cerca nei negozi"}</b><span class="st">${L.length?`in ${nn} · tocca per vederli`:"tocca per aprire i negozi"}</span></button>${bp?`<div class="kvc bp"><small>Punti chiave</small><ul class="icbp">${bp.slice(0,6).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</div>${hl.length?`<div class="kvg">${hl.map(([a,b])=>`<span><small>${esc(a)}</small><b>${esc(b)}</b></span>`).join("")}</div>`:""}`;
  return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a> › <a href="#ct-${t.c}">${esc(cn)}</a><button class="hbtn cr2" data-share="">Condividi</button></div><div class="phero icph">${hero}<div class="kvt"><div><div class="pills" style="margin:0 0 8px"><span>${esc(t.b)}</span>${t.y?`<span>${t.y}</span>`:""}</div><h1 style="margin:0">${esc(t.n)}</h1><p>${t.manuale?"Scheda controllata sulle pagine di supporto Apple":t.src==="feed"&&!t.ic?"Dati e foto comunicati dai negozi":t.src==="negozio"?"Dati e foto dal negozio ufficiale · scheda tecnica completa non ancora disponibile":"Scheda tecnica ufficiale"}${t.code?" · codice "+esc(t.code):""}</p><button class="iccb icbig" type="button" data-icc="${t.id}" aria-pressed="${ICMP.includes(t.id)}">${ICMP.includes(t.id)?"✓ Nel confronto":"+ Confronta"}</button></div>${kq?`<span class="kvq" style="--c:${kqCol(kq)}" title="KQ: punteggio qualità-prezzo KualPhone"><img src="${BRAIN}" alt="" width="72" height="59"><b>${f1(kq)}</b></span>`:""}</div></div>`)+
- `<main class="g"><div class="wrap">${alt}${sum}${t.c==="telefoni"?accBox([["Cover",`cover ${t.n}`,"Proteggila dal primo giorno"],["Vetro temperato",`vetro temperato ${t.n}`,"Lo schermo è la riparazione più cara"],["Protezione danni (facoltativa)",`assicurazione danno accidentale ${t.n}`,"È un extra a parte: non è il prezzo del telefono"]]):""}${tgBox(t.id)}${sfBox(t.id)}<div class="box" id="caratteristiche"><h2 style="margin-top:0">Caratteristiche</h2>${t.sp.map(([g,F],i)=>`<details class="icsp"${i===0||t.sp.length<4?" open":""}><summary>${esc(g)}</summary><table>${F.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table></details>`).join("")}</div>
+ `<main class="g"><div class="wrap">${alt}${sum}${t.c==="telefoni"?accBox([["Cover",`cover ${t.n}`,"Proteggila dal primo giorno"],["Vetro temperato",`vetro temperato ${t.n}`,"Lo schermo è la riparazione più cara"],["Protezione danni (facoltativa)",`assicurazione danno accidentale ${t.n}`,"È un extra a parte: non è il prezzo del telefono"]]):""}${tgBox(t.id)}${sfBox(t.id)}${t.c==="telefoni"?cfBox(t.id):""}<div class="box" id="caratteristiche"><h2 style="margin-top:0">Caratteristiche</h2>${t.sp.map(([g,F],i)=>`<details class="icsp"${i===0||t.sp.length<4?" open":""}><summary>${esc(g)}</summary><table>${F.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table></details>`).join("")}</div>
  <p class="note">${t.manuale?ICENOTE2:t.src==="feed"&&!t.ic?"Caratteristiche e foto: quelle comunicate dai negozi che lo vendono. Prima di comprare controlla i dettagli sul sito del negozio.":ICENOTE}${t.gtin&&t.gtin.length?" Codice a barre (EAN): "+esc(t.gtin[0])+".":""}</p></div></main>`+pop+bar+kl}
 function render(keep){
  document.body.classList.remove("pzon");
