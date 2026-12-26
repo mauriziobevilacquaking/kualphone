@@ -13,6 +13,9 @@ Regola nuova: una cosa conta solo se porta visite o clic ai negozi. Prima i nume
 - Amazon, dicembre fino al 24/12 (screenshot di Maurizio): **118 clic, 0 ordini, 0 €**. Dentro ci sono anche prove nostre. Molti clic del sito partono da modelli vecchi senza prezzo (M53, TCL 306, OPPO A74, ROG Phone 3).
 - AliExpress: guadagni mai letti.
 
+## Search Console con Windsor.ai (26/12)
+Maurizio sta collegando il connettore Windsor.ai (fonte: Google Search Console di kualphone.com). Se nella chat ci sono strumenti Windsor, usarli per leggere clic, visualizzazioni, posizione e ricerche per pagina invece del browser. Prime cose da guardare: pagine in posizione 8-20 con visualizzazioni (da migliorare) e, per i 25 telefoni con pagina doppia `/telefono/` + `/prodotto/`, quale delle due mostra Google.
+
 ## Numeri ogni giorno
 Awin, Kelkoo e **clic ai negozi contati dal sito**: workflow "Numeri affiliazioni" (`numeri.yml`), da avviare a mano o dal compito giornaliero; i totali escono nel log (righe AWIN, KELKOO, SITO). Dal 25/12 non serve più aprire `/api/conta` dal browser. Chiave `AWIN_API_TOKEN`: scade verso dicembre 2027.
 Letti il 25/12 alle 8: SITO 100 clic in 30 giorni (Amazon 59, eBay 23, AliExpress 6, Kelkoo 6, Awin 6), **0 il 24/12**. Awin ieri 0, mese 18, 0 vendite. Kelkoo ieri 14 clic ma 0 pagati; mese 25, pagati 6, 0 vendite, 0,31 €.
