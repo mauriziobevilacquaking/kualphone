@@ -33,16 +33,20 @@ Awin, Kelkoo e **clic ai negozi contati dal sito**: workflow "Numeri affiliazion
 Letti il 25/12 alle 8: SITO 100 clic in 30 giorni (Amazon 59, eBay 23, AliExpress 6, Kelkoo 6, Awin 6), **0 il 24/12**. Awin ieri 0, mese 18, 0 vendite. Kelkoo ieri 14 clic ma 0 pagati; mese 25, pagati 6, 0 vendite, 0,31 €.
 I 14 clic Kelkoo del 24/12 non passano dal nostro contatore, che in prova funziona: origine non nota (possibili link diretti nei post Telegram o programmi automatici). Non contarli come crescita.
 
+Letti il 26/12 alle 11:44: SITO 104 clic in 30 giorni (Amazon 62, eBay 23, Kelkoo 7, AliExpress 6, Awin 6). Awin mese 18 clic, 0 vendite. Kelkoo 25/12: 24 clic, 1 pagato; mese 49 clic, 7 pagati, 0 vendite, 0,36 €. Google (Windsor, ultimo giorno disponibile 24/12): dal 17 al 24/12 2 clic e 93 visualizzazioni; pagine `/come-scegliere/` ancora 0 visualizzazioni.
+
 | Giorno | Visite Google | Clic ai negozi | Vendite | Pagina del giorno |
 |---|---|---|---|---|
 | 22/12 | circa 1 | 4 | 0 (eBay, Kelkoo) | |
 | 23/12 | non ancora disponibile | 4 | 0 (eBay, Kelkoo) | 17 pagine "Quale comprare" |
-| 24/12 | non letto | 0 | Awin 0, Kelkoo 0 (mese); eBay e Amazon non letti | saldi, TV 75 pollici, Galaxy Z Flip8 o Flip7, Redmi 17 o Redmi Note 17 |
-| 25/12 (fino alle 11:44) | non letto | 1 | Awin 0, Kelkoo 0 (mese); eBay e Amazon non letti | Moto G57, G67 o G77 |
+| 24/12 | 0 | 0 | Awin 0, Kelkoo 0 (mese); eBay e Amazon non letti | saldi, TV 75 pollici, Galaxy Z Flip8 o Flip7, Redmi 17 o Redmi Note 17 |
+| 25/12 | non ancora disponibile | 4 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Moto G57, G67 o G77 |
+| 26/12 (fino alle 11:44) | non ancora disponibile | 0 (non ancora segnati) | non letto | Friggitrice ad aria Philips da 4, 6, 7 o 9 litri |
 
 ## Temi suggeriti per le prossime pagine (25/12)
 Dalle ricerche più frequenti su Trovaprezzi (pagina senza data) e dai clic idealo ottobre-novembre. Il primo senza pagina nostra è il Moto G57:
-1. (FATTO il 25/12) Moto G57, G67 o G77. 2. Moto G05 o G06 (6-7 negozi; il G05 era il più cercato su idealo). 3. Pixel 10a, solo se ha prezzi in almeno 2 negozi.
+1. (FATTO il 25/12) Moto G57, G67 o G77. 2. (COPERTO il 26/12 da `/confronto/moto-g05-vs-moto-g06/`: non fare una seconda pagina) Moto G05 o G06. 3. Pixel 10a, solo se ha prezzi in almeno 2 negozi.
+4. (FATTO il 26/12) Friggitrici ad aria Philips: scelte perché "philips na221/00 serie 2000" aveva 19 visualizzazioni in posizione 10. I telefoni di oggi hanno ormai i confronti: per le prossime pagine meglio elettrodomestici e TV con ricerche vere in Search Console.
 Già coperti: iPhone 17, 18 Pro/Pro Max, Galaxy S26, A57 (con A27), Redmi Note 17, Honor Magic8 Lite.
 
 ## Perché non vende

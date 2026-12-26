@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 26/12 ore 12 – Pagina del giorno: friggitrici ad aria Philips (compito automatico)
+- Nuova `/come-scegliere/friggitrice-ad-aria-philips/` (NA221, NA231, NA150, NA352), collegata da `/guide/friggitrice/` e dalle quattro schede.
+- Scelta dai dati di Search Console: NA221/00 aveva 19 visualizzazioni in posizione 10. Moto G05 o G06 scartato: ha già il suo confronto.
+- Dati dalle nostre schede, confrontati con schede Philips (NA230, NA350, NA150/09: stesse serie), Mediaworld, Unieuro e Altroconsumo. Le persone per litri sono una nostra stima, scritta come tale.
+- `/api/conta` è vietato ai programmi da robots.txt: i clic si leggono con "Numeri affiliazioni".
+
 ## 26/12 ore 11 – Confronti "X contro Y" dei telefoni di oggi (chat Traffik)
 - **214 pagine nuove** `/confronto/a-vs-b/` tra 78 telefoni (S26, A57, A37, iPhone 17/18, Redmi Note 17, Reno 16, Edge 70, Honor 600, pieghevoli…). Elenco e coppie scelte a mano in `tools/confronti/telefoni.json`; `tools/confronti.js` (parte da solo in `prerender.js`) crea `public/data/confronti.json`; la pagina è `cfPage()` in `src/prototipo.html`.
 - Dati solo dalle schede del catalogo; Xiaomi/Redmi 17 letti il 26/12 su mi.com/it (campo `x`). Dove manca un dato: "non indicato". Prezzi veri di 3 negozi per telefono, con link.
