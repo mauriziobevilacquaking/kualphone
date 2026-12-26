@@ -1,3 +1,6 @@
+// 26/12: il titolo scritto nella pagina (quello preparato per Google, tools/prerender.js) resta finché si è su quell'indirizzo.
+// Prima l'app lo sostituiva all'apertura con "<nome> – KualPhone" e Google, che esegue l'app, leggeva quello povero.
+const T0=(()=>{try{const c=document.querySelector('link[rel="canonical"]');return c&&document.title!=="KualPhone"&&new URL(c.href).pathname===location.pathname?{p:location.pathname,t:document.title}:null}catch(e){return null}})();
 // Rotte con indirizzi veri (buoni per Google) al posto di #rotte.
 const PRE={sc:"prodotto",ct:"catalogo",p:"telefono",cmp:"confronto",tv:"tv",c:"categoria",cx:"confronta",aiuto:"guide",mig:"migliori",off:"offerte",mq:"marca",top:"migliori-sotto",mper:"migliori-per",scegli:"come-scegliere",vai:"vai",info:"info",st:"schede-tecniche"};
 const PREK=Object.fromEntries(Object.entries(PRE).map(([k,v])=>[v,k]));
@@ -24,7 +27,7 @@ function fixLinks(){for(const a of document.querySelectorAll('a[href^="#"]')){co
  for(const a of document.querySelectorAll("a[data-lang]")){const l=a.dataset.lang,h=(l?"/"+l:"")+(location.pathname.slice(LP.length)||"/");if(a.getAttribute("href")!==h)a.setAttribute("href",h)}
  if(LP)for(const a of document.querySelectorAll('a[href^="/"]:not([data-lang])')){const h=a.getAttribute("href");if(!/^\/\/|^\/(vai|api|img|data|i18n|social|giramondo|vendor|en|es|fr|de)(\/|$)|\.[a-z0-9]{2,5}($|\?)/i.test(h))a.setAttribute("href",LP+h)}
  const h1=document.querySelector("#app h1");const t=(h1?h1.textContent.trim():"")||"Scegli il telefono giusto";let nt=(R()==="home"?"KualPhone – Confronta prezzi e scegli il telefono giusto":t+" – KualPhone");
- if(R().startsWith("sc-")&&h1){const nb=nomeBreve(t);nt=`${nb} — Prezzo e scheda tecnica | KualPhone`;if(nt.length>70)nt=`${nb} — Prezzo e scheda | KualPhone`}if(window.KPT)nt=KPT(nt);if(document.title!==nt)document.title=nt}
+ if(R().startsWith("sc-")&&h1){const nb=nomeBreve(t);nt=`${nb} — Prezzo e scheda tecnica | KualPhone`;if(nt.length>70)nt=`${nb} — Prezzo e scheda | KualPhone`}if(T0&&location.pathname===T0.p)nt=T0.t;else if(window.KPT)nt=KPT(nt);if(document.title!==nt)document.title=nt}
 new MutationObserver(fixLinks).observe(document.documentElement,{childList:true,subtree:true});
 addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target||a.dataset.lang!==undefined)return;let h=a.getAttribute("href");if(LP&&(h===LP||h.startsWith(LP+"/")))h=h.slice(LP.length)||"/";if(!h.startsWith("/")||h.startsWith("//")||/\.(xml|txt|jpg|webp|png)$/.test(h))return;e.preventDefault();if(toRoute(h)!==R()||location.hash)go(toRoute(h))});
 // clic verso i negozi: il link va DIRETTO al negozio (mai mascherato). In parallelo registriamo il clic su /api/out

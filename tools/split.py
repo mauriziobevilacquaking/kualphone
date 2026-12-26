@@ -39,7 +39,22 @@ for a, b in rep:
 if 'location.hash' in js: sys.exit('restano location.hash')
 
 shim = 'const GUIDE_DATE=' + open(os.path.join(ROOT, 'src', 'guide-date.json'), encoding='utf8').read().replace('\n', '') + ';\n' + open(os.path.join(ROOT, 'src', 'slug.js'), encoding='utf8').read() + '\n' + open(os.path.join(SRC, 'router.js'), encoding='utf8').read()
+# MINI: per le foto di home e categorie, dalla foto grande (gallery_mediums) a quella piccola (gallery_lows) dello stesso prodotto
+import json, glob
+_low, _mini = {}, {}
+for _f in glob.glob(os.path.join(ROOT, 'public/data/cat/*.json')) + glob.glob(os.path.join(ROOT, 'tools/icecat/cat-completo/*.json')):
+    for _x in json.load(open(_f, encoding='utf8')):
+        if str(_x.get('img') or '').startswith('~gallery_lows/'): _low[_x['id']] = _x['img'].split('/')[-1]
+_testo = js + open(os.path.join(ROOT, 'public/data/catalogo.json'), encoding='utf8').read()
+_serve = set(re.findall(r'gallery_mediums/([0-9A-Za-z_-]+)\.', _testo))
+for _f in sorted(glob.glob(os.path.join(ROOT, 'public/data/p/*.json'))):
+    for _id, _p in json.load(open(_f, encoding='utf8')).items():
+        if _id not in _low: continue
+        _m = re.search(r'gallery_mediums/([0-9A-Za-z_-]+)\.', str(_p.get('img') or ''))
+        if _m and _m[1] in _serve: _mini[_m[1]] = _low[_id]
+shim = 'const MINI=' + json.dumps(dict(sorted(_mini.items())), separators=(',', ':')) + ';\n' + shim
 open(os.path.join(out, 'app.js'), 'w', encoding='utf8').write(shim + '\n' + js)
+print('foto piccole:', len(_mini), 'su', len(_serve))
 open(os.path.join(out, 'app.css'), 'w', encoding='utf8').write(css + '\n' + open(os.path.join(SRC, 'extra.css'), encoding='utf8').read())
 open(os.path.join(SRC, 'body.html'), 'w', encoding='utf8').write(body)
 print('ok', len(js), len(css))

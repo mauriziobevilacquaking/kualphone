@@ -1,5 +1,15 @@
 # KualPhone – stato del progetto
 
+## 26/12 ore 13:30 – Correzioni dopo il controllo SearchFit SEO
+- **Titoli**: l'app sostituiva all'apertura il titolo preparato per Google con "<nome> – KualPhone" (telefoni, confronti, guide, liste). Ora il titolo della pagina resta (`T0` in `src/router.js`). Provato su 28 pagine: uguale prima e dopo l'apertura.
+- **Modelli simili** (`simBox` in `src/prototipo.html`): fino a 6 collegamenti in ogni scheda. Prima 5.274 schede su 6.109 ricevevano un solo collegamento. Usa le liste già scaricate; per le schede d'archivio `data/schede-<cat>.json`.
+- **Tutte le pagine**: nelle liste del catalogo un elenco apribile con tutti i numeri di pagina. Prima si andava solo avanti di una: alcune pagine erano a più di 60 clic dalla home.
+- **Guide utili** nei confronti (`cfGuide`): prima nessuno dei 363 confronti portava a una guida.
+- **Foto della home**: dove il riquadro è piccolo si usa la foto piccola di Icecat (`MINI`, creata da `tools/split.py`): 26 foto grandi in meno. PageSpeed prima: 72, parte principale a 7,4 s.
+- I 5 link a classifiche mancanti (`/migliori-sotto/watch-500/` ecc.) stanno solo in pagine `/categoria/...` che già rimandano al catalogo: niente da correggere.
+- Nessun indirizzo cambiato.
+- Da guardare con Windsor dal 5/1: titoli visti da Google, pagine lette, visualizzazioni.
+
 ## 26/12 ore 12 – Archivio schede tecniche (pagine senza link)
 - Trovato: ~4.600 schede erano nella sitemap ma **nessuna pagina del sito portava lì** (senza prezzo, quindi fuori dalle liste).
 - Fatto: `/schede-tecniche/` e una pagina per categoria (120 modelli l'una, 51 pagine): 4.666 modelli collegati. Dati creati da `prerender.js` (`data/schede.json`, `data/schede-<cat>.json`), pagine `schedeHub()`/`schedeCat()` in `src/prototipo.html`. Link da Categorie e da tutte le liste del catalogo. Solo in italiano nella sitemap.
