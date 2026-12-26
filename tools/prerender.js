@@ -50,7 +50,9 @@ const TITOLI=(()=>{const T={},g={};for(const id in PD){T[id]=titolo(id);(g[T[id]
  for(const L of Object.values(g))if(L.length>1)for(const id of L){const x=PD[id];const c=" "+(x.code&&x.code.length<=22?x.code:id.slice(-12));T[id]=nomeBreve(x.n,65-12-c.length)+c+" | KualPhone"}
  const g2={};for(const id in T)(g2[T[id]]||=[]).push(id);for(const L of Object.values(g2))if(L.length>1)for(const id of L){const c=" "+id.slice(-14);T[id]=nomeBreve(PD[id].n,65-12-c.length)+c+" | KualPhone"}
  return T})();
-const livello=id=>{const x=PD[id];if(!x)return"C";if(x.A)return"A";if(x.full&&(ACNT[x.c]||0)>=20)return"B";return"C"};
+// 26/12: schede già viste su Google (Search Console) restano indicizzabili anche con pochi dati: toglierle da Google buttava via le visualizzazioni che avevano
+const GSC=(()=>{try{return new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname,"seo/gsc-viste.json"),"utf8")).ids))}catch(e){return new Set()}})();
+const livello=id=>{const x=PD[id];if(!x)return"C";if(x.A)return"A";if(x.full&&(ACNT[x.c]||0)>=20)return"B";if(GSC.has(id))return"B";return"C"};
 
 // ---- titoli e descrizioni per Google: le parole che la gente cerca, solo dati veri (nessun prezzo o voto inventato) ----
 const cap=(s,n)=>{s=String(s).replace(/\s+/g," ").trim();return s.length<=n?s:s.slice(0,n-1).replace(/\s\S*$/,"")+"…"};

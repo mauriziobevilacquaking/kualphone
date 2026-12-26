@@ -5,7 +5,9 @@
 - **Guasto trovato**: Switch 2 a 179,99 € (Mediaworld via Kelkoo, senza titolo) era il prezzo più basso della scheda. Causa: il collegamento delle offerte alle schede (`alias`) avviene DOPO il controllo finale, quindi sulla scheda il confronto con gli altri negozi non era mai stato fatto. Ora `aggiorna.js` rifà il confronto dopo il collegamento. Oggi era l'unico caso. Bloccata anche a mano.
 - I blocchi sui link Kelkoo non funzionavano (il "numero" era un orario): ora si usa `offerId` (`idAnn` in `aggiorna.js`).
 - Controllo dello stampo su 7.899 pagine generate: 0 titoli doppi, 0 descrizioni doppie, canonical tutte giuste, nessuna pagina noindex nella sitemap, nessuna pagina mancante; 894 schede di livello C in noindex (voluto). Lo stampo è a posto: il crollo dal 17/12 era il guasto già riparato il 23/12, ora serve tempo perché Google ripassi.
-- Windsor.ai (per leggere Search Console da solo): Maurizio lo sta collegando; oggi risultava "incompleto". Le attività programmate useranno Windsor quando c'è.
+- **Windsor.ai collegato** (solo Search Console; Google Analytics non c'è sul sito). Dati 28 giorni fino al 24/12: 68 clic, 3.606 visualizzazioni; picco 13-16/12 (fino a 1.277 al giorno, posizione 9-10), poi 3-21 al giorno con posizione 25-45.
+- Il 92% delle visualizzazioni era sui vecchi indirizzi `/scheda/`; le ricerche sono quasi tutte codici modello (TV Samsung, lavastoviglie, friggitrici Philips) e "scheda tecnica". I redirect `/scheda/` → `/prodotto/` portano alla pagina giusta per 1.527 schede su 1.535 (8 portatili tolti dal catalogo vanno su /categorie/).
+- **Correzione**: 183 di quelle schede (408 visualizzazioni) erano diventate noindex perché "livello C" (pochi dati): Google le aveva mostrate e noi le toglievamo. Ora `tools/seo/gsc-viste.json` (schede viste su Google) le tiene indicizzabili e in sitemap (`livello()` in `prerender.js`). Aggiornare il file dai dati Windsor ogni tanto.
 
 ## 25/12 ore 12 – Pagina del giorno: Moto G57, G67 o G77 (compito automatico)
 - Nuova `/come-scegliere/moto-g57-g67-o-g77/`, collegata dalla guida smartphone.
