@@ -16,6 +16,12 @@ Regola nuova: una cosa conta solo se porta visite o clic ai negozi. Prima i nume
 ## Search Console con Windsor.ai (26/12)
 Maurizio sta collegando il connettore Windsor.ai (fonte: Google Search Console di kualphone.com). Se nella chat ci sono strumenti Windsor, usarli per leggere clic, visualizzazioni, posizione e ricerche per pagina invece del browser. Prime cose da guardare: pagine in posizione 8-20 con visualizzazioni (da migliorare) e, per i 25 telefoni con pagina doppia `/telefono/` + `/prodotto/`, quale delle due mostra Google.
 
+## Dove può arrivare il traffico (dati Search Console, 26/12)
+- Le ricerche che ci trovano sono codici modello e "scheda tecnica" (TV, elettrodomestici, telefoni): il traffico viene dalle schede prodotto, non dalla home o dai social.
+- Pagine inviate a Google: 19.707 (sitemap scaricata il 25/12, 0 errori). Schede con pagina fissa 6.817 (6.105 in sitemap); schede "dai negozi" 15.746, di cui 7.332 in sitemap e quasi tutte collegate dalle pagine del catalogo.
+- Al picco (13-16/12, ~1.200 visualizzazioni al giorno, posizione 9-10) arrivavano 16-28 clic al giorno. Per 5.000 clic al mese servono circa 170 clic al giorno: più schede indicizzate, posizioni migliori e citazioni da altri siti.
+- Confronti "X vs Y": 38 pagine con visualizzazioni in posizione ~6-10 (es. "differenza oppo reno 15 f e fs"). Oggi esistono solo tra i 25 telefoni vecchi (`TEL`/`byId`): estenderli ai telefoni 2026 è il prossimo lavoro grande sui contenuti.
+
 ## Numeri ogni giorno
 Awin, Kelkoo e **clic ai negozi contati dal sito**: workflow "Numeri affiliazioni" (`numeri.yml`), da avviare a mano o dal compito giornaliero; i totali escono nel log (righe AWIN, KELKOO, SITO). Dal 25/12 non serve più aprire `/api/conta` dal browser. Chiave `AWIN_API_TOKEN`: scade verso dicembre 2027.
 Letti il 25/12 alle 8: SITO 100 clic in 30 giorni (Amazon 59, eBay 23, AliExpress 6, Kelkoo 6, Awin 6), **0 il 24/12**. Awin ieri 0, mese 18, 0 vendite. Kelkoo ieri 14 clic ma 0 pagati; mese 25, pagati 6, 0 vendite, 0,31 €.
