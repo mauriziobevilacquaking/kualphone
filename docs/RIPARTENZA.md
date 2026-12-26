@@ -16,6 +16,11 @@ Regola nuova: una cosa conta solo se porta visite o clic ai negozi. Prima i nume
 ## Search Console con Windsor.ai (26/12)
 Maurizio sta collegando il connettore Windsor.ai (fonte: Google Search Console di kualphone.com). Se nella chat ci sono strumenti Windsor, usarli per leggere clic, visualizzazioni, posizione e ricerche per pagina invece del browser. Prime cose da guardare: pagine in posizione 8-20 con visualizzazioni (da migliorare) e, per i 25 telefoni con pagina doppia `/telefono/` + `/prodotto/`, quale delle due mostra Google.
 
+## Approvazioni di Maurizio (26/12, "sì a tutto")
+- Report del lunedì aggiornato: legge Search Console da Windsor e aggiorna `tools/seo/gsc-viste.json` ogni settimana.
+- Email a blog e giornali per farsi citare: APPROVATE, quando c'è la pagina con i nostri dati sui cali di prezzo (storico valido dal 28/12). Testo utile e personale per ogni destinatario, niente invii a raffica, firma KualPhone.
+- Video sui social: li pubblica Maurizio.
+
 ## Dove può arrivare il traffico (dati Search Console, 26/12)
 - Le ricerche che ci trovano sono codici modello e "scheda tecnica" (TV, elettrodomestici, telefoni): il traffico viene dalle schede prodotto, non dalla home o dai social.
 - Pagine inviate a Google: 19.707 (sitemap scaricata il 25/12, 0 errori). Schede con pagina fissa 6.817 (6.105 in sitemap); schede "dai negozi" 15.746, di cui 7.332 in sitemap e quasi tutte collegate dalle pagine del catalogo.
