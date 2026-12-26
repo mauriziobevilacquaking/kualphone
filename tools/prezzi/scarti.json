@@ -1,14 +1,13 @@
 {
- "agg": "2026-12-26T01:42:33.663Z",
- "totale_scartati": 28933,
+ "agg": "2026-12-26T04:23:38.557Z",
+ "totale_scartati": 29369,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 118,
-  "eBay | annuncio: venditore con poche recensioni": 18,
-  "eBay | controllo modello in cache: diverso": 1,
-  "eBay | nome: modello diverso": 342,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 45,
-  "eBay | nome: titolo da accessorio/usato": 135,
-  "eBay | nome: marca assente": 44,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 115,
+  "eBay | annuncio: venditore con poche recensioni": 40,
+  "eBay | nome: modello diverso": 742,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 39,
+  "eBay | nome: marca assente": 60,
+  "eBay | nome: titolo da accessorio/usato": 139,
   "Xiaomi IT | non disponibile": 590,
   "Xiaomi IT | nessun prodotto del catalogo": 354,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -26,7 +25,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 39,
+  "eBay | controllo finale: non è il prodotto": 42,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -34,28 +33,29 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 19,
+  "eBay | verifica: esaurito": 17,
   "eBay | verifica: annuncio chiuso": 7,
   "eBay | verifica: versione 4G, non 5G": 2,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: non sigillato: Usato": 1,
   "eBay | verifica: ricambio, non il prodotto": 11,
-  "eBay | verifica: spedito dall'estero": 35,
+  "eBay | verifica: spedito dall'estero": 36,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: annuncio non trovato (404)": 5,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
+  "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
-  "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
@@ -103,36 +103,33 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
-  "eBay | controllo modello in cache: diverso": [
-   "Canon EOS R100 + RF-S 18-45mm F4.5-6.3 IS STM"
-  ],
   "eBay | nome: modello diverso": [
-   "Aglow.it Samsung Galaxy  A137 A13 3+32GB Nero Italia, Smartphone Rete mobile 4G,",
-   "Aglow.it Samsung Galaxy  A137 A13 Black 4+64GB Blue Italia, Rete mobile 4G, Disp",
-   "Aglow.it Samsung Galaxy A137 A13 Bianco 4+64GB White Italia, Rete mobile 4G, Dis",
-   "SMARTPHONE SAMSUNG A13 5G 4GB/64GB EU Blue",
-   "SAMSUNG A13 5G 4GB/64GB EU Blue"
+   "NUOVO! SMARTPHONE APPLE IPHONE SE2020 SE 2020 2A GEN (2020) 64GB 128GB 256GB IOS",
+   "Apple iPhone SE (2022) 256GB Starlight iOS Smartphone 4,7 Zoll",
+   "Apple iPhone SE (2020) 128GB – White – Neu & Originalverpackt – OVP",
+   "NEU Apple iPhone SE 2022 3rd 256GB/128GB/64GB 5G Smartphone Ohne Vertrag Handys",
+   "Apple iPhone SE 2020 ✔64GB Weiß✔ohne Vertrag ✔SMARTPHONE ✔NEU & OVP✔Mwst. ausw."
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
-   "8806097201540 Smartfon GALAXY S25 5G 12/256GB DS Enterprise Edition Srebrny Sams",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
-   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
-   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
-   "Original Ecran LCD + Vitre tactile Black Beauty pour Motorola Edge 50 Pro"
+   "Apple iPhone SE 3rd Gen (2022) 5G 64GB/128GB/256GB Ohne Vertrag Smartphone - Neu",
+   "Neu Apple iPhone SE 3rd Gen (2022) 5G 256GB Ohne SIM-Lock Smartphones 4,7 zoll",
+   "Neu Apple iPhone SE 3rd Gen (2022) 128GB 256GB Einzel-SIM Handys - Ohne Vertrag",
+   "Neu Versiegelt Apple iPhone SE 2022 (5G) 256GB Ohne SIM-Lock Smartphone,4,7 Zoll",
+   "Neu Apple iPhone SE (2022) 3rd Gen 5G 64GB/128GB Ohne Vertrag iOS Smartphone 4,7"
   ],
   "eBay | nome: marca assente": [
+   "SIM-Lock-freies Mobiltelefon GALAXY XCOVER7 PRO ENTERPRISE EDITION 5G 128GB",
+   "GALAXY A13 5G 64GB BLACK",
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Smartphone 6,78\" EDGE 70 FUSION 5G Pantone silhouette ( 512GB Ram 8GB Batteria",
-   ", Außendislay Komplett-Set für Razr 40 Ultra",
-   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE"
+   "Galaxy S25 128 GB edición Enterprise, práctico",
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
+   "Nuevo Precintado Samsung Galaxy S20+ Plus (5G) 128GB Móviles Sin Contrato SM-G986U",
+   "Samsung Galaxy S20 ✔128GB ✔5G SM-G981U✔Negro ✔SMARTPHONE ✔NUEVO Y EMBALAJE ORIGINAL",
+   "Nuevo Teléfono Inteligente Samsung Galaxy S20 5G SM-G981U1 6.2\" 128GB Desbloqueado Octa-Co",
+   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -280,8 +277,8 @@
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
-   "XIAOMI 17T PRO 5G 256GB 12GB RAM DUAL SIM 5G DISPLAY 6,83'' BLUE GARANZIA 2 ANNI",
-   "Apple iPhone 17 Pro 256GB 6,3\" Deep Blue"
+   "MOTOROLA RAZR 50 256GB ANDROID DUAL SIM 8GB RAM DISPLAY 6.9\" BEACH SAND",
+   "Samsung Galaxy A26 5G Black 128GB Memoria 6GB Ram Display 6.7\" 5000mAh 50MP Nero"
   ],
   "eBay | verifica: annuncio chiuso": [
    "Xiaomi POCO X8 5G 12GB+256GB BIANCO",
@@ -291,7 +288,7 @@
    "Rasoio Philips  All-in-One Trimmer Serie 5000  MG5920/15 Sariel"
   ],
   "eBay | verifica: versione 4G, non 5G": [
-   "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' SKY GARANZIA ITALY",
+   "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' NERO GARANZIA ITALY",
    "Samsung Galaxy A17 4G 128GB 4GB RAM Blu Blue Dual SIM Smartphone Android NFC"
   ],
   "eBay | verifica: altra serie (redmi)": [
@@ -343,6 +340,9 @@
   "eBay | verifica: altra sigla (g53f)": [
    "Samsung Monitor Gaming Odyssey G5 - G53F da 27\" QHD Flat"
   ],
+  "eBay | verifica: venditore con feedback sotto il 98%": [
+   "Candy Rapid CI 4C6F0A lavastoviglie a scomparsa totale 14 coperti classe C"
+  ],
   "eBay | verifica: altra versione (plus)": [
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys",
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys"
@@ -363,21 +363,21 @@
    "Trust GXT415 Zirox Cuffie Gaming con Cavo, Jack 3,5 mm, Driver da 50 Microfono Ribaltabile"
   ],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "REDMI Buds 6 Play Blue"
+   "REDMI Buds 6 Play Blue",
+   "Xiaomi 14 Ultra Professional Photography Kit"
   ],
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
    "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL"
   ],
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Candy RapidÓ CI 4C6F0A A scomparsa totale 14 coperti",
-   "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
+  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
   ],
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
   ],
-  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
   ],
   "Mediaworld | controllo finale: altra serie (reno 16)": [
    "Oppo Reno16 FS 5G, 512 GB, White"
