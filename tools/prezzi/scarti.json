@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-26T22:10:59.297Z",
- "totale_scartati": 28658,
+ "agg": "2026-12-27T01:43:12.879Z",
+ "totale_scartati": 28765,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 94,
-  "eBay | annuncio: venditore con poche recensioni": 15,
-  "eBay | nome: modello diverso": 341,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 8,
-  "eBay | nome: titolo da accessorio/usato": 58,
-  "eBay | nome: marca assente": 21,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 154,
+  "eBay | annuncio: venditore con poche recensioni": 19,
+  "eBay | nome: modello diverso": 398,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 6,
+  "eBay | nome: titolo da accessorio/usato": 61,
+  "eBay | nome: marca assente": 13,
   "Xiaomi IT | non disponibile": 594,
   "Xiaomi IT | nessun prodotto del catalogo": 352,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -25,7 +25,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 40,
+  "eBay | controllo finale: non è il prodotto": 39,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
@@ -34,10 +34,10 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 10,
+  "eBay | verifica: esaurito": 9,
   "eBay | verifica: altra serie (redmi)": 4,
-  "eBay | verifica: ricambio, non il prodotto": 11,
-  "eBay | verifica: spedito dall'estero": 41,
+  "eBay | verifica: ricambio, non il prodotto": 10,
+  "eBay | verifica: spedito dall'estero": 40,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
@@ -47,7 +47,7 @@
   "eBay | verifica: altra sigla (g53f)": 1,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: altra versione (plus)": 2,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 16,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
@@ -57,13 +57,11 @@
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
   "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione 5G 256 GB, la scheda è la Wi-Fi 512 GB": 1,
-  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1,
@@ -109,9 +107,9 @@
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
    "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue",
    "Honor Magic6 Lite Dual-SIM Smartphone 256GB Schwarz Midnight Black - NEU & OVP",
-   "Philips 55OLED849/12 139 cm (55 Zoll) Fernseher (4K UHD, OLED, HDR10+"
+   "PHILIPS 65PUS7800/12 65\"/164 cm QLED 4K Ultra HD Smart TV",
+   "TCL 55P6K 55 Zoll Fernseher 4K UHD Smart TV Wlan Google TV HDR10+ Dolby Audio DE"
   ],
   "eBay | nome: titolo da accessorio/usato": [
    "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
@@ -124,8 +122,8 @@
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
    "Galaxy S25 128 GB edición Enterprise, práctico",
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Smartphone 6,78\" EDGE 70 FUSION 5G Pantone silhouette ( 512GB Ram 8GB Batteria",
-   "Écran Externe pour  Razr 40 avec Vitre Tactile Noir"
+   "48 OLED EVO AI G6S 4K UHD WEBOS26",
+   "40 FHD TV SMART TITAN OS"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -275,11 +273,11 @@
    "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
   ],
   "eBay | verifica: esaurito": [
-   "Xiaomi Monitor G27i",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
-   "XIAOMI Smart Band 10 Ceramic Edition (Sport Tracker), 1.72\" AMOLED Display, auto"
+   "XIAOMI Smart Band 10 Ceramic Edition (Sport Tracker), 1.72\" AMOLED Display, auto",
+   "ASUS ROG Strix XG49VQ Monitor PC 124,5 cm (49\") 3840 x 1080 Pixel UltraWide F..."
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -289,10 +287,10 @@
   ],
   "eBay | verifica: ricambio, non il prodotto": [
    "S313_NUOVO! SMARTPHONE APPLE IPHONE 12 128GB 5G NERO BLACK IOS (NO SEGNALE SIM)",
-   "Samsung TV The Frame AI  50\" QE50LS03FAUXZT 4K, ean 8806097108818",
    "Original Apple Akku für iPhone 15 Pro Max Service Pack inkl. Klebestreifen – Neu",
    "Original Display komplett für Motorola Edge 30 (Service Pack). Mit Rahmen",
-   "Gehäuse für Apple iPhone 15 Pro mit Kleinteilen Rahmen OEM Farbwahl"
+   "Gehäuse für Apple iPhone 15 Pro mit Kleinteilen Rahmen OEM Farbwahl",
+   "Original Display komplett für Motorola Edge 20 (Service Pack)"
   ],
   "eBay | verifica: spedito dall'estero": [
    "Original Ecran Tactile Titane Lunaire Avec Chassis Oppo A6 Pro 5G (ReLife)",
@@ -342,9 +340,9 @@
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Macchina da caffè VERTUO POP ENV90.A Nespresso",
    "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
-   "LG QNED AI MiniLED 43'' Serie QNED70B 43QNED70B6C, 4K, AI Magic Remote, 100% Vol",
    "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
-   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V"
+   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V",
+   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
   ],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
@@ -375,9 +373,6 @@
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "AliExpress | controllo finale: ricambio, non il prodotto": [
-   "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
-  ],
   "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": [],
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": [
    "Motorola edge plus edge 70 plus 17,2 cm (6.78\") Doppia SIM Android 16.0 5G USB t"
@@ -390,9 +385,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: versione 5G 256 GB, la scheda è la Wi-Fi 512 GB": [
    "Samsung Galaxy Tab S11 Ultra 5G 256 GB 14.6\" 12 GB Wi-Fi 6 (802.11ax) Grigio"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": [
-   "LG NanoCell AI 55NANO81A6A TV Serie NANO81 55'' 4K, α7 Gen8, HDR10, 20W, 3 HDMI"
   ],
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": [
    "HP Poly Headset Poly Voyager Legend 50-M UC"
