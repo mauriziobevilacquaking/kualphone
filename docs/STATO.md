@@ -2,7 +2,7 @@
 
 ## 27/12 ore 1 – Video "sfida" tra due telefoni, senza persone
 - `social/video/sfida/`: `python3 sfida.py prova` (anteprima in /tmp/prova.jpg), `python3 sfida.py monta uscita.mp4` (32 s, 1080x1920). Dati in `sfida.json`; foto scontornate `a.png` e `b.png`; `pagina.jpg` = schermata della pagina di confronto. Cambiando telefono: rifare foto, schermata e `RECT` (posizione dello schermo nella foto).
-- `musica.py`: musica originale a 128 battiti, sfondo sincronizzato. Se si mette sopra un'altra canzone il tempo non coincide.
+- `bpm` in `sfida.json`: 99 = video muto a tempo di "My life, My rules" di DjElynzoo (la canzone la mette Maurizio su TikTok; il file della canzone non va nel progetto). 128 = con `musica.py`, musica originale. Se si mette sopra un'altra canzone il tempo non coincide.
 - Primo video: Galaxy S26 Ultra contro Xiaomi 17T Pro (3 a 5), prezzi del 26/12. Prima di rifarlo rileggere i prezzi. Le foto si prendono con il browser: dalla shell i siti delle immagini sono bloccati.
 
 ## 26/12 ore 13:30 – Correzioni dopo il controllo SearchFit SEO

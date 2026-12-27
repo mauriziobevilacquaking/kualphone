@@ -1,8 +1,8 @@
 # Video "sfida" tra due telefoni, senza persone. Uso: python3 sfida.py prova|monta  (dati in sfida.json, foto a.png b.png, pagina.jpg del sito)
 import sys, json, subprocess, os, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
-Q=os.path.dirname(os.path.abspath(__file__)); D=json.load(open(Q+"/sfida.json")); W,H,FPS=1080,1920,30; BT=60/128; BAR=4*BT
-TOT=17*BAR; F8,F6=Q+"/../spot/pj800.ttf",Q+"/../spot/pj600.ttf"
+Q=os.path.dirname(os.path.abspath(__file__)); D=json.load(open(Q+"/sfida.json")); W,H,FPS=1080,1920,30; MUTO=D.get("bpm",128)!=128; BT=60/D.get("bpm",128); BAR=4*BT
+TOT=(15 if MUTO else 17)*BAR; VT=(lambda t:t if t<BAR else t+BAR) if MUTO else (lambda t:t); F8,F6=Q+"/../spot/pj800.ttf",Q+"/../spot/pj600.ttf"
 VERDE,ROSA,VIOLA=(110,235,160),(255,70,130),(124,92,255)
 _c={}
 def txt(s,z,col=(255,255,255),f=F8,maxw=None,ombra=True,al="center"):
@@ -161,7 +161,8 @@ if __name__=="__main__":
         T=[float(x) for x in sys.argv[2].split(",")] if len(sys.argv)>2 else [1.2,3.2]+[(2+j)*BAR+1.35 for j in range(8)]+[10*BAR+1,11*BAR+1.4,12*BAR+1.6,14*BAR+.95,14*BAR+2.4,14*BAR+5]
         L=[cv2.resize(frame(t),(360,640),interpolation=cv2.INTER_AREA) for t in T]; n=min(6,len(L)); L+=[L[0]*0]*(-len(L)%n); g=np.vstack([np.hstack(L[i:i+n]) for i in range(0,len(L),n)]); cv2.imwrite("/tmp/prova.jpg",cv2.cvtColor(g,cv2.COLOR_RGB2BGR))
     else:
-        subprocess.run([sys.executable,Q+"/musica.py","17","/tmp/musica.wav"],check=True); out=sys.argv[2]
-        ff=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i","/tmp/musica.wav","-af","loudnorm=I=-13:TP=-1.2:LRA=7","-ar","44100","-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",out],stdin=subprocess.PIPE)
-        for i in range(int(TOT*FPS)): ff.stdin.write(frame(i/FPS).tobytes())
+        out=sys.argv[2]
+        if not MUTO: subprocess.run([sys.executable,Q+"/musica.py","17","/tmp/musica.wav"],check=True)
+        ff=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-"]+([] if MUTO else ["-i","/tmp/musica.wav","-af","loudnorm=I=-13:TP=-1.2:LRA=7","-ar","44100"])+["-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-movflags","+faststart",out],stdin=subprocess.PIPE)
+        for i in range(int(TOT*FPS)): ff.stdin.write(frame(VT(i/FPS)).tobytes())
         ff.stdin.close(); ff.wait()

@@ -1,4 +1,4 @@
-{"gancio":"Chi vince?","gancio2":"9 sfide. Un solo vincitore.",
+{"bpm":99,"gancio":"Chi vince?","gancio2":"9 sfide. Un solo vincitore.",
 "tel":[{"nome":"Galaxy S26 Ultra","prezzo":"995 €","taglio":"256 GB","negozio":"Smarterstore"},{"nome":"Xiaomi 17T Pro","prezzo":"638 €","taglio":"512 GB","negozio":"Smarterstore"}],
 "sfide":[
 {"nome":"Schermo","val":["6,9\"","6,83\""],"sotto":["AMOLED","AMOLED"],"vince":0},
