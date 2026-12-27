@@ -62,6 +62,8 @@ for (const f of fs.readdirSync(path.join(D, "p"))) {
 }
 // HONOR: codici a barre già agganciati a mano a una scheda esistente (gtin-extra.json), niente doppione
 let EXH = {}; try { EXH = JSON.parse(fs.readFileSync(path.join(__dirname, "gtin-extra.json"), "utf8")); } catch (e) {}
+// scritto qui e non solo nel file: un giro dei prezzi già partito può rimettere la copia vecchia del file (successo il 27/12)
+for (const [e, id] of Object.entries({ "6942785110984": "honor-pad-20-snapdragon-256-gb" })) if (idNoti.has(id) && EXH[e] !== id) { EXH[e] = id; fs.writeFileSync(path.join(__dirname, "gtin-extra.json"), JSON.stringify(EXH)); }
 const gruppi = {};
 for (const [ean, x] of Object.entries(M)) {
   if (gtinNoti.has(ean.replace(/^0+/, ""))) continue;     // c'è già la scheda Icecat
