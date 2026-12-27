@@ -1,22 +1,22 @@
 {
- "agg": "2026-12-27T19:21:52.974Z",
- "totale_scartati": 28492,
+ "agg": "2026-12-27T22:12:09.600Z",
+ "totale_scartati": 28620,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 42,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 55,
   "eBay | annuncio: venditore con poche recensioni": 19,
-  "eBay | nome: modello diverso": 279,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 40,
-  "eBay | nome: titolo da accessorio/usato": 63,
-  "eBay | nome: marca assente": 16,
+  "eBay | nome: modello diverso": 411,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 25,
+  "eBay | nome: titolo da accessorio/usato": 62,
+  "eBay | nome: marca assente": 11,
   "Xiaomi IT | non disponibile": 597,
-  "Xiaomi IT | nessun prodotto del catalogo": 350,
+  "Xiaomi IT | nessun prodotto del catalogo": 349,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
   "Honor IT | nessun prodotto del catalogo": 77,
   "Honor IT | non disponibile": 113,
   "Honor IT | accessorio o ricambio": 3,
-  "LG IT | nessun prodotto del catalogo": 392,
-  "LG IT | non disponibile": 157,
+  "LG IT | nessun prodotto del catalogo": 391,
+  "LG IT | non disponibile": 158,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25903,
@@ -32,8 +32,9 @@
   "LG | controllo finale: non è il prodotto": 3,
   "eBay | verifica: versione 4G, non 5G": 3,
   "eBay | verifica: altra versione (v)": 2,
+  "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 10,
+  "eBay | verifica: esaurito": 11,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 11,
   "eBay | verifica: spedito dall'estero": 42,
@@ -42,11 +43,10 @@
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
-  "eBay | verifica: altra versione (a)": 1,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: annuncio chiuso": 3,
   "eBay | verifica: altra versione (plus)": 2,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 16,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
@@ -91,15 +91,17 @@
   "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": 1,
   "eBay | controllo finale: bloccato: iPhone 13 ricondizionato (grado A), non nuovo": 1,
   "Honor | controllo finale: bloccato: modello vecchio: non è più tra i prodotti in vendita sullo S": 14,
-  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1
+  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
+  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
    "Samsung Galaxy S25 5G 128GB 12GB RAM Dual SIM Blue Black Garanzia Europa",
    "HONOR 400 5G 8GB RAM 512GB Smartphone AMOLED 6,55\" 200MP AI 5300mAh 66W NFC IP65",
    "honor 400 5g Black 512 gb 8 gb ram",
-   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W",
-   "Gaggia RI9481-14 Classic Evo Pro Macchina da caffe' Semiautomatica colore Nero"
+   "De'Longhi Magnifica S ECAM22.110.B, Macchina da caffè Automatica, Chicchi",
+   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
    "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
@@ -116,25 +118,25 @@
    "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO "
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
    "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
    "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
-   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams"
+   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue"
   ],
   "eBay | nome: titolo da accessorio/usato": [
    "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
    "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
    "Nuevo Precintado Samsung Galaxy S20+ Plus (5G) 128GB Móviles Sin Contrato SM-G986U",
-   "Samsung Galaxy S20 ✔128GB ✔5G SM-G981U✔Negro ✔SMARTPHONE ✔NUEVO Y EMBALAJE ORIGINAL",
-   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO"
+   "NUEVO Samsung Galaxy S20+ Plus 5G 128GB 12GB RAM SM-G986U Smartphone desbloqueado",
+   "DISPLAY LCD FRAME ORIGINALE SAMSUNG GALAXY S20+ PLUS SM-G985 G986 5G TOUCH NERO"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
    "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
    "Écran Externe pour  Razr 40 avec Vitre Tactile Noir",
-   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir",
-   "SMARTPHONE DOPPIA SIM 6.72\" ANDROID 15 4G 4GB RAM 128GB STORAGE 5200MAH MOTO G15"
+   "POLY Voyager Legend 50 Headset",
+   "Poly Headset Voyager Legend 50"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -144,9 +146,9 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
    "Xiaomi Clip Frost Purple",
    "Xiaomi Clip Sand Gold"
   ],
@@ -161,8 +163,8 @@
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
    "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones Black",
-   "Xiaomi Type-C Earphones White"
+   "Xiaomi Type-C Earphones White",
+   "Xiaomi Type-C Earphones Black"
   ],
   "Honor IT | nessun prodotto del catalogo": [
    "HONOR Magic V2 16GB+512GB Purple Dual Card",
@@ -241,7 +243,7 @@
    "POLY Voyager 4310 Cuffie PC Wireless Bluetooth 5.2, Microfono Integrato, Adattatore USB-A,",
    "POLY Cuffie Pc Voyager 4310-nero",
    "VIVO MOBILE Smartphone V70 Fe 8+512 Special Pack-ocean Blue",
-   "Samsung Galaxy Tab A11 - 11 pollici - 256GB - Grigio - WiFi - Android Sistema operativo"
+   "HP Cuffie VOYAGER 4310 Nero"
   ],
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
@@ -274,6 +276,10 @@
   "eBay | verifica: altra versione (v)": [
    "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon",
    "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
+  ],
+  "eBay | verifica: altra versione (a)": [
+   "Nothing Ear (a) Auricolare True Wireless Stereo (TWS) In-ear Musica e Chiamate",
+   "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
   ],
   "eBay | verifica: altra versione (gen)": [
    "dreame L10s Ultra Gen 2 Robot Aspirapolvere, Aspirazione 10.000 Pa MopExtend",
@@ -326,9 +332,6 @@
   "eBay | verifica: altra sigla (g53f)": [
    "Samsung Monitor Gaming Odyssey G5 - G53F da 27\" QHD Flat"
   ],
-  "eBay | verifica: altra versione (a)": [
-   "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
-  ],
   "eBay | verifica: venditore con feedback sotto il 98%": [
    "Candy Rapid CI 4C6F0A lavastoviglie a scomparsa totale 14 coperti classe C"
   ],
@@ -345,8 +348,8 @@
    "Macchina da caffè VERTUO POP ENV90.A Nespresso",
    "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
    "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
-   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
-   "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59"
+   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V",
+   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
@@ -492,6 +495,8 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": [
    "LG NanoCell AI 55NANO81A6A TV Serie NANO81 55'' 4K, α7 Gen8, HDR10, 20W, 3 HDMI"
-  ]
+  ],
+  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
  }
 }
