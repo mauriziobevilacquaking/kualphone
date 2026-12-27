@@ -1,13 +1,9 @@
 {
- "agg": "2026-12-27T04:28:05.319Z",
- "totale_scartati": 28864,
+ "agg": "2026-12-27T07:34:13.546Z",
+ "totale_scartati": 28142,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 128,
-  "eBay | annuncio: venditore con poche recensioni": 24,
-  "eBay | nome: modello diverso": 459,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 32,
-  "eBay | nome: titolo da accessorio/usato": 76,
-  "eBay | nome: marca assente": 28,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 13,
+  "eBay | annuncio: venditore con poche recensioni": 7,
   "Xiaomi IT | non disponibile": 594,
   "Xiaomi IT | nessun prodotto del catalogo": 352,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -25,21 +21,21 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 39,
-  "AliExpress | controllo finale: non è il prodotto": 2,
+  "eBay | controllo finale: non è il prodotto": 37,
+  "AliExpress | controllo finale: non è il prodotto": 1,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 1,
   "LG | controllo finale: non è il prodotto": 3,
   "eBay | verifica: versione 4G, non 5G": 3,
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
-  "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: esaurito": 10,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 10,
   "eBay | verifica: spedito dall'estero": 40,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
+  "eBay | verifica: altra versione (gen)": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: annuncio chiuso": 4,
   "eBay | verifica: annuncio non trovato (404)": 1,
@@ -48,7 +44,6 @@
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
@@ -56,9 +51,12 @@
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": 1,
+  "eBay | controllo finale: bloccato su questa scheda: è un Galaxy A17 4G, non questo modello (6,5\" 5G)": 1,
+  "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
   "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": 1,
@@ -77,11 +75,18 @@
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": 1,
   "eBay | controllo finale: bloccato: kit con obiettivo RF 24-105, non il solo corpo EOS RP": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 1,
+  "eBay | controllo finale: bloccato su questa scheda: è il Galaxy S20+ 4G (SM-G985F), non la versione 5G": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor diverso: AOC AG246FK6 24\", non C27G2ZU": 1,
+  "eBay | controllo finale: bloccato: iPhone 13 Pro a 436 € da annuncio estero generico: prezzo da": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor diverso: AOC curvo 34\" WQHD, non U27P2CA": 1,
   "eBay | controllo finale: bloccato: PS5 Slim 1TB chassis E, non il modello originale 825 GB": 2,
   "eBay | controllo finale: bloccato: iPhone 15 Plus a 504 euro da annuncio estero generico: prezz": 1,
-  "eBay | controllo finale: bloccato: iPhone 12 Pro Max 'nuovo' a 365 €: prezzo troppo basso, quas": 1
+  "eBay | controllo finale: bloccato: iPhone 12 Pro Max 'nuovo' a 365 €: prezzo troppo basso, quas": 1,
+  "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio estero, mo": 1,
+  "eBay | controllo finale: bloccato: Galaxy Z Flip3 \"nuovo\" a 228 €: prezzo da ricondizionato, no": 1,
+  "eBay | controllo finale: bloccato: Galaxy Note20 5G \"nuovo\" a 232 €: prezzo da ricondizionato, ": 2,
+  "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": 1,
+  "eBay | controllo finale: bloccato: iPhone 13 ricondizionato (grado A), non nuovo": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -97,34 +102,6 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
-  ],
-  "eBay | nome: modello diverso": [
-   "NUOVO! SMARTPHONE APPLE IPHONE SE2020 SE 2020 2A GEN (2020) 64GB 128GB 256GB IOS",
-   "Apple iPhone SE (2022) 256GB Starlight iOS Smartphone 4,7 Zoll",
-   "Apple iPhone SE (2020) 128GB – White – Neu & Originalverpackt – OVP",
-   "Apple iPhone SE (2020) – 2. Generation – 64GB – Schwarz – Neu & OVP",
-   "Apple iPhone SE 2020 ✔64GB Weiß✔ohne Vertrag ✔SMARTPHONE ✔NEU & OVP✔Mwst. ausw."
-  ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Apple iPhone SE 3rd Gen (2022) 5G 64GB/128GB/256GB Ohne Vertrag Smartphone - Neu",
-   "Neu Apple iPhone SE 3rd Gen (2022) 5G 256GB Ohne SIM-Lock Smartphones 4,7 zoll",
-   "Neu Apple iPhone SE 3rd Gen (2022) 128GB 256GB Einzel-SIM Handys - Ohne Vertrag",
-   "Neu & Original Apple iPhone SE 3rd Gen (2022) 5G 128GB 256GB - Netlock Entsperrt",
-   "Neu Versiegelt Apple iPhone SE 2022 (5G) 256GB Ohne SIM-Lock Smartphone,4,7 Zoll"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "OPPO Reno16 F 6,57″ – 256 GB – Purple Black – 5G – Alimentatore non incluso",
-   "DISPLAY LCD FRAME NERO ORIGINALE OEM OPPO RENO 6 5G PEQM00 CPH2251 TOUCH SCHERMO",
-   "PANTALLA LCD MARCO AZUL ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
-   "PANTALLA LCD MARCO GRIS ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
-   "PANTALLA LCD MARCO AZUL ORIGINAL PARA OPPO RENO 6 5G PEQM00 CPH2251 PANTALLA TÁCTIL"
-  ],
-  "eBay | nome: marca assente": [
-   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   ", Außendislay Komplett-Set für Razr 40 Ultra",
-   "TV OLED Smart 4K Philips 55OLED761 Ambilight",
-   "55 UHD OLED 4K TV SMART AMB TITAN"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -241,8 +218,7 @@
    "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA"
   ],
   "AliExpress | controllo finale: non è il prodotto": [
-   "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
-   "POCO F8 Ultra Snapdragon 8 Elite Gen 5 6500mAh 6.9\" 120Hz Display AMOLED POCO Hyper RGB co"
+   "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d"
   ],
   "Xiaomi | controllo finale: non è il prodotto": [
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
@@ -268,10 +244,6 @@
   "eBay | verifica: altra versione (a)": [
    "Nothing Ear (a) Auricolare True Wireless Stereo (TWS) In-ear Musica e Chiamate",
    "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
-  ],
-  "eBay | verifica: altra versione (gen)": [
-   "Dreame Robot Aspirapolvere L10s Ultra Gen 3 Set 600w White",
-   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
   ],
   "eBay | verifica: esaurito": [
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
@@ -310,6 +282,9 @@
    "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia",
    "Desbloqueado OPPO A78 5G 8GB+256GB 50MP AI Cámara Altavoz Estéreo IPX4 Teléfono Móvil"
   ],
+  "eBay | verifica: altra versione (gen)": [
+   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
+  ],
   "eBay | verifica: versione Wi-Fi, non 5G": [
    "Samsung Galaxy Tab S10 Lite SM-X400NZSREUE, Wi-Fi 10,9″, 6/128 GB, argento con S",
    "Lenovo Tab K11 Gen 2 MediaTek Dimensity 128GB 11\" 4GB Wi-Fi 5 Tablet ZAFS0025SE"
@@ -343,7 +318,6 @@
    "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V",
    "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
   ],
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
    "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
@@ -371,11 +345,18 @@
   "Mediaworld | controllo finale: altra serie (reno 16)": [
    "Oppo Reno16 FS 5G, 512 GB, White"
   ],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: ricambio, non il prodotto": [
    "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
   ],
   "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": [],
+  "eBay | controllo finale: bloccato su questa scheda: è un Galaxy A17 4G, non questo modello (6,5\" 5G)": [
+   "SAMSUNG GALAXY A17 4G 4GB RAM 128GB DUAL SIM ANDROID 15 AMOLED 6.7 BLU ITALIA"
+  ],
+  "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": [
+   "Motorola Smartphone Moto G15 Power 8GB 512GB 6000mAh Grigio (senza confezione)"
+  ],
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": [
    "Motorola edge plus edge 70 plus 17,2 cm (6.78\") Doppia SIM Android 16.0 5G USB t"
   ],
@@ -430,8 +411,14 @@
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": [
    "Neu Samsung Galaxy S22+ Plus (5G) 128GB/256GB+8GB Smartphone Handys Ohne Vertrag"
   ],
+  "eBay | controllo finale: bloccato su questa scheda: è il Galaxy S20+ 4G (SM-G985F), non la versione 5G": [
+   "SAMSUNG GALAXY S20+ PLUS SM G985F 128 GB DUAL SIM 6.7\"  NUOVO SIGILLATO ITALIA "
+  ],
   "eBay | controllo finale: bloccato su questa scheda: monitor diverso: AOC AG246FK6 24\", non C27G2ZU": [
    "AOC G2 AG246FK6 Monitor PC 61,2 cm (24.1\") 1920 x 1080 Pixel Full HD LED Nero, G"
+  ],
+  "eBay | controllo finale: bloccato: iPhone 13 Pro a 436 € da annuncio estero generico: prezzo da": [
+   "Versiegelt Neu Apple iPhone 13 Pro 5G 128GB/256GB Smartphone Ohne Vertrag Handys"
   ],
   "eBay | controllo finale: bloccato su questa scheda: monitor diverso: AOC curvo 34\" WQHD, non U27P2CA": [
    "Monitor da gioco curvo - AOC - 34\" - WQHD - 180Hz - Pannello VA veloce - 0,5ms"
@@ -445,6 +432,22 @@
   ],
   "eBay | controllo finale: bloccato: iPhone 12 Pro Max 'nuovo' a 365 €: prezzo troppo basso, quas": [
    "Neu Apple iPhone 12 Pro Max 128GB/256GB Smartphone Handys Ohne Vertrag 6,7 Zoll"
+  ],
+  "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio estero, mo": [
+   "Original Samsung Galaxy S22+ S22 Plus 5G S906N 6.6\" 256GB Débloqué SmartPhone"
+  ],
+  "eBay | controllo finale: bloccato: Galaxy Z Flip3 \"nuovo\" a 228 €: prezzo da ricondizionato, no": [
+   "Neu Samsung Galaxy Z Flip3 (5G) 8GB+128GB/256GB SM-F711B Smartphone Ohne Vertrag"
+  ],
+  "eBay | controllo finale: bloccato: Galaxy Note20 5G \"nuovo\" a 232 €: prezzo da ricondizionato, ": [
+   "Smartphone Samsung Galaxy Note20 5G N981N 8GB+256GB Desbloqueado Android Nuevo Sellado",
+   "Smartphone Samsung Galaxy Note20 5G N981N 8GB+256GB Desbloqueado Android Nuevo Sellado"
+  ],
+  "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": [
+   "New Samsung Galaxy Z Fold3 5G SM-F926B 256GB/512GB Smartphone Ohne Simlock Handy"
+  ],
+  "eBay | controllo finale: bloccato: iPhone 13 ricondizionato (grado A), non nuovo": [
+   "IPHONE 13 128GB NERO RICOND.GRADO A ORIGINALI APPLE 1 ANNO GARANZIA"
   ]
  }
 }
