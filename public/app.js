@@ -551,11 +551,11 @@ const sfOff=id=>((KPR["scheda:"+id]||{}).o||[]).map(o=>({...o,tt:Math.round((o.v
 const sfChi=p=>`<ul class="tipl"><li><b>Per chi è:</b> ${esc(p[2])}</li><li><b>Per chi non è:</b> ${esc(p[3])}</li></ul>`;
 // riquadro nella scheda prodotto: testo a mano e link alla pagina "quale comprare"
 const sfBox=id=>{const x=SFBY[id];return x?`<div class="box"><h2 style="margin-top:0">Fa per te?</h2>${sfChi(x[1])}<p style="margin:10px 0 0"><a href="#scegli-${x[0]}"><b>${esc(SFIDE[x[0]].t)}</b> ›</a></p></div>`:""};
-function sfidaPage(id){const S=SFIDE[id],ag=window.KP_PREZZI&&KP_PREZZI.agg?new Date(KP_PREZZI.agg).toLocaleString("it-IT",{timeZone:"Europe/Rome",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"";
+function sfidaPage(id){const S=SFIDE[id];if(kpNeed(S.p.map(p=>p[0])))return top("guida",S.t,"")+iceLoad();const ag=window.KP_PREZZI&&KP_PREZZI.agg?new Date(KP_PREZZI.agg).toLocaleString("it-IT",{timeZone:"Europe/Rome",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"";
  const O=S.p.map(p=>sfOff(p[0])),da=o=>o.length?"da "+sfEu(o[0].tt):"vedi scheda";
  const prezzi=S.p.map((p,i)=>`<h3>${esc(p[1])}: ${da(O[i])}</h3>${O[i].slice(0,4).map((o,j)=>`<div class="pzr${j?"":" best"}">${j?"":'<span class="pzk">Il più economico</span>'}<div class="pzn"><b>${esc(o.s)}</b><span class="st">${o.sp>0?`${sfEu(o.v)} + ${sfEu(o.sp)} di consegna`:o.sn||o.sp<0?"Consegna: vedi sul sito":"Consegna inclusa"}</span>${o.ti?`<span class="st">Annuncio: «${esc(String(o.ti).slice(0,90))}»</span>`:""}</div><a class="pzg" href="${esc(o.u)}" target="_blank" rel="noopener sponsored nofollow">${sfEu(o.tt)}<small>Vai al negozio</small></a></div>`).join("")}<p><a href="#sc-${p[0]}">Scheda e tutti i prezzi: ${esc(p[1])}</a>${O[i].length?` · <a href="${tgUrl(p[0],O[i][0].tt*.95)}" target="_blank" rel="noopener nofollow">Avvisami se scende</a>`:""}</p>`).join("");
  const fq=S.q.map(([q,a])=>`<details data-faq open style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="font-weight:700;cursor:pointer">${esc(q)}</summary><div class="faqa" style="padding-top:6px">${esc(a)}</div></details>`).join("");
- return top("guida",S.t,"Differenze vere, per chi è ognuno e prezzi dei negozi.")+`<main class="g"><div class="wrap" style="max-width:860px"><span data-meta="${esc(S.m)}" hidden></span>
+ return top("guida",S.t,"Differenze vere, per chi è ognuno e prezzi dei negozi. Redazione KualPhone"+guideAgg(id))+`<main class="g"><div class="wrap" style="max-width:860px"><span data-meta="${esc(S.m)}" hidden></span>
  <p>${esc(S.i)}</p><h2>In breve</h2>${table(["",...S.p.map(p=>esc(p[1]))],[["<b>Prezzo più basso</b>",...O.map(o=>`<b>${da(o)}</b>`)],...S.r.map(r=>r.map(esc))])}
  <h2>Prezzi nei negozi</h2><p class="st">${ag?`Prezzi controllati il ${ag}. `:""}In ordine di costo totale, consegna compresa. Alcuni negozi vendono tagli o colori diversi: leggi il titolo dell'annuncio. Se compri da questi link possiamo ricevere una commissione, senza costi per te.</p>${prezzi}
  <h2>Per chi è e per chi non è</h2>${S.p.map(p=>`<h3>${esc(p[1])}</h3>${sfChi(p)}`).join("")}
@@ -675,7 +675,7 @@ function guidaTesto(id){if(SFIDE[id])return sfidaPage(id);const G=GUIDE_LIST.fin
   faq=[["Il prezzo più basso è sempre il migliore?","No. Conta il prezzo totale con la spedizione, se il prodotto è nuovo e di che versione è. Un'offerta troppo bassa va controllata."],["Quanto dura la garanzia legale?","Nell'Unione Europea la garanzia legale sui prodotti nuovi è di 2 anni."],["Posso restituire un prodotto comprato online?","Di solito sì, entro 14 giorni dalla consegna, con il diritto di recesso. Controlla le condizioni del negozio."]]}
  const fq=`<h2>Domande frequenti</h2><div class="faq">${faq.map(([q,a])=>`<details data-faq open style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="font-weight:700;cursor:pointer">${esc(q)}</summary><div class="faqa" style="padding-top:6px">${esc(a)}</div></details>`).join("")}</div>`;
  const altri=GUIDE_LIST.filter(x=>x[0]!==id).map(([k,t])=>`<a href="#scegli-${k}">${esc(t)}</a>`).join(" · ");
- return top("guida",G[1],"Guida pratica, con esempi dal nostro catalogo.")+`<main class="g"><div class="wrap" style="max-width:860px"><span data-meta="${esc(meta)}" hidden></span>${body}${fq}<h2>Altre guide</h2><p class="st">${altri} · <a href="#top-300">Classifiche per prezzo</a> · <a href="#guida">Test: il telefono giusto per te</a></p></div></main>`}
+ return top("guida",G[1],"Guida pratica, con esempi dal nostro catalogo. Redazione KualPhone"+(id==="tv"?"":guideAgg(id)))+`<main class="g"><div class="wrap" style="max-width:860px"><span data-meta="${esc(meta)}" hidden></span>${body}${fq}<h2>Altre guide</h2><p class="st">${altri} · <a href="#top-300">Classifiche per prezzo</a> · <a href="#guida">Test: il telefono giusto per te</a></p></div></main>`}
 
 const TOPC=[100,150,200,300,400,500,600,800,1000,1500,2000];
 function topCBands(k){const L=catItems(k),out=[];let prev=-1;for(const m of TOPC){const n=L.filter(t=>t.pr<=m).length;if(n>=3&&n!==prev){out.push(m);prev=n}}return out}
@@ -853,6 +853,8 @@ Object.entries(GC).forEach(([k,c])=>{c.k=k;c.items=c.items.map(a=>{const t={n:a[
  t.offers=LST(t);return t});
  c.items.forEach(t=>kpReal(t,k+":"+t.id));
  const rs=c.items.map(t=>t.score/Math.sqrt(t.pr)),a=Math.min(...rs),b=Math.max(...rs);c.items.forEach((t,i)=>t.val=Math.round((4+6*(rs[i]-a)/((b-a)||1))*10)/10)});
+window.KP_PAG={doppie:()=>P.map(x=>["scheda:"+slug(x.b+" "+x.n),"/telefono/"+x.id+"/"]),
+ offerte:h=>{const m=h.match(/^c-([a-z]+)--(.+)$/),t=h.startsWith("p-")?byId[h.slice(2)]:h.startsWith("tv-")?tvById[h.slice(3)]:m&&GC[m[1]]?GC[m[1]].items.find(x=>x.id===m[2]):null;return t&&t.real&&t.offers&&t.offers.length?{b:t.b||"",o:t.offers.map(o=>[o.s,o.t])}:null}};   // per tools/prerender.js
 window.KP_CAT=()=>[...P.map(x=>({k:"telefono:"+x.id,n:x.n,b:x.b,c:"telefono",pr:x.lp||x.pr})),...TV.map(x=>({k:"tv:"+x.id,n:x.n,b:x.b,c:"tv",pr:x.lp||x.pr})),...Object.values(GC).flatMap(c=>c.items.map(x=>({k:c.k+":"+x.id,n:x.n,b:x.b,c:c.k,pr:x.lp||x.pr})))]; // pr = listino, mai il prezzo dei negozi
 const GPAL=[["#7b4dff","#ff4d8d"],["#1fb0d6","#5b5bff"],["#12b886","#19a3c3"],["#ff7a3d","#ff4d8d"],["#3f7bff","#7ee0b8"],["#b06dff","#5b8cff"]];
 const GSH={caffe:'<rect x="22" y="14" width="56" height="16" rx="6" fill="url(#G)"/><rect x="26" y="28" width="48" height="60" rx="8" fill="url(#G)"/><rect x="36" y="40" width="28" height="18" rx="3" fill="#1f1f2a"/><path d="M40 62h20v14a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#fff"/><path d="M45 34c0-3 3-3 3-6M52 34c0-3 3-3 3-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
@@ -1374,7 +1376,7 @@ function cfPro(a,b){const L=[],k=x=>a[x]!==undefined&&b[x]!==undefined;
  if(a.sd===1&&b.sd===0)L.push("la scheda microSD per aggiungere memoria");
  if(a.g===5&&b.g===4)L.push("il 5G");
  return L}
-function cfPage(sa,sb){const F=ICE.cf,A=F.t[sa],B=F.t[sb],key=[sa,sb].sort().join("-vs-"),X=[A,B],O=X.map(x=>sfOff(x.id)),no="non indicato",si=v=>v===1?"Sì":v===0?"No":no;
+function cfPage(sa,sb){if(kpNeed([sa,sb].map(x=>ICE.cf.t[x].id)))return top("home","Confronto","")+iceLoad();const F=ICE.cf,A=F.t[sa],B=F.t[sb],key=[sa,sb].sort().join("-vs-"),X=[A,B],O=X.map(x=>sfOff(x.id)),no="non indicato",si=v=>v===1?"Sì":v===0?"No":no;
  const W=[cfPro(A,B),cfPro(B,A)],note=F.no&&F.no[key],pa=O[0][0]&&O[0][0].tt,pb=O[1][0]&&O[1][0].tt,ag=window.KP_PREZZI&&KP_PREZZI.agg?new Date(KP_PREZZI.agg).toLocaleString("it-IT",{timeZone:"Europe/Rome",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"";
  const less=pa&&pb&&Math.abs(pa-pb)>=1?(pa<pb?[A,B,pb-pa]:[B,A,pa-pb]):null,pf=less?`${less[1].n} costa ${cfNum(Math.round(less[2]))} € in più di ${less[0].n}.`:pa&&pb?"Oggi costano uguale.":"";
  const short=W.map(l=>l.slice(0,3));
@@ -1549,6 +1551,14 @@ function iceCmp(arg){const ids=arg.split("--").filter(Boolean).slice(0,3);let wa
  const rows=F.map(f=>{const V=T.map((t,i)=>{const v=TF[i][f.k];return v===undefined&&f.u==="x"?sinoNo(t,f.k):v});return[f.l,V.map(v=>fv(f,v)),cmpWin(rkCat(ck,f,T,V))]}).filter(r=>r[1].some(x=>x!=="non indicato"));
  return hd+`<main class="g"><div class="wrap"><div class="iccmp"><table><thead><tr><th></th>${T.map(t=>`<th><a href="#sc-${t.id}">${iceImg(t.img,t.n,64)}<b>${esc(t.n)}</b></a><a class="btn" ${AZ(t.n)} style="padding:8px 6px;margin-top:8px;font-size:12px;text-align:center">Vedi su Amazon</a></th>`).join("")}</tr></thead><tbody>${rows.map(([l,v,w])=>`<tr><th>${esc(l)}</th>${v.map((x,i)=>`<td${x==="non indicato"?' class="st"':w[i]?' class="win"':""}>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Dove un dato non è indicato dal produttore o dall'elenco, leggi la scheda completa. Il prezzo lo vedi sul sito del negozio.</p></div></main>`}
 const iceRic=id=>{const r=window.KP_PREZZI&&KP_PREZZI.r&&KP_PREZZI.r["scheda:"+id];return r&&r.length?r:null};   // offerte ricondizionate (23/12), sempre separate dal nuovo
+// 27/12: le pagine caricano /data/prezzi-m.js (solo i minimi). Le offerte complete, con i link ai negozi, arrivano qui a pezzi (/data/pz/<n>.json) solo quando servono.
+// Se i dati hanno più di 8 ore (pagine non ricostruite) si legge l'elenco intero, che esce anche quando le pagine non si costruiscono.
+const kpMag=k=>{const e=KPR[k],r=window.KP_PREZZI&&KP_PREZZI.r&&KP_PREZZI.r[k];return !!(e&&e.o&&e.o.length&&!e.o[0].u||r&&r.length&&!r[0].u)};
+function kpNeed(ids){if(!window.KP_PREZZI||!KP_PREZZI.m)return false;const K=ids.map(i=>"scheda:"+i).filter(kpMag);if(!K.length)return false;
+ const met=(d,ks)=>{const R=KP_PREZZI.r||(KP_PREZZI.r={});for(const k of ks){if(d&&d.p[k])KPR[k]=d.p[k];else delete KPR[k];if(d&&d.r&&d.r[k])R[k]=d.r[k];else delete R[k]}};
+ if(Date.now()-Date.parse(KP_PREZZI.agg)>288e5&&KP_PREZZI.m!==2){if(!ICE.busy.pzt){ICE.busy.pzt=1;fetch("/data/prezzi.js").then(r=>r.text()).then(t=>JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))).then(d=>{met(d,[...new Set([...Object.keys(KPR),...Object.keys(d.p),...Object.keys(d.r||{})])].filter(k=>k.startsWith("scheda:")));KP_PREZZI.agg=d.agg}).catch(()=>{}).then(()=>{KP_PREZZI.m=2;ICE.busy.pzt=0;render(true)})}return true}
+ for(const n of new Set(K.map(k=>iceBucket(k.slice(7))%64)))iceGet("pz"+n,"/data/pz/"+n+".json?v="+encodeURIComponent(KP_PREZZI.agg||""),d=>met(d,[...new Set([...K,...(d?Object.keys(d.p).concat(Object.keys(d.r||{})):[])])].filter(k=>iceBucket(k.slice(7))%64===n)));
+ return true}
 const icePr=id=>{const e=window.KP_PREZZI&&KP_PREZZI.p&&KP_PREZZI.p["scheda:"+id]||ICE.fp[id];if(!e||!e.o||!e.o.length)return null;return e};
 const iceFp=L=>{for(const t of L||[])if(t.pv)ICE.fp[t.id]={o:[{v:t.pv[0],s:""}]};return L};   // prezzo minimo dei prodotti dai negozi, già scritto nell'elenco
 const TVSZ=/(?<!\d)(24|28|32|40|42|43|46|48|49|50|55|58|60|65|70|75|77|80|82|83|85|86|98|100)(?!\d)/;
@@ -1800,7 +1810,7 @@ function simBox(t){const A=ICE.list[t.c];if(!A)return"";const G=ICE.rg||(ICE.rg=
   const a=Math.max(0,Math.min(i-3,D.l.length-7));L=D.l.slice(a,a+7).filter(x=>x[0]!==t.id).slice(0,6).map(x=>[x[0],x[1],0])}
  return L.length?`<div class="box"><h2 style="margin-top:0">Modelli simili</h2><ul class="lst">${L.map(([id,n,p])=>`<li><a href="#sc-${id}">${esc(n)}</a>${p?` <span class="st">da ${p.toLocaleString("it-IT")} €</span>`:""}</li>`).join("")}</ul></div>`:""}
 function iceSheet(id){const C0=iceCatsGet();if(ICE.p[id]===undefined&&C0!==undefined){const b=iceBucket(id);iceGet("b"+b,"/data/p/"+b+".json?v="+(ICE.v||""),d=>{if(d)Object.assign(ICE.p,d);if(!ICE.p[id])ICE.p[id]=false})}const t=ICE.p[id],C=iceCatsGet();
- if(t===undefined)return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a></div>`)+iceLoad();
+ if(t===undefined||kpNeed([id]))return top("categorie","","",`<div class="crumb"><a href="#categorie">Categorie</a> › <a href="#catalogo">Catalogo</a></div>`)+iceLoad();
  if(!t)return top("categorie","Scheda non trovata","")+iceErr();
  const c=C&&C.find(x=>x.k===t.c),cn=c?c.n:"Catalogo";
  // KQ: serve la lista della categoria (si scarica una volta; finché non c'è la pagina resta "in caricamento")
