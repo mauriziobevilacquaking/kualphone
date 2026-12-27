@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 27/12/2026 — HONOR (programma Awin 28533)
+- Nel sito il negozio "Honor" si chiama ora "Store ufficiale HONOR" (chiesto da HONOR). Il nome nei dati resta "Honor": cambia solo a video (`HONS`/`honNome` in src/prototipo.html).
+- Sotto il loro prezzo: "Prezzo pieno: sul sito HONOR può esserci un coupon che lo abbassa". Il loro listino dà infatti il prezzo pieno.
+- Nuove schede da `catalogo-negozi.js`: Magic8 Pro, Watch 6 Pro, Pad 20 Pro, MagicBook 16 2026. MagicPad4 e Pad 20 128 GB: stesso indirizzo di prima, sistemate.
+- `bloccati.json`: tolto il prezzo HONOR dai modelli che lo Store non elenca più (70, 90, X6, X8, Magic4, Magic5, Watch GS 3, Pad 8/9/X8/X9, serie 200). Da togliere se HONOR conferma che li vende ancora.
+
 ## 27/12 ore 12 – Pagina del giorno: De'Longhi Stilosa, Dedica o Icona (compito automatico)
 - Nuova `/come-scegliere/macchina-caffe-delonghi-stilosa-dedica-o-icona/` (EC235, EC685, ECOV311), collegata da `/guide/caffe/` e dalle tre schede.
 - Scelta da Search Console: ricerche "stilosa", "icona", "macchina caffè De Longhi" tra il 13° e il 25° posto, con prezzo in 3-4 negozi.

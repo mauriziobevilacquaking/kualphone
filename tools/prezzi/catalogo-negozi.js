@@ -8,11 +8,15 @@ const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..", ".."), D = path.join(ROOT, "public", "data"), MEM = path.join(__dirname, "catalogo-negozi.json");
 const NEGOZI_UFFICIALI = /^(xiaomi|samsung|oppo|honor|sony|lg|motorola|nothing|oneplus|google|apple|huawei|realme|vivo)\b/i;
 const COLORI = new Set("black white blue red green purple gold silver gray grey pink orange yellow brown beige velvet cosmic sky teal midnight lavender moon sand titanium mint ocean aurora cloud glacier nebula titan juniper ripple ceramic sunset celestial deep vivid moonlight graphite starlight cream lilac jade frost ice navy olive coral charcoal obsidian pearl rose champagne nero bianco blu rosso verde viola oro argento grigio rosa arancione giallo azzurro".split(" "));
+// 27/12 (HONOR): il loro elenco ha titoli lunghi e due versioni; quella attuale ha il codice modello (mpn), la vecchia no.
+const HON = s => /^honor\b/i.test(s || "");
+const pulisciHonor = t => t.replace(/\s+—.*$/, "").replace(/,\s.*$/, "").replace(/\b(Dual Card|Pacchetto|Entertainment|Keyboard inbox|WIFI Only|Standard BT|\d+MB\+\d+GB|\d+(\.\d+)? inch|Twilight|Reddish|(Fluoroelastomer|Leather|Stainless Steel) Strap)\b/gi, " ").replace(/\b(\w+) \1\b/gi, "$1").replace(/\s+/g, " ").trim();
 const CAT = [
-  ["telefoni", (t, c) => c === "267" && !/cover|case|custodia/i.test(t)],
+  ["telefoni", (t, c) => (c === "267" || /cellulari e smartphone/i.test(c)) && !/cover|case|custodia/i.test(t)],
   ["tv", (t, c) => c === "404" || /\btv\b/i.test(t) && /\b\d{2}\b/.test(t)],
-  ["tablet", t => /\bpad\b|tablet/i.test(t) && !/writing|lcd/i.test(t)],
+  ["tablet", t => /\bpad\b|\bmagicpad|tablet/i.test(t) && !/writing|lcd/i.test(t)],
   ["smartwatch", t => /smart ?band|\bwatch\b/i.test(t) && !/strap|cinturino/i.test(t)],
+  ["portatili", t => /\bmagicbook\b/i.test(t)],
   ["cuffie", t => /\bbuds\b|earphones|headphones|cuffie|auricolari/i.test(t)],
   ["aspirapolvere", t => /vacuum|aspirapolvere/i.test(t) && !/filter|filtro|brush|spazzol|mop|panno|sacchett|kit/i.test(t)],
   ["altoparlanti", t => /speaker|soundbar/i.test(t)],
@@ -34,11 +38,12 @@ let M = {}; try { M = JSON.parse(fs.readFileSync(MEM, "utf8")); } catch (e) {}
 let NA = []; try { NA = JSON.parse(fs.readFileSync(path.join(__dirname, "non-abbinati.json"), "utf8")); } catch (e) {}
 const now = Date.now();
 for (const x of NA) {
+  if (HON(x.s)) { if (!x.mpn || /molly/i.test(x.t)) continue; x.t = pulisciHonor(x.t); }
   const ean = String(x.ean || "").replace(/\D/g, "");
   if (ean.length < 8 || !NEGOZI_UFFICIALI.test(x.s || "") || !x.img || !(x.v > 0)) continue;
   if (/keyboard|tastiera|\bcover\b|\bcase\b|\bpen\b|stylus|strap|cinturino|charger|caricatore|\bcable\b|cavo|adapter|adattatore|filter|filtro|replacement|ricambio|\bmop\b|pendant|ciondolo|holder|mount|bag\b|borsa|sleeve|protector|pellicola/i.test(x.t)) continue;
   const c = (CAT.find(([, f]) => f(x.t, String(x.cat || ""))) || [])[0]; if (!c) continue;
-  M[ean] = { t: titolo(x.t), c, img: x.img, s: x.s, mpn: x.mpn || "", visto: now };
+  M[ean] = { t: titolo(x.t), c, img: x.img, s: x.s, mpn: x.mpn || "", visto: now, ...(M[ean] && M[ean].ric ? { ric: M[ean].ric } : {}) };
 }
 // un prodotto già agganciato non è più "non abbinato": resta vivo finché ha un prezzo
 let PZ = {}; try { const t = fs.readFileSync(path.join(D, "prezzi.js"), "utf8"); PZ = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)).p || {}; } catch (e) {}
@@ -47,16 +52,20 @@ for (const [e, x] of Object.entries(M)) if (now - x.visto > 14 * 864e5) delete M
 
 // 2) schede
 const cats = JSON.parse(fs.readFileSync(path.join(D, "catalogo.json"), "utf8"));
+const feedH = {};   // schede HONOR nate dagli annunci (feed-kelkoo.js)
 const P = {}, gtinNoti = new Set(), idNoti = new Set();
 for (const f of fs.readdirSync(path.join(D, "p"))) {
   const o = JSON.parse(fs.readFileSync(path.join(D, "p", f), "utf8"));
   let cambiato = false;
-  for (const [id, p] of Object.entries(o)) { if (p.src === "negozio") { delete o[id]; cambiato = true; continue; } idNoti.add(id); if (p.src !== "feed") for (const g of p.gtin || []) gtinNoti.add(String(g).replace(/^0+/, "")); }
+  for (const [id, p] of Object.entries(o)) { if (p.src === "negozio") { delete o[id]; cambiato = true; continue; } idNoti.add(id); if (p.src === "feed" && p.b === "Honor") feedH[id] = p; if (p.src !== "feed") for (const g of p.gtin || []) gtinNoti.add(String(g).replace(/^0+/, "")); }
   P[f] = { o, cambiato };
 }
+// HONOR: codici a barre già agganciati a mano a una scheda esistente (gtin-extra.json), niente doppione
+let EXH = {}; try { EXH = JSON.parse(fs.readFileSync(path.join(__dirname, "gtin-extra.json"), "utf8")); } catch (e) {}
 const gruppi = {};
 for (const [ean, x] of Object.entries(M)) {
   if (gtinNoti.has(ean.replace(/^0+/, ""))) continue;     // c'è già la scheda Icecat
+  if (HON(x.s) && idNoti.has(EXH[ean.replace(/^0+/, "")])) continue;
   const b = base(x.t), k = x.c + "|" + b.toLowerCase();
   (gruppi[k] ||= { c: x.c, n: b, v: [] }).v.push({ ean, ...x });
 }
@@ -67,14 +76,20 @@ for (const [ean, x] of Object.entries(M)) {
       const resto = k2.slice(k.length + 1).split(" "); if (resto.length <= 2 && !resto.some(w => /\d/.test(w) || /^(pro|max|plus|ultra|lite|mini|se|fe|neo|active|prime|turbo|s|x|t)$/.test(w))) { g.v.push(...gruppi[k2].v); delete gruppi[k2]; } } } }
 const nuovi = {}; let n = 0;
 for (const g of Object.values(gruppi)) {
-  let id = slug(g.n); if (!id || idNoti.has(id)) continue;
+  let id = slug(g.n); if (!id) continue;
+  // la scheda c'era già ma nata dagli annunci: resta allo stesso indirizzo, con le sue foto e caratteristiche, e prende il prezzo dello Store HONOR
+  const ric = HON(g.v[0].s) && (feedH[id] ? (({ img, th, imgs, sp, hl, bp }) => ({ img, th, imgs, sp, hl, bp }))(feedH[id]) : (g.v.find(v => v.ric) || {}).ric);
+  if (idNoti.has(id) && !feedH[id] || HON(g.v[0].s) && idNoti.has(id + "-5g")) continue;
+  if (idNoti.has(id) && !ric) continue;
   const br0 = g.n.split(" ")[0], brand = /^(REDMI|POCO|MIJIA)$/i.test(br0) ? "Xiaomi" : br0.charAt(0).toUpperCase() + br0.slice(1).toLowerCase();
   const mems = [...new Set(g.v.map(v => mem(v.t)).filter(Boolean))], cols = [...new Set(g.v.map(v => colore(v.t, g.n)).filter(Boolean))];
-  const hl = [], righe = [["Venduto da", g.v[0].s]];
+  const hl = [], righe = [["Venduto da", HON(g.v[0].s) ? "Store ufficiale HONOR" : g.v[0].s]];
   if (mems.length) { hl.push(["Memoria", mems.join(", ")]); righe.push(["Versioni di memoria", mems.join(", ")]); }
   if (cols.length) { hl.push(["Colori", cols.slice(0, 4).join(", ")]); righe.push(["Colori", cols.join(", ")]); }
   righe.push(["Codici a barre", g.v.map(v => v.ean).join(", ")]);
   const p = { n: g.n, b: brand, c: g.c, src: "negozio", th: g.v[0].img, img: g.v[0].img, imgs: [...new Set(g.v.map(v => v.img))].slice(0, 6), code: g.v[0].mpn, gtin: g.v.map(v => v.ean), y: new Date().getFullYear(), bp: [], hl, sp: [["Dal negozio ufficiale (scheda tecnica completa non ancora disponibile)", righe]], f: g.c === "telefoni" ? { tipo: "Smartphone" } : {}, id };
+  if (ric) { for (const k in ric) if (ric[k] && ric[k].length) p[k] = ric[k]; M[g.v[0].ean].ric = ric; }
+  if (id.startsWith("honor-pad-20-12-1-inch")) p.n = "HONOR Pad 20 128 GB";   // il titolo dello Store era lunghissimo; l'indirizzo non cambia
   idNoti.add(id); nuovi[id] = p; n++;
   for (const v of g.v) M[v.ean].id = id;
 }
