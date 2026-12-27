@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 28/12/2026 – Perché Google è crollato: causa corretta
+- Dati Windsor fino al 27/12: dal 17/12 zero o un clic al giorno e 3-21 visualizzazioni; posizione media da 9-10 (13-16/12) a 40-58.
+- **Non è il cambio di indirizzi del 15/12**: 4 vecchie schede `/scheda/` controllate risultano ancora in elenco, rilette l'ultima volta il 12/12. Google non ha mai visto il cambio, eppure la posizione è scesa anche per loro. È sceso il giudizio su tutto il sito: dominio di due settimane, schede quasi tutte con dati uguali ad altri siti, nessuna citazione trovata.
+- Conseguenza: altre correzioni tecniche da sole non bastano. Servono citazioni da altri siti e pagine con dati nostri (saldi, prezzo di lancio contro oggi).
+- Preparate 5 bozze email a redazioni nella casella bevilacquaking (HDblog, MondoMobileWeb, Punto Informatico, Tech Princess, Investire Oggi). Si inviano solo con il sì di Maurizio. Non mandarle due volte.
+- Clic ai negozi: 106 in 30 giorni, 0 vendite, 1 al giorno il 26 e il 27/12.
+
 ## 27/12/2026 — HONOR (programma Awin 28533)
 - Nel sito il negozio "Honor" si chiama ora "Store ufficiale HONOR" (chiesto da HONOR). Il nome nei dati resta "Honor": cambia solo a video (`HONS`/`honNome` in src/prototipo.html).
 - Sotto il loro prezzo: "Prezzo pieno: sul sito HONOR può esserci un coupon che lo abbassa". Il loro listino dà infatti il prezzo pieno.
