@@ -1,18 +1,18 @@
 {
- "agg": "2026-12-27T13:33:46.288Z",
- "totale_scartati": 28942,
+ "agg": "2026-12-27T14:22:38.648Z",
+ "totale_scartati": 29119,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 207,
-  "eBay | annuncio: venditore con poche recensioni": 30,
-  "eBay | nome: modello diverso": 482,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 38,
-  "eBay | nome: titolo da accessorio/usato": 105,
-  "eBay | nome: marca assente": 37,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 120,
+  "eBay | annuncio: venditore con poche recensioni": 48,
+  "eBay | nome: modello diverso": 705,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 61,
+  "eBay | nome: titolo da accessorio/usato": 106,
+  "eBay | nome: marca assente": 44,
   "Xiaomi IT | non disponibile": 593,
   "Xiaomi IT | nessun prodotto del catalogo": 351,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 12,
-  "Honor IT | nessun prodotto del catalogo": 101,
+  "Honor IT | nessun prodotto del catalogo": 77,
   "Honor IT | non disponibile": 113,
   "Honor IT | accessorio o ricambio": 3,
   "LG IT | nessun prodotto del catalogo": 392,
@@ -37,14 +37,14 @@
   "eBay | verifica: esaurito": 10,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 11,
-  "eBay | verifica: spedito dall'estero": 40,
+  "eBay | verifica: spedito dall'estero": 42,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
-  "eBay | verifica: annuncio chiuso": 4,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
+  "eBay | verifica: annuncio chiuso": 3,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 16,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
@@ -64,7 +64,6 @@
   "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
-  "eBay | controllo finale: bloccato su questa scheda: versione 5G 256 GB, la scheda è la Wi-Fi 512 GB": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1,
@@ -92,7 +91,10 @@
   "eBay | controllo finale: bloccato: Galaxy Note20 5G \"nuovo\" a 232 €: prezzo da ricondizionato, ": 2,
   "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": 1,
   "eBay | controllo finale: bloccato: iPhone 13 ricondizionato (grado A), non nuovo": 1,
-  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1
+  "Honor | controllo finale: bloccato: modello vecchio: non è più tra i prodotti in vendita sullo S": 14,
+  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
+  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -126,16 +128,16 @@
   "eBay | nome: titolo da accessorio/usato": [
    "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
    "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO",
+   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
    "Nuevo Precintado Samsung Galaxy S20+ Plus (5G) 128GB Móviles Sin Contrato SM-G986U",
-   "Samsung Galaxy S20 ✔128GB ✔5G SM-G981U✔Negro ✔SMARTPHONE ✔NUEVO Y EMBALAJE ORIGINAL",
    "DISPLAY LCD FRAME ORIGINALE SAMSUNG GALAXY S20+ PLUS SM-G985 G986 5G TOUCH NERO"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Neu Versiegelt Galaxy S24+ Plus (5G) Smartphone 256/512GB+12GB RAM Ohne Vertrag",
-   "43 QNED MINILED AI 70B 4K UHD PLAT",
-   "75 QNED MINILED AI 70B 4K UHD PLAT",
-   "Smart TV QNED AI MINILED 4K 65\" 65QNED70B6C"
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   ", Außendislay Komplett-Set für Razr 40 Ultra",
+   "Tablet 13,1\" GALAXY TAB S10 FE+ WiFi Gray ( 128GB Ram 8GB ) SM X620NZAREUE",
+   "Tablet 13,1\" GALAXY TAB S10 FE+ WiFi Gray ( 256GB Ram 12GB ) SM X620NZAPEUE"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -242,7 +244,7 @@
    "POLY Voyager 4310 Cuffie PC Wireless Bluetooth 5.2, Microfono Integrato, Adattatore USB-A,",
    "POLY Cuffie Pc Voyager 4310-nero",
    "VIVO MOBILE Smartphone V70 Fe 8+512 Special Pack-ocean Blue",
-   "Samsung Galaxy Tab A11 - 11 pollici - 256GB - Grigio - WiFi - Android Sistema operativo"
+   "HP Cuffie VOYAGER 4310 Nero"
   ],
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
@@ -324,12 +326,6 @@
    "Samsung Galaxy Tab S10 Lite SM-X400NZSREUE, Wi-Fi 10,9″, 6/128 GB, argento con S",
    "Lenovo Tab K11 Gen 2 MediaTek Dimensity 128GB 11\" 4GB Wi-Fi 5 Tablet ZAFS0025SE"
   ],
-  "eBay | verifica: annuncio chiuso": [
-   "Xiaomi Smart Band 10 Pro Silver EU BHR08WBGL Smartwatch",
-   "HyperX Cloud Alpha – Cuffie da gaming (nero-rosso)",
-   "Original 50MP Ultraweitwinkel Kamera Modul für Oppo Find X5",
-   "Original 108MP Rückfahrkamera Modul für Samsung SM-G988 Galaxy S20 Ultra 5G"
-  ],
   "eBay | verifica: altra versione (play)": [
    "Xiaomi Redmi Buds 6 Play, In-ear Auricolari Wireless, 7.5h+36h Durata, Blu"
   ],
@@ -338,6 +334,11 @@
   ],
   "eBay | verifica: venditore con feedback sotto il 98%": [
    "Candy Rapid CI 4C6F0A lavastoviglie a scomparsa totale 14 coperti classe C"
+  ],
+  "eBay | verifica: annuncio chiuso": [
+   "HyperX Cloud Alpha – Cuffie da gaming (nero-rosso)",
+   "Original 50MP Ultraweitwinkel Kamera Modul für Oppo Find X5",
+   "Original 108MP Rückfahrkamera Modul für Samsung SM-G988 Galaxy S20 Ultra 5G"
   ],
   "eBay | verifica: altra versione (plus)": [
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys",
@@ -404,9 +405,6 @@
   ],
   "AliExpress | controllo finale: nome della scheda troppo generico": [
    "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: versione 5G 256 GB, la scheda è la Wi-Fi 512 GB": [
-   "Samsung Galaxy Tab S11 Ultra 5G 256 GB 14.6\" 12 GB Wi-Fi 6 (802.11ax) Grigio"
   ],
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": [
    "HP Poly Headset Poly Voyager Legend 50-M UC"
@@ -491,8 +489,17 @@
   "eBay | controllo finale: bloccato: iPhone 13 ricondizionato (grado A), non nuovo": [
    "IPHONE 13 128GB NERO RICOND.GRADO A ORIGINALI APPLE 1 ANNO GARANZIA"
   ],
+  "Honor | controllo finale: bloccato: modello vecchio: non è più tra i prodotti in vendita sullo S": [
+   "HONOR 90 Lite 8GB+256GB Midnight Black",
+   "HONOR 90 12GB+512GB Midnight Black",
+   "HONOR 70 8GB+256GB/Snapdragon 778G Plus/Emerald Green",
+   "HONOR Pad 9 12.1 inch WIFI Only 8GB+256GB Space Gray",
+   "HONOR X8 6+128GB/Snapdragon 680/Ocean Blue/64MP Ultra Clear Quad Camera"
+  ],
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": [
    "LG NanoCell AI 55NANO81A6A TV Serie NANO81 55'' 4K, α7 Gen8, HDR10, 20W, 3 HDMI"
-  ]
+  ],
+  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
  }
 }
