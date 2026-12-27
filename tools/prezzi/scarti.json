@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-27T14:22:38.648Z",
- "totale_scartati": 29119,
+ "agg": "2026-12-27T16:10:08.738Z",
+ "totale_scartati": 29011,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 120,
-  "eBay | annuncio: venditore con poche recensioni": 48,
-  "eBay | nome: modello diverso": 705,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 102,
+  "eBay | annuncio: venditore con poche recensioni": 32,
+  "eBay | nome: modello diverso": 538,
   "eBay | annuncio: senza spedizione (ritiro in zona)": 61,
-  "eBay | nome: titolo da accessorio/usato": 106,
-  "eBay | nome: marca assente": 44,
+  "eBay | nome: titolo da accessorio/usato": 110,
+  "eBay | nome: marca assente": 135,
   "Xiaomi IT | non disponibile": 593,
   "Xiaomi IT | nessun prodotto del catalogo": 351,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -92,9 +92,7 @@
   "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": 1,
   "eBay | controllo finale: bloccato: iPhone 13 ricondizionato (grado A), non nuovo": 1,
   "Honor | controllo finale: bloccato: modello vecchio: non è più tra i prodotti in vendita sullo S": 14,
-  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
-  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
+  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -134,10 +132,10 @@
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   ", Außendislay Komplett-Set für Razr 40 Ultra",
-   "Tablet 13,1\" GALAXY TAB S10 FE+ WiFi Gray ( 128GB Ram 8GB ) SM X620NZAREUE",
-   "Tablet 13,1\" GALAXY TAB S10 FE+ WiFi Gray ( 256GB Ram 12GB ) SM X620NZAPEUE"
+   "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
+   "Écran Externe pour  Razr 40 avec Vitre Tactile Noir",
+   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir",
+   "Smartwatch ( AMOLED ) ADVENTURE SERIES T Rex 3 Pro Black Gold 44 mm W2548GL1N"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -498,8 +496,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": [
    "LG NanoCell AI 55NANO81A6A TV Serie NANO81 55'' 4K, α7 Gen8, HDR10, 20W, 3 HDMI"
-  ],
-  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
+  ]
  }
 }
