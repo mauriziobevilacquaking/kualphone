@@ -11,6 +11,7 @@ const COLORI = new Set("black white blue red green purple gold silver gray grey 
 // 27/12 (HONOR): il loro elenco ha titoli lunghi e due versioni; quella attuale ha il codice modello (mpn), la vecchia no.
 const HON = s => /^honor\b/i.test(s || "");
 const pulisciHonor = t => t.replace(/\s+—.*$/, "").replace(/,\s.*$/, "").replace(/\b(Dual Card|Pacchetto|Entertainment|Keyboard inbox|WIFI Only|Standard BT|\d+MB\+\d+GB|\d+(\.\d+)? inch|Twilight|Reddish|(Fluoroelastomer|Leather|Stainless Steel) Strap)\b/gi, " ").replace(/\b(\w+) \1\b/gi, "$1").replace(/\s+/g, " ").trim();
+const grande = u => { const m = String(u).match(/[?&]url=ssl(?:%3A|:)([^&]+)/i), o = m ? decodeURIComponent(m[1]) : ""; return /^[a-z0-9]+\.honorfile\.com\//i.test(o) ? "https://" + o : u; };
 const CAT = [
   ["telefoni", (t, c) => (c === "267" || /cellulari e smartphone/i.test(c)) && !/cover|case|custodia/i.test(t)],
   ["tv", (t, c) => c === "404" || /\btv\b/i.test(t) && /\b\d{2}\b/.test(t)],
@@ -90,6 +91,8 @@ for (const g of Object.values(gruppi)) {
   if (cols.length) { hl.push(["Colori", cols.slice(0, 4).join(", ")]); righe.push(["Colori", cols.join(", ")]); }
   righe.push(["Codici a barre", g.v.map(v => v.ean).join(", ")]);
   const p = { n: g.n, b: brand, c: g.c, src: "negozio", th: g.v[0].img, img: g.v[0].img, imgs: [...new Set(g.v.map(v => v.img))].slice(0, 6), code: g.v[0].mpn, gtin: g.v.map(v => v.ean), y: new Date().getFullYear(), bp: [], hl, sp: [["Dal negozio ufficiale (scheda tecnica completa non ancora disponibile)", righe]], f: g.c === "telefoni" ? { tipo: "Smartphone" } : {}, id };
+  // il listino Awin manda foto da 200x200 (sfocate nella scheda): per HONOR si usa la foto originale 800x800. Nelle liste resta quella piccola (th).
+  if (HON(g.v[0].s)) { p.imgs = p.imgs.map(grande); p.img = grande(p.img); }
   if (ric) { for (const k in ric) if (ric[k] && ric[k].length) p[k] = ric[k]; M[g.v[0].ean].ric = ric; }
   if (id.startsWith("honor-pad-20-12-1-inch")) p.n = "HONOR Pad 20 128 GB";   // il titolo dello Store era lunghissimo; l'indirizzo non cambia
   idNoti.add(id); nuovi[id] = p; n++;
@@ -101,7 +104,7 @@ for (const [f, x] of Object.entries(P)) if (x.cambiato) fs.writeFileSync(path.jo
 for (const c of cats.cats) {
   const fp = path.join(D, "cat", c.k + ".json");
   const L = JSON.parse(fs.readFileSync(fp, "utf8")).filter(t => !t.neg);
-  const add = Object.values(nuovi).filter(p => p.c === c.k).map(p => ({ id: p.id, n: p.n, b: p.b, img: p.img, hl: p.hl, y: p.y, f: p.f, neg: 1 }));
+  const add = Object.values(nuovi).filter(p => p.c === c.k).map(p => ({ id: p.id, n: p.n, b: p.b, img: p.b === "Honor" ? p.th : p.img, hl: p.hl, y: p.y, f: p.f, neg: 1 }));
   fs.writeFileSync(fp, JSON.stringify(add.concat(L)));
   c.cnt = add.length + L.length;
 }
