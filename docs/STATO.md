@@ -1,5 +1,16 @@
 # KualPhone – stato del progetto
 
+## 27/12 mattina – Correzioni SEO approvate da Maurizio (controllo SearchFit)
+- **Schede senza prezzo**: quelle mai viste su Google (non in `tools/seo/gsc-viste.json`), senza prezzo da 21 giorni e senza ricondizionato sono `noindex` e fuori sitemap; restano sul sito. In sitemap da 6.106 a circa 3.040 schede. Regola in `livello()` di `tools/prerender.js`, con scritto come tornare indietro. L'archivio `/schede-tecniche/` elenca solo quelle rimaste (da 4.666 a circa 1.590).
+- **Doppioni**: 9 telefoni avevano `/telefono/` e `/prodotto/`. La scheda `/prodotto/` ora indica `/telefono/` come pagina originale (canonical) ed esce dalla sitemap. Nessun indirizzo cambiato.
+- **Product** anche su `/telefono/` (13 con prezzo vero) e `/categoria/…--…` (51). Mai con il prezzo di listino.
+- **Guide**: Article con autore KualPhone e data, visibili anche in cima alla pagina.
+- **Prezzi leggeri**: le pagine caricano `data/prezzi-m.js` (59 KB compressi, prima 387). Le offerte con i link arrivano da `data/pz/<0-63>.json` solo dove servono (`kpNeed()`). `prezzi.js` resta la fonte per tutti gli strumenti; se i dati hanno più di 8 ore l'app rilegge quello.
+- **Link a piè di pagina** scritti già come indirizzi veri: "Come guadagniamo", "Termini" ecc. raggiungibili anche senza eseguire l'app.
+- **Marche senza modelli**: pagine vecchie tolte, rimandano a `/marche/` (`tools/slug/marche-tolte.json`).
+- **Lingue** fuori da `sitemap.xml` (il file resta, le pagine anche).
+- Da guardare con Windsor il 5/1 e il 12/1: visualizzazioni e posizione. Se le schede escluse mancano (calo sotto i valori del 17-25/12, circa 11 al giorno), rimettere la regola vecchia.
+
 ## 27/12 ore 1 – Video "sfida" tra due telefoni, senza persone
 - `social/video/sfida/`: `python3 sfida.py prova` (anteprima in /tmp/prova.jpg), `python3 sfida.py monta uscita.mp4` (32 s, 1080x1920). Dati in `sfida.json`; foto scontornate `a.png` e `b.png`; `pagina.jpg` = schermata della pagina di confronto. Cambiando telefono: rifare foto, schermata e `RECT` (posizione dello schermo nella foto).
 - `bpm` in `sfida.json`: 99 = video muto a tempo di "My life, My rules" di DjElynzoo (la canzone la mette Maurizio su TikTok; il file della canzone non va nel progetto). 128 = con `musica.py`, musica originale. Se si mette sopra un'altra canzone il tempo non coincide.

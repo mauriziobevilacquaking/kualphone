@@ -10,7 +10,9 @@ const BODY=fs.readFileSync(path.join(SRC,"body.html"),"utf8");
 const ver=f=>crypto.createHash("md5").update(fs.readFileSync(path.join(PUB,f))).digest("hex").slice(0,8);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const HREF=c=>(EN||process.env.KP_SITE_EN)?`\n<link rel="alternate" hreflang="${EN?"en-GB":"it"}" href="${CFG.site}${c}"><link rel="alternate" hreflang="${EN?"it":"en-GB"}" href="${EN?SITE_IT:process.env.KP_SITE_EN}${c}">`:"";
-function shell({title,desc,canon,noindex,app="",fab="",head="",ogimg="",ogtype="website"}){
+// 27/12: link del piè di pagina già come indirizzi veri (prima "#info-…": senza eseguire l'app Google non trovava quelle pagine)
+const PIEDE=BODY.replace(/href="#(blog|info-([a-z]+))"/g,(_,a,b)=>`href="${b?"/info/"+b:"/blog"}/"`);
+function shell({title,desc,canon,noindex,tutti,app="",fab="",head="",ogimg="",ogtype="website"}){
  return `<!doctype html><html lang="${EN?"en":"it"}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
@@ -22,8 +24,8 @@ function shell({title,desc,canon,noindex,app="",fab="",head="",ogimg="",ogtype="
 <link rel="preconnect" href="https://images.icecat.biz"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/app.css?v=${ver("app.css")}"></head><body>
 ${CFG.demo?`<div class="demo">${esc(CFG.demoText)}</div>`:""}
-${BODY.replace('<div id="app"></div>',`<div id="app">${app}</div>`).replace('<div class="fab" id="fab"></div>',`<div class="fab" id="fab">${fab}</div>`)}
-<script src="/data/prezzi.js"></script><script src="/data/sim.js"></script><script src="/data/foto.js"></script><script src="/app.js?v=${ver("app.js")}"></script></body></html>`}
+${PIEDE.replace('<div id="app"></div>',`<div id="app">${app}</div>`).replace('<div class="fab" id="fab"></div>',`<div class="fab" id="fab">${fab}</div>`)}
+<script src="/data/prezzi${tutti?"":"-m"}.js"></script><script src="/data/sim.js"></script><script src="/data/foto.js"></script><script src="/app.js?v=${ver("app.js")}"></script></body></html>`}
 // ---- schede prodotto: livelli A/B/C (sitemap e indicizzazione), titoli unici ----
 const TIT=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"tools/slug/titoli.json"),"utf8"))}catch(e){return{}}})();
 const PZ=(()=>{try{const s=fs.readFileSync(path.join(PUB,"data/prezzi.js"),"utf8");return JSON.parse(s.slice(s.indexOf("{"),s.lastIndexOf("}")+1))}catch(e){return{agg:"",p:{}}}})();
@@ -52,7 +54,11 @@ const TITOLI=(()=>{const T={},g={};for(const id in PD){T[id]=conCodice(PD[id].n,
  return T})();
 // 26/12: schede già viste su Google (Search Console) restano indicizzabili anche con pochi dati: toglierle da Google buttava via le visualizzazioni che avevano
 const GSC=(()=>{try{return new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname,"seo/gsc-viste.json"),"utf8")).ids))}catch(e){return new Set()}})();
-const livello=id=>{const x=PD[id];if(!x)return"C";if(x.A)return"A";if(x.full&&(ACNT[x.c]||0)>=20)return"B";if(GSC.has(id))return"B";return"C"};
+// 27/12 (approvato da Maurizio): senza prezzo e mai viste su Google = noindex (restano sul sito). Prima bastava la scheda completa: erano il 76% delle schede in sitemap.
+// Chi ha avuto un prezzo negli ultimi 21 giorni o ha un ricondizionato resta: così una scheda non entra ed esce da Google a ogni giro prezzi.
+// Per tornare indietro: rimettere if(x.full&&(ACNT[x.c]||0)>=20)return"B".
+const RECENTI=(()=>{const S=new Set(Object.keys(PZ.r||{}));try{const da=new Date(Date.now()-21*864e5).toISOString().slice(0,10);for(const [k,v] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT,"tools/prezzi/storico.json"),"utf8"))))if(Object.keys(v).some(d=>d>=da))S.add(k)}catch(e){}return S})();
+const livello=id=>{const x=PD[id];if(!x)return"C";if(x.A)return"A";if(GSC.has(id)||RECENTI.has("scheda:"+id))return"B";return"C"};
 
 // ---- titoli e descrizioni per Google: le parole che la gente cerca, solo dati veri (nessun prezzo o voto inventato) ----
 const cap=(s,n)=>{s=String(s).replace(/\s+/g," ").trim();return s.length<=n?s:s.slice(0,n-1).replace(/\s\S*$/,"")+"…"};
@@ -120,14 +126,24 @@ try{const C=JSON.parse(fs.readFileSync(path.join(PUB,"data/catalogo.json"),"utf8
 function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/confronto\/(.+?)-vs-(.+?)\/$/);return m&&!m[2].includes("-vs-")?`/confronto/${m[2]}-vs-${m[1]}/ ${x.u} 301\n`:""}).join("")}
 (async()=>{
  // pagina base per il server di prova
- write("/",shell({title:"KualPhone",desc:"",canon:"/",noindex:true}));
+ write("/",shell({title:"KualPhone",desc:"",canon:"/",noindex:true,tutti:true}));
  const srv=http.createServer((q,s)=>{let u=decodeURIComponent(q.url.split("?")[0]);let f=path.join(PUB,u);
   if(!fs.existsSync(f)||fs.statSync(f).isDirectory())f=fs.existsSync(path.join(f,"index.html"))&&u!=="/"?path.join(f,"index.html"):path.join(PUB,"index.html");
   const ext=path.extname(f);s.writeHead(200,{"content-type":{".js":"text/javascript",".css":"text/css",".jpg":"image/jpeg",".webp":"image/webp"}[ext]||"text/html"});fs.createReadStream(f).pipe(s)}).listen(8787);
  const b=await chromium.launch(),ctx=await b.newContext({viewport:{width:390,height:860}});
- await ctx.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
+ if(process.env.KP_OFF)await ctx.route(/^https:/,r=>r.abort());await ctx.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
  const p=await ctx.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));
  await p.goto("http://localhost:8787/");await p.waitForTimeout(400);
+ // 27/12: prezzi leggeri. prezzi-m.js = minimi per le liste (offerte intere solo per i prodotti delle nostre pagine); data/pz/<0-63>.json = offerte intere, a pezzi.
+ const DOPPIE=await p.evaluate(()=>KP_PAG.doppie());
+ {const bk=id=>{let h=5381;for(let i=0;i<id.length;i++)h=((h*33)^id.charCodeAt(i))>>>0;return h%512%64},INT=new Set(DOPPIE.map(x=>x[0])),sch=k=>k.startsWith("scheda:"),
+   m={agg:PZ.agg,m:1,p:{},r:{}},B=Array.from({length:64},()=>({p:{},r:{}})),magro=o=>o.sp?{s:o.s,v:o.v,sp:o.sp}:{s:o.s,v:o.v};
+  for(const [k,e] of Object.entries(PZ.p)){m.p[k]=!sch(k)||INT.has(k)?e:{o:(e.o||[]).map(magro)};if(sch(k))B[bk(k.slice(7))].p[k]=e}
+  for(const [k,r] of Object.entries(PZ.r||{})){m.r[k]=!sch(k)||INT.has(k)?r:r.map(magro);if(sch(k))B[bk(k.slice(7))].r[k]=r}
+  fs.writeFileSync(path.join(PUB,"data/prezzi-m.js"),"window.KP_PREZZI="+JSON.stringify(m)+";\n");fs.mkdirSync(path.join(PUB,"data/pz"),{recursive:true});B.forEach((x,i)=>fs.writeFileSync(path.join(PUB,"data/pz",i+".json"),JSON.stringify(x)))}
+ write("/",shell({title:"KualPhone",desc:"",canon:"/",noindex:true}));await p.goto("http://localhost:8787/");await p.waitForTimeout(400);
+ // telefoni con due pagine: la principale è /telefono/, la scheda gemella /prodotto/ la indica come originale ed esce dalla sitemap
+ const GEM={"motorola-edge-60-neo":"/telefono/moto-edge-60-neo/","honor-400":"/telefono/honor-400/","honor-magic7-lite":"/telefono/honor-magic7-lite/"};for(const [k,u] of DOPPIE)if(PD[k.slice(7)]&&!PD[k.slice(7)].feed)GEM[k.slice(7)]=u;
  // elenco prodotti per l'aggiornamento automatico dei prezzi (tools/prezzi/aggiorna.js)
  const cat=await p.evaluate(()=>window.KP_CAT());
  if(!EN)fs.writeFileSync(path.join(ROOT,"tools/prezzi/catalogo.json"),JSON.stringify(cat,null,0).replace(/\},\{/g,"},\n{"));
@@ -152,7 +168,9 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
    d=d.replace(/\s+/g," ");if(d.length>158)d=d.slice(0,155).replace(/\s\S*$/,"")+"…";
    const cr=[...document.querySelectorAll("#app .crumb a")].map(a=>[a.textContent.trim(),a.getAttribute("href")]).filter(x=>x[0]&&x[1]&&x[1].startsWith("/"));
    document.querySelectorAll(".kqnum[data-v]").forEach(el=>el.textContent=(+el.dataset.v).toFixed(1).replace(".",","));   // Google legge il voto finale, non lo 0,0 dell'animazione
-   return {faq:[...document.querySelectorAll("#app [data-faq]")].map(e=>[e.querySelector("summary").textContent.trim(),e.querySelector(".faqa").textContent.trim()]),meta:(document.querySelector("#app [data-meta]")||{getAttribute(){return""}}).getAttribute("data-meta"),noidx:!!document.querySelector("#app [data-noindex]"),rt:R(),crumb:cr,h1:n,title:document.title,desc:d,
+   // offerte vere mostrate nella pagina (telefono, TV, categoria): servono ai dati Product
+   const pro=KP_PAG.offerte(R());if(pro){pro.n=n;pro.im=[...document.querySelectorAll("#app img")].map(i=>i.src).find(s=>/^https:/.test(s)&&!/bollo|logo|kq-/.test(s))||""}
+   return {pro,faq:[...document.querySelectorAll("#app [data-faq]")].map(e=>[e.querySelector("summary").textContent.trim(),e.querySelector(".faqa").textContent.trim()]),meta:(document.querySelector("#app [data-meta]")||{getAttribute(){return""}}).getAttribute("data-meta"),noidx:!!document.querySelector("#app [data-noindex]"),rt:R(),crumb:cr,h1:n,title:document.title,desc:d,
     app:document.getElementById("app").innerHTML,fab:document.getElementById("fab").innerHTML,
     links:[...document.querySelectorAll('a[href^="/"]')].map(a=>a.getAttribute("href").split("?")[0])}},[u,EN]);
   pages.push({u,...r});
@@ -161,8 +179,11 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
  // 22/12: un link a un prodotto appena sparito dai negozi non deve fermare i prezzi: la pagina vuota si salta
  {const via=pages.filter(x=>x.rt&&x.rt.startsWith("sc-")&&/^Scheda non trovata/.test(x.title));
   if(via.length){console.log("schede sparite, saltate:",via.length,via.slice(0,5).map(x=>x.u).join(" "));for(const x of via)pages.splice(pages.indexOf(x),1)}}
+ // marche senza più modelli: la pagina vecchia restava per sempre. Ora rimanda all'elenco delle marche.
+ const MTF=path.join(ROOT,"tools/slug/marche-tolte.json");let MT=[];try{MT=JSON.parse(fs.readFileSync(MTF,"utf8"))}catch(e){}
+ {const vive=new Set(pages.map(x=>x.u));try{MT=MT.concat(fs.readdirSync(path.join(PUB,"marca")))}catch(e){}MT=[...new Set(MT)].filter(k=>/^[a-z0-9-]+$/.test(k)&&!vive.has("/marca/"+k+"/")).sort();if(!process.env.KP_MAX)fs.writeFileSync(MTF,JSON.stringify(MT))}
  // tolgo le pagine dei prodotti che non esistono più (altrimenti restano per sempre e superano il limite di 20.000 file)
- for(const d of ["scheda","catalogo","prodotto","confronto","aiuto","guida","guide","migliori-sotto"])fs.rmSync(path.join(PUB,d),{recursive:true,force:true});
+ for(const d of ["scheda","catalogo","prodotto","confronto","aiuto","guida","guide","migliori-sotto","schede-tecniche","categoria","marca"])fs.rmSync(path.join(PUB,d),{recursive:true,force:true});
  const tdup={};
  for(const x of pages){
   let head="",noindex=CFG.demo||/^\/(profilo|scan)\/$/.test(x.u);
@@ -171,6 +192,12 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
    head+=`\n<meta name="kp-id" content="${esc(x.id)}">`;(tdup[x.title]||=[]).push(x.u)}
   if(x.noidx&&!noindex){noindex="noindex,follow";x.liv="C"}
   if(!x.id)seoPagina(x);
+  if(x.id&&GEM[x.id]&&x.liv!=="C")x.canon=GEM[x.id];
+  // 27/12: Product anche per le pagine /telefono/, /tv/ e /categoria/ con prezzi veri (mai con il listino)
+  if(x.pro){const v=x.pro.o.map(o=>o[1]);head+=`\n<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Product",name:x.pro.n,url:CFG.site+x.u,...(x.pro.b?{brand:{"@type":"Brand",name:x.pro.b}}:{}),...(x.pro.im?{image:[x.pro.im]}:{}),offers:{"@type":"AggregateOffer",priceCurrency:"EUR",lowPrice:Math.min(...v),highPrice:Math.max(...v),offerCount:v.length,offers:x.pro.o.map(([s,t])=>({"@type":"Offer",priceCurrency:"EUR",price:t,seller:{"@type":"Organization",name:s}}))}}).replace(/</g,"\\u003c")}</script>`}
+  // guide scritte: Article con autore (il sito, nessun nome di persona) e data vera quando c'è. "tv" esclusa: quella data è del test, non della guida.
+  {const g=(x.u.match(/^\/come-scegliere\/([^/]+)\/$/)||[])[1];if(g){const d=g!=="tv"&&GD[g]||"",org={"@type":"Organization",name:"KualPhone",url:CFG.site+"/"};
+   head+=`\n<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Article",headline:x.h1||x.title,description:x.desc,image:CFG.site+"/img/logo.jpg",inLanguage:"it",mainEntityOfPage:CFG.site+x.u,author:org,publisher:{...org,logo:{"@type":"ImageObject",url:CFG.site+"/img/logo.jpg"}},...(d?{dateModified:d}:{})}).replace(/</g,"\\u003c")}</script>`}}
   if(x.u==="/"){const j=o=>`\n<script type="application/ld+json">${JSON.stringify(o).replace(/</g,"\\u003c")}</script>`;
    head+=j({"@context":"https://schema.org","@type":"WebSite",name:"KualPhone",url:CFG.site+"/",inLanguage:EN?"en":"it"});
    head+=j({"@context":"https://schema.org","@type":"Organization",name:"KualPhone",url:CFG.site+"/",logo:CFG.site+"/img/logo.jpg",sameAs:["https://www.instagram.com/kualphone/","https://t.me/kualphoneofferte"]})}
@@ -183,18 +210,19 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
     const pr={"@context":"https://schema.org","@type":"Product",name:x.h1||x.title,url:CFG.site+x.u,...(im?{image:[im]}:{}),
      offers:{"@type":"AggregateOffer",priceCurrency:"EUR",lowPrice:Math.min(...tot),highPrice:Math.max(...tot),offerCount:of.length,offers:of.map(o=>({"@type":"Offer",priceCurrency:"EUR",price:+(o.v+(o.sp||0)).toFixed(2),seller:{"@type":"Organization",name:o.s}}))}};
     head+=`\n<script type="application/ld+json">${JSON.stringify(pr).replace(/</g,"\\u003c")}</script>`}}
-  write(x.u,shell({title:x.title,desc:x.desc,canon:x.u,noindex,app:x.app,fab:x.fab,head,ogimg:x.ogimg||"",ogtype:x.id?"product":"website"}))}
+  write(x.u,shell({title:x.title,desc:x.desc,canon:x.canon||x.u,noindex,app:x.app,fab:x.fab,head,ogimg:x.ogimg||"",ogtype:x.id?"product":"website"}))}
  {const ix=pages.filter(x=>x.liv!=="C"&&!x.noidx&&!/^\/(profilo|scan)\/$/.test(x.u)),cnt=(k)=>{const g={};for(const x of ix)(g[x[k]]||=[]).push(x.u);return Object.entries(g).filter(([,v])=>v.length>1)};
   const dt=cnt("title"),dd=cnt("desc");console.log("SEO: titoli uguali:",dt.length,"| descrizioni uguali:",dd.length,"| titoli >65:",ix.filter(x=>x.title.length>65).length,"| descrizioni <60:",ix.filter(x=>(x.desc||"").length<60).length);
   for(const [k,v] of [...dt,...dd].slice(0,6))console.log("  uguale:",k.slice(0,70),"→",v.slice(0,3).join(" "))}
  const dup=Object.entries(tdup).filter(([,v])=>v.length>1);
  if(dup.length){console.error("BLOCCO: titoli uguali tra schede:",dup.slice(0,5));process.exitCode=1}
  // redirect semplici (le schede /scheda/* sono gestite da functions/scheda/[[path]].js)
- fs.writeFileSync(path.join(PUB,"_redirects"),"/guida /guide/ 301\n/guida/ /guide/ 301\n/tv /catalogo/tv/ 301\n/tv/ /catalogo/tv/ 301\n/categoria/caffe /catalogo/caffe/ 301\n/categoria/caffe/ /catalogo/caffe/ 301\n/categoria/friggitrice /catalogo/friggitrici/ 301\n/categoria/friggitrice/ /catalogo/friggitrici/ 301\n/categoria/lavatrice /catalogo/lavatrici/ 301\n/categoria/lavatrice/ /catalogo/lavatrici/ 301\n/categoria/frigo /catalogo/frigoriferi/ 301\n/categoria/frigo/ /catalogo/frigoriferi/ 301\n/categoria/lavastoviglie /catalogo/lavastoviglie/ 301\n/categoria/lavastoviglie/ /catalogo/lavastoviglie/ 301\n/categoria/foto /catalogo/fotocamere/ 301\n/categoria/foto/ /catalogo/fotocamere/ 301\n/categoria/casse /catalogo/altoparlanti/ 301\n/categoria/casse/ /catalogo/altoparlanti/ 301\n/categoria/watch /catalogo/smartwatch/ 301\n/categoria/watch/ /catalogo/smartwatch/ 301\n/categoria/buds /catalogo/cuffie/ 301\n/categoria/buds/ /catalogo/cuffie/ 301\n/categoria/tablet /catalogo/tablet/ 301\n/categoria/tablet/ /catalogo/tablet/ 301\n/categoria/laptop /catalogo/portatili/ 301\n/categoria/laptop/ /catalogo/portatili/ 301\n/categoria/console /catalogo/console/ 301\n/categoria/console/ /catalogo/console/ 301\n/categoria/monitor /catalogo/monitor/ 301\n/categoria/monitor/ /catalogo/monitor/ 301\n/categoria/robot /catalogo/aspirapolvere/ 301\n/categoria/robot/ /catalogo/aspirapolvere/ 301\n/categoria/scopa /catalogo/aspirapolvere/ 301\n/categoria/scopa/ /catalogo/aspirapolvere/ 301\n/aiuto/:k/ /guide/:k/ 301\n/aiuto/:k /guide/:k/ 301\n"+(pages.some(x=>x.u==="/migliori-sotto/200/")?"":"/migliori-sotto/200 /migliori-sotto/300/ 301\n/migliori-sotto/200/ /migliori-sotto/300/ 301\n")+"/scheda/:k/ /prodotto/:k/ 301\n/scheda/:k /prodotto/:k/ 301\n"+confrontiInvertiti(pages));
+ fs.writeFileSync(path.join(PUB,"_redirects"),MT.map(k=>`/marca/${k} /marche/ 301\n/marca/${k}/ /marche/ 301\n`).join("")+"/guida /guide/ 301\n/guida/ /guide/ 301\n/tv /catalogo/tv/ 301\n/tv/ /catalogo/tv/ 301\n/categoria/caffe /catalogo/caffe/ 301\n/categoria/caffe/ /catalogo/caffe/ 301\n/categoria/friggitrice /catalogo/friggitrici/ 301\n/categoria/friggitrice/ /catalogo/friggitrici/ 301\n/categoria/lavatrice /catalogo/lavatrici/ 301\n/categoria/lavatrice/ /catalogo/lavatrici/ 301\n/categoria/frigo /catalogo/frigoriferi/ 301\n/categoria/frigo/ /catalogo/frigoriferi/ 301\n/categoria/lavastoviglie /catalogo/lavastoviglie/ 301\n/categoria/lavastoviglie/ /catalogo/lavastoviglie/ 301\n/categoria/foto /catalogo/fotocamere/ 301\n/categoria/foto/ /catalogo/fotocamere/ 301\n/categoria/casse /catalogo/altoparlanti/ 301\n/categoria/casse/ /catalogo/altoparlanti/ 301\n/categoria/watch /catalogo/smartwatch/ 301\n/categoria/watch/ /catalogo/smartwatch/ 301\n/categoria/buds /catalogo/cuffie/ 301\n/categoria/buds/ /catalogo/cuffie/ 301\n/categoria/tablet /catalogo/tablet/ 301\n/categoria/tablet/ /catalogo/tablet/ 301\n/categoria/laptop /catalogo/portatili/ 301\n/categoria/laptop/ /catalogo/portatili/ 301\n/categoria/console /catalogo/console/ 301\n/categoria/console/ /catalogo/console/ 301\n/categoria/monitor /catalogo/monitor/ 301\n/categoria/monitor/ /catalogo/monitor/ 301\n/categoria/robot /catalogo/aspirapolvere/ 301\n/categoria/robot/ /catalogo/aspirapolvere/ 301\n/categoria/scopa /catalogo/aspirapolvere/ 301\n/categoria/scopa/ /catalogo/aspirapolvere/ 301\n/aiuto/:k/ /guide/:k/ 301\n/aiuto/:k /guide/:k/ 301\n"+(pages.some(x=>x.u==="/migliori-sotto/200/")?"":"/migliori-sotto/200 /migliori-sotto/300/ 301\n/migliori-sotto/200/ /migliori-sotto/300/ 301\n")+"/scheda/:k/ /prodotto/:k/ 301\n/scheda/:k /prodotto/:k/ 301\n"+confrontiInvertiti(pages));
  const today=new Date().toISOString().slice(0,10);
  // sitemap divise per tipo; lastmod solo quando è una data vera (prezzi per le schede A, modifica per le guide)
  const pagg=(PZ.agg||"").slice(0,10),U=x=>{const lm=x.liv==="A"?pagg:/^\/(guide|come-scegliere)\//.test(x.u)?(GD[x.u==="/guide/"?"_test":x.u.split("/")[2]]||""):"";return `<url><loc>${CFG.site}${x.u}</loc>${lm?`<lastmod>${lm}</lastmod>`:""}${x.liv==="A"?"<priority>0.9</priority>":""}</url>`};
- const ok=pages.filter(x=>!/^\/(profilo|scan)\/$/.test(x.u)&&x.liv!=="C"),grp={prodotti:ok.filter(x=>x.id),categorie:ok.filter(x=>/^\/(catalogo|categoria|categorie|marche|marca|migliori|offerte|confronti-popolari|schede-tecniche)\//.test(x.u)),guide:ok.filter(x=>/^\/guide\//.test(x.u))};
+ // 27/12: le lingue restano sul sito ma fuori dalla sitemap principale, finché l'italiano non riprende (per rimetterle: aggiungere "lingue" all'elenco sotto)
+ const ok=pages.filter(x=>!/^\/(profilo|scan)\/$/.test(x.u)&&x.liv!=="C"&&!x.canon),grp={prodotti:ok.filter(x=>x.id),categorie:ok.filter(x=>/^\/(catalogo|categoria|categorie|marche|marca|migliori|offerte|confronti-popolari|schede-tecniche)\//.test(x.u)),guide:ok.filter(x=>/^\/guide\//.test(x.u))};
  grp.pagine=ok.filter(x=>!grp.prodotti.includes(x)&&!grp.categorie.includes(x)&&!grp.guide.includes(x));
  for(const f of fs.readdirSync(PUB))if(/^sitemap.*\.xml$/.test(f))fs.rmSync(path.join(PUB,f));
  for(const [k,L] of Object.entries(grp))fs.writeFileSync(path.join(PUB,`sitemap-${k}.xml`),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${L.map(U).join("\n")}\n</urlset>\n`);
@@ -203,7 +231,7 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
  // Il nome non comincia con "sitemap-" apposta: test.js, controllo-live.js e indexnow.py non devono provarli. Da togliere (svuotare il file) quando Google li ha ripassati, verso fine gennaio.
  const VECCHI=EN?[]:(()=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,"seo/vecchi-indirizzi.json"),"utf8"))}catch(e){return[]}})();
  if(VECCHI.length)fs.writeFileSync(path.join(PUB,"vecchi-indirizzi.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${VECCHI.map(u=>`<url><loc>${CFG.site}${u}</loc><lastmod>2026-12-23</lastmod></url>`).join("\n")}\n</urlset>\n`);else fs.rmSync(path.join(PUB,"vecchi-indirizzi.xml"),{force:true});
- fs.writeFileSync(path.join(PUB,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(grp).concat(EN?[]:["lingue"]).map(k=>`<sitemap><loc>${CFG.site}/sitemap-${k}.xml</loc></sitemap>`).join("\n")}${VECCHI.length?`\n<sitemap><loc>${CFG.site}/vecchi-indirizzi.xml</loc></sitemap>`:""}\n</sitemapindex>\n`);
+ fs.writeFileSync(path.join(PUB,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(grp).map(k=>`<sitemap><loc>${CFG.site}/sitemap-${k}.xml</loc></sitemap>`).join("\n")}${VECCHI.length?`\n<sitemap><loc>${CFG.site}/vecchi-indirizzi.xml</loc></sitemap>`:""}\n</sitemapindex>\n`);
  if(!EN)require("child_process").execSync("python3 "+JSON.stringify(path.join(ROOT,"tools/lang/i18n-build.py")),{stdio:"inherit"});   // /en /es /fr /de: dizionari e sitemap
  // controllo: nessuna pagina C o lista vuota in sitemap (blocca la costruzione)
  {const bad=Object.values(grp).flat().filter(x=>x.liv==="C"||x.noidx);console.log("controllo sitemap: pagine C o vuote in sitemap =",bad.length);if(bad.length){console.error("BLOCCO:",bad.slice(0,5).map(x=>x.u));process.exitCode=1}}
