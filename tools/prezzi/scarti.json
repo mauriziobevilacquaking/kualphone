@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-27T01:43:12.879Z",
- "totale_scartati": 28765,
+ "agg": "2026-12-27T04:28:05.319Z",
+ "totale_scartati": 28864,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 154,
-  "eBay | annuncio: venditore con poche recensioni": 19,
-  "eBay | nome: modello diverso": 398,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 6,
-  "eBay | nome: titolo da accessorio/usato": 61,
-  "eBay | nome: marca assente": 13,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 128,
+  "eBay | annuncio: venditore con poche recensioni": 24,
+  "eBay | nome: modello diverso": 459,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 32,
+  "eBay | nome: titolo da accessorio/usato": 76,
+  "eBay | nome: marca assente": 28,
   "Xiaomi IT | non disponibile": 594,
   "Xiaomi IT | nessun prodotto del catalogo": 352,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -16,7 +16,7 @@
   "Honor IT | non disponibile": 112,
   "Honor IT | accessorio o ricambio": 3,
   "LG IT | nessun prodotto del catalogo": 391,
-  "LG IT | non disponibile": 155,
+  "LG IT | non disponibile": 157,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25993,
@@ -34,7 +34,7 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 9,
+  "eBay | verifica: esaurito": 10,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 10,
   "eBay | verifica: spedito dall'estero": 40,
@@ -42,12 +42,13 @@
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: annuncio chiuso": 4,
-  "eBay | verifica: annuncio non trovato (404)": 3,
+  "eBay | verifica: annuncio non trovato (404)": 1,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
@@ -55,8 +56,8 @@
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
@@ -98,32 +99,32 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
   "eBay | nome: modello diverso": [
-   "Oppo Voda A16S Black",
-   "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
-   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO "
+   "NUOVO! SMARTPHONE APPLE IPHONE SE2020 SE 2020 2A GEN (2020) 64GB 128GB 256GB IOS",
+   "Apple iPhone SE (2022) 256GB Starlight iOS Smartphone 4,7 Zoll",
+   "Apple iPhone SE (2020) 128GB – White – Neu & Originalverpackt – OVP",
+   "Apple iPhone SE (2020) – 2. Generation – 64GB – Schwarz – Neu & OVP",
+   "Apple iPhone SE 2020 ✔64GB Weiß✔ohne Vertrag ✔SMARTPHONE ✔NEU & OVP✔Mwst. ausw."
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "Honor Magic6 Lite Dual-SIM Smartphone 256GB Schwarz Midnight Black - NEU & OVP",
-   "PHILIPS 65PUS7800/12 65\"/164 cm QLED 4K Ultra HD Smart TV",
-   "TCL 55P6K 55 Zoll Fernseher 4K UHD Smart TV Wlan Google TV HDR10+ Dolby Audio DE"
+   "Apple iPhone SE 3rd Gen (2022) 5G 64GB/128GB/256GB Ohne Vertrag Smartphone - Neu",
+   "Neu Apple iPhone SE 3rd Gen (2022) 5G 256GB Ohne SIM-Lock Smartphones 4,7 zoll",
+   "Neu Apple iPhone SE 3rd Gen (2022) 128GB 256GB Einzel-SIM Handys - Ohne Vertrag",
+   "Neu & Original Apple iPhone SE 3rd Gen (2022) 5G 128GB 256GB - Netlock Entsperrt",
+   "Neu Versiegelt Apple iPhone SE 2022 (5G) 256GB Ohne SIM-Lock Smartphone,4,7 Zoll"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
-   "Samsung Galaxy S20 ✔128GB ✔5G SM-G981U✔Negro ✔SMARTPHONE ✔NUEVO Y EMBALAJE ORIGINAL",
-   "Nuevo Precintado Samsung Galaxy S20+ Plus (5G) 128GB Móviles Sin Contrato SM-G986U",
-   "PANTALLA LCD MARCO ORIGINAL SAMSUNG S20 SM-G980 G981 PANTALLA TÁCTIL GRIS",
-   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO"
+   "OPPO Reno16 F 6,57″ – 256 GB – Purple Black – 5G – Alimentatore non incluso",
+   "DISPLAY LCD FRAME NERO ORIGINALE OEM OPPO RENO 6 5G PEQM00 CPH2251 TOUCH SCHERMO",
+   "PANTALLA LCD MARCO AZUL ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
+   "PANTALLA LCD MARCO GRIS ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
+   "PANTALLA LCD MARCO AZUL ORIGINAL PARA OPPO RENO 6 5G PEQM00 CPH2251 PANTALLA TÁCTIL"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128 GB edición Enterprise, práctico",
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "48 OLED EVO AI G6S 4K UHD WEBOS26",
-   "40 FHD TV SMART TITAN OS"
+   ", Außendislay Komplett-Set für Razr 40 Ultra",
+   "TV OLED Smart 4K Philips 55OLED761 Ambilight",
+   "55 UHD OLED 4K TV SMART AMB TITAN"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -276,8 +277,8 @@
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
-   "XIAOMI Smart Band 10 Ceramic Edition (Sport Tracker), 1.72\" AMOLED Display, auto",
-   "ASUS ROG Strix XG49VQ Monitor PC 124,5 cm (49\") 3840 x 1080 Pixel UltraWide F..."
+   "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE",
+   "XIAOMI Smart Band 10 Ceramic Edition (Sport Tracker), 1.72\" AMOLED Display, auto"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -320,8 +321,6 @@
    "Original 108MP Rückfahrkamera Modul für Samsung SM-G988 Galaxy S20 Ultra 5G"
   ],
   "eBay | verifica: annuncio non trovato (404)": [
-   "Samsung Galaxy Watch Ultra L705 (2025) 47mm LTE, Titanium White - Nuovo",
-   "Smartwatch Samsung Galaxy Watch 8 L320 40mm BT Silver Argento - Nuovo",
    "Amazfit Active 3 Premium 45mm Smartwatch GPS Running, AMOLED 1,32” - Argento"
   ],
   "eBay | verifica: altra versione (play)": [
@@ -344,6 +343,7 @@
    "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V",
    "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
   ],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
    "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
@@ -371,8 +371,10 @@
   "Mediaworld | controllo finale: altra serie (reno 16)": [
    "Oppo Reno16 FS 5G, 512 GB, White"
   ],
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "AliExpress | controllo finale: ricambio, non il prodotto": [
+   "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
+  ],
   "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": [],
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": [
    "Motorola edge plus edge 70 plus 17,2 cm (6.78\") Doppia SIM Android 16.0 5G USB t"
