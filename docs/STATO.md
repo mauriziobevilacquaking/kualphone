@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 27/12 ore 1 – Video "sfida" tra due telefoni, senza persone
+- `social/video/sfida/`: `python3 sfida.py prova` (anteprima in /tmp/prova.jpg), `python3 sfida.py monta uscita.mp4` (32 s, 1080x1920). Dati in `sfida.json`; foto scontornate `a.png` e `b.png`; `pagina.jpg` = schermata della pagina di confronto. Cambiando telefono: rifare foto, schermata e `RECT` (posizione dello schermo nella foto).
+- `musica.py`: musica originale a 128 battiti, sfondo sincronizzato. Se si mette sopra un'altra canzone il tempo non coincide.
+- Primo video: Galaxy S26 Ultra contro Xiaomi 17T Pro (3 a 5), prezzi del 26/12. Prima di rifarlo rileggere i prezzi. Le foto si prendono con il browser: dalla shell i siti delle immagini sono bloccati.
+
 ## 26/12 ore 13:30 – Correzioni dopo il controllo SearchFit SEO
 - **Titoli**: l'app sostituiva all'apertura il titolo preparato per Google con "<nome> – KualPhone" (telefoni, confronti, guide, liste). Ora il titolo della pagina resta (`T0` in `src/router.js`). Provato su 28 pagine: uguale prima e dopo l'apertura.
 - **Modelli simili** (`simBox` in `src/prototipo.html`): fino a 6 collegamenti in ogni scheda. Prima 5.274 schede su 6.109 ricevevano un solo collegamento. Usa le liste già scaricate; per le schede d'archivio `data/schede-<cat>.json`.
