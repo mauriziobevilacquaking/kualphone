@@ -1,25 +1,25 @@
 {
- "agg": "2026-12-27T10:17:14.267Z",
- "totale_scartati": 28875,
+ "agg": "2026-12-27T13:33:46.288Z",
+ "totale_scartati": 28942,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 112,
-  "eBay | annuncio: venditore con poche recensioni": 16,
-  "eBay | nome: modello diverso": 492,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 34,
-  "eBay | nome: titolo da accessorio/usato": 58,
-  "eBay | nome: marca assente": 32,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 207,
+  "eBay | annuncio: venditore con poche recensioni": 30,
+  "eBay | nome: modello diverso": 482,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 38,
+  "eBay | nome: titolo da accessorio/usato": 105,
+  "eBay | nome: marca assente": 37,
   "Xiaomi IT | non disponibile": 593,
-  "Xiaomi IT | nessun prodotto del catalogo": 352,
+  "Xiaomi IT | nessun prodotto del catalogo": 351,
   "Xiaomi IT | accessorio o ricambio": 142,
-  "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
-  "Honor IT | nessun prodotto del catalogo": 102,
-  "Honor IT | non disponibile": 112,
+  "Xiaomi IT | prezzo troppo basso (accessorio?)": 12,
+  "Honor IT | nessun prodotto del catalogo": 101,
+  "Honor IT | non disponibile": 113,
   "Honor IT | accessorio o ricambio": 3,
   "LG IT | nessun prodotto del catalogo": 392,
   "LG IT | non disponibile": 156,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
-  "GSMnet IT | negozio di accessori": 25993,
+  "GSMnet IT | negozio di accessori": 25903,
   "Kelkoo | ricambio o usato": 23,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
@@ -34,7 +34,7 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 9,
+  "eBay | verifica: esaurito": 10,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 11,
   "eBay | verifica: spedito dall'estero": 40,
@@ -42,7 +42,6 @@
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: annuncio chiuso": 4,
-  "eBay | verifica: annuncio non trovato (404)": 1,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
@@ -52,6 +51,7 @@
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "LG | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
@@ -64,7 +64,6 @@
   "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
-  "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione 5G 256 GB, la scheda è la Wi-Fi 512 GB": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
@@ -93,9 +92,7 @@
   "eBay | controllo finale: bloccato: Galaxy Note20 5G \"nuovo\" a 232 €: prezzo da ricondizionato, ": 2,
   "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": 1,
   "eBay | controllo finale: bloccato: iPhone 13 ricondizionato (grado A), non nuovo": 1,
-  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
-  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
+  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -121,24 +118,24 @@
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
-   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag",
-   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones",
-   "Neu Samsung Galaxy S25+ Plus 12+256GB Ohne SIM-Lock Smartphone - Ohne Vertrag"
+   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
+   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
+   "8806097201540 Smartfon GALAXY S25 5G 12/256GB DS Enterprise Edition Srebrny Sams",
+   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
-   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
-   "Motorola Edge 70 Pro 5G 256GB Marble Lily White Unlocked Global Version 50MP AI",
-   "Motorola Edge 70 Pro+ 12GB RAM Factory Unlocked Dual SIM Global Version Coffee"
+   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
+   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO",
+   "Nuevo Precintado Samsung Galaxy S20+ Plus (5G) 128GB Móviles Sin Contrato SM-G986U",
+   "Samsung Galaxy S20 ✔128GB ✔5G SM-G981U✔Negro ✔SMARTPHONE ✔NUEVO Y EMBALAJE ORIGINAL",
+   "DISPLAY LCD FRAME ORIGINALE SAMSUNG GALAXY S20+ PLUS SM-G985 G986 5G TOUCH NERO"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128GB Enterprise Edition, Handy",
-   "GALAXY Z FLIP7 FE 8+128GB BLACK",
-   "GALAXY Z FLIP7 12+512GB BLACK",
-   "GALAXY Z FLIP7 12+256GB BLACK EE"
+   "Neu Versiegelt Galaxy S24+ Plus (5G) Smartphone 256/512GB+12GB RAM Ohne Vertrag",
+   "43 QNED MINILED AI 70B 4K UHD PLAT",
+   "75 QNED MINILED AI 70B 4K UHD PLAT",
+   "Smart TV QNED AI MINILED 4K 65\" 65QNED70B6C"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -163,10 +160,10 @@
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
+   "Xiaomi TV Box S (3rd Gen) EU",
    "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones Black",
-   "Xiaomi Type-C Earphones White"
+   "Xiaomi Type-C Earphones Black"
   ],
   "Honor IT | nessun prodotto del catalogo": [
    "HONOR Magic V2 16GB+512GB Purple Dual Card",
@@ -216,11 +213,11 @@
    "Frigorifero Multidoor | Classe E, 600L | Total No Frost, Cassetto Fresh Switch, Ripiani in"
   ],
   "GSMnet IT | negozio di accessori": [
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Rossa",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Verde Scuro",
-   "Custodia per Oppo Reno15 FS / Reno15 F, Techsuit, Magskin Book, Nera",
-   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola"
+   "Custodia per Oppo Reno15 FS / Reno15 F, Techsuit, Magskin Book, Nera"
   ],
   "Kelkoo | ricambio o usato": [
    "Amazfit Bip 6 Black 5 cm (1.97'') AMOLED Digitale 390 x 450 Pixel Touch screen Nero GPS (s",
@@ -291,7 +288,7 @@
    "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE",
-   "XIAOMI Smart Band 10 Ceramic Edition (Sport Tracker), 1.72\" AMOLED Display, auto"
+   "Jabra Engage 50 II Auricolare Cablato A Padiglione Ufficio USB tipo-C Nero"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -333,9 +330,6 @@
    "Original 50MP Ultraweitwinkel Kamera Modul für Oppo Find X5",
    "Original 108MP Rückfahrkamera Modul für Samsung SM-G988 Galaxy S20 Ultra 5G"
   ],
-  "eBay | verifica: annuncio non trovato (404)": [
-   "Amazfit Active 3 Premium 45mm Smartwatch GPS Running, AMOLED 1,32” - Argento"
-  ],
   "eBay | verifica: altra versione (play)": [
    "Xiaomi Redmi Buds 6 Play, In-ear Auricolari Wireless, 7.5h+36h Durata, Blu"
   ],
@@ -354,7 +348,7 @@
    "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
    "Indesit Lavatrice da incasso BI WMIL 71252 EU N - BI WMIL 71252 EU N",
    "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
-   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V"
+   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
@@ -371,6 +365,13 @@
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
    "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL"
+  ],
+  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung s65uc 34\" va monitor, 3440 x 1440 uwqhd, 100hz, 5ms",
+   "Samsung 34\" led - viewfinity s50c s34c500gau",
+   "Philips 75bfl2214/12 75\" display",
+   "Philips 43bfl2214 digital signage tv display 108 cm 43 \" (4k uhd, 3...",
+   "Samsung odyssey s32bg750n 81cm (32\") 4kuhd curved monitor hdmi/dp/u..."
   ],
   "LG | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "TV 65 pollici LG Mini RGB evo AI MRGB87 4K Smart TV 2026 - 65MRGB87B6B | LG IT"
@@ -403,9 +404,6 @@
   ],
   "AliExpress | controllo finale: nome della scheda troppo generico": [
    "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
-  ],
-  "eBay | controllo finale: bloccato: Lenovo Tab One 8,7\", modello diverso da Lenovo Tab": [
-   "Lenovo Tab One Mediatek 64 GB 8.7\" 4 GB Wi-Fi 5 (802.11ac) Android 14 Grigio"
   ],
   "eBay | controllo finale: bloccato su questa scheda: versione 5G 256 GB, la scheda è la Wi-Fi 512 GB": [
    "Samsung Galaxy Tab S11 Ultra 5G 256 GB 14.6\" 12 GB Wi-Fi 6 (802.11ax) Grigio"
@@ -495,8 +493,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": [
    "LG NanoCell AI 55NANO81A6A TV Serie NANO81 55'' 4K, α7 Gen8, HDR10, 20W, 3 HDMI"
-  ],
-  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
+  ]
  }
 }
