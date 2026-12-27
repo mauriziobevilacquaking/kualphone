@@ -35,18 +35,22 @@ I 14 clic Kelkoo del 24/12 non passano dal nostro contatore, che in prova funzio
 
 Letti il 26/12 alle 11:44: SITO 104 clic in 30 giorni (Amazon 62, eBay 23, Kelkoo 7, AliExpress 6, Awin 6). Awin mese 18 clic, 0 vendite. Kelkoo 25/12: 24 clic, 1 pagato; mese 49 clic, 7 pagati, 0 vendite, 0,36 €. Google (Windsor, ultimo giorno disponibile 24/12): dal 17 al 24/12 2 clic e 93 visualizzazioni; pagine `/come-scegliere/` ancora 0 visualizzazioni.
 
+Letti il 27/12 alle 11:45: SITO 105 clic in 30 giorni (Amazon 62, eBay 23, AliExpress 7, Kelkoo 7, Awin 6), 1 il 26/12. Awin mese 18 clic, 0 vendite. Kelkoo 26/12: 27 clic, 0 pagati; mese 76 clic, 7 pagati, 0 vendite, 0,36 €. Google (Windsor, fino al 25/12): 66 clic in tutto dall'11/12, 3.610 visualizzazioni; dal 17 al 25/12 2 clic e 98 visualizzazioni. Pagine `/come-scegliere/` ancora 0 visualizzazioni.
+
 | Giorno | Visite Google | Clic ai negozi | Vendite | Pagina del giorno |
 |---|---|---|---|---|
 | 22/12 | circa 1 | 4 | 0 (eBay, Kelkoo) | |
 | 23/12 | non ancora disponibile | 4 | 0 (eBay, Kelkoo) | 17 pagine "Quale comprare" |
 | 24/12 | 0 | 0 | Awin 0, Kelkoo 0 (mese); eBay e Amazon non letti | saldi, TV 75 pollici, Galaxy Z Flip8 o Flip7, Redmi 17 o Redmi Note 17 |
-| 25/12 | non ancora disponibile | 4 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Moto G57, G67 o G77 |
-| 26/12 (fino alle 11:44) | non ancora disponibile | 0 (non ancora segnati) | non letto | Friggitrice ad aria Philips da 4, 6, 7 o 9 litri |
+| 25/12 | 0 | 4 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Moto G57, G67 o G77 |
+| 26/12 | non ancora disponibile | 1 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Friggitrice ad aria Philips da 4, 6, 7 o 9 litri |
+| 27/12 (scritto alle 12) | non ancora disponibile | giorno in corso | giorno in corso | Macchina caffè De'Longhi: Stilosa, Dedica o Icona |
 
 ## Temi suggeriti per le prossime pagine (25/12)
 Dalle ricerche più frequenti su Trovaprezzi (pagina senza data) e dai clic idealo ottobre-novembre. Il primo senza pagina nostra è il Moto G57:
 1. (FATTO il 25/12) Moto G57, G67 o G77. 2. (COPERTO il 26/12 da `/confronto/moto-g05-vs-moto-g06/`: non fare una seconda pagina) Moto G05 o G06. 3. Pixel 10a, solo se ha prezzi in almeno 2 negozi.
 4. (FATTO il 26/12) Friggitrici ad aria Philips: scelte perché "philips na221/00 serie 2000" aveva 19 visualizzazioni in posizione 10. I telefoni di oggi hanno ormai i confronti: per le prossime pagine meglio elettrodomestici e TV con ricerche vere in Search Console.
+5. (FATTO il 27/12) De'Longhi Stilosa, Dedica o Icona: "macchina caffè stilosa" e simili, 10 visualizzazioni in posizione 20 sulla scheda Stilosa. Altri temi con ricerche vere e prezzo in più negozi: soundbar JBL Bar 2.0 (posizione 10), TV Philips 32 pollici 32PHS5500 (posizione 11), De'Longhi Magnifica S (posizione 26).
 Già coperti: iPhone 17, 18 Pro/Pro Max, Galaxy S26, A57 (con A27), Redmi Note 17, Honor Magic8 Lite.
 
 ## Perché non vende

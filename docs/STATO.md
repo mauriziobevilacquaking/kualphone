@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 27/12 ore 12 – Pagina del giorno: De'Longhi Stilosa, Dedica o Icona (compito automatico)
+- Nuova `/come-scegliere/macchina-caffe-delonghi-stilosa-dedica-o-icona/` (EC235, EC685, ECOV311), collegata da `/guide/caffe/` e dalle tre schede.
+- Scelta da Search Console: ricerche "stilosa", "icona", "macchina caffè De Longhi" tra il 13° e il 25° posto, con prezzo in 3-4 negozi.
+- Dati dalle nostre schede, confrontati con delonghi.com, Unieuro, Mediaworld e il libretto Icona. Misure Icona da delonghi.com (25,5 x 29 cm): nella nostra scheda larghezza e profondità sono scambiate. Filtri Stilosa: 3 per De'Longhi, 2 per Mediaworld (scritto il dato De'Longhi).
+
 ## 27/12 mattina – Correzioni SEO approvate da Maurizio (controllo SearchFit)
 - **Schede senza prezzo**: quelle mai viste su Google (non in `tools/seo/gsc-viste.json`), senza prezzo da 21 giorni e senza ricondizionato sono `noindex` e fuori sitemap; restano sul sito. In sitemap da 6.106 a circa 3.040 schede. Regola in `livello()` di `tools/prerender.js`, con scritto come tornare indietro. L'archivio `/schede-tecniche/` elenca solo quelle rimaste (da 4.666 a circa 1.590).
 - **Doppioni**: 9 telefoni avevano `/telefono/` e `/prodotto/`. La scheda `/prodotto/` ora indica `/telefono/` come pagina originale (canonical) ed esce dalla sitemap. Nessun indirizzo cambiato.
