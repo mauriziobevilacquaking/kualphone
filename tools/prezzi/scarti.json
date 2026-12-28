@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-28T18:19:43.776Z",
- "totale_scartati": 28738,
+ "agg": "2026-12-28T19:33:13.582Z",
+ "totale_scartati": 28185,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 99,
-  "eBay | annuncio: venditore con poche recensioni": 56,
-  "eBay | nome: titolo da accessorio/usato": 345,
-  "eBay | nome: modello diverso": 518,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 39,
-  "eBay | nome: marca assente": 22,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 73,
+  "eBay | annuncio: venditore con poche recensioni": 20,
+  "eBay | nome: modello diverso": 224,
+  "eBay | nome: titolo da accessorio/usato": 111,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 80,
+  "eBay | nome: marca assente": 5,
   "Xiaomi IT | non disponibile": 603,
   "Xiaomi IT | nessun prodotto del catalogo": 346,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -25,8 +25,8 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 39,
-  "AliExpress | controllo finale: non è il prodotto": 1,
+  "eBay | controllo finale: non è il prodotto": 40,
+  "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
   "LG | controllo finale: non è il prodotto": 3,
@@ -34,13 +34,13 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 18,
-  "eBay | verifica: esaurito": 16,
+  "eBay | verifica: annuncio chiuso": 19,
+  "eBay | verifica: esaurito": 20,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 11,
-  "eBay | verifica: spedito dall'estero": 35,
+  "eBay | verifica: annuncio non trovato (404)": 7,
+  "eBay | verifica: spedito dall'estero": 34,
   "eBay | verifica: nome della scheda troppo generico": 4,
-  "eBay | verifica: annuncio non trovato (404)": 1,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra versione (play)": 1,
@@ -51,9 +51,9 @@
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "AliExpress | controllo finale: altra serie (honor 400)": 1,
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
-  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
@@ -61,6 +61,7 @@
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
+  "Eprice | controllo finale: bloccato su questa scheda: è la versione 8/256 GB, la scheda è la 12/512 GB": 1,
   "eBay | controllo finale: bloccato su questa scheda: è un Galaxy A17 4G, non questo modello (6,5\" 5G)": 1,
   "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione Enterprise Edition, ha una scheda a parte": 1,
@@ -91,15 +92,14 @@
   "eBay | controllo finale: bloccato: Galaxy Z Flip3 \"nuovo\" a 228 €: prezzo da ricondizionato, no": 1,
   "eBay | controllo finale: bloccato: Galaxy Note20 5G \"nuovo\" a 232 €: prezzo da ricondizionato, ": 2,
   "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": 1,
-  "eBay | controllo finale: bloccato: iPhone 13 ricondizionato (grado A), non nuovo": 1,
   "Honor | controllo finale: bloccato: modello vecchio: non è più tra i prodotti in vendita sullo S": 34,
   "eBay | controllo finale: bloccato su questa scheda: è un monitor professionale LG 55UM5N, non il telev": 1,
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
   "eBay | controllo finale: bloccato: ricambio display con cornice, non il telefono": 1,
   "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": 1,
+  "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1,
   "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
   "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Eprice | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
  },
  "esempi": {
@@ -117,33 +117,33 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "LCD APPLE IPHONE 15 PRO MAX NERO (SOFT OLED 120Hz) AUTODIAGNOSTICABILE",
-   "LCD APPLE IPHONE 15 PRO MAX ORIGINALE SERVICE-PACK",
-   "LCD APPLE IPHONE 15 PRO MAX NERO (SOFT OLED)",
-   "ORIGINAL GENERALÜBERHOLTES LCD DISPLAY TOUCHSCREEN APPLE IPHONE 15 PRO MAX KEIN FEHLER",
-   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir"
-  ],
   "eBay | nome: modello diverso": [
-   "Apple iPhone 15 Pro Max 6,7\" Retina 256GB Titan Natur Smartphone 2023 Neu OVP",
-   "Apple iPhone 13 Pro Max 128GB Graphite iOS Smartphone 6,7 Zoll",
-   "OEM iPhone 15 / 15 Pro /Max | 16 Pro Max | 16 Pro/ Backcover Gehäuse Vormontiert",
-   "Apple iPhone 13 Pro Max 512GB Sierrablau - Neu in OVP",
-   "Apple iPhone 13 Pro Max 128GB Silber"
+   "Oppo Voda A16S Black",
+   "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
+   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO "
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
+   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
+   "Samsung Galaxy S20 ✔128GB ✔5G SM-G981U✔Negro ✔SMARTPHONE ✔NUEVO Y EMBALAJE ORIGINAL",
+   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO",
+   "Nuevo Precintado Samsung Galaxy S20+ Plus (5G) 128GB Móviles Sin Contrato SM-G986U"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Neu Apple iPhone 15 Pro Max (5G) 512GB 256GB ohne SIM-Lock Smartphones 6,7 Zoll",
-   "Neu Apple iPhone 15 Pro Max 5G 8GB+256GB Smartphone Ohne Vertrag Dual SIM Handy",
-   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
-   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag",
-   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones"
+   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
+   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
+   "8806097201540 Smartfon GALAXY S25 5G 12/256GB DS Enterprise Edition Srebrny Sams",
+   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
+   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128GB Enterprise Edition, Handy",
    "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
-   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir",
-   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE"
+   "SMARTPHONE DOPPIA SIM 6.72\" ANDROID 15 4G 4GB RAM 128GB STORAGE 5200MAH MOTO G15",
+   "E27M G4 QHD USB-C Conferencing Monitor, 68,6 cm (27 pollici), 2560 x 1440 pixel,",
+   "27B31H Monitor Full HD da 27 pollici 120 Hz sincronizzazione adattiva dell"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -232,7 +232,7 @@
    "Amazfit ACTIVE EDGE 3,35 cm (1.32'') TFT 46 mm Digitale 360 x 360 Pixel Touch screen Nero ",
    "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
    "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
-   "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
+   "Canon EOS R6 Mark II - Impugnatura per Batteria BG-R20 - Full Frame - 24 Megapixel - ISO f"
   ],
   "Kelkoo | manca la versione (lite)": [
    "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
@@ -260,7 +260,8 @@
    "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB"
   ],
   "AliExpress | controllo finale: non è il prodotto": [
-   "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d"
+   "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
+   "POCO F8 Ultra Snapdragon 8 Elite Gen 5 6500mAh 6.9\" 120Hz Display AMOLED POCO Hyper RGB co"
   ],
   "Xiaomi | controllo finale: non è il prodotto": [
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
@@ -303,8 +304,8 @@
    "Xiaomi 17T Pro 5G Dual SIM 12GB RAM 512GB NUOVO 24 MESI DI GARANZIA",
    "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE",
    "Apple iPhone 17 Pro 256GB Arancione Cosmic Orange Nuovo Smartphone 5G",
-   "SAMSUNG GALAXY A27 5G 6+128GB 6.7\" BLACK NUOVO 24 MESI DI GARANZIA",
-   "Samsung Galaxy Z Fold8 F971B 5G 256GB 12GB RAM Lavender - Nuovo"
+   "Samsung Galaxy S25 Ultra 512GB Memoria 12GB Ram Display 6.9\" 5G 50MP Silver Blue",
+   "SAMSUNG GALAXY A27 5G 6+128GB 6.7\" BLACK NUOVO 24 MESI DI GARANZIA"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -319,6 +320,13 @@
    "Original Display komplett für Motorola Edge 20 (Service Pack)",
    "Display für Motorola Edge 40 Pro, Moto X40 mit Rahmen Blau OEM"
   ],
+  "eBay | verifica: annuncio non trovato (404)": [
+   "APPLE iPHONE 11 PRO DUAL SIM 5.8\" 64GB ITALIA ARGENTO",
+   "Samsung Galaxy Z Fold7 Smartphone AI, RAM 12GB, 256GB, Display 6,5\"/8\", Camera",
+   "Motorola razr 70 (8/256GB, Doppia camera 50MP, Display interno FHD+ 6.9\" 120Hz",
+   "SAMSUNG F956 GALAXY Z FOLD6 5G DUAL SIM 7.6\" OCTA CORE 1TB RAM 12GB 5G EUROPA SI",
+   "IPHONE 13 128GB NERO RICOND.GRADO A ORIGINALI APPLE 1 ANNO GARANZIA"
+  ],
   "eBay | verifica: spedito dall'estero": [
    "Original Ecran Tactile Titane Lunaire Avec Chassis Oppo A6 Pro 5G (ReLife)",
    "MOTOROLA Signature Unlocked PANTONE Martini Olive 256 Go 12 Go RAM",
@@ -331,9 +339,6 @@
    "MOTOROLA G67 5G 4GB RAM 128GB PANTONE NILE DUAL SIM DISPLAY 6,8' GARANZIA ITALIA",
    "OPPO RENO 8 PRO 5G 256GB ANDROID DUAL SIM DISPLAY 6.7\" 8GB RAM BLACK",
    "OPPO 14 5G Reno14 5G 16,7 cm (6.59\") Doppia SIM Android 15 USB tipo-C 12 GB"
-  ],
-  "eBay | verifica: annuncio non trovato (404)": [
-   "Motorola razr 70 (8/256GB, Doppia camera 50MP, Display interno FHD+ 6.9\" 120Hz"
   ],
   "eBay | verifica: versione 5G, non 4G": [
    "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia",
@@ -377,18 +382,19 @@
   "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung ASCIUGAT.DV90DG6845LB/U3 9KG NERA(A)Nera,"
   ],
-  "AliExpress | controllo finale: altra serie (honor 400)": [
-   "Versione UE dello smartphone HONOR 400 5G, Snapdragon 7 Gen 3, fotocamera AI da 200 MP, di"
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
+   "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL"
   ],
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung s65uc 34\" va monitor, 3440 x 1440 uwqhd, 100hz, 5ms",
    "Samsung 34\" led - viewfinity s50c s34c500gau",
    "Philips 75bfl2214/12 75\" display",
    "Philips 43bfl2214 digital signage tv display 108 cm 43 \" (4k uhd, 3...",
-   "Samsung odyssey s32bg750n 81cm (32\") 4kuhd curved monitor hdmi/dp/u...",
-   "Samsung s65uc 34\" va monitor, 3440 x 1440 uwqhd, 100hz, 5ms"
+   "Samsung odyssey s32bg750n 81cm (32\") 4kuhd curved monitor hdmi/dp/u..."
   ],
-  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL"
+  "AliExpress | controllo finale: altra serie (honor 400)": [
+   "Versione UE dello smartphone HONOR 400 5G, Snapdragon 7 Gen 3, fotocamera AI da 200 MP, di"
   ],
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
@@ -406,6 +412,9 @@
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: ricambio, non il prodotto": [
    "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
+  ],
+  "Eprice | controllo finale: bloccato su questa scheda: è la versione 8/256 GB, la scheda è la 12/512 GB": [
+   "Motorola - Edge 60 Pro 5G 256GB 8GB Ram Display 6.67' pOLED (1220x2712) 120Hz Main Camera "
   ],
   "eBay | controllo finale: bloccato su questa scheda: è un Galaxy A17 4G, non questo modello (6,5\" 5G)": [
    "SAMSUNG GALAXY A17 4G 4GB RAM 128GB DUAL SIM ANDROID 15 AMOLED 6.7 BLU ITALIA"
@@ -498,9 +507,6 @@
   "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": [
    "New Samsung Galaxy Z Fold3 5G SM-F926B 256GB/512GB Smartphone Ohne Simlock Handy"
   ],
-  "eBay | controllo finale: bloccato: iPhone 13 ricondizionato (grado A), non nuovo": [
-   "IPHONE 13 128GB NERO RICOND.GRADO A ORIGINALI APPLE 1 ANNO GARANZIA"
-  ],
   "Honor | controllo finale: bloccato: modello vecchio: non è più tra i prodotti in vendita sullo S": [
    "HONOR 90 Lite 8GB+256GB Midnight Black",
    "HONOR 90 12GB+512GB Midnight Black",
@@ -520,9 +526,11 @@
   "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": [
    "Motorola Moto Watch Fit Trekking Green Smartwatch 1,9 Zoll"
   ],
+  "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": [
+   "Samsung Odyssey Monitor Gaming G5 - G55C da 32'' QHD Curvo"
+  ],
   "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
   "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
-  "Eprice | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
   "Mediaworld | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
  }
 }

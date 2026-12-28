@@ -85,8 +85,8 @@
 <url><loc>https://kualphone.com/marca/sbs/</loc></url>
 <url><loc>https://kualphone.com/marca/msi/</loc></url>
 <url><loc>https://kualphone.com/marca/gorenje/</loc></url>
-<url><loc>https://kualphone.com/marca/tcl/</loc></url>
 <url><loc>https://kualphone.com/marca/panasonic/</loc></url>
+<url><loc>https://kualphone.com/marca/tcl/</loc></url>
 <url><loc>https://kualphone.com/marca/exquisit/</loc></url>
 <url><loc>https://kualphone.com/marca/hp/</loc></url>
 <url><loc>https://kualphone.com/marca/whirlpool/</loc></url>
@@ -224,7 +224,6 @@
 <url><loc>https://kualphone.com/marca/makita/</loc></url>
 <url><loc>https://kualphone.com/marca/bialetti/</loc></url>
 <url><loc>https://kualphone.com/marca/laifen/</loc></url>
-<url><loc>https://kualphone.com/marca/emporia/</loc></url>
 <url><loc>https://kualphone.com/marca/zte/</loc></url>
 <url><loc>https://kualphone.com/marca/meliconi/</loc></url>
 <url><loc>https://kualphone.com/marca/teka/</loc></url>
@@ -234,6 +233,7 @@
 <url><loc>https://kualphone.com/marca/beurer/</loc></url>
 <url><loc>https://kualphone.com/marca/foreo/</loc></url>
 <url><loc>https://kualphone.com/marca/kef/</loc></url>
+<url><loc>https://kualphone.com/marca/emporia/</loc></url>
 <url><loc>https://kualphone.com/marca/smart-tech/</loc></url>
 <url><loc>https://kualphone.com/marca/strong/</loc></url>
 <url><loc>https://kualphone.com/marca/proline/</loc></url>
@@ -404,6 +404,7 @@
 <url><loc>https://kualphone.com/catalogo/monitor--25/</loc></url>
 <url><loc>https://kualphone.com/catalogo/monitor--26/</loc></url>
 <url><loc>https://kualphone.com/catalogo/monitor--27/</loc></url>
+<url><loc>https://kualphone.com/catalogo/monitor--28/</loc></url>
 <url><loc>https://kualphone.com/migliori/monitor/</loc></url>
 <url><loc>https://kualphone.com/offerte/monitor/</loc></url>
 <url><loc>https://kualphone.com/offerte/console/</loc></url>
@@ -662,12 +663,12 @@
 <url><loc>https://kualphone.com/categoria/buds--sony-wf-1000xm5/</loc></url>
 <url><loc>https://kualphone.com/categoria/friggitrice--ninja-foodi-dual-zone-af300eu/</loc></url>
 <url><loc>https://kualphone.com/categoria/buds--apple-airpods-pro-2/</loc></url>
-<url><loc>https://kualphone.com/categoria/monitor--asus-proart-pa278cv/</loc></url>
 <url><loc>https://kualphone.com/categoria/friggitrice--philips-airfryer-serie-3000-xl/</loc></url>
 <url><loc>https://kualphone.com/categoria/scopa--xiaomi-vacuum-cleaner-g20/</loc></url>
 <url><loc>https://kualphone.com/categoria/watch--huawei-watch-gt-5/</loc></url>
 <url><loc>https://kualphone.com/categoria/stampa--bambu-lab-a1-mini/</loc></url>
 <url><loc>https://kualphone.com/categoria/watch--samsung-galaxy-watch7/</loc></url>
+<url><loc>https://kualphone.com/categoria/monitor--lg-ultragear-27gr75q/</loc></url>
 <url><loc>https://kualphone.com/categoria/casse--bose-soundlink-flex/</loc></url>
 <url><loc>https://kualphone.com/categoria/casse--jbl-flip-6/</loc></url>
 <url><loc>https://kualphone.com/categoria/casse--anker-soundcore-motion-300/</loc></url>
@@ -734,9 +735,9 @@
 <url><loc>https://kualphone.com/categoria/robot--dreame-l10s-ultra/</loc></url>
 <url><loc>https://kualphone.com/categoria/robot--roborock-q7-max/</loc></url>
 <url><loc>https://kualphone.com/categoria/robot--irobot-roomba-combo-i5/</loc></url>
+<url><loc>https://kualphone.com/categoria/monitor--asus-proart-pa278cv/</loc></url>
 <url><loc>https://kualphone.com/categoria/monitor--xiaomi-g27i/</loc></url>
 <url><loc>https://kualphone.com/categoria/monitor--lg-32un650-4k/</loc></url>
-<url><loc>https://kualphone.com/categoria/monitor--lg-ultragear-27gr75q/</loc></url>
 <url><loc>https://kualphone.com/categoria/monitor--dell-s2725ds/</loc></url>
 <url><loc>https://kualphone.com/categoria/monitor--samsung-odyssey-g5-27/</loc></url>
 <url><loc>https://kualphone.com/categoria/tablet--apple-ipad-air-m3-11/</loc></url>
