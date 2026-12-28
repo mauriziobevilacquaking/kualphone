@@ -24,7 +24,7 @@
 
 ### Proposta, non fatta (grande)
 - 3.944 schede "dai negozi" hanno un solo negozio e dati uguali ad altri siti, ma sono in sitemap. Dopo aver visto l'effetto della regola del 27/12 (letture del 5/1 e 12/1), valutare di tenere su Google solo quelle con almeno 2 negozi.
-- Restano più importanti le citazioni da altri siti: 5 bozze email pronte, si inviano solo con il sì di Maurizio.
+- Restano più importanti le citazioni da altri siti: vedi la nota del 28/12 sulle email ai giornali.
 
 ## 28/12/2026 – Perché Google è crollato: causa corretta
 - Dati Windsor fino al 27/12: dal 17/12 zero o un clic al giorno e 3-21 visualizzazioni; posizione media da 9-10 (13-16/12) a 40-58.
