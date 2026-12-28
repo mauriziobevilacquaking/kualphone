@@ -84,3 +84,4 @@ Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post c
 - Nuovo `public/social/video/stesso-prodotto.mp4` (17 s, musica nostra). Si rifà con `social/video/divario/` cambiando `dati.json`. Regole: stessa versione nei due negozi, prezzi riletti lo stesso giorno, mai il nome del negozio caro.
 - Mandato su Telegram. TikTok, Instagram e Facebook: li pubblica Maurizio (Metricool bloccato fino al 1/1).
 - Attenzione: Motorola Edge 60 Pro 12/512 GB, l'offerta ePrice a 407,99 € era in realtà la 8/256 GB: bloccata.
+- **Stile dei video chiesto da Maurizio (28/12 sera)**: sfondo del sito (viola con le onde), e in OGNI schermata logo, "Confronta i prezzi con KualPhone", "www.KualPhone.com" e "Comparatore di prezzi dei migliori negozi". Già pronto in `social/video/divario/`. Il video uscito su Telegram (messaggio 84) ha ancora lo sfondo verde: non rimandarlo.
