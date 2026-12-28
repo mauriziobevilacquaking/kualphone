@@ -1,5 +1,9 @@
 # KualPhone – stato del progetto
 
+## 28/12/2026 – Pagina del giorno: soundbar JBL
+- Nuova pagina `/come-scegliere/soundbar-jbl-bar-2-0-sb510-sb550-o-bar-2-1/`, collegata dalla guida "Come scegliere una TV" e, da sola, dalle 4 schede. Dati dalle schede tecniche JBL confrontati con le nostre schede; prezzi in 3-4 negozi per modello.
+- Le schede JBL danno la potenza come "max a THD 1%", non RMS come scritto nelle nostre schede; non indicano Atmos, eARC né Wi-Fi (la nostra scheda della Bar 2.1 scrive "Wi-Fi Sì": JBL parla solo di un collegamento senza filo a 5 GHz).
+
 ## 28/12/2026 – Pulizia fatta: su Google solo le schede dei negozi con confronto vero
 - Via libera di Maurizio (28/12: "la responsabilità è tua, prosegui"). Le schede dai negozi con un solo negozio sono `noindex` e fuori sitemap; restano sul sito. In sitemap da 7.406 a 3.479 schede di questo tipo; nessuna di quelle tolte era mai comparsa su Google.
 - Regola unica in `functions/_indice.js` (usata dalla pagina e dalla sitemap), con scritto come tornare indietro. Se una scheda scende da 2 negozi a 1 resta su Google altri 21 giorni (`u2`, scritto da `feed-kelkoo.js`). Eccezione: le S90H, cercate davvero.
