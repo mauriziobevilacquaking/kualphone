@@ -1,20 +1,21 @@
 {
- "agg": "2026-12-28T19:33:13.582Z",
- "totale_scartati": 28185,
+ "agg": "2026-12-28T20:51:02.904Z",
+ "totale_scartati": 28733,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 73,
-  "eBay | annuncio: venditore con poche recensioni": 20,
-  "eBay | nome: modello diverso": 224,
-  "eBay | nome: titolo da accessorio/usato": 111,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 80,
-  "eBay | nome: marca assente": 5,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 105,
+  "eBay | annuncio: venditore con poche recensioni": 40,
+  "eBay | nome: titolo da accessorio/usato": 100,
+  "eBay | nome: modello diverso": 638,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 37,
+  "eBay | nome: marca assente": 67,
+  "eBay | console: edizione o confezione diversa": 76,
   "Xiaomi IT | non disponibile": 603,
   "Xiaomi IT | nessun prodotto del catalogo": 346,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
   "Honor IT | nessun prodotto del catalogo": 53,
-  "Honor IT | non disponibile": 112,
-  "Honor IT | accessorio o ricambio": 3,
+  "Honor IT | non disponibile": 113,
+  "Honor IT | accessorio o ricambio": 2,
   "LG IT | nessun prodotto del catalogo": 161,
   "LG IT | non disponibile": 160,
   "LG IT | senza prezzo": 13,
@@ -34,10 +35,10 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 19,
-  "eBay | verifica: esaurito": 20,
+  "eBay | verifica: annuncio chiuso": 18,
+  "eBay | verifica: esaurito": 21,
   "eBay | verifica: altra serie (redmi)": 4,
-  "eBay | verifica: ricambio, non il prodotto": 11,
+  "eBay | verifica: ricambio, non il prodotto": 10,
   "eBay | verifica: annuncio non trovato (404)": 7,
   "eBay | verifica: spedito dall'estero": 34,
   "eBay | verifica: nome della scheda troppo generico": 4,
@@ -47,7 +48,7 @@
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: altra sigla (g55c)": 1,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
@@ -86,7 +87,6 @@
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 1,
   "eBay | controllo finale: bloccato su questa scheda: è il Galaxy S20+ 4G (SM-G985F), non la versione 5G": 1,
   "eBay | controllo finale: bloccato: iPhone 13 Pro a 436 € da annuncio estero generico: prezzo da": 1,
-  "eBay | controllo finale: bloccato: iPhone 15 Plus a 504 euro da annuncio estero generico: prezz": 1,
   "eBay | controllo finale: bloccato: iPhone 12 Pro Max 'nuovo' a 365 €: prezzo troppo basso, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio estero, mo": 1,
   "eBay | controllo finale: bloccato: Galaxy Z Flip3 \"nuovo\" a 228 €: prezzo da ricondizionato, no": 1,
@@ -99,8 +99,7 @@
   "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1,
   "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Mediaworld | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -112,38 +111,45 @@
   ],
   "eBay | annuncio: venditore con poche recensioni": [
    "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
-  ],
-  "eBay | nome: modello diverso": [
-   "Oppo Voda A16S Black",
-   "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
-   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO "
+   "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom",
+   "Xiaomi G20 Vacuum Cleaner 150w 60 Min. Aspirapolvere",
+   "Apple iPhone 15 Plus - 256GB - Nero (Sbloccato)",
+   "Honor X6B LTE 6,56\"\"90Hz 50MP 6"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
-   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
-   "Samsung Galaxy S20 ✔128GB ✔5G SM-G981U✔Negro ✔SMARTPHONE ✔NUEVO Y EMBALAJE ORIGINAL",
-   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO",
-   "Nuevo Precintado Samsung Galaxy S20+ Plus (5G) 128GB Móviles Sin Contrato SM-G986U"
+   "LCD APPLE IPHONE 15 PLUS ORIGINALE SERVICE-PACK",
+   "ORIGINALES APPLE IPHONE 15 PLUS OLED LCD DISPLAY SERVICE PACK BILDSCHIRM KEIN FEHLER",
+   "Original LCD Display + Touchscreen Schwarz für Apple iPhone 15 Plus",
+   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone"
+  ],
+  "eBay | nome: modello diverso": [
+   "Apple iPhone 14 Plus 256GB 6.7\" Yellow ITA MR6D3QL/A",
+   "Apple iPhone 14 Plus smartphone  Doppia SIM iOS 16 5G",
+   "Neu Apple iPhone 15 Plus 6+128GB/256GB 5G iOS Handys Unlocked Ohne Vertrag 6.7\"",
+   "Neu Apple iPhone 14 Plus (5G) 6+128GB/256GB iOS Ohne Simlock Dual SIM Smartphone",
+   "Neu Apple iPhone 14 Plus 5G 128GB/256GB+6GB iOS Ohne Simlock Dual SIM Smartphone"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
-   "8806097201540 Smartfon GALAXY S25 5G 12/256GB DS Enterprise Edition Srebrny Sams",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams"
+   "Neu Apple iPhone 15 Plus 5G 128GB 256GB Ohne Vertrag Smartphone Handy",
+   "Neu Versiegelt Apple iPhone 15 Plus 256GB 128GB Dual SIM Smartphone,Ohne Vertrag",
+   "Neu Apple iPhone 15 Plus 128/256GB Ohne Vertrag Smartphone Handys Dual SIM 6.7\"",
+   "Neu Apple iPhone 15 Plus (5G) 128GB/256GB ohne SIM-Lock Smartphone,Ohne Vertrag",
+   "Neu Apple iPhone 15 Plus (5G) - 6GB+128GB/256GB - Smartphone Handys Ohne Vertrag"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
-   "SMARTPHONE DOPPIA SIM 6.72\" ANDROID 15 4G 4GB RAM 128GB STORAGE 5200MAH MOTO G15",
-   "E27M G4 QHD USB-C Conferencing Monitor, 68,6 cm (27 pollici), 2560 x 1440 pixel,",
-   "27B31H Monitor Full HD da 27 pollici 120 Hz sincronizzazione adattiva dell"
+   "Galaxy S25 128 GB edición Enterprise, práctico",
+   "LG 27\" 27G850A-B Ultragear Gaming UHD 4K Nano IPS 16:9 Black",
+   "Dis 27 LG 27GS95QX-B.AEU UltraGear Gaming",
+   "LG 27\" 27GX790A-B Ultragear Gaming QHD HDMI DP OLED 16:9"
+  ],
+  "eBay | console: edizione o confezione diversa": [
+   "CONSOLE SONY PLAYSTATION 5 825GB EDIZIONE DIGITALE (E-CHASSIS) 1 CONTROLLER",
+   "Sony Playstation 5 PS5 Digital Edition 825gb Console - NUOVA garanzia Italia",
+   "PlayStation 5 825 GB Digital Edition Sony",
+   "Sony PlayStation 5 PS5 825GB Digital Edition Console Nuova Sigillata",
+   "Sony PlayStation 5 Digital Edition + 2 DualSense 825 GB Wi-Fi Nero, Bianco"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -189,7 +195,6 @@
   ],
   "Honor IT | accessorio o ricambio": [
    "Sostituzione unica entro 12 mesi senza riparazione per HONOR Magic8 Pro",
-   "HONOR CHOICE HONOR Magic8 Pro Case Beige",
    "Pacchetto Early Bird Power Charge per HONOR Magic9 Pro Max (caricatore e coupon)"
   ],
   "LG IT | nessun prodotto del catalogo": [
@@ -315,10 +320,10 @@
   ],
   "eBay | verifica: ricambio, non il prodotto": [
    "S313_NUOVO! SMARTPHONE APPLE IPHONE 12 128GB 5G NERO BLACK IOS (NO SEGNALE SIM)",
-   "Original Display komplett für Motorola Edge 30 (Service Pack). Mit Rahmen",
    "Gehäuse für Apple iPhone 15 Pro mit Kleinteilen Rahmen OEM Farbwahl",
    "Original Display komplett für Motorola Edge 20 (Service Pack)",
-   "Display für Motorola Edge 40 Pro, Moto X40 mit Rahmen Blau OEM"
+   "Display für Motorola Edge 40 Pro, Moto X40 mit Rahmen Blau OEM",
+   "Original Samsung Galaxy S10 Lite G770F Display Service Pack  Bildschirm Schwarz"
   ],
   "eBay | verifica: annuncio non trovato (404)": [
    "APPLE iPHONE 11 PRO DUAL SIM 5.8\" 64GB ITALIA ARGENTO",
@@ -488,9 +493,6 @@
   "eBay | controllo finale: bloccato: iPhone 13 Pro a 436 € da annuncio estero generico: prezzo da": [
    "Versiegelt Neu Apple iPhone 13 Pro 5G 128GB/256GB Smartphone Ohne Vertrag Handys"
   ],
-  "eBay | controllo finale: bloccato: iPhone 15 Plus a 504 euro da annuncio estero generico: prezz": [
-   "Apple iPhone 15 Plus 6GB+128GB/256GB 5G iOS Handys Unlocked Ohne Vertrag 6.7Zoll"
-  ],
   "eBay | controllo finale: bloccato: iPhone 12 Pro Max 'nuovo' a 365 €: prezzo troppo basso, quas": [
    "Neu Apple iPhone 12 Pro Max 128GB/256GB Smartphone Handys Ohne Vertrag 6,7 Zoll"
   ],
@@ -530,7 +532,6 @@
    "Samsung Odyssey Monitor Gaming G5 - G55C da 32'' QHD Curvo"
   ],
   "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
-  "Mediaworld | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
  }
 }
