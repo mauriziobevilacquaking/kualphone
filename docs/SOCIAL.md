@@ -78,3 +78,9 @@ Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post c
 - In uscita a gennaio (20): TikTok 2/1 e 9/1; Reel IG+FB 3/1 e 6/1; IG 8, 13, 19, 25/1; FB 10, 15, 20, 24/1; Pinterest 1, 4, 7, 12, 18, 22/1.
 - 22 vecchi post con prezzi: in bozza (testo "Bozza: prezzo vecchio"). Non riattivarli.
 - `social/genera-piano.js` mette i prezzi nei testi: non usarlo più per post programmati settimane prima.
+
+## 28/12/2026 – Video "Stesso prodotto, prezzi diversi"
+- Numeri letti (Metricool): TikTok 8 video, 1.209 visualizzazioni in tutto (da 71 a 282 l'uno); Instagram 6 reel, 274. Vanno meglio: "Quale prenderesti" (282), prezzo iPhone 17 (257), Scansiona (231), sfida S26 Ultra-17T Pro (118 persone su Instagram). Vanno male gli spot generici "Confronta i prezzi" (6-11 su Instagram). Quindi: prodotti e prezzi precisi, niente spot generici.
+- Nuovo `public/social/video/stesso-prodotto.mp4` (17 s, musica nostra). Si rifà con `social/video/divario/` cambiando `dati.json`. Regole: stessa versione nei due negozi, prezzi riletti lo stesso giorno, mai il nome del negozio caro.
+- Mandato su Telegram. TikTok, Instagram e Facebook: li pubblica Maurizio (Metricool bloccato fino al 1/1).
+- Attenzione: Motorola Edge 60 Pro 12/512 GB, l'offerta ePrice a 407,99 € era in realtà la 8/256 GB: bloccata.

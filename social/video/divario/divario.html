@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,"DejaVu Sans",Arial,sans-serif;color:#fff;background:linear-gradient(160deg,#0a3d31,#0a6b52 45%,#12b886)}
+.s{position:absolute;inset:0;padding:230px 80px 420px;display:flex;flex-direction:column;justify-content:center;opacity:0}
+h1{font-size:108px;line-height:1.05;font-weight:800;letter-spacing:-3px}h2{font-size:76px;line-height:1.1;font-weight:800;letter-spacing:-2px}
+.v{font-size:42px;opacity:.85;margin:14px 0 60px}.r{margin-bottom:44px}.n{font-size:44px;font-weight:600;margin-bottom:12px}
+.b{height:150px;border-radius:26px;display:flex;align-items:center;justify-content:flex-end;padding-right:34px;font-size:74px;font-weight:800;white-space:nowrap}
+.lo{background:#fff;color:#0a6b52}.hi{background:#ff4d8d}.d{font-size:92px;font-weight:800;line-height:1.05;margin-top:30px;letter-spacing:-2px}
+.p{position:absolute;left:80px;right:80px;bottom:300px;font-size:30px;opacity:.8}.u{font-size:112px;font-weight:800;letter-spacing:-4px;margin-top:50px}
+</style><body><script>
+const D=window.DATI,eu=v=>v.toLocaleString("it-IT",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+" €",F=[[2.6],...D.p.map(()=>[3.8]),[3]],E=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+document.body.innerHTML=`<div class="s"><h1>Stesso prodotto.<br>Stesso giorno.</h1><h1 style="color:#ffd9e6;margin-top:40px">Guarda i prezzi.</h1></div>`+D.p.map(p=>`<div class="s"><h2>${p.n}</h2><div class="v">${p.v}</div><div class="r"><div class="n">${p.a[0]}</div><div class="b lo" data-w="${p.a[1]/p.b[1]}">${eu(p.a[1])}</div></div><div class="r"><div class="n">${p.b[0]}</div><div class="b hi" data-w="1">${eu(p.b[1])}</div></div><div class="d">${eu(Math.floor(p.b[1]-p.a[1]))} di differenza</div></div>`).join("")+`<div class="s"><h1>Prima di pagare, confronta.</h1><div class="u">kualphone.com</div><div class="v">Gratis, senza registrarti</div></div><div class="p">Prezzi con consegna del ${D.g}. Possono cambiare.</div>`;
+const S=[...document.querySelectorAll(".s")];window.DUR=F.reduce((a,x)=>a+x[0],0);
+window.vai=t=>{let a=0;S.forEach((s,i)=>{const d=F[i][0],x=t-a;a+=d;const on=x>=0&&x<d;s.style.opacity=on?(i===0?1:Math.min(1,x/.2)):0;if(!on)return;s.querySelectorAll(".b").forEach((b,j)=>{const w=+b.dataset.w,k=E((x-.2-j*.6)/.6);b.style.width=Math.max(400,920*w*k)+"px";b.style.opacity=k>0?1:0});const q=s.querySelector(".d");if(q){const k=E((x-1.6)/.35);q.style.opacity=k;q.style.transform=`scale(${.85+.15*k})`;q.style.transformOrigin="left"}})};vai(0);
+</script>
