@@ -4,7 +4,8 @@
 - L'altra AI indica come causa la migrazione del 15/12 e le pagine che mostravano la home. I dati dicono altro: `/confronto/`, che non ha cambiato prefisso, fa 60 visualizzazioni il 15/12, 26 il 16/12 e **0 dal 17 al 26/12**. È sceso tutto il sito insieme, non solo le schede spostate.
 - Le schede che mostravano la home partono dal 19/12, due giorni DOPO il crollo: possono averlo peggiorato, non causato. (In RIPARTENZA era scritto "dal 17": sbagliato.)
 - D'accordo con la pulizia: 3.928 schede dai negozi hanno un solo negozio e nessuna è mai comparsa su Google in Search Console. Proposta a Maurizio: `noindex` e fuori sitemap (restano sul sito). In attesa del suo sì.
-- Da controllare: `docs/affiliazioni.md` dice che su Cloudflare sono attivi Bot Fight Mode e AI Labyrinth, e le 4 schede ispezionate erano ferme al 12/12. Guardare in Search Console > Impostazioni > Statistiche di scansione se Googlebot riceve errori 403 o se le richieste sono crollate dal 16-17/12. Non provato.
+- Da controllare: `docs/affiliazioni.md` dice che su Cloudflare sono attivi Bot Fight Mode e AI Labyrinth, e le 4 schede ispezionate erano ferme al 12/12. Vedi sotto.
+- **Statistiche di scansione (schermata di Maurizio, dati al 26/12)**: 11.500 richieste in tutto, circa 9.500 nel solo 12/12 e circa 800 il 15/12 (letti a occhio dal grafico); dal 17/12 quasi zero. Stato host verde: nessun problema con l'host in 90 giorni. Quindi Google ha quasi smesso di passare lo stesso giorno del crollo, e molte correzioni dal 17/12 in poi non le ha ancora viste. Lo stato host non esclude i 403: manca il riquadro "Per risposta".
 
 ## 28/12/2026 – Report del lunedì (compito automatico): numeri per il confronto
 | Dato | Settimana 20-26/12 | Settimana 13-19/12 |
