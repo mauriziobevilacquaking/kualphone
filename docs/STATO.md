@@ -4,6 +4,7 @@
 - **Strumento nuovo**: Windsor, `execute_action` su `searchconsole` con `inspect_url` (stato di un indirizzo su Google, 2.000 al giorno) e `list_sitemaps`. Solo lettura: la richiesta di indicizzazione non si può mandare da lì (Google non la offre ai programmi per siti come il nostro). Serve un browser con il login di Maurizio.
 - Letto il 28/12 su 10 indirizzi. Riletti di recente: home (28/12 ore 11:09 UTC), `/catalogo/tv/` (26/12), `/telefono/poco-x7-pro/` (26/12). Fermi al 12/12, ancora con il vecchio indirizzo: 2 schede `/scheda/` e il confronto Reno 15 FS vs F. **Sconosciuti a Google**: `/come-scegliere/saldi/`, `/come-scegliere/tv/`, `/prodotto/philips-serie-2000-na221-00-airfryer-4-2-l/`, il confronto Reno 15 F vs FS con l'ordine nuovo.
 - **Difetto corretto**: i cataloghi e le pagine `/telefono/`, cioè quelle che Google rilegge, non avevano nessun link alle guide `/come-scegliere/` (c'erano nella home). Ora hanno il riquadro "Guide utili" (`catGuide` in `src/prototipo.html`). Una guida nuova va da sola nella categoria giusta in base al nome (`GDCAT`); se il nome non dice la categoria finisce tra i telefoni.
+- **28/12 ore 19:14: Maurizio ha richiesto l'indicizzazione di `/come-scegliere/saldi/`** (accettata, coda prioritaria). Non chiederla di nuovo.
 - **Da controllare il 4/1** con `inspect_url`: saldi, tv, listino, S90H. Se sono ancora sconosciute il problema non sono i link.
 
 ## 28/12/2026 sera – Coupon HONOR dal loro listino
