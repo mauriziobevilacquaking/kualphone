@@ -1,22 +1,23 @@
 {
- "agg": "2026-12-28T01:53:27.078Z",
- "totale_scartati": 28562,
+ "agg": "2026-12-28T04:36:34.037Z",
+ "totale_scartati": 28113,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 37,
-  "eBay | annuncio: venditore con poche recensioni": 24,
-  "eBay | nome: modello diverso": 353,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 34,
-  "eBay | nome: titolo da accessorio/usato": 72,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 39,
+  "eBay | annuncio: venditore con poche recensioni": 23,
+  "eBay | controllo modello in cache: diverso": 1,
+  "eBay | nome: modello diverso": 157,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 16,
+  "eBay | nome: titolo da accessorio/usato": 67,
   "eBay | nome: marca assente": 10,
   "Xiaomi IT | non disponibile": 597,
   "Xiaomi IT | nessun prodotto del catalogo": 349,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
-  "Honor IT | nessun prodotto del catalogo": 77,
+  "Honor IT | nessun prodotto del catalogo": 53,
   "Honor IT | non disponibile": 113,
   "Honor IT | accessorio o ricambio": 3,
-  "LG IT | nessun prodotto del catalogo": 391,
-  "LG IT | non disponibile": 158,
+  "LG IT | nessun prodotto del catalogo": 161,
+  "LG IT | non disponibile": 160,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25903,
@@ -25,16 +26,16 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 39,
+  "eBay | controllo finale: non è il prodotto": 40,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
-  "Honor | controllo finale: non è il prodotto": 1,
+  "Honor | controllo finale: non è il prodotto": 2,
   "LG | controllo finale: non è il prodotto": 3,
   "eBay | verifica: versione 4G, non 5G": 3,
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
-  "eBay | verifica: esaurito": 12,
   "eBay | verifica: altra versione (gen)": 2,
+  "eBay | verifica: esaurito": 11,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 11,
   "eBay | verifica: spedito dall'estero": 38,
@@ -46,7 +47,7 @@
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: annuncio chiuso": 3,
   "eBay | verifica: altra versione (plus)": 2,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 16,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
@@ -90,7 +91,7 @@
   "eBay | controllo finale: bloccato: Galaxy Note20 5G \"nuovo\" a 232 €: prezzo da ricondizionato, ": 2,
   "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": 1,
   "eBay | controllo finale: bloccato: iPhone 13 ricondizionato (grado A), non nuovo": 1,
-  "Honor | controllo finale: bloccato: modello vecchio: non è più tra i prodotti in vendita sullo S": 14,
+  "Honor | controllo finale: bloccato: modello vecchio: non è più tra i prodotti in vendita sullo S": 34,
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1
  },
  "esempi": {
@@ -108,33 +109,36 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
+  "eBay | controllo modello in cache: diverso": [
+   "Haier HB18FGSAAA Libera installazione 539 L Argento, Titanio"
+  ],
   "eBay | nome: modello diverso": [
-   "NUOVO! SMARTPHONE APPLE IPHONE SE2020 SE 2020 2A GEN (2020) 64GB 128GB 256GB IOS",
-   "Apple iPhone SE (2022) 256GB Starlight iOS Smartphone 4,7 Zoll",
-   "Apple iPhone SE (2020) 128GB – White – Neu & Originalverpackt – OVP",
-   "Apple iPhone SE (2020) – 2. Generation – 64GB – Schwarz – Neu & OVP",
-   "NEU Apple iPhone SE 2022 3rd 256GB/128GB/64GB 5G Smartphone Ohne Vertrag Handys"
+   "Oppo Voda A16S Black",
+   "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
+   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO "
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Apple iPhone SE 3rd Gen (2022) 5G 64GB/128GB/256GB Ohne Vertrag Smartphone - Neu",
-   "Neu Apple iPhone SE 3rd Gen (2022) 5G 256GB Ohne SIM-Lock Smartphones 4,7 zoll",
-   "Neu Versiegelt Apple iPhone SE 2022 (5G) 256GB Ohne SIM-Lock Smartphone,4,7 Zoll",
-   "Neu & Original Apple iPhone SE 3rd Gen (2022) 5G 128GB 256GB - Netlock Entsperrt",
-   "Neu Apple iPhone SE 3rd Gen (2022) 128GB/256GB Ohne SIM-Lock Smartphone,4,7 Zoll"
+   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
+   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue",
+   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
+   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
+   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "OPPO Reno16 F 6,57″ – 256 GB – Purple Black – 5G – Alimentatore non incluso",
-   "DISPLAY LCD FRAME NERO ORIGINALE OEM OPPO RENO 6 5G PEQM00 CPH2251 TOUCH SCHERMO",
-   "PANTALLA LCD MARCO AZUL ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
-   "PANTALLA LCD MARCO GRIS ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
-   "PANTALLA LCD MARCO AZUL ORIGINAL PARA OPPO RENO 6 5G PEQM00 CPH2251 PANTALLA TÁCTIL"
+   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
+   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
+   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
+   "Motorola Edge 70 Pro 5G 256GB Marble Lily White Unlocked Global Version 50MP AI"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
    "Galaxy S25 128GB Enterprise Edition, Handy",
-   "Neu Versiegelt Galaxy S24+ Plus (5G) Smartphone 256/512GB+12GB RAM Ohne Vertrag",
    "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
-   ", Außendislay Komplett-Set für Razr 40 Ultra"
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -165,11 +169,11 @@
    "Xiaomi Type-C Earphones Black"
   ],
   "Honor IT | nessun prodotto del catalogo": [
-   "HONOR Magic V2 16GB+512GB Purple Dual Card",
    "HONOR Magic V2 16GB+512GB Black(PU) Dual Card",
-   "HONOR Magic6 Pro 12GB+512GB Epi Green",
    "HONOR Magic6 Pro 12GB+512GB Black",
-   "HONOR Magic V3 12GB+512GB Green"
+   "HONOR Magic V3 12GB+512GB Green",
+   "HONOR Magic V3 12GB+512GB Reddish Brown",
+   "HONOR 200 12GB+512GB Black"
   ],
   "Honor IT | non disponibile": [
    "HONOR Magic V2 16GB+512GB Black(PU) Dual Card",
@@ -184,11 +188,11 @@
    "Pacchetto Early Bird Power Charge per HONOR Magic9 Pro Max (caricatore e coupon)"
   ],
   "LG IT | nessun prodotto del catalogo": [
-   "TV 100 pollici LG Micro RGB MRGB96 4K Smart TV 2026 - 100MRGB96B6 | LG IT",
    "TV 100 pollici LG QNED evo AI Mini LED QNED87B 4K Smart TV 2026 - 100QNED87B6 | LG IT",
    "TV 115 pollici LG QNED evo AI MiniLED QNED93B 4K Smart TV 2026 - 115QNED93B6 | LG IT",
    "Notebook gram 17\"; Copilot+ PC, Windows 11 Home, Ultra 7, 16GB RAM, 512GB SSD, Nero - 17Z9",
-   "Notebook gram 17; Copilot+ PC, Windows 11 Home, Ultra 7, 16GB RAM, 1TB SSD, Obsidian - 17Z"
+   "Notebook gram 17; Copilot+ PC, Windows 11 Home, Ultra 7, 16GB RAM, 1TB SSD, Obsidian - 17Z",
+   "Notebook LG gram Pro AI 17\" | Copilot+PC | Windows 11 Home | Intel® Core™ Ultra U7, IPS LC"
   ],
   "LG IT | non disponibile": [
    "Notebook gram 16\"; Copilot+ PC, Windows 11 Home, Ultra 7, 16GB RAM, 512GB SSD, Nero - 16Z9",
@@ -241,7 +245,7 @@
    "POLY Voyager 4310 Cuffie PC Wireless Bluetooth 5.2, Microfono Integrato, Adattatore USB-A,",
    "POLY Cuffie Pc Voyager 4310-nero",
    "VIVO MOBILE Smartphone V70 Fe 8+512 Special Pack-ocean Blue",
-   "HP Cuffie VOYAGER 4310 Nero"
+   "Samsung Galaxy Tab A11 - 11 pollici - 256GB - Grigio - WiFi - Android Sistema operativo"
   ],
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
@@ -259,6 +263,7 @@
    "Xiaomi Smart Band 8/9/10 Straps White"
   ],
   "Honor | controllo finale: non è il prodotto": [
+   "HONOR Magic4 Lite 6+128GB/Snapdragon 680/Ocean Blue",
    "HONOR 600 8GB+256GB Black"
   ],
   "LG | controllo finale: non è il prodotto": [
@@ -279,16 +284,16 @@
    "Nothing Ear (a) Auricolare True Wireless Stereo (TWS) In-ear Musica e Chiamate",
    "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
   ],
-  "eBay | verifica: esaurito": [
-   "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
-   "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
-   "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
-   "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
-   "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE"
-  ],
   "eBay | verifica: altra versione (gen)": [
    "dreame L10s Ultra Gen 2 Robot Aspirapolvere, Aspirazione 10.000 Pa MopExtend",
    "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
+  ],
+  "eBay | verifica: esaurito": [
+   "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
+   "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
+   "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
+   "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE",
+   "MOTOROLA EDGE 60 NEO 5G 8+256GB 6.36\" PANT GRISAILLE ITALIA"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -488,8 +493,8 @@
    "HONOR 90 Lite 8GB+256GB Midnight Black",
    "HONOR 90 12GB+512GB Midnight Black",
    "HONOR 70 8GB+256GB/Snapdragon 778G Plus/Emerald Green",
-   "HONOR Pad 9 12.1 inch WIFI Only 8GB+256GB Space Gray",
-   "HONOR X8 6+128GB/Snapdragon 680/Ocean Blue/64MP Ultra Clear Quad Camera"
+   "HONOR Magic V2 16GB+512GB Purple Dual Card",
+   "HONOR Magic6 Pro 12GB+512GB Epi Green"
   ],
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": [
    "LG NanoCell AI 55NANO81A6A TV Serie NANO81 55'' 4K, α7 Gen8, HDR10, 20W, 3 HDMI"
