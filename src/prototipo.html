@@ -739,7 +739,7 @@ const VERP=new Set(["Oppo Reno 14 F","Oppo Reno 15 F","Oppo Reno 15 FS","Oppo Re
 const LST=t=>[{s:"Amazon",v:t.pr,sp:0,t:t.pr,it:true,zone:"it",cp:"",est:VERP.has(t.n)?1:2}];
 const isL=t=>!!(t.offers&&t.offers[0]&&t.offers[0].est);
 const suS=t=>isL(t)?(t.offers[0].est===1?"di listino":"indicativo"):"su "+t.offers[0].s;
-const nNeg=t=>isL(t)?"":t.offers.length+" negozi";
+const nNeg=t=>isL(t)?"":t.offers.length+(t.offers.length>1?" negozi":" negozio");
 // Solo negozi con affiliazione attiva (regola di tools/test.js). Aggiungere qui un negozio solo dopo l'approvazione e dopo averlo verificato.
 // Store ufficiale HONOR: programma Awin 28533 approvato il 23/12. Senza prezzo finché non c'è il loro elenco prodotti.
 const HONP={"honor 400":"phones/honor-400/","honor magic7 lite":"phones/honor-magic7-lite/"};

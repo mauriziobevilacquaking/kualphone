@@ -4,7 +4,11 @@
 - Dati Windsor fino al 27/12: dal 17/12 zero o un clic al giorno e 3-21 visualizzazioni; posizione media da 9-10 (13-16/12) a 40-58.
 - **Non è il cambio di indirizzi del 15/12**: 4 vecchie schede `/scheda/` controllate risultano ancora in elenco, rilette l'ultima volta il 12/12. Google non ha mai visto il cambio, eppure la posizione è scesa anche per loro. È sceso il giudizio su tutto il sito: dominio di due settimane, schede quasi tutte con dati uguali ad altri siti, nessuna citazione trovata.
 - Conseguenza: altre correzioni tecniche da sole non bastano. Servono citazioni da altri siti e pagine con dati nostri (saldi, prezzo di lancio contro oggi).
-- Preparate 5 bozze email a redazioni nella casella bevilacquaking (HDblog, MondoMobileWeb, Punto Informatico, Tech Princess, Investire Oggi). Si inviano solo con il sì di Maurizio. Non mandarle due volte.
+- Preparate 5 bozze email a redazioni nella casella bevilacquaking (HDblog, MondoMobileWeb, Punto Informatico, Tech Princess, Investire Oggi). **INVIATE il 28/12 alle 9:02-9:04 da info@kualphone.com** (dal sito di Gmail, con il sì di Maurizio), con link diretti. Nella casella restano le 5 vecchie bozze con mittente bevilacquaking: NON inviarle.
+- Il collegamento Gmail di Claude spedisce solo da bevilacquaking e cambia i link in google.com/url?q=...: per scrivere da info@kualphone.com usare il sito di Gmail (menu "Da").
+- Promesso a HDblog, Tech Princess e Investire Oggi: numeri aggiornati dei saldi il 5 gennaio (inviarli solo con il sì di Maurizio).
+- Google non conosce ancora `/come-scegliere/saldi/` (mai letta) e ha solo scoperto `/come-scegliere/listino/` (controllo del 28/12), anche se sono in sitemap e collegate dalla home. Prima richiesta di lettura da Search Console per i saldi: errore temporaneo di Google, da riprovare.
+- Corretto "1 negozi" in "1 negozio" (`nNeg`).
 - Clic ai negozi: 106 in 30 giorni, 0 vendite, 1 al giorno il 26 e il 27/12.
 
 ## 27/12/2026 — HONOR (programma Awin 28533)
