@@ -1,9 +1,14 @@
 # KualPhone – stato del progetto
 
+## 28/12/2026 – Pulizia fatta: su Google solo le schede dei negozi con confronto vero
+- Via libera di Maurizio (28/12: "la responsabilità è tua, prosegui"). Le schede dai negozi con un solo negozio sono `noindex` e fuori sitemap; restano sul sito. In sitemap da 7.406 a 3.479 schede di questo tipo; nessuna di quelle tolte era mai comparsa su Google.
+- Regola unica in `functions/_indice.js` (usata dalla pagina e dalla sitemap), con scritto come tornare indietro. Se una scheda scende da 2 negozi a 1 resta su Google altri 21 giorni (`u2`, scritto da `feed-kelkoo.js`). Eccezione: le S90H, cercate davvero.
+- **Verifica il 5/1 e il 12/1**: Statistiche di scansione (partenza: quasi zero al giorno dal 17/12) e visualizzazioni Windsor (partenza: 66 dal 20 al 26/12). Se il 12/1 è ancora tutto fermo: basta pagine nuove, solo citazioni e canali diversi da Google.
+
 ## 28/12/2026 – Parere di un'altra AI sul crollo, controllato sui dati (Windsor per giorno e pagina)
 - L'altra AI indica come causa la migrazione del 15/12 e le pagine che mostravano la home. I dati dicono altro: `/confronto/`, che non ha cambiato prefisso, fa 60 visualizzazioni il 15/12, 26 il 16/12 e **0 dal 17 al 26/12**. È sceso tutto il sito insieme, non solo le schede spostate.
 - Le schede che mostravano la home partono dal 19/12, due giorni DOPO il crollo: possono averlo peggiorato, non causato. (In RIPARTENZA era scritto "dal 17": sbagliato.)
-- D'accordo con la pulizia: 3.928 schede dai negozi hanno un solo negozio e nessuna è mai comparsa su Google in Search Console. Proposta a Maurizio: `noindex` e fuori sitemap (restano sul sito). In attesa del suo sì.
+- D'accordo con la pulizia: 3.928 schede dai negozi hanno un solo negozio e nessuna è mai comparsa su Google in Search Console. Proposta a Maurizio: `noindex` e fuori sitemap (restano sul sito). FATTO, vedi sopra.
 - Da controllare: `docs/affiliazioni.md` dice che su Cloudflare sono attivi Bot Fight Mode e AI Labyrinth, e le 4 schede ispezionate erano ferme al 12/12. Vedi sotto.
 - **Statistiche di scansione (schermata di Maurizio, dati al 26/12)**: 11.500 richieste in tutto, circa 9.500 nel solo 12/12 e circa 800 il 15/12 (letti a occhio dal grafico); dal 17/12 quasi zero. Stato host verde: nessun problema con l'host in 90 giorni. Quindi Google ha quasi smesso di passare lo stesso giorno del crollo, e molte correzioni dal 17/12 in poi non le ha ancora viste. 
 - **"Per risposta" (schermata di Maurizio)**: 200 = 99%, 301 = 1%, 404 sotto 1%, nessun 403. **Blocco anti-robot escluso**: Cloudflare non ferma Google, non toccarlo. I 301 sono solo circa 115 richieste: Google ha visto pochissimo del cambio di indirizzi, quindi non può essere la causa principale.

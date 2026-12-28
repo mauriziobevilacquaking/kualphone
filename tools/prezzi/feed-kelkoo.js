@@ -286,7 +286,7 @@ async function scarica() {
     const K = campi(g.c, rap[0], g.L), imgs = [...new Set([rap[0], ...g.L].flatMap(immagine))].slice(0, 5).map(cortoI);
     const base = s ? { ic: s.ic, code: s.code, y: s.y, th: s.th, img: s.img, imgs: s.imgs, bp: s.bp, hl: K.h.concat((s.hl || []).filter(h => K.h.length < 3 && String(h[1]).length <= 28 && !/^(sì|no|\d)$/i.test(h[1]) && !K.h.some(k => k[1] === h[1]))).slice(0, 4), sp: s.sp, f: { ...K.f, ...s.f } }
       : { code: "", y: null, th: imgs[0], img: imgs[0], imgs, bp: [], hl: K.h, sp: [["Caratteristiche indicate dai negozi", [...K.h.map(h => h), ...righe(rap[0], g.L, g.b, g.e).filter(r => !K.h.some(h => h[0].toLowerCase() === r[0].toLowerCase()))]]], f: K.f };
-    P[id] = { n, b: g.b, c: g.c, src: "feed", id, gtin: g.e.slice(0, 40), ...base, pz, vis: OGGI };
+    P[id] = { n, b: g.b, c: g.c, src: "feed", id, gtin: g.e.slice(0, 40), ...base, pz, vis: OGGI, ...(pz.o.length > 1 ? { u2: OGGI } : v && v.u2 ? { u2: v.u2 } : {}) };   // u2: vedi functions/_indice.js
   }
   // 5) schede senza più offerte: fuori dagli elenchi, cancellate dopo 14 giorni
   let spente = 0, tolte = 0; for (const [id, p] of Object.entries(P)) if (p.src === "feed" && !vive.has(id)) { if (NOW - Date.parse(p.vis || 0) > TENUTA) { delete P[id]; tolte++; } else { p.pz = { o: [] }; spente++; } }

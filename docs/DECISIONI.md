@@ -147,3 +147,7 @@ Verifica fatta (strumento nuovo `tools/prezzi/kelkoo-esplora.js`, workflow manua
 - Solo 214 coppie scelte a mano (stessa fascia, modello nuovo contro vecchio, fratelli di gamma), non tutte le ~3.000 possibili: pagine quasi uguali in massa possono far perdere fiducia a Google.
 - Niente voti nostri nelle pagine nuove: il verde solo dove un numero lo dice. RAM, memoria e megapixel si mostrano ma non fanno vincere nessuno.
 - Se dopo 21 giorni (16/1) sono senza visualizzazioni: non aggiungerne altre.
+
+## 28/12/2026 – Lavoro SEO senza chiedere conferma
+- Maurizio: sulle scelte di traffico e SEO decide Claude, senza chiedere. Restano da chiedere soldi, password, termini.
+- Deciso: su Google solo le schede dai negozi con almeno 2 negozi (`functions/_indice.js`).

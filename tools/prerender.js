@@ -150,8 +150,8 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
  const cat=await p.evaluate(()=>window.KP_CAT());
  if(!EN)fs.writeFileSync(path.join(ROOT,"tools/prezzi/catalogo.json"),JSON.stringify(cat,null,0).replace(/\},\{/g,"},\n{"));
  // schede nate dai negozi (tools/prezzi/feed-kelkoo.js): migliaia, cambiano ogni giorno. Niente file: la pagina la fa functions/prodotto/[[path]].js.
- const FEED=new Set(),FEEDMAP=[];
- for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8"))))if(p.src==="feed"){FEED.add("/prodotto/"+id+"/");if(p.pz&&p.pz.o.length&&(p.ic||p.pz.o.length>1))FEEDMAP.push({u:"/prodotto/"+id+"/",d:p.vis||""})}   // in sitemap solo con scheda tecnica completa o almeno due negozi
+ const FEED=new Set(),FEEDMAP=[],daGoogle=new Function(fs.readFileSync(path.join(ROOT,"functions/_indice.js"),"utf8").replace("export function","function")+";return daGoogle")();
+ for(const f of fs.readdirSync(path.join(PUB,"data/p")))for(const [id,p] of Object.entries(JSON.parse(fs.readFileSync(path.join(PUB,"data/p",f),"utf8"))))if(p.src==="feed"){FEED.add("/prodotto/"+id+"/");if(daGoogle(id,p))FEEDMAP.push({u:"/prodotto/"+id+"/",d:p.vis||""})}   // in sitemap solo se la regola di functions/_indice.js dice sì (almeno due negozi)
  // 23/12: ogni prodotto del catalogo ha sempre la sua pagina, anche senza prezzo e anche se nessun link porta lì.
  // Dal 19/12 si creavano solo le pagine raggiunte dai link: migliaia di indirizzi già su Google mostravano la home.
  const CATIDS=[];
