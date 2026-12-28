@@ -1,21 +1,21 @@
 {
- "agg": "2026-12-28T16:24:04.289Z",
- "totale_scartati": 28014,
+ "agg": "2026-12-28T18:19:43.776Z",
+ "totale_scartati": 28738,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 40,
-  "eBay | annuncio: venditore con poche recensioni": 21,
-  "eBay | nome: modello diverso": 225,
-  "eBay | nome: titolo da accessorio/usato": 40,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 13,
-  "eBay | nome: marca assente": 4,
-  "Xiaomi IT | non disponibile": 602,
-  "Xiaomi IT | nessun prodotto del catalogo": 347,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 99,
+  "eBay | annuncio: venditore con poche recensioni": 56,
+  "eBay | nome: titolo da accessorio/usato": 345,
+  "eBay | nome: modello diverso": 518,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 39,
+  "eBay | nome: marca assente": 22,
+  "Xiaomi IT | non disponibile": 603,
+  "Xiaomi IT | nessun prodotto del catalogo": 346,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
   "Honor IT | nessun prodotto del catalogo": 53,
   "Honor IT | non disponibile": 112,
   "Honor IT | accessorio o ricambio": 3,
-  "LG IT | nessun prodotto del catalogo": 165,
+  "LG IT | nessun prodotto del catalogo": 161,
   "LG IT | non disponibile": 160,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
@@ -26,7 +26,7 @@
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
   "eBay | controllo finale: non è il prodotto": 39,
-  "AliExpress | controllo finale: non è il prodotto": 2,
+  "AliExpress | controllo finale: non è il prodotto": 1,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
   "LG | controllo finale: non è il prodotto": 3,
@@ -35,10 +35,10 @@
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: annuncio chiuso": 18,
-  "eBay | verifica: esaurito": 19,
+  "eBay | verifica: esaurito": 16,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 11,
-  "eBay | verifica: spedito dall'estero": 38,
+  "eBay | verifica: spedito dall'estero": 35,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: annuncio non trovato (404)": 1,
   "eBay | verifica: versione 5G, non 4G": 2,
@@ -46,12 +46,14 @@
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: altra versione (plus)": 2,
+  "eBay | verifica: altra sigla (g55c)": 1,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
+  "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
+  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
@@ -69,7 +71,6 @@
   "eBay | controllo finale: bloccato: prodotto aperto, non nuovo": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
-  "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1,
   "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1,
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1,
   "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": 1,
@@ -84,8 +85,6 @@
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 1,
   "eBay | controllo finale: bloccato su questa scheda: è il Galaxy S20+ 4G (SM-G985F), non la versione 5G": 1,
   "eBay | controllo finale: bloccato: iPhone 13 Pro a 436 € da annuncio estero generico: prezzo da": 1,
-  "eBay | controllo finale: bloccato su questa scheda: monitor diverso: AOC curvo 34\" WQHD, non U27P2CA": 1,
-  "eBay | controllo finale: bloccato: PS5 Slim 1TB chassis E, non il modello originale 825 GB": 2,
   "eBay | controllo finale: bloccato: iPhone 15 Plus a 504 euro da annuncio estero generico: prezz": 1,
   "eBay | controllo finale: bloccato: iPhone 12 Pro Max 'nuovo' a 365 €: prezzo troppo basso, quas": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio estero, mo": 1,
@@ -98,9 +97,10 @@
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
   "eBay | controllo finale: bloccato: ricambio display con cornice, non il telefono": 1,
   "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": 1,
-  "Mediaworld | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
   "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Eprice | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Mediaworld | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -117,32 +117,33 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
-  "eBay | nome: modello diverso": [
-   "Oppo Voda A16S Black",
-   "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
-   "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
-   "Smartphone Samsung Galaxy A20s 32/64GB Doble SIM 4G Desbloqueado Android -Nuevo Sellado",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO"
-  ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
-   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
-   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
-   "Écran OLED vitre tactile LCD +CHASSIS Pour Samsung Galaxy S20 GRIS G980/G981"
+   "LCD APPLE IPHONE 15 PRO MAX NERO (SOFT OLED 120Hz) AUTODIAGNOSTICABILE",
+   "LCD APPLE IPHONE 15 PRO MAX ORIGINALE SERVICE-PACK",
+   "LCD APPLE IPHONE 15 PRO MAX NERO (SOFT OLED)",
+   "ORIGINAL GENERALÜBERHOLTES LCD DISPLAY TOUCHSCREEN APPLE IPHONE 15 PRO MAX KEIN FEHLER",
+   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir"
+  ],
+  "eBay | nome: modello diverso": [
+   "Apple iPhone 15 Pro Max 6,7\" Retina 256GB Titan Natur Smartphone 2023 Neu OVP",
+   "Apple iPhone 13 Pro Max 128GB Graphite iOS Smartphone 6,7 Zoll",
+   "OEM iPhone 15 / 15 Pro /Max | 16 Pro Max | 16 Pro/ Backcover Gehäuse Vormontiert",
+   "Apple iPhone 13 Pro Max 512GB Sierrablau - Neu in OVP",
+   "Apple iPhone 13 Pro Max 128GB Silber"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "Neu Apple iPhone 15 Pro Max (5G) 512GB 256GB ohne SIM-Lock Smartphones 6,7 Zoll",
+   "Neu Apple iPhone 15 Pro Max 5G 8GB+256GB Smartphone Ohne Vertrag Dual SIM Handy",
    "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
-   "Fairphone The (Gen 6) 6,31\" Dual SIM Android 15 5G USB-C 8 GB 256 GB Verde",
-   "Fairphone The (Gen 6) 6,31\" Dual SIM Android 15 5G USB-C 8 GB 256 GB Nero",
-   "TCL 20 Pro 5G 256GB 6GB RAM Dual-SIM 6,67 Zoll Smartphone NEU OVP",
-   "Neu Samsung Galaxy Z Fold4 (5G) 256GB 12GB RAM F936B Ohne SIM-Lock Smartphone"
+   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag",
+   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128 GB edición Enterprise, práctico",
+   "Galaxy S25 128GB Enterprise Edition, Handy",
    "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
-   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir"
+   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir",
+   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -231,7 +232,7 @@
    "Amazfit ACTIVE EDGE 3,35 cm (1.32'') TFT 46 mm Digitale 360 x 360 Pixel Touch screen Nero ",
    "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
    "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
-   "Canon EOS R6 Mark II - Impugnatura per Batteria BG-R20 - Full Frame - 24 Megapixel - ISO f"
+   "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
   ],
   "Kelkoo | manca la versione (lite)": [
    "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
@@ -259,8 +260,7 @@
    "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB"
   ],
   "AliExpress | controllo finale: non è il prodotto": [
-   "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
-   "Xiaomi Pad 8 Versione Globale, Tablet con Display LCD da 11.2 Pollici 3.2K 144Hz, Snapdrag"
+   "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d"
   ],
   "Xiaomi | controllo finale: non è il prodotto": [
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
@@ -300,11 +300,11 @@
    "Jabra Engage 40 Auricolare Cablato A Padiglione Ufficio 4099-413-279"
   ],
   "eBay | verifica: esaurito": [
-   "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
-   "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
-   "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "Xiaomi 17T Pro 5G Dual SIM 12GB RAM 512GB NUOVO 24 MESI DI GARANZIA",
-   "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE"
+   "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE",
+   "Apple iPhone 17 Pro 256GB Arancione Cosmic Orange Nuovo Smartphone 5G",
+   "SAMSUNG GALAXY A27 5G 6+128GB 6.7\" BLACK NUOVO 24 MESI DI GARANZIA",
+   "Samsung Galaxy Z Fold8 F971B 5G 256GB 12GB RAM Lavender - Nuovo"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -314,17 +314,17 @@
   ],
   "eBay | verifica: ricambio, non il prodotto": [
    "S313_NUOVO! SMARTPHONE APPLE IPHONE 12 128GB 5G NERO BLACK IOS (NO SEGNALE SIM)",
-   "Original Apple Akku für iPhone 15 Pro Max Service Pack inkl. Klebestreifen – Neu",
    "Original Display komplett für Motorola Edge 30 (Service Pack). Mit Rahmen",
    "Gehäuse für Apple iPhone 15 Pro mit Kleinteilen Rahmen OEM Farbwahl",
-   "Original Display komplett für Motorola Edge 20 (Service Pack)"
+   "Original Display komplett für Motorola Edge 20 (Service Pack)",
+   "Display für Motorola Edge 40 Pro, Moto X40 mit Rahmen Blau OEM"
   ],
   "eBay | verifica: spedito dall'estero": [
    "Original Ecran Tactile Titane Lunaire Avec Chassis Oppo A6 Pro 5G (ReLife)",
    "MOTOROLA Signature Unlocked PANTONE Martini Olive 256 Go 12 Go RAM",
-   "Pantalla HP 4Q8N4E9 HP Z24q G3 QHD",
-   "HP E-Series E14 G4 Portable Monitor",
-   "HP E24t G5 FHD Touch Monitor"
+   "Original Écran avec Châssis et Batterie Breeze Blue Honor Magic7 Pro 0235AMRP",
+   "Ecran Motorola Edge 30 Ultra (XT2241)",
+   "Coque de Réparation Refurb Apple iPhone 13 Pro Max (Without Parts) Graphite"
   ],
   "eBay | verifica: nome della scheda troppo generico": [
    "MOTOROLA MOTO G17 128GB ANDROID DUAL SIM 4GB RAM DISPLAY 6.72\" EU EVENING BLUE",
@@ -353,6 +353,9 @@
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys",
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys"
   ],
+  "eBay | verifica: altra sigla (g55c)": [
+   "Samsung Odyssey Monitor Gaming G5 - G55C da 32'' QHD Curvo"
+  ],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
    "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
@@ -362,8 +365,8 @@
   ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
+   "Samsung Series 6 DV90DG6845LB asciugatrice Libera installazione Caricamento fron",
    "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
-   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V",
    "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
    "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59"
   ],
@@ -371,19 +374,21 @@
    "REDMI Buds 6 Play Blue",
    "Xiaomi 14 Ultra Professional Photography Kit"
   ],
-  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
-   "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL"
-  ],
-  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung s65uc 34\" va monitor, 3440 x 1440 uwqhd, 100hz, 5ms",
-   "Samsung 34\" led - viewfinity s50c s34c500gau",
-   "Philips 75bfl2214/12 75\" display",
-   "Philips 43bfl2214 digital signage tv display 108 cm 43 \" (4k uhd, 3...",
-   "Samsung odyssey s32bg750n 81cm (32\") 4kuhd curved monitor hdmi/dp/u..."
+  "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung ASCIUGAT.DV90DG6845LB/U3 9KG NERA(A)Nera,"
   ],
   "AliExpress | controllo finale: altra serie (honor 400)": [
    "Versione UE dello smartphone HONOR 400 5G, Snapdragon 7 Gen 3, fotocamera AI da 200 MP, di"
+  ],
+  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung 34\" led - viewfinity s50c s34c500gau",
+   "Philips 75bfl2214/12 75\" display",
+   "Philips 43bfl2214 digital signage tv display 108 cm 43 \" (4k uhd, 3...",
+   "Samsung odyssey s32bg750n 81cm (32\") 4kuhd curved monitor hdmi/dp/u...",
+   "Samsung s65uc 34\" va monitor, 3440 x 1440 uwqhd, 100hz, 5ms"
+  ],
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL"
   ],
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
@@ -432,9 +437,6 @@
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": [
    "Lenovo LOQ | Notebook Gaming | Display 15.6'' FHD (1920x1080) | Processore AMD R"
   ],
-  "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": [
-   "Samsung Odyssey Monitor Gaming G5 - G55C da 32'' QHD Curvo"
-  ],
   "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": [
    "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti"
   ],
@@ -477,13 +479,6 @@
   "eBay | controllo finale: bloccato: iPhone 13 Pro a 436 € da annuncio estero generico: prezzo da": [
    "Versiegelt Neu Apple iPhone 13 Pro 5G 128GB/256GB Smartphone Ohne Vertrag Handys"
   ],
-  "eBay | controllo finale: bloccato su questa scheda: monitor diverso: AOC curvo 34\" WQHD, non U27P2CA": [
-   "Monitor da gioco curvo - AOC - 34\" - WQHD - 180Hz - Pannello VA veloce - 0,5ms"
-  ],
-  "eBay | controllo finale: bloccato: PS5 Slim 1TB chassis E, non il modello originale 825 GB": [
-   "Sony PlayStation 5 PS5 Console 1TB Standard Edition Chassis E White ITA",
-   "Sony PlayStation 5 PS5 Console 1TB Standard Edition Chassis E White ITA"
-  ],
   "eBay | controllo finale: bloccato: iPhone 15 Plus a 504 euro da annuncio estero generico: prezz": [
    "Apple iPhone 15 Plus 6GB+128GB/256GB 5G iOS Handys Unlocked Ohne Vertrag 6.7Zoll"
   ],
@@ -525,8 +520,9 @@
   "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": [
    "Motorola Moto Watch Fit Trekking Green Smartwatch 1,9 Zoll"
   ],
-  "Mediaworld | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
   "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
+  "Eprice | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
+  "Mediaworld | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
  }
 }
