@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-28T13:46:25.098Z",
- "totale_scartati": 27949,
+ "agg": "2026-12-28T16:24:04.289Z",
+ "totale_scartati": 28014,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 29,
-  "eBay | annuncio: venditore con poche recensioni": 17,
-  "eBay | nome: modello diverso": 182,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 26,
-  "eBay | nome: titolo da accessorio/usato": 25,
-  "eBay | nome: marca assente": 1,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 40,
+  "eBay | annuncio: venditore con poche recensioni": 21,
+  "eBay | nome: modello diverso": 225,
+  "eBay | nome: titolo da accessorio/usato": 40,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 13,
+  "eBay | nome: marca assente": 4,
   "Xiaomi IT | non disponibile": 602,
   "Xiaomi IT | nessun prodotto del catalogo": 347,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -15,7 +15,7 @@
   "Honor IT | nessun prodotto del catalogo": 53,
   "Honor IT | non disponibile": 112,
   "Honor IT | accessorio o ricambio": 3,
-  "LG IT | nessun prodotto del catalogo": 161,
+  "LG IT | nessun prodotto del catalogo": 165,
   "LG IT | non disponibile": 160,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
@@ -46,25 +46,24 @@
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
   "eBay | verifica: altra versione (plus)": 2,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 16,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
-  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
-  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
-  "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": 1,
+  "eBay | controllo finale: bloccato su questa scheda: è un Galaxy A17 4G, non questo modello (6,5\" 5G)": 1,
   "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione Enterprise Edition, ha una scheda a parte": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
+  "AliExpress | controllo finale: nome della scheda troppo generico": 1,
   "eBay | controllo finale: bloccato su questa scheda: è lo Yoga Tab da 11,1\", non lo Yoga Tab 13\" di que": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione Enterprise Edition, non quella normale": 1,
   "eBay | controllo finale: bloccato: prodotto aperto, non nuovo": 1,
@@ -98,7 +97,10 @@
   "eBay | controllo finale: bloccato su questa scheda: è un monitor professionale LG 55UM5N, non il telev": 1,
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
   "eBay | controllo finale: bloccato: ricambio display con cornice, non il telefono": 1,
-  "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": 1
+  "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": 1,
+  "Mediaworld | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -119,25 +121,28 @@
    "Oppo Voda A16S Black",
    "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
    "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
+   "Smartphone Samsung Galaxy A20s 32/64GB Doble SIM 4G Desbloqueado Android -Nuevo Sellado",
    "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO"
   ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
-   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
-   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams"
-  ],
   "eBay | nome: titolo da accessorio/usato": [
-   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
-   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
-   "Samsung Galaxy S20 ✔128GB ✔5G SM-G981U✔Negro ✔SMARTPHONE ✔NUEVO Y EMBALAJE ORIGINAL",
-   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO",
-   "DISPLAY LCD FRAME ORIGINALE SAMSUNG GALAXY S20+ PLUS SM-G985 G986 5G TOUCH NERO"
+   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
+   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
+   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
+   "Écran OLED vitre tactile LCD +CHASSIS Pour Samsung Galaxy S20 GRIS G980/G981"
+  ],
+  "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
+   "Fairphone The (Gen 6) 6,31\" Dual SIM Android 15 5G USB-C 8 GB 256 GB Verde",
+   "Fairphone The (Gen 6) 6,31\" Dual SIM Android 15 5G USB-C 8 GB 256 GB Nero",
+   "TCL 20 Pro 5G 256GB 6GB RAM Dual-SIM 6,67 Zoll Smartphone NEU OVP",
+   "Neu Samsung Galaxy Z Fold4 (5G) 256GB 12GB RAM F936B Ohne SIM-Lock Smartphone"
   ],
   "eBay | nome: marca assente": [
-   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria"
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   "Galaxy S25 128 GB edición Enterprise, práctico",
+   "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
+   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -348,13 +353,6 @@
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys",
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys"
   ],
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Macchina da caffè VERTUO POP ENV90.A Nespresso",
-   "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
-   "SAMSUNG GALAXY A17 4G 4GB RAM 128GB DUAL SIM ANDROID 15 AMOLED 6.7 BLU ITALIA",
-   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
-   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V"
-  ],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
    "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
@@ -362,10 +360,12 @@
    "JBL WAVE BEAM AURICOLARI WIRELESS, Nero",
    "HYPERX Cloud Stinger 2 Cuffie Gaming Cablate, Driver 50 mm, Jack 3,5 con DTS Headphone:X, "
   ],
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
+   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
+   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V",
+   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
+   "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59"
   ],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "REDMI Buds 6 Play Blue",
@@ -385,24 +385,26 @@
   "AliExpress | controllo finale: altra serie (honor 400)": [
    "Versione UE dello smartphone HONOR 400 5G, Snapdragon 7 Gen 3, fotocamera AI da 200 MP, di"
   ],
-  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Candy - Frigorifero Monoporta COT1S45ESH Statico Classe E Capacità Netta 106 litri Colore ",
-   "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
-  ],
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
   ],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
   ],
+  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
+  ],
   "Mediaworld | controllo finale: altra serie (reno 16)": [
    "Oppo Reno16 FS 5G, 512 GB, White"
   ],
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: ricambio, non il prodotto": [
    "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
   ],
-  "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": [],
+  "eBay | controllo finale: bloccato su questa scheda: è un Galaxy A17 4G, non questo modello (6,5\" 5G)": [
+   "SAMSUNG GALAXY A17 4G 4GB RAM 128GB DUAL SIM ANDROID 15 AMOLED 6.7 BLU ITALIA"
+  ],
   "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": [
    "Motorola Smartphone Moto G15 Power 8GB 512GB 6000mAh Grigio (senza confezione)"
   ],
@@ -411,6 +413,9 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": [
    "Motorola edge plus edge 70 plus 17,2 cm (6.78\") Doppia SIM Android 16.0 5G USB t"
+  ],
+  "AliExpress | controllo finale: nome della scheda troppo generico": [
+   "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
   ],
   "eBay | controllo finale: bloccato su questa scheda: è lo Yoga Tab da 11,1\", non lo Yoga Tab 13\" di que": [
    "LENOVO Yoga Tab TB710FU Tablet 11.1\" 256 GB Wi-Fi 8 GB RAM 3.2K 144 Hz Luna Grey"
@@ -519,6 +524,9 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": [
    "Motorola Moto Watch Fit Trekking Green Smartwatch 1,9 Zoll"
-  ]
+  ],
+  "Mediaworld | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
+  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
  }
 }
