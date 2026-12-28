@@ -37,6 +37,7 @@ Niente prezzi/recensioni inventati; niente loghi di terzi disegnati; ogni post c
 | Data | Telegram iscritti | IG follower | FB follower | Note |
 |---|---|---|---|---|
 | 16/12 | da leggere | da leggere | da leggere | partenza |
+| 28/12 | non letto | 0 | 0 | TikTok 2, Pinterest 0; 28 invii falliti dal 21 al 27/12 (limite gratis) |
 
 ## Aggiornamento 16/12 sera
 - Immagini "card" (foto prodotto + prezzo grande + negozi + kualphone.com) generate da `social/cards.js` (workflow vetrina.yml, input cards=1) in `public/social/cards/<id>.jpg`, servite da kualphone.com/social/cards/. Verificato: Metricool le scarica.

@@ -13,11 +13,11 @@ function codiciNome(nome) {
 }
 // telefoni, portatili, tablet e orologi si cercano per nome, non per codice (lì il "codice" sarebbe il processore)
 const PER_NOME = new Set(["telefoni", "portatili", "tablet", "smartwatch"]);
-function conCodice(nome, titolo, cat, max = 65) {
+function conCodice(nome, titolo, cat, max = 65, solo = null) {
   if (PER_NOME.has(cat)) return titolo;
   const C = codiciNome(nome), t = n0(titolo); if (!C.length || C.some(([, c]) => t.includes(n0(c)))) return titolo;
   const [i, c] = C[0], P = String(nome).split(/\s+/).slice(0, i);
-  const SUF = [" — Prezzo e scheda tecnica | KualPhone", " — Prezzo e scheda | KualPhone", " — Prezzo | KualPhone"];
+  const SUF = solo || [" — Prezzo e scheda tecnica | KualPhone", " — Prezzo e scheda | KualPhone", " — Prezzo | KualPhone"];
   for (const S of [SUF, [" | KualPhone"]]) for (let k = P.length; k >= Math.min(2, P.length); k--) {
     const b = P.slice(0, k).join(" ").replace(/(\s+([-–:,+&/(]+|da|di|a|con|per|e|in|al|alla|la|the|and|with|libera))+$/i, "").replace(/[\s,:;(–-]+$/, "");
     for (const suf of S) { const s = (b ? b + " " : "") + c + suf; if (s.length <= max) return s; } }

@@ -1,5 +1,31 @@
 # KualPhone – stato del progetto
 
+## 28/12/2026 – Report del lunedì (compito automatico): numeri per il confronto
+| Dato | Settimana 20-26/12 | Settimana 13-19/12 |
+|---|---|---|
+| Clic da Google | 2 | 62 |
+| Visualizzazioni su Google | 66 | 3.512 |
+| Clic ai negozi contati dal sito | 17 (20-26/12) | 86 (13-19/12) |
+
+- Google, tutto lo storico (11-26/12): 66 clic, 3.620 visualizzazioni (somma per giorno, Windsor). La settimana prossima confrontare con 20-26/12.
+- Per pagina: 1.645 indirizzi visti; `/scheda/` 3.316 visualizzazioni, `/confronto/` 169, `/catalogo/` 149, `/telefono/` 19, `/prodotto/` 10. Pagine `/come-scegliere/` ancora 0.
+- Prezzi (28/12 ore 5:36): 1.667 schede in `prezzi.js`, 925 con almeno 2 negozi. In più i prodotti "dai negozi": 7.463 in sitemap, 3.944 con un solo negozio.
+- "Prezzi veri" dal 21/12 ore 8 al 28/12 ore 7 (UTC): 50 riusciti, 10 falliti, 1 annullato. Ultimo fallito il 24/12 ore 10; poi tutti riusciti.
+- Affiliazioni (log di "Numeri affiliazioni" del 27/12): Awin mese 18 clic, 0 vendite; Kelkoo mese 76 clic, 7 pagati, 0,36 €, 0 vendite. eBay, Amazon, AliExpress, AdSense e iscritti Telegram: non letti.
+- Social (Metricool): 28 invii falliti dal 21 al 27/12 (limite del piano gratis), 0 riusciti; ultimi 3 usciti il 20/12. In coda 10 fino al 31/12 (quasi certamente falliranno) e 21 a gennaio, più 22 bozze da non riattivare (il limite è 20 al mese: uno è di troppo). Follower: Instagram 0, Facebook 0, Pinterest 0, TikTok 2. Visualizzazioni 21-27/12: Instagram 276, Facebook 67. Visite alla pagina Facebook: 0.
+- Controllo SEO (metodo SearchFit, su 8.548 pagine di `public/`): 0 titoli o descrizioni doppi tra le pagine principali, 0 link a prodotti inesistenti, nessuna pagina `noindex` in sitemap, pagine indicizzabili a massimo 5 clic dalla home. Fuori: `/tv/` senza link e 2 ThinkPad dai negozi (E14 Gen 7, T14s Gen 6) senza link: poco importanti. Il sito dal vivo non si apre da qui (rete bloccata): controllati i file.
+
+### Tre miglioramenti fatti
+1. **Nuova pagina** `/come-scegliere/samsung-s90h-48-55-65-o-77-pollici/`. Motivo: "qe77s90hatxzt" è la ricerca con più visualizzazioni (32 in tutto) e Google mostrava la nostra S90C, modello sbagliato. Collegata dalla guida TV, dalle schede S90H e dalle schede S90C/D/F ("Cerchi il modello 2026?"). Dati dalle nostre schede; il 55 pollici confrontato con samsung.com/it. Pannello: Samsung scrive solo OLED, Notebookcheck riporta WOLED sui 65" provati.
+   - Le pagine "Quale comprare" ora accettano anche i prodotti dai negozi (`sfFeed` in `src/prototipo.html`): prima non mostravano i loro prezzi. Per questi niente tasto "Avvisami": il bot Telegram non li conosce. Se un S90H sparisce dai negozi la pagina scrive "vedi scheda": in quel caso cambiare elenco.
+2. **Titoli delle schede senza prezzo** (oggi e negli ultimi 21 giorni): "— Scheda tecnica" invece di "— Prezzo". Prima promettevano un prezzo che non c'era, e circa 1.000 pagine indicizzabili non contenevano "scheda tecnica" per intero (70 visualizzazioni arrivano da ricerche con quelle parole). Regola `conPrezzo` in `tools/prerender.js`.
+3. **Portatili tolti dal catalogo** ma ancora mostrati da Google (HP Victus 15-fb3006nl: 19 visualizzazioni in posizione 8): il vecchio indirizzo porta all'elenco dei portatili, non più alle categorie generiche (`functions/scheda`).
+- `tools/seo/gsc-viste.json` aggiornato: 1.540 schede (una nuova: Vivo Y72 5G).
+
+### Proposta, non fatta (grande)
+- 3.944 schede "dai negozi" hanno un solo negozio e dati uguali ad altri siti, ma sono in sitemap. Dopo aver visto l'effetto della regola del 27/12 (letture del 5/1 e 12/1), valutare di tenere su Google solo quelle con almeno 2 negozi.
+- Restano più importanti le citazioni da altri siti: 5 bozze email pronte, si inviano solo con il sì di Maurizio.
+
 ## 28/12/2026 – Perché Google è crollato: causa corretta
 - Dati Windsor fino al 27/12: dal 17/12 zero o un clic al giorno e 3-21 visualizzazioni; posizione media da 9-10 (13-16/12) a 40-58.
 - **Non è il cambio di indirizzi del 15/12**: 4 vecchie schede `/scheda/` controllate risultano ancora in elenco, rilette l'ultima volta il 12/12. Google non ha mai visto il cambio, eppure la posizione è scesa anche per loro. È sceso il giudizio su tutto il sito: dominio di due settimane, schede quasi tutte con dati uguali ad altri siti, nessuna citazione trovata.

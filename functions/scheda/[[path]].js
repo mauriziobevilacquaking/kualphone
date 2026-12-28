@@ -13,6 +13,8 @@ export async function onRequest({ request, params, env }) {
     // il sito risponde 200 anche alle pagine che non esistono (mostra la home): controllo che sia proprio la scheda giusta
     const r = await env.ASSETS.fetch(new URL(nuovo, u.origin));
     if (r.status === 200 && (await r.text()).includes(`<meta name="kp-id" content="${id.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">`)) dest = nuovo;
+    // 28/12: portatili tolti dal catalogo ma ancora mostrati da Google: elenco dei portatili, più utile della pagina delle categorie
+    else if (/-computer(-portatile)?$|chromebook|notebook|laptop/.test(id)) dest = "/catalogo/portatili/";
   }
   return new Response(null, { status: 301, headers: { Location: dest + u.search, "Cache-Control": "public, max-age=86400" } });
 }

@@ -51,6 +51,7 @@ Dalle ricerche più frequenti su Trovaprezzi (pagina senza data) e dai clic idea
 1. (FATTO il 25/12) Moto G57, G67 o G77. 2. (COPERTO il 26/12 da `/confronto/moto-g05-vs-moto-g06/`: non fare una seconda pagina) Moto G05 o G06. 3. Pixel 10a, solo se ha prezzi in almeno 2 negozi.
 4. (FATTO il 26/12) Friggitrici ad aria Philips: scelte perché "philips na221/00 serie 2000" aveva 19 visualizzazioni in posizione 10. I telefoni di oggi hanno ormai i confronti: per le prossime pagine meglio elettrodomestici e TV con ricerche vere in Search Console.
 5. (FATTO il 27/12) De'Longhi Stilosa, Dedica o Icona: "macchina caffè stilosa" e simili, 10 visualizzazioni in posizione 20 sulla scheda Stilosa. Altri temi con ricerche vere e prezzo in più negozi: soundbar JBL Bar 2.0 (posizione 10), TV Philips 32 pollici 32PHS5500 (posizione 11), De'Longhi Magnifica S (posizione 26).
+6. (FATTO il 28/12 dal report del lunedì) TV Samsung S90H, 48-77 pollici: non rifarla.
 Già coperti: iPhone 17, 18 Pro/Pro Max, Galaxy S26, A57 (con A27), Redmi Note 17, Honor Magic8 Lite.
 
 ## Perché non vende

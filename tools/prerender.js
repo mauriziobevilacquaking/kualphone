@@ -40,15 +40,18 @@ const {nomeBreve}=require("./slug/normalizza"),{conCodice}=require("./slug/codic
 // codice modello del costruttore (es. RH7937WE): la gente cerca quello. Lo aggiungiamo solo se il nome non ha già un modello e il codice è leggibile.
 const modelWord=w=>/[A-Za-z]/.test(w)&&/\d/.test(w)&&w.length>=4;
 const codeUsa=x=>{const c=String(x.code||"").trim();return c.length>=5&&c.length<=16&&/[A-Za-z]/.test(c)&&/\d/.test(c)&&!/\s/.test(c)&&!String(x.n).split(/\s+/).slice(0,8).some(modelWord)?c:""};
+const RECENTI=(()=>{const S=new Set(Object.keys(PZ.r||{}));try{const da=new Date(Date.now()-21*864e5).toISOString().slice(0,10);for(const [k,v] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT,"tools/prezzi/storico.json"),"utf8"))))if(Object.keys(v).some(d=>d>=da))S.add(k)}catch(e){}return S})();
+// 28/12: chi non ha un prezzo (né oggi né negli ultimi 21 giorni) non lo promette nel titolo: "Scheda tecnica", che è anche quello che la gente scrive su Google
+const conPrezzo=id=>RECENTI.has("scheda:"+id)||!!((PZ.p["scheda:"+id]||{}).o||[]).length,SUFST=[" — Scheda tecnica | KualPhone"];
 // titolo scheda: nome breve (+ codice modello se serve a distinguerla) + " — Prezzo e scheda tecnica | KualPhone", mai oltre 65 caratteri, taglio a fine parola
 function titolo(id){const x=PD[id];if(!x)return null;let code=TIT[id]&&x.code?" "+x.code:(codeUsa(x)?" "+codeUsa(x):"");if(code.length>22)code=" "+id.slice(-12);
  const dd=nb=>{const w=nb.split(" ");for(let k=1;k<w.length;k++)for(let L=Math.floor(w.length/2);L>=2;L--)if(k>=L&&w.slice(k-L,k).join(" ")===w.slice(k,k+L).join(" ")){w.splice(k,L);break}return w.join(" ")};
- const SUF=[" — Prezzo e scheda tecnica | KualPhone"," — Prezzo e scheda | KualPhone"," — Prezzo | KualPhone"," | KualPhone"];
+ const SUF=!conPrezzo(id)?[...SUFST," | KualPhone"]:[" — Prezzo e scheda tecnica | KualPhone"," — Prezzo e scheda | KualPhone"," — Prezzo | KualPhone"," | KualPhone"];
  for(const suf of SUF){const room=65-suf.length-code.length;if(room<12&&suf!==" | KualPhone")continue;
-  const nb=nomeBreve(dd(nomeBreve(x.n,80)),Math.max(12,room));
-  if(nb.length>=Math.min(24,nomeBreve(x.n,80).length)||suf===" | KualPhone")return nb+code+suf}}
+  const nb=nomeBreve(dd(nomeBreve(x.n,80)),Math.max(12,room)).replace(/[\s:;,–-]+$/,"");
+  if(nb.length>=Math.min(suf===SUFST[0]?14:24,nomeBreve(x.n,80).length)||suf===" | KualPhone")return nb+code+suf}}
 // titoli di tutte le schede, poi seconda passata: dove due titoli coincidono si usa nome più lungo + codice modello (o fine dell'id)
-const TITOLI=(()=>{const T={},g={};for(const id in PD){T[id]=conCodice(PD[id].n,titolo(id),PD[id].c);(g[T[id]]||=[]).push(id)}
+const TITOLI=(()=>{const T={},g={};for(const id in PD){T[id]=conCodice(PD[id].n,titolo(id),PD[id].c,65,conPrezzo(id)?null:SUFST);(g[T[id]]||=[]).push(id)}
  for(const L of Object.values(g))if(L.length>1)for(const id of L){const x=PD[id];const c=" "+(x.code&&x.code.length<=22?x.code:id.slice(-12));T[id]=nomeBreve(x.n,65-12-c.length)+c+" | KualPhone"}
  const g2={};for(const id in T)(g2[T[id]]||=[]).push(id);for(const L of Object.values(g2))if(L.length>1)for(const id of L){const c=" "+id.slice(-14);T[id]=nomeBreve(PD[id].n,65-12-c.length)+c+" | KualPhone"}
  return T})();
@@ -57,7 +60,6 @@ const GSC=(()=>{try{return new Set(Object.keys(JSON.parse(fs.readFileSync(path.j
 // 27/12 (approvato da Maurizio): senza prezzo e mai viste su Google = noindex (restano sul sito). Prima bastava la scheda completa: erano il 76% delle schede in sitemap.
 // Chi ha avuto un prezzo negli ultimi 21 giorni o ha un ricondizionato resta: così una scheda non entra ed esce da Google a ogni giro prezzi.
 // Per tornare indietro: rimettere if(x.full&&(ACNT[x.c]||0)>=20)return"B".
-const RECENTI=(()=>{const S=new Set(Object.keys(PZ.r||{}));try{const da=new Date(Date.now()-21*864e5).toISOString().slice(0,10);for(const [k,v] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT,"tools/prezzi/storico.json"),"utf8"))))if(Object.keys(v).some(d=>d>=da))S.add(k)}catch(e){}return S})();
 const livello=id=>{const x=PD[id];if(!x)return"C";if(x.A)return"A";if(GSC.has(id)||RECENTI.has("scheda:"+id))return"B";return"C"};
 
 // ---- titoli e descrizioni per Google: le parole che la gente cerca, solo dati veri (nessun prezzo o voto inventato) ----

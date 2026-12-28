@@ -192,6 +192,7 @@ Solo versione Global|Global version only|Solo versión global|Version globale un
 Dall'Italia|From Italy|Desde Italia|D'Italie|Aus Italien
 Dall'estero · versione internazionale|From abroad · international version|Del extranjero · versión internacional|De l'étranger · version internationale|Aus dem Ausland · internationale Version
 {*}: scheda tecnica e prezzi nei negozi italiani|[1]: spec sheet and prices in Italian shops|[1]: ficha técnica y precios en tiendas italianas|[1] : fiche technique et prix en boutiques italiennes|[1]: Datenblatt und Preise italienischer Shops
+{*} — Scheda tecnica|[1] — Spec sheet|[1] — Ficha técnica|[1] — Fiche technique|[1] — Datenblatt
 {*} — Prezzo e scheda tecnica|[1] — Price and spec sheet|[1] — Precio y ficha técnica|[1] — Prix et fiche technique|[1] — Preis und Datenblatt
 {*} — Prezzo e scheda|[1] — Price and specs|[1] — Precio y ficha|[1] — Prix et fiche|[1] — Preis und Daten
 {*} — Prezzo|[1] — Price|[1] — Precio|[1] — Prix|[1] — Preis
