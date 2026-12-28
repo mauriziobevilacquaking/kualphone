@@ -41,7 +41,7 @@ for i in 1 2 3 4 5; do
   else
     git rebase --abort 2>/dev/null || true
     echo "Conflitto con main: rimetto solo i dati di questo compito sopra la versione più nuova"
-    mapfile -t dati < <(git diff --name-only "$base" "$mio" -- "$@" | grep -v '\.html$')
+    mapfile -t dati < <(git diff --name-only "$base" "$mio" -- "$@" | grep -vE '\.html$|^public/sitemap-(prodotti|categorie|pagine|guide|lingue)\.xml$')   # 28/12: queste sitemap vanno insieme alle pagine .html (altrimenti elencano pagine ancora noindex): le rifà la ricostruzione
     git reset -q --hard origin/main
     for f in "${dati[@]}"; do
       if git cat-file -e "$mio:$f" 2>/dev/null; then git checkout "$mio" -- "$f"; else git rm -q --ignore-unmatch -- "$f"; fi

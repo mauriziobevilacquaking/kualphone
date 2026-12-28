@@ -1,5 +1,9 @@
 # KualPhone – stato del progetto
 
+## 28/12/2026 ore 20:20 – "Controllo sito vero" rosso alle 19:48, corretto (guardiano)
+- Causa: il giro prezzi delle 18:51 ha pubblicato "solo dati" (un'altra chat aveva cambiato il sito nel frattempo) e la sitemap nuova elencava una TV LG con la pagina ancora `noindex`, fino alla ricostruzione delle 20:01. Controllo rilanciato alle 20:13: 151 prove, 0 errori.
+- Corretto `tools/pubblica.sh`: in "solo dati" le sitemap legate alle pagine .html non escono più prima delle pagine (la sitemap vetrina sì, è legata ai dati). Provato in locale su un conflitto finto; sul sito si vedrà al prossimo conflitto.
+
 ## 28/12/2026 – Stato su Google pagina per pagina, e guide collegate
 - **Strumento nuovo**: Windsor, `execute_action` su `searchconsole` con `inspect_url` (stato di un indirizzo su Google, 2.000 al giorno) e `list_sitemaps`. Solo lettura: la richiesta di indicizzazione non si può mandare da lì (Google non la offre ai programmi per siti come il nostro). Serve un browser con il login di Maurizio.
 - Letto il 28/12 su 10 indirizzi. Riletti di recente: home (28/12 ore 11:09 UTC), `/catalogo/tv/` (26/12), `/telefono/poco-x7-pro/` (26/12). Fermi al 12/12, ancora con il vecchio indirizzo: 2 schede `/scheda/` e il confronto Reno 15 FS vs F. **Sconosciuti a Google**: `/come-scegliere/saldi/`, `/come-scegliere/tv/`, `/prodotto/philips-serie-2000-na221-00-airfryer-4-2-l/`, il confronto Reno 15 F vs FS con l'ordine nuovo.
