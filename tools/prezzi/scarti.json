@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-27T22:12:09.600Z",
- "totale_scartati": 28620,
+ "agg": "2026-12-28T01:53:27.078Z",
+ "totale_scartati": 28562,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 55,
-  "eBay | annuncio: venditore con poche recensioni": 19,
-  "eBay | nome: modello diverso": 411,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 25,
-  "eBay | nome: titolo da accessorio/usato": 62,
-  "eBay | nome: marca assente": 11,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 37,
+  "eBay | annuncio: venditore con poche recensioni": 24,
+  "eBay | nome: modello diverso": 353,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 34,
+  "eBay | nome: titolo da accessorio/usato": 72,
+  "eBay | nome: marca assente": 10,
   "Xiaomi IT | non disponibile": 597,
   "Xiaomi IT | nessun prodotto del catalogo": 349,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -33,11 +33,11 @@
   "eBay | verifica: versione 4G, non 5G": 3,
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
+  "eBay | verifica: esaurito": 12,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: esaurito": 11,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 11,
-  "eBay | verifica: spedito dall'estero": 42,
+  "eBay | verifica: spedito dall'estero": 38,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
@@ -91,17 +91,15 @@
   "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": 1,
   "eBay | controllo finale: bloccato: iPhone 13 ricondizionato (grado A), non nuovo": 1,
   "Honor | controllo finale: bloccato: modello vecchio: non è più tra i prodotti in vendita sullo S": 14,
-  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
-  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
+  "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
    "Samsung Galaxy S25 5G 128GB 12GB RAM Dual SIM Blue Black Garanzia Europa",
    "HONOR 400 5G 8GB RAM 512GB Smartphone AMOLED 6,55\" 200MP AI 5300mAh 66W NFC IP65",
    "honor 400 5g Black 512 gb 8 gb ram",
-   "De'Longhi Magnifica S ECAM22.110.B, Macchina da caffè Automatica, Chicchi",
-   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W"
+   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W",
+   "Gaggia RI9481-14 Classic Evo Pro Macchina da caffe' Semiautomatica colore Nero"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
    "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
@@ -111,32 +109,32 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
   "eBay | nome: modello diverso": [
-   "Oppo Voda A16S Black",
-   "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
-   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO "
+   "NUOVO! SMARTPHONE APPLE IPHONE SE2020 SE 2020 2A GEN (2020) 64GB 128GB 256GB IOS",
+   "Apple iPhone SE (2022) 256GB Starlight iOS Smartphone 4,7 Zoll",
+   "Apple iPhone SE (2020) 128GB – White – Neu & Originalverpackt – OVP",
+   "Apple iPhone SE (2020) – 2. Generation – 64GB – Schwarz – Neu & OVP",
+   "NEU Apple iPhone SE 2022 3rd 256GB/128GB/64GB 5G Smartphone Ohne Vertrag Handys"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
-   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
-   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
-   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue"
+   "Apple iPhone SE 3rd Gen (2022) 5G 64GB/128GB/256GB Ohne Vertrag Smartphone - Neu",
+   "Neu Apple iPhone SE 3rd Gen (2022) 5G 256GB Ohne SIM-Lock Smartphones 4,7 zoll",
+   "Neu Versiegelt Apple iPhone SE 2022 (5G) 256GB Ohne SIM-Lock Smartphone,4,7 Zoll",
+   "Neu & Original Apple iPhone SE 3rd Gen (2022) 5G 128GB 256GB - Netlock Entsperrt",
+   "Neu Apple iPhone SE 3rd Gen (2022) 128GB/256GB Ohne SIM-Lock Smartphone,4,7 Zoll"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
-   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
-   "Nuevo Precintado Samsung Galaxy S20+ Plus (5G) 128GB Móviles Sin Contrato SM-G986U",
-   "NUEVO Samsung Galaxy S20+ Plus 5G 128GB 12GB RAM SM-G986U Smartphone desbloqueado",
-   "DISPLAY LCD FRAME ORIGINALE SAMSUNG GALAXY S20+ PLUS SM-G985 G986 5G TOUCH NERO"
+   "OPPO Reno16 F 6,57″ – 256 GB – Purple Black – 5G – Alimentatore non incluso",
+   "DISPLAY LCD FRAME NERO ORIGINALE OEM OPPO RENO 6 5G PEQM00 CPH2251 TOUCH SCHERMO",
+   "PANTALLA LCD MARCO AZUL ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
+   "PANTALLA LCD MARCO GRIS ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
+   "PANTALLA LCD MARCO AZUL ORIGINAL PARA OPPO RENO 6 5G PEQM00 CPH2251 PANTALLA TÁCTIL"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   "Galaxy S25 128GB Enterprise Edition, Handy",
+   "Neu Versiegelt Galaxy S24+ Plus (5G) Smartphone 256/512GB+12GB RAM Ohne Vertrag",
    "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
-   "Écran Externe pour  Razr 40 avec Vitre Tactile Noir",
-   "POLY Voyager Legend 50 Headset",
-   "Poly Headset Voyager Legend 50"
+   ", Außendislay Komplett-Set für Razr 40 Ultra"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -281,16 +279,16 @@
    "Nothing Ear (a) Auricolare True Wireless Stereo (TWS) In-ear Musica e Chiamate",
    "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
   ],
-  "eBay | verifica: altra versione (gen)": [
-   "dreame L10s Ultra Gen 2 Robot Aspirapolvere, Aspirazione 10.000 Pa MopExtend",
-   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
-  ],
   "eBay | verifica: esaurito": [
+   "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
-   "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE",
-   "MOTOROLA EDGE 60 NEO 5G 8+256GB 6.36\" PANT GRISAILLE ITALIA"
+   "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE"
+  ],
+  "eBay | verifica: altra versione (gen)": [
+   "dreame L10s Ultra Gen 2 Robot Aspirapolvere, Aspirazione 10.000 Pa MopExtend",
+   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -308,9 +306,9 @@
   "eBay | verifica: spedito dall'estero": [
    "Original Ecran Tactile Titane Lunaire Avec Chassis Oppo A6 Pro 5G (ReLife)",
    "MOTOROLA Signature Unlocked PANTONE Martini Olive 256 Go 12 Go RAM",
-   "(5G) Xiaomi Redmi Pad 2 Pro 5G 8GB+256GB SILVER Octa Core Android PC Tablet NEW",
-   "NEW Xiaomi Redmi Pad 2 4G 4GB+128GB GREY Octa Core Android PC Tablet (Wi-Fi+4G)",
-   "Original Xiaomi Pad 8 Pad 8 Pro Magnético Flotante Teclado Táctil Soporte Estuche Abatible"
+   "Pantalla HP 4Q8N4E9 HP Z24q G3 QHD",
+   "HP E-Series E14 G4 Portable Monitor",
+   "HP E24t G5 FHD Touch Monitor"
   ],
   "eBay | verifica: nome della scheda troppo generico": [
    "MOTOROLA MOTO G17 128GB ANDROID DUAL SIM 4GB RAM DISPLAY 6.72\" EU EVENING BLUE",
@@ -495,8 +493,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": [
    "LG NanoCell AI 55NANO81A6A TV Serie NANO81 55'' 4K, α7 Gen8, HDR10, 20W, 3 HDMI"
-  ],
-  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
+  ]
  }
 }
