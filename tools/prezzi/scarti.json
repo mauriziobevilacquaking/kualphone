@@ -1,9 +1,15 @@
 {
- "agg": "2026-12-28T08:03:44.746Z",
- "totale_scartati": 27783,
+ "agg": "2026-12-28T10:43:58.079Z",
+ "totale_scartati": 28330,
  "per_motivo": {
-  "Xiaomi IT | non disponibile": 597,
-  "Xiaomi IT | nessun prodotto del catalogo": 349,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 48,
+  "eBay | annuncio: venditore con poche recensioni": 24,
+  "eBay | nome: modello diverso": 333,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 35,
+  "eBay | nome: titolo da accessorio/usato": 44,
+  "eBay | nome: marca assente": 10,
+  "Xiaomi IT | non disponibile": 599,
+  "Xiaomi IT | nessun prodotto del catalogo": 347,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
   "Honor IT | nessun prodotto del catalogo": 53,
@@ -19,29 +25,30 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
+  "eBay | controllo finale: non è il prodotto": 40,
   "AliExpress | controllo finale: non è il prodotto": 2,
-  "eBay | controllo finale: non è il prodotto": 18,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
   "LG | controllo finale: non è il prodotto": 3,
-  "eBay | verifica: esaurito": 11,
-  "eBay | verifica: versione 4G, non 5G": 2,
+  "eBay | verifica: versione 4G, non 5G": 3,
+  "eBay | verifica: altra versione (v)": 2,
+  "eBay | verifica: altra versione (a)": 2,
+  "eBay | verifica: annuncio chiuso": 19,
+  "eBay | verifica: altra versione (gen)": 2,
+  "eBay | verifica: esaurito": 20,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 11,
   "eBay | verifica: spedito dall'estero": 38,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
-  "eBay | verifica: altra versione (gen)": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra sigla (g53f)": 1,
-  "eBay | verifica: altra versione (a)": 1,
   "eBay | verifica: venditore con feedback sotto il 98%": 1,
-  "eBay | verifica: altra versione (v)": 1,
-  "eBay | verifica: annuncio chiuso": 3,
   "eBay | verifica: altra versione (plus)": 2,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
+  "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
@@ -50,8 +57,9 @@
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": 1,
   "AliExpress | controllo finale: bloccato su questa scheda: versione 5G: c'è una scheda a parte per il Redmi N": 1,
   "AliExpress | controllo finale: bloccato su questa scheda: versione 5G: c'è una scheda a parte per il Redmi 1": 1,
@@ -59,7 +67,6 @@
   "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione Enterprise Edition, ha una scheda a parte": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
-  "AliExpress | controllo finale: nome della scheda troppo generico": 1,
   "eBay | controllo finale: bloccato su questa scheda: è lo Yoga Tab da 11,1\", non lo Yoga Tab 13\" di que": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione Enterprise Edition, non quella normale": 1,
   "eBay | controllo finale: bloccato: prodotto aperto, non nuovo": 1,
@@ -95,9 +102,52 @@
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
   "eBay | controllo finale: bloccato: ricambio display con cornice, non il telefono": 1,
   "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": 1,
-  "AliExpress | controllo finale: ricambio, non il prodotto": 1
+  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
  },
  "esempi": {
+  "eBay | annuncio: venditore con feedback sotto il 98%": [
+   "Samsung Galaxy S25 5G 128GB 12GB RAM Dual SIM Blue Black Garanzia Europa",
+   "HONOR 400 5G 8GB RAM 512GB Smartphone AMOLED 6,55\" 200MP AI 5300mAh 66W NFC IP65",
+   "honor 400 5g Black 512 gb 8 gb ram",
+   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W",
+   "Gaggia RI9481-14 Classic Evo Pro Macchina da caffe' Semiautomatica colore Nero"
+  ],
+  "eBay | annuncio: venditore con poche recensioni": [
+   "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
+  ],
+  "eBay | nome: modello diverso": [
+   "Oppo Voda A16S Black",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
+   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO ",
+   "SAMSUNG GALAXY S20+ PLUS SM G985F 128 GB DUAL SIM 6.7\"  NUOVO SIGILLATO ITALIA "
+  ],
+  "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
+   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
+   "Samsung Galaxy A36 5G Enterprise Edition 128 GB Awesome Black Smartphone",
+   "Samsung Galaxy A35 5G Enterprise Edition 128 GB 6 GB Awesome Navy Smartphone",
+   "Samsung Galaxy A12 6.5\" Unlocked 4G Dual SIM 4GB 128GB Black 5000mAh Smartphone"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
+   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
+   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
+   "PANTALLA TÁCTIL LCD MARCO NEGRO ORIGINAL SERVICIO PARA MOTOROLA EDGE 50 PRO XT2403"
+  ],
+  "eBay | nome: marca assente": [
+   "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
+   "Galaxy S25 128 GB edición Enterprise, práctico",
+   "GALAXY Z FLIP7 FE 8+128GB BLACK",
+   "GALAXY Z FLIP7 12+512GB BLACK",
+   "GALAXY Z FLIP7 12+256GB BLACK EE"
+  ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
    "Mijia Refrigerator Pro Multi-Door 546L Cross Door",
@@ -109,8 +159,8 @@
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Frost Purple",
-   "Xiaomi Clip Sand Gold"
+   "Xiaomi Clip Sand Gold",
+   "Xiaomi Clip Pearl White"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
@@ -123,8 +173,8 @@
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
    "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones White",
-   "Xiaomi Type-C Earphones Black"
+   "Xiaomi Type-C Earphones Black",
+   "Xiaomi Type-C Earphones White"
   ],
   "Honor IT | nessun prodotto del catalogo": [
    "HONOR Magic V2 16GB+512GB Black(PU) Dual Card",
@@ -205,16 +255,16 @@
    "VIVO MOBILE Smartphone V70 Fe 8+512 Special Pack-ocean Blue",
    "Samsung Galaxy Tab A11 - 11 pollici - 256GB - Grigio - WiFi - Android Sistema operativo"
   ],
+  "eBay | controllo finale: non è il prodotto": [
+   "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
+   "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
+   "Samsung Galaxy S25 FE 17 cm (6.7\") Doppia SIM Android 16.0 5G USB tipo-C 8 GB",
+   "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
+   "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA"
+  ],
   "AliExpress | controllo finale: non è il prodotto": [
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
    "Xiaomi Pad 8 Versione Globale, Tablet con Display LCD da 11.2 Pollici 3.2K 144Hz, Snapdrag"
-  ],
-  "eBay | controllo finale: non è il prodotto": [
-   "Whirlpool FFB 1048 BSV IT Lavatrice A Libera Installazione 10 Kg, 1400 Giri, Tec",
-   "Hotpoint Ariston Asciugatrice a pompa di calore , libera installazione, 9 kg ...",
-   "Samsung RB38C600DSA Libera installazione 390 L Acciaio inox",
-   "Lavastoviglie Libera Installazione 13 Cop. Cl.D 60 cm Inox E52SD100SX Electrolux",
-   "AEG Lavastoviglie Incasso 60 Cm - Int. Totale 14 Coperti Classe B 44 Dba GI62..."
   ],
   "Xiaomi | controllo finale: non è il prodotto": [
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
@@ -229,16 +279,36 @@
    "Soundbar SC9S | 3.1.3 canali, 400W | Triplo speaker up-firing, Staffe per OLED C2 e C3, Me",
    "LG UltraGear evo AI GX9 45\" - Il primo monitor gaming OLED 5K2K con AI Upscaling al mondo "
   ],
+  "eBay | verifica: versione 4G, non 5G": [
+   "XIAOMI  Redmi Note 15 Pro 4G 8/256 Black",
+   "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' NERO GARANZIA ITALY",
+   "SAMSUNG GALAXY A17 4G 4GB RAM 128GB DUAL SIM ANDROID 15 AMOLED 6.7 BLACK ITALIA"
+  ],
+  "eBay | verifica: altra versione (v)": [
+   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon",
+   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
+  ],
+  "eBay | verifica: altra versione (a)": [
+   "Nothing Ear (a) Auricolare True Wireless Stereo (TWS) In-ear Musica e Chiamate",
+   "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
+  ],
+  "eBay | verifica: annuncio chiuso": [
+   "ANKER Soundcore Liberty 4 Nc Nero 40 KHz Cuffie A3947G11",
+   "Poly Headset Voyager Legend 50 HP Wireless 100 20000 Hz Cuffie AV4P1AA#ABB",
+   "Emporia SIMPLICITYglam.4G 2.8\" 106 g Nero Telefono per anziani V227.LTE.V3.BK.01",
+   "Poly Voyager Focus 2 USB-C-C Headset +USB-C/A Adapter HP 9T9J3AA#AC3",
+   "Jabra Evolve2 50 Auricolare Cablato A Padiglione Ufficio Bluetooth 25089-889-999"
+  ],
+  "eBay | verifica: altra versione (gen)": [
+   "dreame L10s Ultra Gen 2 Robot Aspirapolvere, Aspirazione 10.000 Pa MopExtend",
+   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
+  ],
   "eBay | verifica: esaurito": [
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
    "NINTENDO SWITCH 2 V2 NERO EDIZIONE 31/08/2026 CONSOLE GARANZIA ITALIA DI 24 MESI",
    "NINTENDO SWITCH 2 + MARIO KART WORLD CONSOLE DA GIOCO PORTATILE 7.9\" 256GB WI-FI",
-   "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE",
-   "MOTOROLA EDGE 60 NEO 5G 8+256GB 6.36\" PANT GRISAILLE ITALIA"
-  ],
-  "eBay | verifica: versione 4G, non 5G": [
-   "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' NERO GARANZIA ITALY",
-   "SAMSUNG GALAXY A17 4G 4GB RAM 128GB DUAL SIM ANDROID 15 AMOLED 6.7 BLACK ITALIA"
+   "Xiaomi 17T Pro 5G Dual SIM 12GB RAM 512GB NUOVO 24 MESI DI GARANZIA",
+   "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -270,9 +340,6 @@
    "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia",
    "Desbloqueado OPPO A78 5G 8GB+256GB 50MP AI Cámara Altavoz Estéreo IPX4 Teléfono Móvil"
   ],
-  "eBay | verifica: altra versione (gen)": [
-   "Lenovo Idea Tab Pro Gen 2 ZAHD0864SE 13″ 12 GB/256 GB Wi-Fi 7 Android 16+"
-  ],
   "eBay | verifica: versione Wi-Fi, non 5G": [
    "Samsung Galaxy Tab S10 Lite SM-X400NZSREUE, Wi-Fi 10,9″, 6/128 GB, argento con S",
    "Lenovo Tab K11 Gen 2 MediaTek Dimensity 128GB 11\" 4GB Wi-Fi 5 Tablet ZAFS0025SE"
@@ -283,23 +350,19 @@
   "eBay | verifica: altra sigla (g53f)": [
    "Samsung Monitor Gaming Odyssey G5 - G53F da 27\" QHD Flat"
   ],
-  "eBay | verifica: altra versione (a)": [
-   "Indesit Asciugatrice 10Kg C YD 102D WW IT a Pompa di Calore Classe E - CYD102DWW"
-  ],
   "eBay | verifica: venditore con feedback sotto il 98%": [
    "Candy Rapid CI 4C6F0A lavastoviglie a scomparsa totale 14 coperti classe C"
-  ],
-  "eBay | verifica: altra versione (v)": [
-   "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
-  ],
-  "eBay | verifica: annuncio chiuso": [
-   "HyperX Cloud Alpha – Cuffie da gaming (nero-rosso)",
-   "Original 50MP Ultraweitwinkel Kamera Modul für Oppo Find X5",
-   "Original 108MP Rückfahrkamera Modul für Samsung SM-G988 Galaxy S20 Ultra 5G"
   ],
   "eBay | verifica: altra versione (plus)": [
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys",
    "Versiegelt & Neu Samsung Galaxy S20+ 5G 128GB Ohne Vertrag Smartphone Handys"
+  ],
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Macchina da caffè VERTUO POP ENV90.A Nespresso",
+   "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
+   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
+   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V",
+   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO"
   ],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Trust Ayda Cuffie PC Cablate, Microfono Flip-to-Mute, Controllo Volume, Jack 3,5 mm, Cavo ",
@@ -308,12 +371,8 @@
    "JBL WAVE BEAM AURICOLARI WIRELESS, Nero",
    "HYPERX Cloud Stinger 2 Cuffie Gaming Cablate, Driver 50 mm, Jack 3,5 con DTS Headphone:X, "
   ],
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
-   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
-   "Rowenta X-PERT 7.60 Animal Care RH6A71 scopa elettrica senza fili 18 V",
-   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
-   "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59"
+  "AliExpress | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
   ],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "REDMI Buds 6 Play Blue",
@@ -347,6 +406,9 @@
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "AliExpress | controllo finale: ricambio, non il prodotto": [
+   "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
+  ],
   "Mediaworld | controllo finale: bloccato su questa scheda: Switch 2 a 179,99 €: prezzo impossibile, non è la ": [],
   "AliExpress | controllo finale: bloccato su questa scheda: versione 5G: c'è una scheda a parte per il Redmi N": [
    "Xiaomi Redmi Note 17 Smartphone 5G Fotocamera 50MP Display AMOLED 6,99\" 120Hz Snapdragon 4"
@@ -365,9 +427,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": [
    "Motorola edge plus edge 70 plus 17,2 cm (6.78\") Doppia SIM Android 16.0 5G USB t"
-  ],
-  "AliExpress | controllo finale: nome della scheda troppo generico": [
-   "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
   ],
   "eBay | controllo finale: bloccato su questa scheda: è lo Yoga Tab da 11,1\", non lo Yoga Tab 13\" di que": [
    "LENOVO Yoga Tab TB710FU Tablet 11.1\" 256 GB Wi-Fi 8 GB RAM 3.2K 144 Hz Luna Grey"
@@ -480,8 +539,7 @@
   "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": [
    "Motorola Moto Watch Fit Trekking Green Smartwatch 1,9 Zoll"
   ],
-  "AliExpress | controllo finale: ricambio, non il prodotto": [
-   "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
-  ]
+  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
+  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
  }
 }
