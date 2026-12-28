@@ -13,6 +13,7 @@
 
 ## 28/12/2026 sera – Coupon HONOR dal loro listino
 - HONOR (email del 28/12): feed 116022, `custom1` = coupon, `custom2` = prezzo finale con il coupon. `honCoupon()` in `tools/prezzi/aggiorna.js` li legge (campi `hc`, `hv`); la pagina scrive "Con il coupon X: Y €" sotto il prezzo pieno. L'ordine dei negozi e i minimi restano sul prezzo pieno.
+- **Visto il 28/12 alle 21:30**: coupon arrivati per HONOR 600 5G (ACPS150, 499,90 €), 600 Pro (ACPSIT200, 799,90 €) e Magic8 Pro (ACPS300, 999,90 €). Mancava sulla scheda `honor-600`: HONOR ha tre listini, i due senza coupon vengono letti prima e a parità di prezzo restava la loro riga. Corretto in `add()`.
 - Le colonne vere non si vedono da qui: al primo giro il log scrive "HONOR: colonne" e alcuni "HONOR: coupon". Controllare i nomi dei campi e delle date di validità (se le date hanno nomi diversi, aggiungerli).
 - Da fare: rispondere ad Alessandro (HONOR) quando i coupon si vedono online; mancano i link dei post social promessi.
 - Kelkoo: 46 clic il 27/12 contro 1 clic contato dal sito, 0 pagati. Origine non trovata: da capire, un traffico finto può far chiudere l'account.

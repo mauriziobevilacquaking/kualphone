@@ -82,7 +82,8 @@ function add(p, o) {
   o.t = o.t || NOW;                                   // quando abbiamo controllato questo prezzo
   const s = (found[p.k] ||= {});
   const tot = o.v + (o.sp || 0), cur = s[o.s];
-  if (!cur || tot < cur.v + (cur.sp || 0)) s[o.s] = o;
+  // 28/12: HONOR ha tre listini e solo uno ha i coupon: a parità di prezzo vince la riga con il coupon (con il suo link)
+  if (!cur || tot < cur.v + (cur.sp || 0) || o.hc && !cur.hc && tot === cur.v + (cur.sp || 0)) s[o.s] = o;
 }
 
 // nome "pulito" del catalogo: senza memoria (128 GB) e senza 5G/4G, che i venditori scrivono come vogliono
@@ -415,8 +416,8 @@ function honCoupon(o, shop, v) {
   if (!/^honor\b/i.test(shop)) return {};
   const camp = n => { const k = Object.keys(o).find(k => new RegExp("^custom[\\s_]*(label[\\s_]*)?" + n + "$", "i").test(k)); return k ? String(o[k] || "").trim() : ""; };
   const c = camp(1), hv = numf(camp(2)), date = Object.entries(o).filter(([k, x]) => x && /valid|expir|scaden|effective|start_?date|end_?date/i.test(k));
-  if (!honLog++) log("HONOR: colonne", Object.keys(o).join(","));
-  if (c && honLog < 60 && honLog % 10 === 1) log("HONOR: coupon", o.title || o.product_name, v, c, camp(2), JSON.stringify(date));
+  if (c && honLog++ === 0) log("HONOR: colonne del listino con i coupon", Object.keys(o).join(","));
+  if (c && honLog <= 12) log("HONOR: coupon", o.title || o.product_name, v, c, camp(2), JSON.stringify(date));
   // date di validità: "inizio/fine" oppure campi separati; se è fuori dalle date, niente coupon
   const now = Date.now(), giorno = (t, fine) => { const m = String(t).trim(), d = Date.parse(fine && /^\d{4}-\d\d-\d\d$/.test(m) ? m + "T23:59:59+01:00" : m); return isNaN(d) ? 0 : d; };
   for (const [k, x] of date) { const [a, b] = String(x).split("/");
