@@ -1,23 +1,22 @@
 {
- "agg": "2026-12-28T20:51:02.904Z",
- "totale_scartati": 28733,
+ "agg": "2026-12-28T22:16:43.660Z",
+ "totale_scartati": 28113,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 105,
-  "eBay | annuncio: venditore con poche recensioni": 40,
-  "eBay | nome: titolo da accessorio/usato": 100,
-  "eBay | nome: modello diverso": 638,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 37,
-  "eBay | nome: marca assente": 67,
-  "eBay | console: edizione o confezione diversa": 76,
-  "Xiaomi IT | non disponibile": 603,
-  "Xiaomi IT | nessun prodotto del catalogo": 346,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 56,
+  "eBay | annuncio: venditore con poche recensioni": 24,
+  "eBay | nome: modello diverso": 264,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 18,
+  "eBay | nome: titolo da accessorio/usato": 71,
+  "eBay | nome: marca assente": 7,
+  "Xiaomi IT | non disponibile": 604,
+  "Xiaomi IT | nessun prodotto del catalogo": 345,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
   "Honor IT | nessun prodotto del catalogo": 53,
   "Honor IT | non disponibile": 113,
   "Honor IT | accessorio o ricambio": 2,
   "LG IT | nessun prodotto del catalogo": 161,
-  "LG IT | non disponibile": 160,
+  "LG IT | non disponibile": 161,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25739,
@@ -36,7 +35,7 @@
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: annuncio chiuso": 18,
-  "eBay | verifica: esaurito": 21,
+  "eBay | verifica: esaurito": 23,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 10,
   "eBay | verifica: annuncio non trovato (404)": 7,
@@ -113,43 +112,36 @@
    "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom",
    "Xiaomi G20 Vacuum Cleaner 150w 60 Min. Aspirapolvere",
-   "Apple iPhone 15 Plus - 256GB - Nero (Sbloccato)",
-   "Honor X6B LTE 6,56\"\"90Hz 50MP 6"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "LCD APPLE IPHONE 15 PLUS ORIGINALE SERVICE-PACK",
-   "ORIGINALES APPLE IPHONE 15 PLUS OLED LCD DISPLAY SERVICE PACK BILDSCHIRM KEIN FEHLER",
-   "Original LCD Display + Touchscreen Schwarz für Apple iPhone 15 Plus",
-   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
-   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone"
+   "OPPO Reno15 8+512GB 6.59\" 5G Aurora White Italia",
+   "OPPO RENO 15FS DUAL SIM 6.57\" OCTA CORE 512GB RAM 8GB 5G TWILIGHT BLACK TALIA"
   ],
   "eBay | nome: modello diverso": [
-   "Apple iPhone 14 Plus 256GB 6.7\" Yellow ITA MR6D3QL/A",
-   "Apple iPhone 14 Plus smartphone  Doppia SIM iOS 16 5G",
-   "Neu Apple iPhone 15 Plus 6+128GB/256GB 5G iOS Handys Unlocked Ohne Vertrag 6.7\"",
-   "Neu Apple iPhone 14 Plus (5G) 6+128GB/256GB iOS Ohne Simlock Dual SIM Smartphone",
-   "Neu Apple iPhone 14 Plus 5G 128GB/256GB+6GB iOS Ohne Simlock Dual SIM Smartphone"
+   "NUOVO! SMARTPHONE APPLE IPHONE SE2020 SE 2020 2A GEN (2020) 64GB 128GB 256GB IOS",
+   "Apple iPhone SE (2022) 256GB Starlight iOS Smartphone 4,7 Zoll",
+   "Apple iPhone SE (2020) 128GB – White – Neu & Originalverpackt – OVP",
+   "Apple iPhone SE (2020) – 2. Generation – 64GB – Schwarz – Neu & OVP",
+   "Apple iPhone SE 2020 ✔64GB Rot✔ohne Vertrag ✔SMARTPHONE ✔NEU & OVP✔Mwst. ausw."
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Neu Apple iPhone 15 Plus 5G 128GB 256GB Ohne Vertrag Smartphone Handy",
-   "Neu Versiegelt Apple iPhone 15 Plus 256GB 128GB Dual SIM Smartphone,Ohne Vertrag",
-   "Neu Apple iPhone 15 Plus 128/256GB Ohne Vertrag Smartphone Handys Dual SIM 6.7\"",
-   "Neu Apple iPhone 15 Plus (5G) 128GB/256GB ohne SIM-Lock Smartphone,Ohne Vertrag",
-   "Neu Apple iPhone 15 Plus (5G) - 6GB+128GB/256GB - Smartphone Handys Ohne Vertrag"
+   "Apple iPhone SE 3rd Gen (2022) 5G 64GB/128GB/256GB Ohne Vertrag Smartphone - Neu",
+   "Neu Apple iPhone SE 3rd Gen (2022) 5G 256GB Ohne SIM-Lock Smartphones 4,7 zoll",
+   "Neu Versiegelt Apple iPhone SE 2022 (5G) 256GB Ohne SIM-Lock Smartphone,4,7 Zoll",
+   "Samsung Galaxy A36 5G Enterprise Edition 128 GB Awesome Black Smartphone",
+   "Neu Samsung Galaxy A54 5G 128GB/256GB A546B/DS 6,4 zoll Smartphone,Ohne Vertrag"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "DISPLAY LCD FRAME NERO ORIGINALE OEM OPPO RENO 6 5G PEQM00 CPH2251 TOUCH SCHERMO",
+   "PANTALLA LCD MARCO AZUL ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
+   "PANTALLA LCD MARCO AZUL ORIGINAL PARA OPPO RENO 6 5G PEQM00 CPH2251 PANTALLA TÁCTIL",
+   "PANTALLA LCD MARCO GRIS ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
+   "Oppo Reno16 5G Desbloqueado de fábrica 256 GB Doble SIM Versión Global"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
    "Galaxy S25 128 GB edición Enterprise, práctico",
-   "LG 27\" 27G850A-B Ultragear Gaming UHD 4K Nano IPS 16:9 Black",
-   "Dis 27 LG 27GS95QX-B.AEU UltraGear Gaming",
-   "LG 27\" 27GX790A-B Ultragear Gaming QHD HDMI DP OLED 16:9"
-  ],
-  "eBay | console: edizione o confezione diversa": [
-   "CONSOLE SONY PLAYSTATION 5 825GB EDIZIONE DIGITALE (E-CHASSIS) 1 CONTROLLER",
-   "Sony Playstation 5 PS5 Digital Edition 825gb Console - NUOVA garanzia Italia",
-   "PlayStation 5 825 GB Digital Edition Sony",
-   "Sony PlayStation 5 PS5 825GB Digital Edition Console Nuova Sigillata",
-   "Sony PlayStation 5 Digital Edition + 2 DualSense 825 GB Wi-Fi Nero, Bianco"
+   ", Außendislay Komplett-Set für Razr 40 Ultra",
+   "Teléfono Móvil Infinix Smart 20e 4GB+64GB DEEP CHERRY Doble SIM Desbloqueado Android",
+   "Lavasciuga 5 + 2,5Kg MINIDRUM HWD50 BP12307U S White classe AE 1200giri/min (51"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -162,8 +154,8 @@
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Frost Purple",
-   "Xiaomi Clip Sand Gold"
+   "Xiaomi Clip Sand Gold",
+   "Xiaomi Clip Pearl White"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
@@ -306,11 +298,11 @@
    "Jabra Engage 40 Auricolare Cablato A Padiglione Ufficio 4099-413-279"
   ],
   "eBay | verifica: esaurito": [
+   "XIAOMI 17T 5G Purple 256GB 12GB Ram Display 6.59\" NUOVO 24 MESI DI GARANZIA",
    "Xiaomi 17T Pro 5G Dual SIM 12GB RAM 512GB NUOVO 24 MESI DI GARANZIA",
+   "Apple iPhone 18 Pro 5G 256GB 6,3\" Nuovo Originale Smartphone Nero Black",
    "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE",
-   "Apple iPhone 17 Pro 256GB Arancione Cosmic Orange Nuovo Smartphone 5G",
-   "Samsung Galaxy S25 Ultra 512GB Memoria 12GB Ram Display 6.9\" 5G 50MP Silver Blue",
-   "SAMSUNG GALAXY A27 5G 6+128GB 6.7\" BLACK NUOVO 24 MESI DI GARANZIA"
+   "Apple iPhone 17 Pro 256GB Arancione Cosmic Orange Nuovo Smartphone 5G"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
