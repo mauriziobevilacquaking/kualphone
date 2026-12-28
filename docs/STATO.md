@@ -6,6 +6,12 @@
 - **Difetto corretto**: i cataloghi e le pagine `/telefono/`, cioè quelle che Google rilegge, non avevano nessun link alle guide `/come-scegliere/` (c'erano nella home). Ora hanno il riquadro "Guide utili" (`catGuide` in `src/prototipo.html`). Una guida nuova va da sola nella categoria giusta in base al nome (`GDCAT`); se il nome non dice la categoria finisce tra i telefoni.
 - **Da controllare il 4/1** con `inspect_url`: saldi, tv, listino, S90H. Se sono ancora sconosciute il problema non sono i link.
 
+## 28/12/2026 sera – Coupon HONOR dal loro listino
+- HONOR (email del 28/12): feed 116022, `custom1` = coupon, `custom2` = prezzo finale con il coupon. `honCoupon()` in `tools/prezzi/aggiorna.js` li legge (campi `hc`, `hv`); la pagina scrive "Con il coupon X: Y €" sotto il prezzo pieno. L'ordine dei negozi e i minimi restano sul prezzo pieno.
+- Le colonne vere non si vedono da qui: al primo giro il log scrive "HONOR: colonne" e alcuni "HONOR: coupon". Controllare i nomi dei campi e delle date di validità (se le date hanno nomi diversi, aggiungerli).
+- Da fare: rispondere ad Alessandro (HONOR) quando i coupon si vedono online; mancano i link dei post social promessi.
+- Kelkoo: 46 clic il 27/12 contro 1 clic contato dal sito, 0 pagati. Origine non trovata: da capire, un traffico finto può far chiudere l'account.
+
 ## 28/12/2026 – Pagina del giorno: soundbar JBL
 - Nuova pagina `/come-scegliere/soundbar-jbl-bar-2-0-sb510-sb550-o-bar-2-1/`, collegata dalla guida "Come scegliere una TV" e, da sola, dalle 4 schede. Dati dalle schede tecniche JBL confrontati con le nostre schede; prezzi in 3-4 negozi per modello.
 - Le schede JBL danno la potenza come "max a THD 1%", non RMS come scritto nelle nostre schede; non indicano Atmos, eARC né Wi-Fi (la nostra scheda della Bar 2.1 scrive "Wi-Fi Sì": JBL parla solo di un collegamento senza filo a 5 GHz).

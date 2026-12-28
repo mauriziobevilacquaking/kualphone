@@ -408,6 +408,23 @@ function scarta(src, motivo, titolo) {
   const e = (SCARTI.esempi[k] ||= []); if (e.length < 5 && titolo) e.push(String(titolo).slice(0, 90));
 }
 const numf = x => { let t = String(x || "").replace(/[^0-9.,]/g, ""); if (!t) return NaN; if (t.includes(",") && t.includes(".")) t = t.replace(/\./g, "").replace(",", "."); else if (t.includes(",")) t = t.replace(",", "."); const v = parseFloat(t); return isNaN(v) ? NaN : v; };
+// 28/12 (HONOR, email del 28/12): nel loro listino "price" è il prezzo pieno, custom1 il coupon, custom2 il prezzo finale con il coupon.
+// Il prezzo dell'offerta resta quello pieno (ordine e minimi non cambiano): il coupon si mostra sotto, con hc = codice e hv = prezzo finale.
+let honLog = 0;
+function honCoupon(o, shop, v) {
+  if (!/^honor\b/i.test(shop)) return {};
+  const camp = n => { const k = Object.keys(o).find(k => new RegExp("^custom[\\s_]*(label[\\s_]*)?" + n + "$", "i").test(k)); return k ? String(o[k] || "").trim() : ""; };
+  const c = camp(1), hv = numf(camp(2)), date = Object.entries(o).filter(([k, x]) => x && /valid|expir|scaden|effective|start_?date|end_?date/i.test(k));
+  if (!honLog++) log("HONOR: colonne", Object.keys(o).join(","));
+  if (c && honLog < 60 && honLog % 10 === 1) log("HONOR: coupon", o.title || o.product_name, v, c, camp(2), JSON.stringify(date));
+  // date di validità: "inizio/fine" oppure campi separati; se è fuori dalle date, niente coupon
+  const now = Date.now(), giorno = (t, fine) => { const m = String(t).trim(), d = Date.parse(fine && /^\d{4}-\d\d-\d\d$/.test(m) ? m + "T23:59:59+01:00" : m); return isNaN(d) ? 0 : d; };
+  for (const [k, x] of date) { const [a, b] = String(x).split("/");
+    if (b !== undefined) { if (giorno(a) > now || giorno(b, 1) && giorno(b, 1) < now) return {}; }
+    else if (/from|start|inizio/i.test(k)) { if (giorno(a) > now) return {}; }
+    else if (/to$|until|end|expir|scaden|fine/i.test(k)) { if (giorno(a, 1) && giorno(a, 1) < now) return {}; } }
+  return /^[A-Z0-9_-]{4,24}$/i.test(c) && hv > v * .4 && hv < v ? { hc: c, hv: Math.round(hv * 100) / 100 } : {};
+}
 function feedRow(o, f) {
   const title = o.title || o.product_name, shop = o.advertiser_name || o.merchant_name || f.nome;
   if (!title) return "senza titolo";
@@ -426,7 +443,7 @@ function feedRow(o, f) {
   if (p && (v < (MINP[p.c] || 15))) return "prezzo troppo basso (accessorio?)";
   if (!p) { if (NO.test(" " + norm(title) + " ")) return "accessorio o ricambio"; p = match(title, v); via = "nome"; }
   if (!p) { if (NONABB.length < 3000) NONABB.push({ s: shop, t: String(title).slice(0, 140), v, ean, mpn: o.mpn || "", img: o.image_link || o.aw_image_url || o.merchant_image_url || "", u: link, cat: o.merchant_category || o.category_name || o.product_type || "" }); return "nessun prodotto del catalogo"; }
-  return { p, off: { s: shopName(shop), v, sp, u: link, it: true, via, ti: title } };
+  return { p, off: { s: shopName(shop), v, sp, u: link, it: true, via, ti: title, ...honCoupon(o, shopName(shop), v) } };
 }
 function salvaScarti() {
   try {
@@ -796,7 +813,7 @@ async function controlloFinale() {
   const day = new Date().toISOString().slice(0, 10), out = {};
   for (const k of keys) {
     for (const x of Object.values(found[k])) if (x.sp < 0) { x.sp = 0; x.sn = 1; }   // 24/12: -1 = consegna non indicata dal negozio (sul sito usciva "+ -1 € di consegna")
-    const o = Object.values(found[k]).sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0))).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, t: new Date(x.t || NOW).toISOString().slice(0, 16), ...(x.sn ? { sn: 1 } : {}), ...(x.z ? { z: x.z } : {}), ...(x.c ? { c: x.c } : {}), ...(x.im ? { im: x.im } : {}), ...(x.ti ? { ti: String(x.ti).slice(0, 140) } : {}) }));
+    const o = Object.values(found[k]).sort((a, b) => (a.v + (a.sp || 0)) - (b.v + (b.sp || 0))).map(x => ({ s: x.s, v: Math.round(x.v * 100) / 100, sp: x.sp || 0, u: x.u, it: x.it, t: new Date(x.t || NOW).toISOString().slice(0, 16), ...(x.sn ? { sn: 1 } : {}), ...(x.z ? { z: x.z } : {}), ...(x.c ? { c: x.c } : {}), ...(x.hc ? { hc: x.hc, hv: x.hv } : {}), ...(x.im ? { im: x.im } : {}), ...(x.ti ? { ti: String(x.ti).slice(0, 140) } : {}) }));
     const min = Math.min(...o.map(x => x.v + x.sp));
     const st = (sto[k] ||= {}); st[day] = Math.round(Math.min(st[day] ?? Infinity, min));
     const days = Object.keys(st).sort().slice(-183); for (const d of Object.keys(st)) if (!days.includes(d)) delete st[d];

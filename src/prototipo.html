@@ -752,7 +752,7 @@ const lstRow=(t,n)=>storeRows(n)+`<p class="st" style="margin:8px 0 0">${t.offer
 const pzCard=(t,pr,sub)=>`<button class="box pzcard" type="button" data-pz id="prezzi" aria-haspopup="dialog"><span><small>Prezzi</small><b>Da ${pr} €</b><em>${sub}</em></span><span class="go">Vedi i negozi ›</span></button>`;
 const pzPop=(t,body)=>`<div class="pzo" id="pzo" data-pzx hidden></div><section class="pzs" id="pzs" role="dialog" aria-modal="true" aria-labelledby="pzt" hidden><div class="pzh"><h2 id="pzt">Prezzi</h2><button class="pzc" type="button" data-pzx aria-label="Chiudi">✕</button></div><div class="pzp"><span><b>${esc(t.n)}</b></span></div>${body}${isL(t)||t.offers.some(o=>o.s===HONS)?"":honRow(t.n)}<p class="trust"><span aria-hidden="true">🛡️</span> Se compri da questi link possiamo ricevere una commissione, senza costi per te.</p></section>`;
 function kpReal(t,key,phone){const rr=window.KP_PREZZI&&KP_PREZZI.r&&KP_PREZZI.r[key];if(rr&&rr.length)t.used=rr.map(x=>({s:x.s,c:"Ricondizionato",t:Math.round(x.v+(x.sp||0)),u:x.u}));const r=KPR[key];if(!r||!r.o||!r.o.length)return;
- const o=r.o.map(x=>({s:x.s,v:Math.round(x.v),sp:x.sp||0,t:Math.round(x.v+(x.sp||0)),it:x.it!==false,zone:x.z||"it",cp:x.c||"",u:x.u,ck:x.t||"",ti:x.ti||""})).sort((a,b)=>a.t-b.t);
+ const o=r.o.map(x=>({s:x.s,v:Math.round(x.v),sp:x.sp||0,t:Math.round(x.v+(x.sp||0)),it:x.it!==false,zone:x.z||"it",cp:x.c||"",...(x.hc?{hc:x.hc,hv:x.hv}:{}),u:x.u,ck:x.t||"",ti:x.ti||""})).sort((a,b)=>a.t-b.t);
  t.lp=t.lp||t.pr;t.offers=o;t.pr=o[0].t;t.real=true;t.hd=r.d||"";t.hok=(r.n||0)>=14;if(!phone&&r.h&&r.h.length>1&&(r.n||0)>=14){t.hist=r.h.slice(-26);t.hist[t.hist.length-1]=t.pr}
  if(phone){t.ita=(o.find(x=>x.it)||o[0]).t;t.vars=[{r:t.r,m:t.m,d:0,n:o.length}];t.used=t.used||[];
   t.hist=r.h&&r.h.length>1&&(r.n||0)>=14?r.h.slice(-26):Array(26).fill(t.pr);t.hist[t.hist.length-1]=t.pr;t.deal=Math.max(0,Math.round((t.hist[0]-t.pr)/t.hist[0]*100))}}
@@ -760,7 +760,7 @@ function kpReal(t,key,phone){const rr=window.KP_PREZZI&&KP_PREZZI.r&&KP_PREZZI.r
 const STB={Xiaomi:"Negozio ufficiale del marchio",[HONS]:"Negozio ufficiale del marchio",eBay:"Garanzia cliente eBay",AliExpress:"Protezione acquirente AliExpress",Amazon:"Venduto o spedito da Amazon"};
 const offIt=o=>o.it!==false&&(o.zone||o.z||"it")!=="cn";
 function offB(o){return `<span class="tag${offIt(o)?" ita":""}">${offIt(o)?"Spedisce dall'Italia":"Spedisce dall'estero"}</span>${STB[o.s]?` <span class="st">· ${STB[o.s]}</span>`:""}`}
-function offT(o){return (o.s===HONS?`<br><span class="st">Prezzo pieno: sul sito HONOR può esserci un coupon che lo abbassa</span>`:"")+(o.ti?`<br><span class="st">Annuncio: «${esc(String(o.ti).slice(0,90))}»</span>`:"")}
+function offT(o){return (o.s===HONS?o.hc?`<br><span class="tag">Con il coupon ${esc(o.hc)}: ${o.hv.toLocaleString("it-IT",{minimumFractionDigits:o.hv%1?2:0,maximumFractionDigits:2})} €</span><br><span class="st">Scrivi il coupon nel carrello sul sito HONOR</span>`:`<br><span class="st">Prezzo pieno: sul sito HONOR può esserci un coupon che lo abbassa</span>`:"")+(o.ti?`<br><span class="st">Annuncio: «${esc(String(o.ti).slice(0,90))}»</span>`:"")}
 function offD(o){return ""}
 const HMAP={};
 function histBox(t,k){HMAP[k]=t;const h=t.hist;let g;
