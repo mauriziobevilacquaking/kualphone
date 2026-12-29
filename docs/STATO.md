@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 29/12/2026 ore 12 – Pagina del giorno: migliorata la guida Saldi (compito automatico)
+- Nessuna pagina nuova: segue la priorità del 29/12. `/come-scegliere/saldi/` è l'unica guida che sappiamo letta da Google e i saldi partono il 2 e il 5/1.
+- Tabella da 9 a 19 prodotti (`SALDI0`, prezzi veri di `prezzi.js` del 24/12), prezzo di oggi con link al negozio e link al confronto; conteggio dal vivo di quanti sono scesi o saliti.
+- Dato nostro, da citare: 762 prodotti con almeno 2 negozi, 24/12 (ore 2:40) contro 29/12 (ore 9:53): 121 costano meno, 187 di più, 454 uguali (soglia 1%). È il minimo tra i negozi: un aumento può voler dire che il più economico ha finito il prodotto.
+- Link a tutte le 25 pagine "Quale comprare", così Google le trova da una pagina già letta.
+- Calendario ricontrollato su Sky TG24, Money.it, PMI.it e Sbircia la Notizia: inizio uguale ovunque; fine diversa tra le fonti per Lazio (1/3 o 15/2), Puglia, Basilicata e Marche. Scritto in pagina.
+
 ## 29/12/2026 – Pagina codici sconto HONOR, e la richiesta di lettura a Google funziona
 - **`/come-scegliere/saldi/` è indicizzata**: riletta il 28/12 alle 20:28 UTC, circa un'ora dopo la richiesta a mano di Maurizio delle 19:14. Prima era sconosciuta. Quindi le richieste a mano funzionano (una decina al giorno): è la leva più veloce che abbiamo. Il browser cloud di Claude prende errore, deve farle Maurizio.
 - **Nuova pagina** `/come-scegliere/codice-sconto-honor/`: codici, prezzo con il codice e prezzo più basso degli altri negozi per ogni modello. Tutto dai dati (`honCod()` in `src/prototipo.html`): si aggiorna a ogni giro prezzi e i codici scaduti spariscono. Collegata da guide, cataloghi telefoni e finestra prezzi dei modelli HONOR.

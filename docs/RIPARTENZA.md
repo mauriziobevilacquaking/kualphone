@@ -41,6 +41,8 @@ Letti il 27/12 alle 11:45: SITO 105 clic in 30 giorni (Amazon 62, eBay 23, AliEx
 
 Letti il 28/12 alle 11:45: SITO 108 clic in 30 giorni (Amazon 64, eBay 24, AliExpress 7, Kelkoo 7, Awin 6), 1 il 27/12. Awin mese 19 clic, 0 vendite. Kelkoo 27/12: 46 clic, 0 pagati; mese 122 clic, 7 pagati, 0 vendite, 0,36 €. Google (Windsor, fino al 26/12): 66 clic in tutto dall'11/12; dal 17 al 26/12 2 clic e 105 visualizzazioni. eBay, Amazon e AliExpress: non letti.
 
+Letti il 29/12 alle 11:46: SITO 108 clic in 30 giorni (Amazon 64, eBay 24, AliExpress 7, Kelkoo 7, Awin 6), 2 il 28/12. Awin mese 19 clic, 0 vendite. Kelkoo 28/12: 78 clic, 0 pagati; mese 200 clic, 7 pagati, 0 vendite, 0,36 € (il contatore del sito ne vede 7 in tutto: vedi nota clic non spiegati in STATO). Google (Windsor, fino al 27/12): 66 clic in tutto dall'11/12; dal 17 al 27/12 2 clic e 116 visualizzazioni. eBay, Amazon e AliExpress: non letti.
+
 **Regola dei 14 giorni** (punto 6 del compito): visite ferme dal 17/12, clic ai negozi fermi dal 20/12. Al 28/12 non sono ancora 14 giorni. Se il 3/1 sono ancora ferme tutte e due, NON aggiungere altre pagine: scrivere a Maurizio e proporre l'alternativa (citazioni e canali diversi da Google).
 
 | Giorno | Visite Google | Clic ai negozi | Vendite | Pagina del giorno |
@@ -50,8 +52,9 @@ Letti il 28/12 alle 11:45: SITO 108 clic in 30 giorni (Amazon 64, eBay 24, AliEx
 | 24/12 | 0 | 0 | Awin 0, Kelkoo 0 (mese); eBay e Amazon non letti | saldi, TV 75 pollici, Galaxy Z Flip8 o Flip7, Redmi 17 o Redmi Note 17 |
 | 25/12 | 0 | 4 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Moto G57, G67 o G77 |
 | 26/12 | 0 | 1 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Friggitrice ad aria Philips da 4, 6, 7 o 9 litri |
-| 27/12 | non ancora disponibile | 1 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Macchina caffè De'Longhi: Stilosa, Dedica o Icona |
-| 28/12 (scritto alle 12) | non ancora disponibile | 2, giorno in corso | giorno in corso | Soundbar JBL: Bar 2.0, SB510, SB550 o Bar 2.1 (dal report del lunedì: Samsung S90H) |
+| 27/12 | 0 | 1 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Macchina caffè De'Longhi: Stilosa, Dedica o Icona |
+| 28/12 | non ancora disponibile | 2 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Soundbar JBL: Bar 2.0, SB510, SB550 o Bar 2.1 (dal report del lunedì: Samsung S90H) |
+| 29/12 (scritto alle 12) | non ancora disponibile | giorno in corso | giorno in corso | Nessuna nuova: migliorata `/come-scegliere/saldi/` |
 
 ## Temi suggeriti per le prossime pagine (25/12)
 Dalle ricerche più frequenti su Trovaprezzi (pagina senza data) e dai clic idealo ottobre-novembre. Il primo senza pagina nostra è il Moto G57:
@@ -60,6 +63,7 @@ Dalle ricerche più frequenti su Trovaprezzi (pagina senza data) e dai clic idea
 5. (FATTO il 27/12) De'Longhi Stilosa, Dedica o Icona: "macchina caffè stilosa" e simili, 10 visualizzazioni in posizione 20 sulla scheda Stilosa. Altri temi con ricerche vere e prezzo in più negozi: soundbar JBL Bar 2.0 (posizione 10), TV Philips 32 pollici 32PHS5500 (posizione 11), De'Longhi Magnifica S (posizione 26).
 6. (FATTO il 28/12 dal report del lunedì) TV Samsung S90H, 48-77 pollici: non rifarla.
 7. (FATTO il 28/12) Soundbar JBL: "jbl bar 2.0 all in one mk2" in posizione 11 prima del calo. Altre soundbar con prezzo in 3-5 negozi: Hisense HS2100 o HS3100, LG S40T o S70TY, TCL S55H.
+8. (FATTO il 29/12) Saldi: 19 prodotti con prezzo del 24/12 e di oggi, link diretto al negozio e a tutte le pagine "Quale comprare". Dal 2 al 5/1 conviene rifare il conto dei prezzi saliti e scesi (testo fisso, datato 29/12).
 Già coperti: iPhone 17, 18 Pro/Pro Max, Galaxy S26, A57 (con A27), Redmi Note 17, Honor Magic8 Lite.
 
 ## Perché non vende
