@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-29T13:40:09.764Z",
- "totale_scartati": 27767,
+ "agg": "2026-12-29T16:24:41.127Z",
+ "totale_scartati": 27727,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 42,
-  "eBay | annuncio: venditore con poche recensioni": 21,
-  "eBay | nome: modello diverso": 209,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 18,
-  "eBay | nome: titolo da accessorio/usato": 39,
-  "eBay | nome: marca assente": 2,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 47,
+  "eBay | annuncio: venditore con poche recensioni": 19,
+  "eBay | nome: modello diverso": 112,
+  "eBay | nome: titolo da accessorio/usato": 88,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 19,
+  "eBay | nome: marca assente": 3,
   "Xiaomi IT | non disponibile": 610,
   "Xiaomi IT | nessun prodotto del catalogo": 344,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -15,7 +15,7 @@
   "Honor IT | nessun prodotto del catalogo": 53,
   "Honor IT | non disponibile": 113,
   "Honor IT | accessorio o ricambio": 2,
-  "LG IT | nessun prodotto del catalogo": 161,
+  "LG IT | nessun prodotto del catalogo": 164,
   "LG IT | non disponibile": 167,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
@@ -34,12 +34,12 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 22,
-  "eBay | verifica: esaurito": 25,
+  "eBay | verifica: annuncio chiuso": 23,
+  "eBay | verifica: esaurito": 24,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 9,
-  "eBay | verifica: annuncio non trovato (404)": 11,
-  "eBay | verifica: spedito dall'estero": 33,
+  "eBay | verifica: annuncio non trovato (404)": 13,
+  "eBay | verifica: spedito dall'estero": 32,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
@@ -58,7 +58,6 @@
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
-  "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "Eprice | controllo finale: bloccato su questa scheda: è la versione 8/256 GB, la scheda è la 12/512 GB": 1,
@@ -107,11 +106,11 @@
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
-   "Samsung Galaxy S25 5G 128GB 12GB RAM Dual SIM Blue Black Garanzia Europa",
    "HONOR 400 5G 8GB RAM 512GB Smartphone AMOLED 6,55\" 200MP AI 5300mAh 66W NFC IP65",
    "honor 400 5g Black 512 gb 8 gb ram",
    "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W",
-   "Gaggia RI9481-14 Classic Evo Pro Macchina da caffe' Semiautomatica colore Nero"
+   "Gaggia RI9481-14 Classic Evo Pro Macchina da caffe' Semiautomatica colore Nero",
+   "Gaggia Classic Evo Pro RI9481/12 red"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
    "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
@@ -124,26 +123,27 @@
    "Oppo Voda A16S Black",
    "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
    "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
-   "Smartphone Samsung Galaxy A20s 32/64GB Doble SIM 4G Desbloqueado Android -Nuevo Sellado",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
    "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO"
   ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
+   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
+   "NUEVO Samsung Galaxy S20+ Plus 5G 128GB 12GB RAM SM-G986U Smartphone desbloqueado",
+   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 SM-G981B huella digital",
+   "Samsung Galaxy S20 ✔128GB ✔5G SM-G981U✔Negro ✔SMARTPHONE ✔NUEVO Y EMBALAJE ORIGINAL"
+  ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
-   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
+   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
    "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
    "8806097201540 Smartfon GALAXY S25 5G 12/256GB DS Enterprise Edition Srebrny Sams",
+   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
    "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams"
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
-   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
-   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
-   "Écran OLED vitre tactile LCD +CHASSIS Pour Samsung Galaxy S20 GRIS G980/G981"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Frigorifero e congelatore Doppia porta RDSO206K40WN Statico White classe E (54,"
+   ", Außendislay Komplett-Set für Razr 40 Ultra",
+   "Frigorifero e congelatore Combinato WHK 26403 XP6E1 Total No Frost Pearl inox c"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -315,16 +315,16 @@
   "eBay | verifica: ricambio, non il prodotto": [
    "S313_NUOVO! SMARTPHONE APPLE IPHONE 12 128GB 5G NERO BLACK IOS (NO SEGNALE SIM)",
    "Original Display komplett für Motorola Edge 20 (Service Pack)",
-   "Display für Motorola Edge 40 Pro, Moto X40 mit Rahmen Blau OEM",
    "Original Samsung Galaxy S10 Lite G770F Display Service Pack  Bildschirm Schwarz",
-   "DISPLAY ORIGINALE OPPO A77 5G CPH2339 TOUCH VETRO COMPLETO + FRAME SERVICE PACK"
+   "DISPLAY ORIGINALE OPPO A77 5G CPH2339 TOUCH VETRO COMPLETO + FRAME SERVICE PACK",
+   "Original Display komplett für Motorola Edge 30 Fusion (XT2243-1) Service Pack"
   ],
   "eBay | verifica: annuncio non trovato (404)": [
    "APPLE iPHONE 11 PRO DUAL SIM 5.8\" 64GB ITALIA ARGENTO",
    "Samsung Galaxy Z Fold7 Smartphone AI, RAM 12GB, 256GB, Display 6,5\"/8\", Camera",
    "Motorola razr 70 (8/256GB, Doppia camera 50MP, Display interno FHD+ 6.9\" 120Hz",
    "Samsung Galaxy Z Fold8 F971B 5G 256GB 12GB RAM Lavender - Nuovo",
-   "Tablet Samsung Galaxy Tab S12 Ultra X940 WiFi 14.6\" 256GB 12 RAM Silver - Nuovo"
+   "SAMSUNG GALAXY TAB S11 ULTRA 5G 256 GB 37,1 CM (14.6\") 12 GB WI-FI 7 (802.11BE)"
   ],
   "eBay | verifica: spedito dall'estero": [
    "Original Ecran Tactile Titane Lunaire Avec Chassis Oppo A6 Pro 5G (ReLife)",
@@ -405,9 +405,6 @@
   ],
   "Mediaworld | controllo finale: altra serie (reno 16)": [
    "Oppo Reno16 FS 5G, 512 GB, White"
-  ],
-  "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung ASCIUGAT.DV90DG6845LB/U3 9KG NERA(A)Nera,"
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: ricambio, non il prodotto": [
