@@ -139,7 +139,7 @@ function confrontiInvertiti(pages){return pages.map(x=>{const m=x.u.match(/^\/co
  // 27/12: prezzi leggeri. prezzi-m.js = minimi per le liste (offerte intere solo per i prodotti delle nostre pagine); data/pz/<0-63>.json = offerte intere, a pezzi.
  const DOPPIE=await p.evaluate(()=>KP_PAG.doppie());
  {const bk=id=>{let h=5381;for(let i=0;i<id.length;i++)h=((h*33)^id.charCodeAt(i))>>>0;return h%512%64},INT=new Set(DOPPIE.map(x=>x[0])),sch=k=>k.startsWith("scheda:"),
-   m={agg:PZ.agg,m:1,p:{},r:{}},B=Array.from({length:64},()=>({p:{},r:{}})),magro=o=>o.sp?{s:o.s,v:o.v,sp:o.sp}:{s:o.s,v:o.v};
+   m={agg:PZ.agg,m:1,p:{},r:{}},B=Array.from({length:64},()=>({p:{},r:{}})),magro=o=>({s:o.s,v:o.v,...(o.sp?{sp:o.sp}:{}),...(o.hc?{hc:o.hc,hv:o.hv,hf:o.hf,hu:o.u,ti:o.ti}:{})});   // hu e non u: "u" sul primo negozio direbbe che le offerte sono intere (kpMag)
   for(const [k,e] of Object.entries(PZ.p)){m.p[k]=!sch(k)||INT.has(k)?e:{o:(e.o||[]).map(magro)};if(sch(k))B[bk(k.slice(7))].p[k]=e}
   for(const [k,r] of Object.entries(PZ.r||{})){m.r[k]=!sch(k)||INT.has(k)?r:r.map(magro);if(sch(k))B[bk(k.slice(7))].r[k]=r}
   fs.writeFileSync(path.join(PUB,"data/prezzi-m.js"),"window.KP_PREZZI="+JSON.stringify(m)+";\n");fs.mkdirSync(path.join(PUB,"data/pz"),{recursive:true});B.forEach((x,i)=>fs.writeFileSync(path.join(PUB,"data/pz",i+".json"),JSON.stringify(x)))}

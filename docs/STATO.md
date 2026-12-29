@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 29/12/2026 – Pagina codici sconto HONOR, e la richiesta di lettura a Google funziona
+- **`/come-scegliere/saldi/` è indicizzata**: riletta il 28/12 alle 20:28 UTC, circa un'ora dopo la richiesta a mano di Maurizio delle 19:14. Prima era sconosciuta. Quindi le richieste a mano funzionano (una decina al giorno): è la leva più veloce che abbiamo. Il browser cloud di Claude prende errore, deve farle Maurizio.
+- **Nuova pagina** `/come-scegliere/codice-sconto-honor/`: codici, prezzo con il codice e prezzo più basso degli altri negozi per ogni modello. Tutto dai dati (`honCod()` in `src/prototipo.html`): si aggiorna a ogni giro prezzi e i codici scaduti spariscono. Collegata da guide, cataloghi telefoni e finestra prezzi dei modelli HONOR.
+- Il listino HONOR ha `valid_from` e `valid_to` (letti da `honCoupon()`, campo `hf`). I codici di oggi scadono il 31/12 alle 9.
+- `prezzi-m.js` porta anche `hc/hv/hf/hu/ti` per le sole offerte con codice. Il link si chiama `hu` apposta: `u` farebbe credere che le offerte siano intere (`kpMag`).
+- Telegram: il messaggio del 29/12 è ora quello dei codici HONOR; quello sull'iPhone 16e è spostato al 31/12.
+
 ## 28/12/2026 ore 20:20 – "Controllo sito vero" rosso alle 19:48, corretto (guardiano)
 - Causa: il giro prezzi delle 18:51 ha pubblicato "solo dati" (un'altra chat aveva cambiato il sito nel frattempo) e la sitemap nuova elencava una TV LG con la pagina ancora `noindex`, fino alla ricostruzione delle 20:01. Controllo rilanciato alle 20:13: 151 prove, 0 errori.
 - Corretto `tools/pubblica.sh`: in "solo dati" le sitemap legate alle pagine .html non escono più prima delle pagine (la sitemap vetrina sì, è legata ai dati). Provato in locale su un conflitto finto; sul sito si vedrà al prossimo conflitto.
