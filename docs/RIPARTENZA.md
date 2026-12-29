@@ -1,5 +1,7 @@
 # KualPhone – ripartenza (24/12/2026, ore 8)
 
+> **29/12, priorità traffico.** Google non sta leggendo le pagine nuove: prima di aggiungerne altre, migliorare e collegare quelle esistenti (il "Piano 5000 clic" può farlo già oggi: punto 3 del suo compito). Le richieste a mano di Maurizio in Search Console funzionano (saldi letta in un'ora): dargli ogni giorno al massimo 8 link pronti. Se il 3/1 visite e clic sono ancora fermi, niente pagine nuove.
+
 ## Obiettivo
 Prime vendite, poi 5.000 clic cumulati con almeno il 15% che va a un negozio. Budget 50 €, spesi 0.
 Regola nuova: una cosa conta solo se porta visite o clic ai negozi. Prima i numeri, poi altro lavoro.
