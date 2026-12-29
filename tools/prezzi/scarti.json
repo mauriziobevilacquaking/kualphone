@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-29T08:53:01.832Z",
- "totale_scartati": 28045,
+ "agg": "2026-12-29T10:29:14.064Z",
+ "totale_scartati": 28088,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 48,
-  "eBay | annuncio: venditore con poche recensioni": 11,
-  "eBay | nome: modello diverso": 206,
-  "eBay | nome: titolo da accessorio/usato": 57,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 28,
-  "eBay | nome: marca assente": 3,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 71,
+  "eBay | annuncio: venditore con poche recensioni": 20,
+  "eBay | nome: modello diverso": 253,
+  "eBay | nome: titolo da accessorio/usato": 26,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 17,
+  "eBay | nome: marca assente": 13,
   "Xiaomi IT | non disponibile": 606,
   "Xiaomi IT | nessun prodotto del catalogo": 345,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -15,8 +15,8 @@
   "Honor IT | nessun prodotto del catalogo": 53,
   "Honor IT | non disponibile": 113,
   "Honor IT | accessorio o ricambio": 2,
-  "LG IT | nessun prodotto del catalogo": 162,
-  "LG IT | non disponibile": 163,
+  "LG IT | nessun prodotto del catalogo": 161,
+  "LG IT | non disponibile": 167,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25739,
@@ -35,11 +35,11 @@
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: annuncio chiuso": 21,
-  "eBay | verifica: esaurito": 25,
+  "eBay | verifica: esaurito": 23,
   "eBay | verifica: altra serie (redmi)": 4,
-  "eBay | verifica: ricambio, non il prodotto": 10,
+  "eBay | verifica: ricambio, non il prodotto": 9,
   "eBay | verifica: annuncio non trovato (404)": 11,
-  "eBay | verifica: spedito dall'estero": 34,
+  "eBay | verifica: spedito dall'estero": 33,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
@@ -51,17 +51,16 @@
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 13,
-  "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 12,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
+  "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
-  "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": 1,
   "Eprice | controllo finale: bloccato su questa scheda: è la versione 8/256 GB, la scheda è la 12/512 GB": 1,
   "eBay | controllo finale: bloccato su questa scheda: è un Galaxy A17 4G, non questo modello (6,5\" 5G)": 1,
   "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": 1,
@@ -73,7 +72,6 @@
   "eBay | controllo finale: bloccato: prodotto aperto, non nuovo": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
-  "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1,
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1,
   "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": 1,
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": 1,
@@ -89,7 +87,6 @@
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 1,
   "eBay | controllo finale: bloccato su questa scheda: è il Galaxy S20+ 4G (SM-G985F), non la versione 5G": 1,
   "eBay | controllo finale: bloccato: iPhone 13 Pro a 436 € da annuncio estero generico: prezzo da": 1,
-  "eBay | controllo finale: bloccato: iPhone 12 Pro Max 'nuovo' a 365 €: prezzo troppo basso, quas": 1,
   "eBay | controllo finale: bloccato su questa scheda: Oppo A53s 5G, la scheda è la versione 4G": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio estero, mo": 1,
   "eBay | controllo finale: bloccato: Galaxy Z Flip3 \"nuovo\" a 228 €: prezzo da ricondizionato, no": 1,
@@ -105,7 +102,8 @@
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1,
   "eBay | controllo finale: bloccato su questa scheda: monitor AOC Q27G4XF, modello diverso da U27P2CA": 1,
   "eBay | controllo finale: bloccato: ricambio modulo fotocamera, non il telefono": 1,
-  "eBay | controllo finale: bloccato su questa scheda: PS5 Slim 1 TB, la scheda è la PS5 825 GB": 2
+  "eBay | controllo finale: bloccato su questa scheda: PS5 Slim 1 TB, la scheda è la PS5 825 GB": 2,
+  "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -123,30 +121,32 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
   "eBay | nome: modello diverso": [
-   "Oppo Voda A16S Black",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
-   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO ",
-   "SAMSUNG GALAXY S20+ PLUS SM G985F 128 GB DUAL SIM 6.7\" 4G  NERO NUOVO SIGILLATO "
+   "Apple iPhone 18 Pro Max 5G 256GB 6,9\" Nuovo Originale Smartphone Borgogna",
+   "APPLE IPHONE 17 PRO MAX 256GB DEEP BLUE EU SMARTPHONE NUOVO EU SIM+ESIM ",
+   "APPLE IPHONE 17 PRO MAX 256GB COSMIC ORANGE EU SMARTPHONE NUOVO SIM+ESIM",
+   "Apple iPhone 18 Pro Max 5G 256GB 6,9\" Nuovo Originale Smartphone",
+   "Apple Iphone 18 Pro Max Glacier  512GB Memoria 12GB Ram Display 6.9\" Mjxw4hx/a"
   ],
   "eBay | nome: titolo da accessorio/usato": [
+   "LCD APPLE IPHONE 12 PRO MAX ORIGINALE SERVICE-PACK",
    "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
    "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
    "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
-   "Écran OLED vitre tactile LCD +CHASSIS Pour Samsung Galaxy S20 GRIS G980/G981"
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
-   "Neu Versiegelt Motorola Razr+ Plus (2025) 5G 256GB 12GB RAM XT2557 Smartphone",
-   "Neu Motorola Razr+ Plus (2025) 5G XT2557 256GB 12GB RAM Smartphone,",
-   "Neu Motorola Razr+ Plus (2025) 5G XT2557 12+256GB Smartphone,",
-   "Neu Motorola Razr 60 (2025) 256GB 8GB RAM Ohne Simlock Smartphone Ohne Vertrag"
+   "Neu Versiegelt Apple iPhone 12 Pro Max (5G) 256GB 128GB ohne SIM-Lock Smartphone",
+   "Neu Apple iPhone 12 Pro Max (5G) 256GB Ohne SIM-Lock Smartphones,Ohne Vertrag",
+   "Neu Apple iPhone 12 Pro Max (5G) 128GB 256GB Einzel-SIM Smartphone,Ohne Vertrag",
+   "New Versiegelt Apple iPhone 12 Pro Max (5G) 128GB 256GB Ohne SIM-Lock Smartphone",
+   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Lavatrice AI DD R3 F4R3010NSWW 10kg Classe A",
-   "Lavatrice HB 103 CARE IT CAPACITY 10Kg Classe A"
+   "Lavatrice 13Kg SERIE X7 F4X7013TBB Next AI DD Black classe A 1400giri/min (60x6",
+   "Lavatrice 9Kg SERIE X9 F4X9009TWCE Next AI DD White classe A 1400giri/min (60x5",
+   "Lavasciuga 10 + 7Kg SMART PRO CSOW41076TWMB0 S White classe AE 1400giri/min (60",
+   "Smart Pro Asciugatrice 10 Kg a Pompa Di Calore, Libera Installazione, Connession"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -317,10 +317,10 @@
   ],
   "eBay | verifica: ricambio, non il prodotto": [
    "S313_NUOVO! SMARTPHONE APPLE IPHONE 12 128GB 5G NERO BLACK IOS (NO SEGNALE SIM)",
-   "Gehäuse für Apple iPhone 15 Pro mit Kleinteilen Rahmen OEM Farbwahl",
    "Original Display komplett für Motorola Edge 20 (Service Pack)",
    "Display für Motorola Edge 40 Pro, Moto X40 mit Rahmen Blau OEM",
-   "Original Samsung Galaxy S10 Lite G770F Display Service Pack  Bildschirm Schwarz"
+   "Original Samsung Galaxy S10 Lite G770F Display Service Pack  Bildschirm Schwarz",
+   "DISPLAY ORIGINALE OPPO A77 5G CPH2339 TOUCH VETRO COMPLETO + FRAME SERVICE PACK"
   ],
   "eBay | verifica: annuncio non trovato (404)": [
    "APPLE iPHONE 11 PRO DUAL SIM 5.8\" 64GB ITALIA ARGENTO",
@@ -382,14 +382,11 @@
    "Xiaomi 14 Ultra Professional Photography Kit"
   ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung Series 6 DV90DG6845LB asciugatrice Libera installazione Caricamento fron",
    "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
    "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
    "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59",
-   "SPAZZOLA ORIGINALE ASPIRAPOLVERE H-FREE 500 HOOVER HF522LHM 011"
-  ],
-  "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung ASCIUGAT.DV90DG6845LB/U3 9KG NERA(A)Nera,"
+   "SPAZZOLA ORIGINALE ASPIRAPOLVERE H-FREE 500 HOOVER HF522LHM 011",
+   "Motore Hoover aspirapolvere scopa senza fili HF4 originale"
   ],
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
@@ -411,13 +408,13 @@
   "Mediaworld | controllo finale: altra serie (reno 16)": [
    "Oppo Reno16 FS 5G, 512 GB, White"
   ],
+  "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung ASCIUGAT.DV90DG6845LB/U3 9KG NERA(A)Nera,"
+  ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: ricambio, non il prodotto": [
    "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
-  ],
-  "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": [
-   "Versione Globale Redmi 17 5G Smartphone 5G Display 6.9' Snapdragon@ 4 Gen 5 con Batteria 5"
   ],
   "Eprice | controllo finale: bloccato su questa scheda: è la versione 8/256 GB, la scheda è la 12/512 GB": [
    "Motorola - Edge 60 Pro 5G 256GB 8GB Ram Display 6.67' pOLED (1220x2712) 120Hz Main Camera "
@@ -451,9 +448,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": [
    "Lenovo LOQ | Notebook Gaming | Display 15.6'' FHD (1920x1080) | Processore AMD R"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": [
-   "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti"
   ],
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": [
    "Indesit S 12 A1 D/I 2 frigorifero Da incasso 209 L E Acciaio inox Made in Italy"
@@ -499,9 +493,6 @@
   ],
   "eBay | controllo finale: bloccato: iPhone 13 Pro a 436 € da annuncio estero generico: prezzo da": [
    "Versiegelt Neu Apple iPhone 13 Pro 5G 128GB/256GB Smartphone Ohne Vertrag Handys"
-  ],
-  "eBay | controllo finale: bloccato: iPhone 12 Pro Max 'nuovo' a 365 €: prezzo troppo basso, quas": [
-   "Neu Apple iPhone 12 Pro Max 128GB/256GB Smartphone Handys Ohne Vertrag 6,7 Zoll"
   ],
   "eBay | controllo finale: bloccato su questa scheda: Oppo A53s 5G, la scheda è la versione 4G": [
    "Oppo A53s 5G Dual SIM 256GB ROM 8GB RAM 5000mAh 6.52\" Dimensity 700 Smartphone"
@@ -556,6 +547,9 @@
   "eBay | controllo finale: bloccato su questa scheda: PS5 Slim 1 TB, la scheda è la PS5 825 GB": [
    "Sony PlayStation 5 1 TB Disc Disk Edition NUOVA SIGILLATA | 24 MESI GARANZIA",
    "Sony PlayStation 5 1 TB Disc Disk Edition NUOVA SIGILLATA | 24 MESI GARANZIA"
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": [
+   "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti"
   ]
  }
 }
