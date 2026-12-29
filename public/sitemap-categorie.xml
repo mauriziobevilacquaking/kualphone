@@ -49,10 +49,9 @@
 <url><loc>https://kualphone.com/schede-tecniche/</loc></url>
 <url><loc>https://kualphone.com/offerte/</loc></url>
 <url><loc>https://kualphone.com/confronti-popolari/</loc></url>
-<url><loc>https://kualphone.com/categoria/casse--marshall-emberton-iii/</loc></url>
 <url><loc>https://kualphone.com/categoria/casse--sony-ult-field-1/</loc></url>
 <url><loc>https://kualphone.com/categoria/friggitrice--cosori-pro-le-4-7-l/</loc></url>
-<url><loc>https://kualphone.com/categoria/friggitrice--xiaomi-smart-air-fryer-6-5-l/</loc></url>
+<url><loc>https://kualphone.com/categoria/casse--bose-soundlink-flex/</loc></url>
 <url><loc>https://kualphone.com/categoria/buds--soundcore-liberty-4-nc/</loc></url>
 <url><loc>https://kualphone.com/categoria/buds--nothing-ear/</loc></url>
 <url><loc>https://kualphone.com/categoria/watch--xiaomi-watch-s4/</loc></url>
@@ -183,10 +182,10 @@
 <url><loc>https://kualphone.com/marca/google/</loc></url>
 <url><loc>https://kualphone.com/marca/saba/</loc></url>
 <url><loc>https://kualphone.com/marca/toshiba/</loc></url>
+<url><loc>https://kualphone.com/marca/hotpoint/</loc></url>
 <url><loc>https://kualphone.com/marca/ok/</loc></url>
 <url><loc>https://kualphone.com/marca/om-system/</loc></url>
 <url><loc>https://kualphone.com/marca/ernitec/</loc></url>
-<url><loc>https://kualphone.com/marca/hotpoint/</loc></url>
 <url><loc>https://kualphone.com/marca/kitchenaid/</loc></url>
 <url><loc>https://kualphone.com/marca/yashica/</loc></url>
 <url><loc>https://kualphone.com/marca/nothing/</loc></url>
@@ -253,7 +252,6 @@
 <url><loc>https://kualphone.com/marca/razer/</loc></url>
 <url><loc>https://kualphone.com/marca/isy/</loc></url>
 <url><loc>https://kualphone.com/marca/optoma/</loc></url>
-<url><loc>https://kualphone.com/marca/gorenje/</loc></url>
 <url><loc>https://kualphone.com/marca/cranker/</loc></url>
 <url><loc>https://kualphone.com/marca/ezviz/</loc></url>
 <url><loc>https://kualphone.com/marca/eta/</loc></url>
@@ -553,6 +551,7 @@
 <url><loc>https://kualphone.com/categoria/scopa--dreame-r20/</loc></url>
 <url><loc>https://kualphone.com/categoria/casse--jbl-charge-5/</loc></url>
 <url><loc>https://kualphone.com/categoria/buds--sony-wf-1000xm5/</loc></url>
+<url><loc>https://kualphone.com/categoria/casse--marshall-emberton-iii/</loc></url>
 <url><loc>https://kualphone.com/categoria/friggitrice--ninja-foodi-dual-zone-af300eu/</loc></url>
 <url><loc>https://kualphone.com/categoria/buds--apple-airpods-pro-2/</loc></url>
 <url><loc>https://kualphone.com/categoria/friggitrice--philips-airfryer-serie-3000-xl/</loc></url>
@@ -561,9 +560,9 @@
 <url><loc>https://kualphone.com/categoria/stampa--bambu-lab-a1-mini/</loc></url>
 <url><loc>https://kualphone.com/categoria/watch--samsung-galaxy-watch7/</loc></url>
 <url><loc>https://kualphone.com/categoria/monitor--lg-ultragear-27gr75q/</loc></url>
-<url><loc>https://kualphone.com/categoria/casse--bose-soundlink-flex/</loc></url>
-<url><loc>https://kualphone.com/categoria/casse--jbl-flip-6/</loc></url>
 <url><loc>https://kualphone.com/categoria/casse--anker-soundcore-motion-300/</loc></url>
+<url><loc>https://kualphone.com/categoria/casse--jbl-flip-6/</loc></url>
+<url><loc>https://kualphone.com/categoria/friggitrice--xiaomi-smart-air-fryer-6-5-l/</loc></url>
 <url><loc>https://kualphone.com/categoria/friggitrice--tefal-easy-fry-grill-xxl/</loc></url>
 <url><loc>https://kualphone.com/categoria/watch--amazfit-balance/</loc></url>
 <url><loc>https://kualphone.com/categoria/caffe--de-longhi-magnifica-s-ecam22-110/</loc></url>
@@ -580,6 +579,7 @@
 <url><loc>https://kualphone.com/categoria/frigo--bosch-serie-4-kgn39vlct/</loc></url>
 <url><loc>https://kualphone.com/categoria/frigo--hisense-rb390n4awf/</loc></url>
 <url><loc>https://kualphone.com/categoria/frigo--lg-gbb72pzvcn1/</loc></url>
+<url><loc>https://kualphone.com/categoria/frigo--haier-htf-520ip7-side-by-side/</loc></url>
 <url><loc>https://kualphone.com/categoria/frigo--samsung-rb34c600eww/</loc></url>
 <url><loc>https://kualphone.com/categoria/frigo--beko-b5rcne405hxb/</loc></url>
 <url><loc>https://kualphone.com/categoria/lavastoviglie--bosch-serie-4-sms4hvi33e/</loc></url>
@@ -636,7 +636,6 @@
 <url><loc>https://kualphone.com/categoria/watch--apple-watch-series-10/</loc></url>
 <url><loc>https://kualphone.com/categoria/buds--bose-quietcomfort-ultra-earbuds/</loc></url>
 <url><loc>https://kualphone.com/categoria/lavatrice--electrolux-perfectcare-700-ew7f494uby/</loc></url>
-<url><loc>https://kualphone.com/categoria/frigo--haier-htf-520ip7-side-by-side/</loc></url>
 <url><loc>https://kualphone.com/categoria/lavastoviglie--electrolux-eem48321l/</loc></url>
 <url><loc>https://kualphone.com/categoria/robot--roborock-s8-maxv-ultra/</loc></url>
 <url><loc>https://kualphone.com/categoria/caffe--de-longhi-dinamica-plus-ecam370-95/</loc></url>
