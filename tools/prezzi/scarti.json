@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-28T22:16:43.660Z",
- "totale_scartati": 28113,
+ "agg": "2026-12-29T02:25:23.821Z",
+ "totale_scartati": 27862,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 56,
-  "eBay | annuncio: venditore con poche recensioni": 24,
-  "eBay | nome: modello diverso": 264,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 18,
-  "eBay | nome: titolo da accessorio/usato": 71,
-  "eBay | nome: marca assente": 7,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 28,
+  "eBay | annuncio: venditore con poche recensioni": 9,
+  "eBay | nome: modello diverso": 86,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 10,
+  "eBay | nome: titolo da accessorio/usato": 57,
+  "eBay | nome: marca assente": 4,
   "Xiaomi IT | non disponibile": 604,
   "Xiaomi IT | nessun prodotto del catalogo": 345,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -20,7 +20,7 @@
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25739,
-  "Kelkoo | ricambio o usato": 23,
+  "Kelkoo | ricambio o usato": 21,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
@@ -48,17 +48,17 @@
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: altra sigla (g55c)": 1,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 15,
+  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
   "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "Eprice | controllo finale: bloccato su questa scheda: è la versione 8/256 GB, la scheda è la 12/512 GB": 1,
@@ -96,9 +96,7 @@
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
   "eBay | controllo finale: bloccato: ricambio display con cornice, non il telefono": 1,
   "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": 1,
-  "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1,
-  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": 1
+  "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -112,36 +110,35 @@
    "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom",
    "Xiaomi G20 Vacuum Cleaner 150w 60 Min. Aspirapolvere",
-   "OPPO Reno15 8+512GB 6.59\" 5G Aurora White Italia",
-   "OPPO RENO 15FS DUAL SIM 6.57\" OCTA CORE 512GB RAM 8GB 5G TWILIGHT BLACK TALIA"
+   "Honor TAB X8a schermo da 11 pollici HONOR TABLET ",
+   "Honor TAB X8a pantalla de 11 pulgadas HONOR TABLET "
   ],
   "eBay | nome: modello diverso": [
-   "NUOVO! SMARTPHONE APPLE IPHONE SE2020 SE 2020 2A GEN (2020) 64GB 128GB 256GB IOS",
-   "Apple iPhone SE (2022) 256GB Starlight iOS Smartphone 4,7 Zoll",
-   "Apple iPhone SE (2020) 128GB – White – Neu & Originalverpackt – OVP",
-   "Apple iPhone SE (2020) – 2. Generation – 64GB – Schwarz – Neu & OVP",
-   "Apple iPhone SE 2020 ✔64GB Rot✔ohne Vertrag ✔SMARTPHONE ✔NEU & OVP✔Mwst. ausw."
+   "Oppo Voda A16S Black",
+   "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
+   "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Apple iPhone SE 3rd Gen (2022) 5G 64GB/128GB/256GB Ohne Vertrag Smartphone - Neu",
-   "Neu Apple iPhone SE 3rd Gen (2022) 5G 256GB Ohne SIM-Lock Smartphones 4,7 zoll",
-   "Neu Versiegelt Apple iPhone SE 2022 (5G) 256GB Ohne SIM-Lock Smartphone,4,7 Zoll",
-   "Samsung Galaxy A36 5G Enterprise Edition 128 GB Awesome Black Smartphone",
-   "Neu Samsung Galaxy A54 5G 128GB/256GB A546B/DS 6,4 zoll Smartphone,Ohne Vertrag"
+   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
+   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue",
+   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
+   "Neu Motorola Razr+ Plus (2025) 5G XT2557 256GB 12GB RAM Smartphone,",
+   "Neu Versiegelt Motorola Razr+ Plus (2025) 5G 256GB 12GB RAM XT2557 Smartphone"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "DISPLAY LCD FRAME NERO ORIGINALE OEM OPPO RENO 6 5G PEQM00 CPH2251 TOUCH SCHERMO",
-   "PANTALLA LCD MARCO AZUL ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
-   "PANTALLA LCD MARCO AZUL ORIGINAL PARA OPPO RENO 6 5G PEQM00 CPH2251 PANTALLA TÁCTIL",
-   "PANTALLA LCD MARCO GRIS ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
-   "Oppo Reno16 5G Desbloqueado de fábrica 256 GB Doble SIM Versión Global"
+   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
+   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
+   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
+   "Écran OLED vitre tactile LCD +CHASSIS Pour Samsung Galaxy S20 GRIS G980/G981"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
    "Galaxy S25 128 GB edición Enterprise, práctico",
-   ", Außendislay Komplett-Set für Razr 40 Ultra",
-   "Teléfono Móvil Infinix Smart 20e 4GB+64GB DEEP CHERRY Doble SIM Desbloqueado Android",
-   "Lavasciuga 5 + 2,5Kg MINIDRUM HWD50 BP12307U S White classe AE 1200giri/min (51"
+   "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
+   ", Außendislay Komplett-Set für Razr 40 Ultra"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -240,7 +237,7 @@
   "Kelkoo | manca la versione (fe)": [
    "Samsung Galaxy Tab S 128 GB - Tablet (SM-X526BZAREUE)",
    "Samsung Galaxy SM-S741BLGDEUE smartphone 17 cm (6.7\") Doppia SIM Android 17 5G USB tipo-C ",
-   "Samsung Galaxy SM-S741BZKDEUE smartphone 17 cm (6.7\") Doppia SIM Android 17 5G USB tipo-C "
+   "Samsung Galaxy SM-S741BZVDEUE smartphone 17 cm (6.7\") Doppia SIM Android 17 5G USB tipo-C "
   ],
   "Kelkoo | manca la versione (plus)": [
    "Vivo Mobile - V70 FE - Smartphone - 5G - Blu - 256 GB",
@@ -365,16 +362,20 @@
    "JBL WAVE BEAM AURICOLARI WIRELESS, Nero",
    "HYPERX Cloud Stinger 2 Cuffie Gaming Cablate, Driver 50 mm, Jack 3,5 con DTS Headphone:X, "
   ],
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung Galaxy A36 5G 128GB 6GB RAM SM-A366B/DS Dual Sim IP67  LIME",
-   "Samsung Series 6 DV90DG6845LB asciugatrice Libera installazione Caricamento fron",
-   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
-   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
-   "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59"
+  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung - Galaxy Z Fold7 AI 5G 256GB 12GB Ram Display 8' / 6.5' Main Camera 200MP USB Type",
+   "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
   ],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "REDMI Buds 6 Play Blue",
    "Xiaomi 14 Ultra Professional Photography Kit"
+  ],
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Series 6 DV90DG6845LB asciugatrice Libera installazione Caricamento fron",
+   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
+   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
+   "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59",
+   "SPAZZOLA ORIGINALE ASPIRAPOLVERE H-FREE 500 HOOVER HF522LHM 011"
   ],
   "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung ASCIUGAT.DV90DG6845LB/U3 9KG NERA(A)Nera,"
@@ -398,9 +399,6 @@
   ],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
-  ],
-  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
   ],
   "Mediaworld | controllo finale: altra serie (reno 16)": [
    "Oppo Reno16 FS 5G, 512 GB, White"
@@ -522,8 +520,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: monitor 32\", la scheda è il 27\"": [
    "Samsung Odyssey Monitor Gaming G5 - G55C da 32'' QHD Curvo"
-  ],
-  "Comet | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": [],
-  "Smarterstore | dopo collegamento: prezzo troppo basso rispetto agli altri negozi": []
+  ]
  }
 }
