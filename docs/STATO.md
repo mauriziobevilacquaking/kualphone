@@ -1,5 +1,14 @@
 # KualPhone – stato del progetto
 
+## 29/12/2026 pomeriggio – Meno pagine per Google (via libera di Maurizio: "procediamo")
+- Dati Windsor 11-28/12: nessuna pagina in lingua e nessuna scheda "dai negozi" è mai comparsa su Google. Guide `iphone-17-16-o-16e` e `listino`: ancora sconosciute a Google (controllo del 29/12).
+- **Schede dai negozi**: a Google solo le S90H (`TIENI` in `functions/_indice.js`); le altre circa 3.500 hanno `<meta name="googlebot" content="noindex,follow">`. `sitemap-vetrina.xml` da 3.513 a 5 indirizzi. Per Bing e gli altri la regola resta "almeno 2 negozi" (`daMotori`).
+- **Traduzioni /en /es /fr /de**: stesso `googlebot noindex` (`functions/_lang.js`). Erano già fuori dalla sitemap principale dal 27/12, ma Google poteva trovarle dai link.
+- Tutto resta sul sito. Come tornare indietro: scritto nei commenti dei due file.
+- Restano per Google circa 4.400 indirizzi in sitemap, più i vecchi `/scheda/`. **Verifica il 12/1**: scansioni e visualizzazioni (partenza: 11 visualizzazioni il 27/12).
+- **Compito delle 11:37 cambiato**: non pubblica più pagine, controlla i numeri e avvisa solo se serve. Dal 2 al 6/1 prepara ogni giorno il testo di un'offerta vera, che Maurizio pubblica nei gruppi.
+- Parere di un'altra AI valutato: tenuto "meno pagine su Google"; scartati "calo medio del 15%" (numero inventato), Cloudflare come causa (99% risposte 200), cambio indirizzi (vecchie schede ancora in elenco, lette il 12/12).
+
 ## 29/12/2026 ore 12 – Pagina del giorno: migliorata la guida Saldi (compito automatico)
 - Nessuna pagina nuova: segue la priorità del 29/12. `/come-scegliere/saldi/` è l'unica guida che sappiamo letta da Google e i saldi partono il 2 e il 5/1.
 - Tabella da 9 a 19 prodotti (`SALDI0`, prezzi veri di `prezzi.js` del 24/12), prezzo di oggi con link al negozio e link al confronto; conteggio dal vivo di quanti sono scesi o saliti.

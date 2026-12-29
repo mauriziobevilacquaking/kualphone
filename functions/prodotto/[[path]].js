@@ -2,7 +2,7 @@
 // Se il file esiste (schede del catalogo) si usa quello. Altrimenti si legge /data/p/<n>.json e si prepara la pagina completa
 // (titolo, descrizione, prezzi, caratteristiche, dati strutturati): Google la legge subito, poi l'app la ridisegna uguale a tutte le altre.
 import { conCodice } from "../_codice.js";
-import { daGoogle } from "../_indice.js";
+import { daGoogle, daMotori } from "../_indice.js";
 const bucket = id => { let h = 5381; for (let i = 0; i < id.length; i++) h = ((h * 33) ^ id.charCodeAt(i)) >>> 0; return h % 512; };
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const img = u => !u ? "" : u[0] === "~" ? "https://images.icecat.biz/img/" + u.slice(1) : u[0] === "^" ? (p => "https://r.kelkoo.com/resize.php?country=it&merchantId=" + p[0] + "&categoryId=" + p[1] + "&trackingId=97066533&width=300&height=300&image=" + p.slice(3).join("|") + "&sign=" + p[2])(u.slice(1).split("|")) : u;
@@ -29,7 +29,7 @@ export async function onRequest({ request, params, env }) {
   const hl = (t.hl || []).filter(h => Array.isArray(h) && h[0] && h[1]);
   const desc = taglia(`${t.n}: ${L.length ? `prezzi da ${eur(min)} in ${L.length} ${L.length > 1 ? "negozi" : "negozio"} italiani. ` : ""}${hl.slice(0, 3).map(h => h[0] + ": " + h[1]).join(", ")}${hl.length ? ". " : ""}Confronta e scegli su KualPhone.`, 158);
   const foto = (t.imgs && t.imgs.length ? t.imgs : [t.img]).filter(Boolean).map(img);
-  const indice = daGoogle(id, t);
+  const robots = daGoogle(id, t) ? "" : `\n<meta name="${daMotori(id, t) ? "googlebot" : "robots"}" content="noindex,follow">`;
   const ld = o => `\n<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
   const head = `\n<meta name="kp-id" content="${esc(id)}">` + (L.length ? ld({ "@context": "https://schema.org", "@type": "Product", name: t.n, url: canon, brand: { "@type": "Brand", name: t.b }, ...(foto.length ? { image: foto.slice(0, 3) } : {}), ...(t.gtin && t.gtin[0] ? { gtin13: String(t.gtin[0]).padStart(13, "0") } : {}),
     offers: { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: min, highPrice: L[L.length - 1].tot, offerCount: L.length, offers: L.map(o => ({ "@type": "Offer", priceCurrency: "EUR", price: o.tot, seller: { "@type": "Organization", name: o.s } })) } }) : "");
@@ -39,7 +39,7 @@ export async function onRequest({ request, params, env }) {
   let out = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, "").replace(/\n<meta name="robots"[^>]*>/, "")
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(desc))
-    .replace(/<link rel="canonical" href="[^"]*">/, () => `<link rel="canonical" href="${canon}">${indice ? "" : '\n<meta name="robots" content="noindex,follow">'}${head}`)
+    .replace(/<link rel="canonical" href="[^"]*">/, () => `<link rel="canonical" href="${canon}">${robots}${head}`)
     .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(title)).replace(/(<meta property="og:description" content=")[^"]*/, (_, a) => a + esc(desc))
     .replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + canon).replace(/(<meta property="og:type" content=")[^"]*/, (_, a) => a + "product");
   if (foto[0]) out = out.replace(/(<meta property="og:image" content=")[^"]*/, (_, a) => a + esc(foto[0]));

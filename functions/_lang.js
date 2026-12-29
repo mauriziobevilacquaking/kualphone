@@ -35,9 +35,11 @@ export const lingua = l => async ctx => {
   let buf = "", ld = false;
   const walk = v => Array.isArray(v) ? v.map(walk) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "inLanguage" ? l : (k === "name" || k === "text" || k === "description") && typeof x === "string" ? T(x) : walk(x)])) : v;
   const LOC = { en: "en_GB", es: "es_ES", fr: "fr_FR", de: "de_DE" };
+  // 29/12/2026 (via libera di Maurizio): traduzioni fuori da Google (googlebot noindex), mai comparse in Search Console. Restano sul sito e per Bing.
+  // Per rimetterle: togliere il ramo "googlebot" qui sotto e aggiungere "lingue" alle sitemap in tools/prerender.js.
   const rw = new HTMLRewriter()
     .on("html", { element(e) { e.setAttribute("lang", l); } })
-    .on("head", { element(e) { e.append((prod ? "" : alt) + (prod ? '<meta name="robots" content="noindex,follow">' : ""), { html: true }); } })
+    .on("head", { element(e) { e.append((prod ? "" : alt) + (prod ? '<meta name="robots" content="noindex,follow">' : '<meta name="googlebot" content="noindex,follow">'), { html: true }); } })
     .on('script[type="application/ld+json"]', { element(e) { ld = true; e.onEndTag(() => { ld = false; }); } })
     .on('meta[property="og:locale"]', { element(e) { e.setAttribute("content", LOC[l]); } })
     .on("link[rel=canonical]", { element(e) { e.setAttribute("href", qui); } })

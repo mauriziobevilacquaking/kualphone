@@ -151,3 +151,6 @@ Verifica fatta (strumento nuovo `tools/prezzi/kelkoo-esplora.js`, workflow manua
 ## 28/12/2026 – Lavoro SEO senza chiedere conferma
 - Maurizio: sulle scelte di traffico e SEO decide Claude, senza chiedere. Restano da chiedere soldi, password, termini.
 - Deciso: su Google solo le schede dai negozi con almeno 2 negozi (`functions/_indice.js`).
+
+## 29/12/2026 – Meno pagine per Google, stop alle pagine nuove
+- Deciso con Maurizio: traduzioni e schede dai negozi fuori da Google, compito giornaliero solo di controllo, offerte nei gruppi. Usato `googlebot` e non `robots` perché i dati riguardano solo Google: Bing resta com'è.
