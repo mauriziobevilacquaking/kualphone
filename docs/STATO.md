@@ -5,6 +5,8 @@
 - **Nuova pagina** `/come-scegliere/codice-sconto-honor/`: codici, prezzo con il codice e prezzo più basso degli altri negozi per ogni modello. Tutto dai dati (`honCod()` in `src/prototipo.html`): si aggiorna a ogni giro prezzi e i codici scaduti spariscono. Collegata da guide, cataloghi telefoni e finestra prezzi dei modelli HONOR.
 - Il listino HONOR ha `valid_from` e `valid_to` (letti da `honCoupon()`, campo `hf`). I codici di oggi scadono il 31/12 alle 9.
 - `prezzi-m.js` porta anche `hc/hv/hf/hu/ti` per le sole offerte con codice. Il link si chiama `hu` apposta: `u` farebbe credere che le offerte siano intere (`kpMag`).
+- **Kelkoo, clic non spiegati**: causa probabile, i robot seguivano i link scritti nell'HTML di ~1.540 pagine (i clic si contano sul server Kelkoo, il nostro contatore vede solo le persone). Ora nella pagina stampata il link sta in `data-k` senza href (`noKk` in `tools/prerender.js`, `kk` in `functions/prodotto/[[path]].js`) e lo rimette `app.js` all'avvio. DA VERIFICARE nei numeri Kelkoo dal 30/12: se i clic scendono vicino a quelli contati dal sito, era questo.
+- Risposta a HONOR (Alessandro) inviata il 29/12 mattina: coupon online, link dei post social a gennaio.
 - Telegram: il messaggio del 29/12 è ora quello dei codici HONOR; quello sull'iPhone 16e è spostato al 31/12.
 
 ## 28/12/2026 ore 20:20 – "Controllo sito vero" rosso alle 19:48, corretto (guardiano)

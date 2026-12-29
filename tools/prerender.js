@@ -12,6 +12,8 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"
 const HREF=c=>(EN||process.env.KP_SITE_EN)?`\n<link rel="alternate" hreflang="${EN?"en-GB":"it"}" href="${CFG.site}${c}"><link rel="alternate" hreflang="${EN?"it":"en-GB"}" href="${EN?SITE_IT:process.env.KP_SITE_EN}${c}">`:"";
 // 27/12: link del piè di pagina già come indirizzi veri (prima "#info-…": senza eseguire l'app Google non trovava quelle pagine)
 const PIEDE=BODY.replace(/href="#(blog|info-([a-z]+))"/g,(_,a,b)=>`href="${b?"/info/"+b:"/blog"}/"`);
+// 29/12: i link Kelkoo si pagano a clic e i robot seguono quelli scritti nell'HTML (46 clic il 27/12 contro 1 vero): nella pagina stampata stanno in data-k, senza href. Li rimette app.js all'avvio.
+const noKk=h=>String(h||"").replace(/href="https:\/\/it-go\.kelkoogroup\.net\//g,'data-k="');
 function shell({title,desc,canon,noindex,tutti,app="",fab="",head="",ogimg="",ogtype="website"}){
  return `<!doctype html><html lang="${EN?"en":"it"}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -24,7 +26,7 @@ function shell({title,desc,canon,noindex,tutti,app="",fab="",head="",ogimg="",og
 <link rel="preconnect" href="https://images.icecat.biz"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/app.css?v=${ver("app.css")}"></head><body>
 ${CFG.demo?`<div class="demo">${esc(CFG.demoText)}</div>`:""}
-${PIEDE.replace('<div id="app"></div>',`<div id="app">${app}</div>`).replace('<div class="fab" id="fab"></div>',`<div class="fab" id="fab">${fab}</div>`)}
+${PIEDE.replace('<div id="app"></div>',`<div id="app">${noKk(app)}</div>`).replace('<div class="fab" id="fab"></div>',`<div class="fab" id="fab">${noKk(fab)}</div>`)}
 <script src="/data/prezzi${tutti?"":"-m"}.js"></script><script src="/data/sim.js"></script><script src="/data/foto.js"></script><script src="/app.js?v=${ver("app.js")}"></script></body></html>`}
 // ---- schede prodotto: livelli A/B/C (sitemap e indicizzazione), titoli unici ----
 const TIT=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"tools/slug/titoli.json"),"utf8"))}catch(e){return{}}})();

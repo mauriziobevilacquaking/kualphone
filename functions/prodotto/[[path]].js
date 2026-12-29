@@ -7,6 +7,8 @@ const bucket = id => { let h = 5381; for (let i = 0; i < id.length; i++) h = ((h
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const img = u => !u ? "" : u[0] === "~" ? "https://images.icecat.biz/img/" + u.slice(1) : u[0] === "^" ? (p => "https://r.kelkoo.com/resize.php?country=it&merchantId=" + p[0] + "&categoryId=" + p[1] + "&trackingId=97066533&width=300&height=300&image=" + p.slice(3).join("|") + "&sign=" + p[2])(u.slice(1).split("|")) : u;
 const link = u => u && u.startsWith("~k") ? "https://it-go.kelkoogroup.net/permanentLinkGo?country=it&id=691e5474-900a-4b3e-926a-cfe26d9ed90a&merchantUrl=" + u.slice(2) : u;
+// Kelkoo senza href nella pagina stampata, così i robot non lo cliccano (vedi noKk in tools/prerender.js)
+const kk = u => String(u || "").startsWith("https://it-go.kelkoogroup.net/") ? `data-k="${esc(u.slice(30))}"` : `href="${esc(u)}"`;
 const eur = v => v.toFixed(2).replace(".", ",") + " €";
 const taglia = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s\S*$/, "") + "…";
 export async function onRequest({ request, params, env }) {
@@ -32,7 +34,7 @@ export async function onRequest({ request, params, env }) {
   const head = `\n<meta name="kp-id" content="${esc(id)}">` + (L.length ? ld({ "@context": "https://schema.org", "@type": "Product", name: t.n, url: canon, brand: { "@type": "Brand", name: t.b }, ...(foto.length ? { image: foto.slice(0, 3) } : {}), ...(t.gtin && t.gtin[0] ? { gtin13: String(t.gtin[0]).padStart(13, "0") } : {}),
     offers: { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: min, highPrice: L[L.length - 1].tot, offerCount: L.length, offers: L.map(o => ({ "@type": "Offer", priceCurrency: "EUR", price: o.tot, seller: { "@type": "Organization", name: o.s } })) } }) : "");
   const app = `<main class="g"><div class="wrap"><div class="crumb"><a href="/categorie/">Categorie</a> › <a href="/catalogo/${esc(t.c)}/">Catalogo</a></div><h1>${esc(t.n)}</h1>${foto[0] ? `<img src="${esc(foto[0])}" alt="${esc(t.n)}" width="300" height="300" referrerpolicy="no-referrer">` : ""}` +
-    (L.length ? `<h2>Prezzi</h2><ul>${L.map(o => `<li>${esc(o.s)}: <a href="${esc(link(o.u))}" target="_blank" rel="noopener sponsored nofollow">${eur(o.tot)}</a></li>`).join("")}</ul>` : `<p>Al momento nessun negozio ci comunica un prezzo per questo prodotto.</p>`) +
+    (L.length ? `<h2>Prezzi</h2><ul>${L.map(o => `<li>${esc(o.s)}: <a ${kk(link(o.u))} target="_blank" rel="noopener sponsored nofollow">${eur(o.tot)}</a></li>`).join("")}</ul>` : `<p>Al momento nessun negozio ci comunica un prezzo per questo prodotto.</p>`) +
     `<h2>Caratteristiche</h2>${(t.sp || []).map(([g, F]) => `<h3>${esc(g)}</h3><table>${(F || []).map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table>`).join("")}</div></main>`;
   let out = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, "").replace(/\n<meta name="robots"[^>]*>/, "")
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)

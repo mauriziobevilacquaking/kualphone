@@ -2705,6 +2705,7 @@ document.addEventListener("submit",e=>{e.preventDefault();
  $("alok").innerHTML=`<div class="login"><b>Accedi per ricevere l'avviso</b><p class="st" style="margin:4px 0 10px">Un tocco con il tuo account Google, senza password.</p><button class="btn" data-login="${v}" data-lk="${esc(k)}">Continua con Google</button></div>`});
 try{const s=localStorage.getItem("kp-theme");if(s)document.documentElement.dataset.kp=s}catch(x){}
 {let c=null;try{c=localStorage.getItem("kp-ck")}catch(x){}if(!c){$("ck").hidden=false;document.body.classList.add("ckon")}}
+document.querySelectorAll("a[data-k]").forEach(a=>{a.href="https://it-go.kelkoogroup.net/"+a.dataset.k;a.removeAttribute("data-k")});   // vedi noKk in tools/prerender.js
 render();
 api("me").then(j=>{if(setMe(j))render(true)});
 }
