@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 29/12/2026 sera – Testi per i gruppi: file unico e testo ogni giorno
+- Nuovo `docs/GRUPPI.md`: regole, registro dei prodotti già usati, bozza HONOR (da approvare). Primo testo: OPPO Reno16 F.
+- Compito delle 11:37: prepara il testo per i gruppi ogni giorno dal 30/12 al 13/1 (prima solo 2-6/1).
+- HONOR: nessuna risposta dopo la nostra email delle 16:53. Ricontrollo il 2/1.
+
 ## 29/12/2026 ore 17 – Decisioni di Maurizio (leggere per prime)
 - **Direzione**: smartphone, smartwatch, cuffie, tablet. Tema: "questo prezzo è vero o è un finto sconto?". Ok ai punti 1-4: saldi 2-5/1 nei gruppi e numeri ai giornali; HONOR Magic9 Pro Max entro il 13/1; altri marchi (Xiaomi, OPPO, Motorola, Samsung) da metà gennaio; classifica mensile dei finti sconti. **No a video con la sua faccia.**
 - **Sito fermo fino al 12/1** (solo prezzi e guasti): niente pagine nuove, indirizzi, noindex o sitemap.
