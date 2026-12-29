@@ -1,21 +1,22 @@
 {
- "agg": "2026-12-29T16:24:41.127Z",
- "totale_scartati": 27727,
+ "agg": "2026-12-29T19:38:58.426Z",
+ "totale_scartati": 27821,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 47,
-  "eBay | annuncio: venditore con poche recensioni": 19,
-  "eBay | nome: modello diverso": 112,
-  "eBay | nome: titolo da accessorio/usato": 88,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 19,
-  "eBay | nome: marca assente": 3,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 42,
+  "eBay | annuncio: venditore con poche recensioni": 27,
+  "eBay | controllo modello in cache: diverso": 1,
+  "eBay | nome: modello diverso": 228,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 15,
+  "eBay | nome: titolo da accessorio/usato": 61,
+  "eBay | nome: marca assente": 9,
   "Xiaomi IT | non disponibile": 610,
-  "Xiaomi IT | nessun prodotto del catalogo": 344,
+  "Xiaomi IT | nessun prodotto del catalogo": 345,
   "Xiaomi IT | accessorio o ricambio": 142,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "Honor IT | nessun prodotto del catalogo": 53,
   "Honor IT | non disponibile": 113,
   "Honor IT | accessorio o ricambio": 2,
-  "LG IT | nessun prodotto del catalogo": 164,
+  "LG IT | nessun prodotto del catalogo": 162,
   "LG IT | non disponibile": 167,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
@@ -25,7 +26,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 40,
+  "eBay | controllo finale: non è il prodotto": 39,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
@@ -34,8 +35,8 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 23,
-  "eBay | verifica: esaurito": 24,
+  "eBay | verifica: annuncio chiuso": 24,
+  "eBay | verifica: esaurito": 27,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 9,
   "eBay | verifica: annuncio non trovato (404)": 13,
@@ -54,7 +55,7 @@
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 12,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
+  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
@@ -71,7 +72,6 @@
   "eBay | controllo finale: bloccato: prodotto aperto, non nuovo": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
-  "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1,
   "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": 1,
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": 1,
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1,
@@ -102,7 +102,8 @@
   "eBay | controllo finale: bloccato su questa scheda: monitor AOC Q27G4XF, modello diverso da U27P2CA": 1,
   "eBay | controllo finale: bloccato: ricambio modulo fotocamera, non il telefono": 1,
   "eBay | controllo finale: bloccato su questa scheda: PS5 Slim 1 TB, la scheda è la PS5 825 GB": 2,
-  "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1
+  "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1,
+  "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -119,31 +120,36 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
-  "eBay | nome: modello diverso": [
-   "Oppo Voda A16S Black",
-   "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
-   "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO"
+  "eBay | controllo modello in cache: diverso": [
+   "WHIRLPOOL WHSP70T132 FRIGORIFERO COMBINATO DA INCASSO 70CM TOTAL NO FROST 394LT"
   ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
-   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
-   "NUEVO Samsung Galaxy S20+ Plus 5G 128GB 12GB RAM SM-G986U Smartphone desbloqueado",
-   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 SM-G981B huella digital",
-   "Samsung Galaxy S20 ✔128GB ✔5G SM-G981U✔Negro ✔SMARTPHONE ✔NUEVO Y EMBALAJE ORIGINAL"
+  "eBay | nome: modello diverso": [
+   "NUOVO! SMARTPHONE APPLE IPHONE SE2020 SE 2020 2A GEN (2020) 64GB 128GB 256GB IOS",
+   "Apple iPhone SE (2022) 256GB Starlight iOS Smartphone 4,7 Zoll",
+   "Apple iPhone SE (2020) 128GB – White – Neu & Originalverpackt – OVP",
+   "Apple iPhone SE (2020) – 2. Generation – 64GB – Schwarz – Neu & OVP",
+   "Neu Apple iPhone SE 3.Gen 2022 64/128/256GB Smartphone Ohne Vertrag Ohne Simlock"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
-   "8806097201540 Smartfon GALAXY S25 5G 12/256GB DS Enterprise Edition Srebrny Sams",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
-   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams"
+   "Apple iPhone SE 3rd Gen (2022) 5G 64GB/128GB/256GB Ohne Vertrag Smartphone - Neu",
+   "Neu Apple iPhone SE 3rd Gen (2022) 5G 256GB Ohne SIM-Lock Smartphones 4,7 zoll",
+   "Neu Apple iPhone SE 3rd Gen (2022) 128GB/256GB Ohne SIM-Lock Smartphone,4,7 Zoll",
+   "Samsung Galaxy A36 5G Enterprise Edition 128 GB Awesome Black Smartphone",
+   "Neu Samsung Galaxy A54 5G 128GB/256GB A546B/DS 6,4 zoll Smartphone,Ohne Vertrag"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "OPPO Reno16 F 6,57″ – 256 GB – Purple Black – 5G – Alimentatore non incluso",
+   "PANTALLA LCD MARCO GRIS ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
+   "DISPLAY LCD FRAME NERO ORIGINALE OEM OPPO RENO 6 5G PEQM00 CPH2251 TOUCH SCHERMO",
+   "PANTALLA LCD MARCO AZUL ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
+   "PANTALLA LCD MARCO AZUL ORIGINAL PARA OPPO RENO 6 5G PEQM00 CPH2251 PANTALLA TÁCTIL"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   ", Außendislay Komplett-Set für Razr 40 Ultra",
-   "Frigorifero e congelatore Combinato WHK 26403 XP6E1 Total No Frost Pearl inox c"
+   "Galaxy S25 128 GB edición Enterprise, práctico",
+   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir",
+   "Écran Externe pour  Razr 40 avec Vitre Tactile Noir",
+   "Leofoto Wings of God SILBER LG324C 10-lagig Kohlenstoff wasserkorrosionsbeständig..."
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -153,9 +159,9 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi Clip Frost Purple",
    "Xiaomi Clip Sand Gold"
   ],
@@ -164,14 +170,14 @@
    "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover",
    "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T",
    "Protezione danno accidentale Xiaomi Care Xiaomi 17T",
-   "Protezione danno accidentale Xiaomi Care Xiaomi 17T Pro"
+   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T Pro"
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
    "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones Black",
-   "Xiaomi Type-C Earphones White"
+   "Xiaomi Type-C Earphones White",
+   "Xiaomi Type-C Earphones Black"
   ],
   "Honor IT | nessun prodotto del catalogo": [
    "HONOR Magic V2 16GB+512GB Black(PU) Dual Card",
@@ -231,7 +237,7 @@
    "Amazfit ACTIVE EDGE 3,35 cm (1.32'') TFT 46 mm Digitale 360 x 360 Pixel Touch screen Nero ",
    "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
    "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
-   "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
+   "Canon EOS R6 Mark II - Impugnatura per Batteria BG-R20 - Full Frame - 24 Megapixel - ISO f"
   ],
   "Kelkoo | manca la versione (lite)": [
    "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
@@ -392,10 +398,7 @@
   ],
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung s65uc 34\" va monitor, 3440 x 1440 uwqhd, 100hz, 5ms",
-   "Samsung 34\" led - viewfinity s50c s34c500gau",
-   "Philips 75bfl2214/12 75\" display",
-   "Philips 43bfl2214 digital signage tv display 108 cm 43 \" (4k uhd, 3...",
-   "Samsung odyssey s32bg750n 81cm (32\") 4kuhd curved monitor hdmi/dp/u..."
+   "Philips 43bfl2214 digital signage tv display 108 cm 43 \" (4k uhd, 3..."
   ],
   "AliExpress | controllo finale: altra serie (honor 400)": [
    "Versione UE dello smartphone HONOR 400 5G, Snapdragon 7 Gen 3, fotocamera AI da 200 MP, di"
@@ -442,9 +445,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": [
    "Lenovo LOQ | Notebook Gaming | Display 15.6'' FHD (1920x1080) | Processore AMD R"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": [
-   "Indesit S 12 A1 D/I 2 frigorifero Da incasso 209 L E Acciaio inox Made in Italy"
   ],
   "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": [
    "ROWENTA Batteria Li-ion 22.2V Originale Aspirapolvere Scopa X-pert 3.60"
@@ -544,6 +544,9 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": [
    "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti"
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": [
+   "Indesit S 12 A1 D/I 2 frigorifero Da incasso 209 L E Acciaio inox Made in Italy"
   ]
  }
 }
