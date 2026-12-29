@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 29/12/2026 ore 18:30 – Richieste di indicizzazione a mano: 5 su 6 già su Google
+- Chieste da Maurizio verso le 15:20, controllate con `inspect_url`. Lette e indicizzate (ora italiana): saldi 15:20, listino 15:46, galaxy-a57-o-a37 16:36, tv-75-pollici 16:11, galaxy-s26-o-s26-fe 17:01. Manca iphone-17-16-o-16e: "Discovered" alle 15:27, "unknown" alle 18:28.
+- Quindi le guide non hanno un blocco tecnico: se richieste, Google le legge e le mette in elenco in 1-2 ore. Indicizzata non vuol dire vista: visualizzazioni da controllare dal 31/12.
+- Consigliate per il 30/12: iphone-18-pro-o-pro-max, xiaomi-17t-o-17t-pro, redmi-note-17-pro-o-pro-max, tv-65-pollici-tcl, tv-55-mini-led, friggitrice-ad-aria-philips, samsung-s90h-48-55-65-o-77-pollici, tv.
+
 ## 29/12/2026 sera – Testi per i gruppi: file unico e testo ogni giorno
 - Nuovo `docs/GRUPPI.md`: regole, registro dei prodotti già usati, bozza HONOR (da approvare). Primo testo: OPPO Reno16 F.
 - Compito delle 11:37: prepara il testo per i gruppi ogni giorno dal 30/12 al 13/1 (prima solo 2-6/1).
