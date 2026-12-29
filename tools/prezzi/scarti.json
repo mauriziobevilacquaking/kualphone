@@ -1,17 +1,17 @@
 {
- "agg": "2026-12-29T10:29:14.064Z",
- "totale_scartati": 28088,
+ "agg": "2026-12-29T13:40:09.764Z",
+ "totale_scartati": 27767,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 71,
-  "eBay | annuncio: venditore con poche recensioni": 20,
-  "eBay | nome: modello diverso": 253,
-  "eBay | nome: titolo da accessorio/usato": 26,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 17,
-  "eBay | nome: marca assente": 13,
-  "Xiaomi IT | non disponibile": 606,
-  "Xiaomi IT | nessun prodotto del catalogo": 345,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 42,
+  "eBay | annuncio: venditore con poche recensioni": 21,
+  "eBay | nome: modello diverso": 209,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 18,
+  "eBay | nome: titolo da accessorio/usato": 39,
+  "eBay | nome: marca assente": 2,
+  "Xiaomi IT | non disponibile": 610,
+  "Xiaomi IT | nessun prodotto del catalogo": 344,
   "Xiaomi IT | accessorio o ricambio": 142,
-  "Xiaomi IT | prezzo troppo basso (accessorio?)": 11,
+  "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "Honor IT | nessun prodotto del catalogo": 53,
   "Honor IT | non disponibile": 113,
   "Honor IT | accessorio o ricambio": 2,
@@ -19,8 +19,8 @@
   "LG IT | non disponibile": 167,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
-  "GSMnet IT | negozio di accessori": 25739,
-  "Kelkoo | ricambio o usato": 21,
+  "GSMnet IT | negozio di accessori": 25479,
+  "Kelkoo | ricambio o usato": 22,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
@@ -34,8 +34,8 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 21,
-  "eBay | verifica: esaurito": 23,
+  "eBay | verifica: annuncio chiuso": 22,
+  "eBay | verifica: esaurito": 25,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 9,
   "eBay | verifica: annuncio non trovato (404)": 11,
@@ -50,6 +50,7 @@
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 12,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
@@ -58,8 +59,7 @@
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "Eprice | controllo finale: bloccato su questa scheda: è la versione 8/256 GB, la scheda è la 12/512 GB": 1,
   "eBay | controllo finale: bloccato su questa scheda: è un Galaxy A17 4G, non questo modello (6,5\" 5G)": 1,
@@ -121,32 +121,29 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
   "eBay | nome: modello diverso": [
-   "Apple iPhone 18 Pro Max 5G 256GB 6,9\" Nuovo Originale Smartphone Borgogna",
-   "APPLE IPHONE 17 PRO MAX 256GB DEEP BLUE EU SMARTPHONE NUOVO EU SIM+ESIM ",
-   "APPLE IPHONE 17 PRO MAX 256GB COSMIC ORANGE EU SMARTPHONE NUOVO SIM+ESIM",
-   "Apple iPhone 18 Pro Max 5G 256GB 6,9\" Nuovo Originale Smartphone",
-   "Apple Iphone 18 Pro Max Glacier  512GB Memoria 12GB Ram Display 6.9\" Mjxw4hx/a"
+   "Oppo Voda A16S Black",
+   "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
+   "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
+   "Smartphone Samsung Galaxy A20s 32/64GB Doble SIM 4G Desbloqueado Android -Nuevo Sellado",
+   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO"
+  ],
+  "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
+   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
+   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams",
+   "8806097201540 Smartfon GALAXY S25 5G 12/256GB DS Enterprise Edition Srebrny Sams",
+   "8806097113140 Smartfon GALAXY S25 5G 12/128GB DS Enterprise Edition Srebrny Sams"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "LCD APPLE IPHONE 12 PRO MAX ORIGINALE SERVICE-PACK",
    "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
    "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
    "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone"
-  ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Neu Versiegelt Apple iPhone 12 Pro Max (5G) 256GB 128GB ohne SIM-Lock Smartphone",
-   "Neu Apple iPhone 12 Pro Max (5G) 256GB Ohne SIM-Lock Smartphones,Ohne Vertrag",
-   "Neu Apple iPhone 12 Pro Max (5G) 128GB 256GB Einzel-SIM Smartphone,Ohne Vertrag",
-   "New Versiegelt Apple iPhone 12 Pro Max (5G) 128GB 256GB Ohne SIM-Lock Smartphone",
-   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO"
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
+   "Écran OLED vitre tactile LCD +CHASSIS Pour Samsung Galaxy S20 GRIS G980/G981"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Lavatrice 13Kg SERIE X7 F4X7013TBB Next AI DD Black classe A 1400giri/min (60x6",
-   "Lavatrice 9Kg SERIE X9 F4X9009TWCE Next AI DD White classe A 1400giri/min (60x5",
-   "Lavasciuga 10 + 7Kg SMART PRO CSOW41076TWMB0 S White classe AE 1400giri/min (60",
-   "Smart Pro Asciugatrice 10 Kg a Pompa Di Calore, Libera Installazione, Connession"
+   "Frigorifero e congelatore Doppia porta RDSO206K40WN Statico White classe E (54,"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -159,8 +156,8 @@
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Sand Gold",
-   "Xiaomi Clip Pearl White"
+   "Xiaomi Clip Frost Purple",
+   "Xiaomi Clip Sand Gold"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi 18 Pro Silicone Magnetic Case",
@@ -234,7 +231,7 @@
    "Amazfit ACTIVE EDGE 3,35 cm (1.32'') TFT 46 mm Digitale 360 x 360 Pixel Touch screen Nero ",
    "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
    "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
-   "Canon EOS R6 Mark II - Impugnatura per Batteria BG-R20 - Full Frame - 24 Megapixel - ISO f"
+   "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
   ],
   "Kelkoo | manca la versione (lite)": [
    "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
@@ -300,7 +297,7 @@
    "Trust Ayda Cuffie con microfono per PC Nero Cablato 20 20000 Hz 25087",
    "Emporia SIMPLICITYglam.4G 2.8\" 106 g Nero Telefono per anziani V227.LTE.V3.BK.01",
    "Samsung Galaxy Tab S10 FE 10.9inch 8GB 128GB Android Tablet SM-X520NZAREEE",
-   "Samsung Galaxy Tab S10 FE 10.9inch 8GB 128GB Android Tablet SM-X520NZAREEE"
+   "TCL TABLET PC NXTPAPER 14 MEDIATEK HELIO G99 G99 8GB 256GB 14 2.4K ANDROID"
   ],
   "eBay | verifica: esaurito": [
    "Xiaomi 18 Pro 5G Cosmic Blue 256GB Memoria 12GB Ram Display 6.4\" 6.000mAh 200Mpx",
@@ -377,6 +374,7 @@
    "Samsung - Galaxy Z Fold7 AI 5G 256GB 12GB Ram Display 8' / 6.5' Main Camera 200MP USB Type",
    "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
   ],
+  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "REDMI Buds 6 Play Blue",
    "Xiaomi 14 Ultra Professional Photography Kit"
@@ -412,7 +410,6 @@
    "Samsung ASCIUGAT.DV90DG6845LB/U3 9KG NERA(A)Nera,"
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
-  "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: ricambio, non il prodotto": [
    "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
   ],
