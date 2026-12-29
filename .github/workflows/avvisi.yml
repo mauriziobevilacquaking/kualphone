@@ -51,4 +51,4 @@ jobs:
         run: node tools/telegram/video.js
       - name: Salva
         if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.cosa == 'programmati' || inputs.cosa == 'impronta' || inputs.cosa == 'video'
-        run: tools/pubblica.sh "Bot Telegram, dati aggiornati" tools/telegram/programmati.json tools/telegram/video.json functions/_tgkey.js
+        run: tools/pubblica.sh "Bot Telegram, dati aggiornati" tools/telegram/programmati.json tools/telegram/auto-inviati.json tools/telegram/video.json functions/_tgkey.js

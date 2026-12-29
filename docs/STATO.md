@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 29/12/2026 ore 16 – "Tutto automatizzato": cosa gira da solo e cosa no
+- **Nuovo**: `tools/telegram/automatico.js`. Alle 18:30, se in `programmati.json` non c'è un messaggio scritto a mano, esce da solo: codici HONOR mai annunciati, oppure il calo di prezzo più forte e vero (almeno 3 negozi italiani, 7-35% sotto il prezzo solito degli ultimi 7 giorni, titolo dell'annuncio che corrisponde, stesso prodotto non prima di 30 giorni). Se non c'è un calo vero non esce niente. Elenco in `auto-inviati.json`. Prova: `node tools/telegram/automatico.js 5`. Primo giorno utile: 2 o 3/1 (prima ci sono i messaggi scritti). Per spegnerlo: togliere `auto.scegli()` in `programmati.js`.
+- **Guardiano**: controllare anche "Avvisi e messaggi Telegram".
+- **Già da solo**: prezzi ogni 3 ore, ricostruzione e controllo del sito, foto, catalogo, IndexNow, 4 prodotti al giorno su Telegram, avvisi prezzo del bot, codici HONOR, controllo offerte, guardiano, numeri giornalieri, report del lunedì.
+- **Social**: gennaio pieno (20 post, limite gratis). Febbraio vuoto. Nessun post HONOR in coda, promesso ad Alessandro per gennaio: da mettere al posto di uno generico.
+- **Non automatizzabile**: richiesta di indicizzazione Google, accessi, codici, termini, dati di pagamento AdSense, invio di email a terzi (serve il sì).
+
 ## 29/12/2026 pomeriggio – Meno pagine per Google (via libera di Maurizio: "procediamo")
 - Dati Windsor 11-28/12: nessuna pagina in lingua e nessuna scheda "dai negozi" è mai comparsa su Google. Guide `iphone-17-16-o-16e` e `listino`: ancora sconosciute a Google (controllo del 29/12).
 - **Schede dai negozi**: a Google solo le S90H (`TIENI` in `functions/_indice.js`); le altre circa 3.500 hanno `<meta name="googlebot" content="noindex,follow">`. `sitemap-vetrina.xml` da 3.513 a 5 indirizzi. Per Bing e gli altri la regola resta "almeno 2 negozi" (`daMotori`).

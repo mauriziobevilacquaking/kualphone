@@ -1,9 +1,9 @@
 # Azioni che restano a Maurizio
-Aggiornato il 23/12/2026. Le azioni vecchie (chiavi eBay, Awin, GitHub, Search Console) sono fatte o superate: restano nella cronologia.
+Aggiornato il 29/12/2026. Le azioni vecchie (chiavi eBay, Awin, GitHub, Search Console) sono fatte o superate: restano nella cronologia.
 
-## 1. HONOR: rispondere
-- Claude ha scritto il testo in chat. Serve il sì di Maurizio e l'invio dalla sua casella.
-- **Se non lo fai**: HONOR può scartare la candidatura.
+## 1. Google: "Richiedi indicizzazione"
+- Google accetta questa richiesta solo da una persona: non si può automatizzare. Claude prepara i link in chat, circa 5 minuti.
+- **Se non lo fai**: Google trova le pagine da solo, ma molto più lentamente.
 - [ ] fatto
 
 ## 2. AdSense: dati di pagamento

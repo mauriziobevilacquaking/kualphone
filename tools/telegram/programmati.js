@@ -5,14 +5,16 @@ const fs = require("fs"), path = require("path"), F = path.join(__dirname, "prog
 const { fotoDi, esc, invia } = require("./comune"), DRY = !!process.env.DRY, TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const L = JSON.parse(fs.readFileSync(F, "utf8")), oggi = process.env.OGGI || new Date().toLocaleDateString("sv", { timeZone: "Europe/Rome" });
 const scade = g => new Date(Date.parse(g) + 864e5).toISOString().slice(0, 10);
-const m = L.find(x => !x.uscito && x.g <= oggi && oggi <= (x.solo ? x.g : scade(x.g)));
+const scritto = L.find(x => !x.uscito && x.g <= oggi && oggi <= (x.solo ? x.g : scade(x.g)));
+const auto = scritto ? null : require("./automatico"), m = scritto || auto.scegli();   // nessun messaggio scritto a mano: lo scelgono i dati
 (async () => {
-  if (!m) return console.log("Programmati: niente per oggi", oggi);
+  if (!m) return console.log("Programmati: niente per oggi, nessun calo vero", oggi);
   const testo = `<b>${esc(m.titolo)}</b>\n\n${esc(m.testo)}\n\n<i>Link di affiliazione: se compri possiamo ricevere una commissione, senza costi per te.</i>`;
-  const tasti = [{ text: m.tasto, url: m.url }, { text: "Cerca un prezzo con il bot", url: "https://t.me/kualphone_offerte_bot" }], foto = fotoDi("scheda:" + m.foto);
+  const tasti = [{ text: m.tasto, url: m.url }, { text: "Cerca un prezzo con il bot", url: "https://t.me/kualphone_offerte_bot" }], foto = scritto ? fotoDi("scheda:" + m.foto) : m.foto;
   if (DRY) return console.log(testo, "\nFOTO", foto[0], "\nTASTI", tasti.map(t => t.text).join(" | "));
   if (!TOKEN) return console.log("Programmati: token mancante, salto");
   const j = await invia(TOKEN, process.env.TELEGRAM_CHAT || "@kualphoneofferte", foto, testo, tasti);
   if (!j.ok) { console.log("Programmati: errore", j.description); process.exit(1) }
+  if (auto) { m.segna(); auto.salva(); return console.log("Programmati: automatico", m.titolo) }
   m.uscito = new Date().toISOString(); fs.writeFileSync(F, JSON.stringify(L, null, 1)); console.log("Programmati: uscito", m.titolo);
 })();
