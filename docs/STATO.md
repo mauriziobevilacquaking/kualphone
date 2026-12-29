@@ -1,5 +1,13 @@
 # KualPhone – stato del progetto
 
+## 29/12/2026 sera – Analisi "cosa stiamo sbagliando" (Maurizio)
+- **Crollo netto tra 16 e 17/12**: 354 visualizzazioni il 16/12, 12 il 17/12. Tutto il sito insieme, anche `/confronto/` che non ha cambiato indirizzo. Nessuna azione manuale di Google (controllato in Search Console il 29/12).
+- **15/12 ore 10:29, tre cambi insieme**: indirizzi `/scheda/` → `/prodotto/`, `noindex` alle schede "livello C", mappa del sito divisa. Il 16/12 sera 4.675 schede su 6.637 erano `noindex`. Tra le 1.537 schede che Google aveva mostrato, 973 (2.040 visualizzazioni su 3.323, 41 clic su 59) erano `noindex`. Corrette tra il 23 e il 29/12. Non è provato che sia la causa unica: le vecchie `/scheda/` risultano ancora in elenco, lette il 12/12, e non appaiono lo stesso.
+- **Visite sbagliate anche prima**: solo 165 di quelle 1.537 schede hanno un prezzo oggi (345 visualizzazioni su 3.323). Erano soprattutto elettrodomestici vecchi.
+- **Zero ricerche del nome "KualPhone"** in Search Console. Canale Telegram: **2 iscritti**, con 4-5 messaggi al giorno.
+- Clic ai negozi 108 in 30 giorni: 64 verso la ricerca Amazon, senza prezzo. 790 salvataggi del codice dal 7/12.
+- **Regola proposta: sito fermo fino al 12/1** (solo guasti e prezzi). Un cambio importante alla volta, mai indirizzi + noindex + sitemap insieme.
+
 ## 29/12/2026 ore 16 – "Tutto automatizzato": cosa gira da solo e cosa no
 - **Nuovo**: `tools/telegram/automatico.js`. Alle 18:30, se in `programmati.json` non c'è un messaggio scritto a mano, esce da solo: codici HONOR mai annunciati, oppure il calo di prezzo più forte e vero (almeno 3 negozi italiani, 7-35% sotto il prezzo solito degli ultimi 7 giorni, titolo dell'annuncio che corrisponde, stesso prodotto non prima di 30 giorni). Se non c'è un calo vero non esce niente. Elenco in `auto-inviati.json`. Prova: `node tools/telegram/automatico.js 5`. Primo giorno utile: 2 o 3/1 (prima ci sono i messaggi scritti). Per spegnerlo: togliere `auto.scegli()` in `programmati.js`.
 - **Guardiano**: controllare anche "Avvisi e messaggi Telegram".
