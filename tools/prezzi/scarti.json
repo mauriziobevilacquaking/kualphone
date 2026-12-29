@@ -1,6 +1,6 @@
 {
- "agg": "2026-12-29T05:29:29.998Z",
- "totale_scartati": 27637,
+ "agg": "2026-12-29T07:56:12.523Z",
+ "totale_scartati": 27648,
  "per_motivo": {
   "Xiaomi IT | non disponibile": 604,
   "Xiaomi IT | nessun prodotto del catalogo": 345,
@@ -45,7 +45,7 @@
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Eurobrico.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 12,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 13,
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 5,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
@@ -54,6 +54,7 @@
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": 1,
   "Eprice | controllo finale: bloccato su questa scheda: è la versione 8/256 GB, la scheda è la 12/512 GB": 1,
   "eBay | controllo finale: bloccato su questa scheda: è un Galaxy A17 4G, non questo modello (6,5\" 5G)": 1,
   "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": 1,
@@ -68,16 +69,19 @@
   "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": 1,
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": 1,
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1,
+  "eBay | controllo finale: bloccato su questa scheda: Powerline Extreme Cyclonic senza sacco, la scheda ": 1,
   "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": 1,
   "eBay | controllo finale: bloccato su questa scheda: EP3321/40 del 2023, la scheda è un modello del 201": 1,
   "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": 1,
   "eBay | controllo finale: bloccato su questa scheda: Magnifica Evo Next, modello diverso dalla Magnific": 1,
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": 1,
+  "eBay | controllo finale: bloccato su questa scheda: spazzolino per bambini, la scheda è per adulti": 1,
   "eBay | controllo finale: bloccato: kit con obiettivo RF 24-105, non il solo corpo EOS RP": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio sospetto)": 1,
   "eBay | controllo finale: bloccato su questa scheda: è il Galaxy S20+ 4G (SM-G985F), non la versione 5G": 1,
   "eBay | controllo finale: bloccato: iPhone 13 Pro a 436 € da annuncio estero generico: prezzo da": 1,
   "eBay | controllo finale: bloccato: iPhone 12 Pro Max 'nuovo' a 365 €: prezzo troppo basso, quas": 1,
+  "eBay | controllo finale: bloccato su questa scheda: Oppo A53s 5G, la scheda è la versione 4G": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio estero, mo": 1,
   "eBay | controllo finale: bloccato: Galaxy Z Flip3 \"nuovo\" a 228 €: prezzo da ricondizionato, no": 1,
   "eBay | controllo finale: bloccato: Galaxy Note20 5G \"nuovo\" a 232 €: prezzo da ricondizionato, ": 2,
@@ -87,6 +91,11 @@
   "eBay | controllo finale: bloccato su questa scheda: TV 55\", la scheda è un 75\"": 1,
   "eBay | controllo finale: bloccato: ricambio display con cornice, non il telefono": 1,
   "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": 1,
+  "eBay | controllo finale: bloccato: coprisella per moto, non il telefono LG Velvet": 1,
+  "eBay | controllo finale: bloccato su questa scheda: monitor AOC AG276FK, modello diverso da C27G2ZU": 1,
+  "eBay | controllo finale: bloccato su questa scheda: monitor AOC Q27G4XF, modello diverso da U27P2CA": 1,
+  "eBay | controllo finale: bloccato: ricambio modulo fotocamera, non il telefono": 1,
+  "eBay | controllo finale: bloccato su questa scheda: PS5 Slim 1 TB, la scheda è la PS5 825 GB": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1
  },
  "esempi": {
@@ -176,7 +185,7 @@
    "Amazfit ACTIVE EDGE 3,35 cm (1.32'') TFT 46 mm Digitale 360 x 360 Pixel Touch screen Nero ",
    "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
    "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
-   "Canon EOS R6 Mark II - Impugnatura per Batteria BG-R20 - Full Frame - 24 Megapixel - ISO f"
+   "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
   ],
   "Kelkoo | manca la versione (lite)": [
    "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
@@ -322,9 +331,9 @@
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
    "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
+   "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59",
    "SPAZZOLA ORIGINALE ASPIRAPOLVERE H-FREE 500 HOOVER HF522LHM 011",
-   "Motore Hoover aspirapolvere scopa senza fili HF4 originale",
-   "corpo motore/batterie rasoio serie 5000 philips S5420/S5620/s5520"
+   "Motore Hoover aspirapolvere scopa senza fili HF4 originale"
   ],
   "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung s65uc 34\" va monitor, 3440 x 1440 uwqhd, 100hz, 5ms",
@@ -350,6 +359,9 @@
   ],
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
+  "AliExpress | controllo finale: bloccato su questa scheda: Redmi 17 5G, la scheda è la versione 4G": [
+   "Versione Globale Redmi 17 5G Smartphone 5G Display 6.9' Snapdragon@ 4 Gen 5 con Batteria 5"
+  ],
   "Eprice | controllo finale: bloccato su questa scheda: è la versione 8/256 GB, la scheda è la 12/512 GB": [
    "Motorola - Edge 60 Pro 5G 256GB 8GB Ram Display 6.67' pOLED (1220x2712) 120Hz Main Camera "
   ],
@@ -392,6 +404,9 @@
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": [
    "Hoover HF1 CORE Flexi Aspirapolvere Scopa Senza Fili | 50 Min Autonomia |"
   ],
+  "eBay | controllo finale: bloccato su questa scheda: Powerline Extreme Cyclonic senza sacco, la scheda ": [
+   "Rowenta RH8133WA Powerline Extreme Cyclonic, Scopa Elettrica con Filo e"
+  ],
   "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": [
    "Scopa elettrica Hoover senza sacco Diva Evo DVE02BL all in one"
   ],
@@ -407,6 +422,9 @@
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": [
    "Braun pettine spessore guida 3-24mm rasoio 5427 HC3050 HC5010 HC5030 HC5050"
   ],
+  "eBay | controllo finale: bloccato su questa scheda: spazzolino per bambini, la scheda è per adulti": [
+   "Spazzolino elettrico sonico per bambini Philips For Kids HX6600/12 Blu"
+  ],
   "eBay | controllo finale: bloccato: kit con obiettivo RF 24-105, non il solo corpo EOS RP": [
    "Canon EOS RP Body + RF 24-105mm F 4-7.1 IS STM Fotocamera digitale Garanzia Uffi"
   ],
@@ -421,6 +439,9 @@
   ],
   "eBay | controllo finale: bloccato: iPhone 12 Pro Max 'nuovo' a 365 €: prezzo troppo basso, quas": [
    "Neu Apple iPhone 12 Pro Max 128GB/256GB Smartphone Handys Ohne Vertrag 6,7 Zoll"
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: Oppo A53s 5G, la scheda è la versione 4G": [
+   "Oppo A53s 5G Dual SIM 256GB ROM 8GB RAM 5000mAh 6.52\" Dimensity 700 Smartphone"
   ],
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio estero, mo": [
    "Original Samsung Galaxy S22+ S22 Plus 5G S906N 6.6\" 256GB Débloqué SmartPhone"
@@ -453,6 +474,22 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: è il Moto Watch Fit, modello diverso": [
    "Motorola Moto Watch Fit Trekking Green Smartwatch 1,9 Zoll"
+  ],
+  "eBay | controllo finale: bloccato: coprisella per moto, non il telefono LG Velvet": [
+   "Housse selle Adai Velvet Bordeaux BX+Lg Tpz MV Agusta Brutale 1000 RR 2020 2026"
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: monitor AOC AG276FK, modello diverso da C27G2ZU": [
+   "AOC G2 AG276FK Monitor PC 686 cm (27\") 1920 x 1080 Pixel Full HD LED Nero Grigio"
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: monitor AOC Q27G4XF, modello diverso da U27P2CA": [
+   "Monitor da gioco AOC G4 Q27G4XF 27 pollici 2560x1440 Quad HD 180 Hz Nero"
+  ],
+  "eBay | controllo finale: bloccato: ricambio modulo fotocamera, non il telefono": [
+   "Original 50MP Ultraweitwinkel Kamera Modul für Oppo Find X5"
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: PS5 Slim 1 TB, la scheda è la PS5 825 GB": [
+   "Sony PlayStation 5 1 TB Disc Disk Edition NUOVA SIGILLATA | 24 MESI GARANZIA",
+   "Sony PlayStation 5 1 TB Disc Disk Edition NUOVA SIGILLATA | 24 MESI GARANZIA"
   ],
   "AliExpress | controllo finale: ricambio, non il prodotto": [
    "Altoparlante portatile JBL GO 4 originale altoparlante Bluetooth wireless altoparlante imp"
