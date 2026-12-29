@@ -1,5 +1,13 @@
 # KualPhone – stato del progetto
 
+## 29/12/2026 ore 17 – Decisioni di Maurizio (leggere per prime)
+- **Direzione**: smartphone, smartwatch, cuffie, tablet. Tema: "questo prezzo è vero o è un finto sconto?". Ok ai punti 1-4: saldi 2-5/1 nei gruppi e numeri ai giornali; HONOR Magic9 Pro Max entro il 13/1; altri marchi (Xiaomi, OPPO, Motorola, Samsung) da metà gennaio; classifica mensile dei finti sconti. **No a video con la sua faccia.**
+- **Sito fermo fino al 12/1** (solo prezzi e guasti): niente pagine nuove, indirizzi, noindex o sitemap.
+- **Elettrodomestici**: NON cancellare. Dal 12/1, se Google non risale: noindex a quelli senza prezzo; 2 settimane dopo a quelli con un solo negozio. Se Google risale, non toccare.
+- **Facebook**: molti gruppi lo hanno accettato (29/12). Pubblica lui, i testi li prepara Claude; testi diversi per gruppo, secondo le regole di ognuno.
+- **HONOR** (Alessandro Meneghelli): schede approvate. Propone 2 pacchetti Early Bird Magic9 Pro Max (19,90 e 39,90 €, acquisto fino al 13/1, coupon 200 € dal 14/1, non è un preordine). Risposto il 29/12 alle 16:52 chiedendo immagini, condizioni e un link a KualPhone. Bozza del post scritta in chat, non ancora programmata: attende immagini e ok al testo.
+- Email a terzi solo con il suo sì.
+
 ## 29/12/2026 sera – Analisi "cosa stiamo sbagliando" (Maurizio)
 - **Crollo netto tra 16 e 17/12**: 354 visualizzazioni il 16/12, 12 il 17/12. Tutto il sito insieme, anche `/confronto/` che non ha cambiato indirizzo. Nessuna azione manuale di Google (controllato in Search Console il 29/12).
 - **15/12 ore 10:29, tre cambi insieme**: indirizzi `/scheda/` → `/prodotto/`, `noindex` alle schede "livello C", mappa del sito divisa. Il 16/12 sera 4.675 schede su 6.637 erano `noindex`. Tra le 1.537 schede che Google aveva mostrato, 973 (2.040 visualizzazioni su 3.323, 41 clic su 59) erano `noindex`. Corrette tra il 23 e il 29/12. Non è provato che sia la causa unica: le vecchie `/scheda/` risultano ancora in elenco, lette il 12/12, e non appaiono lo stesso.
