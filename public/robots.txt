@@ -3,6 +3,12 @@ Disallow: /vai/
 Disallow: /api/
 Disallow: /cdn-cgi/
 
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: Reflectionbot
+Disallow: /
+
 User-agent: GPTBot
 Disallow: /
 
