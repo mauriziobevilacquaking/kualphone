@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 30/12/2026 ore 9:30 – Clic Kelkoo: sono robot, trovati i nomi
+- Rapporto dettagliato Kelkoo del 29/12 (`kelkooOrigine` in `tools/numeri/leggi.js`, solo conteggi): 160 clic su 160 da robot, Reflectionbot 103 e SemrushBot 57. Kelkoo li riconosce e NON li segna come fraudolenti; non sono pagati. Non serve scrivere all'assistenza.
+- Ora i due robot sono esclusi in `robots.txt` (lista `AIB` in `tools/prerender.js`). Google e Bing non cambiano. Possono restare clic per qualche giorno: i robot hanno già in lista i vecchi link. Controllo il 2/1.
+- Google 28/12: 0 clic, 8 visualizzazioni.
+- Indicizzazione: codice-sconto-honor "Discovered"; iphone-17-16-o-16e, samsung-s90h, galaxy-z-flip8-o-flip7 ancora sconosciute.
+
 ## 30/12/2026 ore 9:10 – Indicizzazione a mano: 9 guide su Google
 - Entrate anche (lette il 29/12, ora italiana): redmi-note-17-pro-o-pro-max 19:26, tv-55-mini-led 19:58, tv-65-pollici-tcl 20:30, friggitrice-ad-aria-philips 20:54.
 - Ancora da chiedere: samsung-s90h-48-55-65-o-77-pollici, tv, xiaomi-17t-o-17t-pro, iphone-18-pro-o-pro-max, iphone-17-16-o-16e. Il 29/12 la quota giornaliera di Search Console è finita alle 19:29, dopo circa 11 richieste riuscite.
