@@ -1,17 +1,17 @@
 {
- "agg": "2026-12-30T10:23:55.379Z",
- "totale_scartati": 27842,
+ "agg": "2026-12-30T13:37:33.303Z",
+ "totale_scartati": 28276,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 51,
-  "eBay | annuncio: venditore con poche recensioni": 31,
-  "eBay | nome: modello diverso": 164,
-  "eBay | nome: titolo da accessorio/usato": 116,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 20,
-  "eBay | nome: marca assente": 18,
-  "Xiaomi IT | non disponibile": 611,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 87,
+  "eBay | annuncio: venditore con poche recensioni": 64,
+  "eBay | nome: modello diverso": 366,
+  "eBay | nome: titolo da accessorio/usato": 101,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 40,
+  "eBay | nome: marca assente": 11,
+  "Xiaomi IT | non disponibile": 612,
   "Xiaomi IT | nessun prodotto del catalogo": 345,
   "Xiaomi IT | accessorio o ricambio": 142,
-  "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
+  "Xiaomi IT | prezzo troppo basso (accessorio?)": 9,
   "Honor IT | nessun prodotto del catalogo": 52,
   "Honor IT | non disponibile": 115,
   "Honor IT | accessorio o ricambio": 2,
@@ -19,13 +19,13 @@
   "LG IT | non disponibile": 159,
   "LG IT | senza prezzo": 11,
   "LG IT | accessorio o ricambio": 13,
-  "GSMnet IT | negozio di accessori": 25479,
+  "GSMnet IT | negozio di accessori": 25644,
   "Kelkoo | ricambio o usato": 22,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 38,
+  "eBay | controllo finale: non è il prodotto": 37,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
@@ -34,33 +34,32 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 28,
-  "eBay | verifica: esaurito": 27,
+  "eBay | verifica: annuncio chiuso": 27,
+  "eBay | verifica: esaurito": 28,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 9,
-  "eBay | verifica: annuncio non trovato (404)": 15,
+  "eBay | verifica: annuncio non trovato (404)": 17,
   "eBay | verifica: spedito dall'estero": 32,
   "eBay | verifica: nome della scheda troppo generico": 4,
-  "eBay | verifica: versione 5G, non 4G": 2,
+  "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: altra sigla (g55c)": 1,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 11,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
   "Eprice | controllo finale: bloccato su questa scheda: è la versione 8/256 GB, la scheda è la 12/512 GB": 1,
   "eBay | controllo finale: bloccato su questa scheda: è un Galaxy A17 4G, non questo modello (6,5\" 5G)": 1,
-  "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione Enterprise Edition, ha una scheda a parte": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
@@ -79,8 +78,7 @@
   "eBay | controllo finale: bloccato: iPhone 13 Pro a 436 € da annuncio estero generico: prezzo da": 1,
   "eBay | controllo finale: bloccato su questa scheda: Oppo A53s 5G, la scheda è la versione 4G": 1,
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio estero, mo": 1,
-  "eBay | controllo finale: bloccato: Galaxy Z Flip3 \"nuovo\" a 228 €: prezzo da ricondizionato, no": 1,
-  "eBay | controllo finale: bloccato: Galaxy Note20 5G \"nuovo\" a 232 €: prezzo da ricondizionato, ": 2,
+  "eBay | controllo finale: bloccato: Galaxy Note20 5G \"nuovo\" a 232 €: prezzo da ricondizionato, ": 1,
   "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": 1,
   "Honor | controllo finale: bloccato: modello vecchio: non è più tra i prodotti in vendita sullo S": 34,
   "eBay | controllo finale: bloccato su questa scheda: è un monitor professionale LG 55UM5N, non il telev": 1,
@@ -99,7 +97,8 @@
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1,
   "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": 1,
   "eBay | controllo finale: bloccato su questa scheda: EP3321/40 del 2023, la scheda è un modello del 201": 1,
-  "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": 1
+  "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": 1,
+  "eBay | controllo finale: bloccato: Galaxy Z Flip3 \"nuovo\" a 228 €: prezzo da ricondizionato, no": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -110,39 +109,39 @@
    "Gaggia Classic Evo Pro RI9481/12 red"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
   "eBay | nome: modello diverso": [
    "Oppo Voda A16S Black",
-   "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
-   "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
-   "Smartphone Samsung Galaxy A20s 32/64GB Doble SIM 4G Desbloqueado Android -Nuevo Sellado",
-   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO "
+   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO ",
+   "SAMSUNG GALAXY S20+ PLUS SM G985F 128 GB DUAL SIM 6.7\" 4G  NERO NUOVO SIGILLATO ",
+   "SAMSUNG GALAXY S20+ PLUS SM G985F 128 GB DUAL SIM 6.7\"  NUOVO SIGILLATO ITALIA ",
+   "SAMSUNG GALAXY S20+ PLUS SM G985F 128 GB DUAL SIM 6.7\" BLACK NUOVO SIGILLATO "
   ],
   "eBay | nome: titolo da accessorio/usato": [
    "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
    "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
-   "Écran OLED vitre tactile LCD +CHASSIS Pour Samsung Galaxy S20 GRIS G980/G981",
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
    "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone"
+   "Neu Samsung Galaxy S20+ Plus (5G) SM-G986U 12GB+128GB Smartphone Ohne Vertrag"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
-   "Teléfono móvil libre GALAXY S25 ENTERPRISE EDITION 128GB 15,8 CM 4000 MAH",
-   "Teléfono móvil libre GALAXY S25 ENTERPRISE EDITION 128GB 15,8 CM 4000 MAH",
-   "Für LG K41S K410 K410EMW Display Komplettes Bildschirm LCD +Touch Screen Schwarz",
-   "Für LG K41S K410 K410EMW Display Komplettes Bildschirm LCD +Touch Screen Schwarz"
+   "Neu Samsung Galaxy S20 Ultra 5G 12+128GB Smartphone Handy Ohne Vertrag SM-G988U",
+   "Samsung Galaxy Z Flip7 17,3 cm (6,8\") 5G 12 GB 512 GB 4300 mAh nero",
+   "Neu Samsung Galaxy Z Flip3 (5G) SM-F711U 128GB/256GB Unlocked Handys Smartphone",
+   "Neu & Versiegelt Samsung Galaxy Z Fold3 5G 256GB/512GB F926U Handy,Ohne Vertrag"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128 GB edición Enterprise, práctico",
-   "XIAOMI ROBOT VACUUM CLEANER X10 BIANCO BHR6068EU ROBOT ASPIRAPOLVERE KIT",
-   "Xiaomi Vacuum Cleaner G20 Lite White EU BHR8195EU (T7J)",
-   "Xiaomi Vacuum Cleaner G20 Max (Aspirapolvere Senza Filo) - Gray EU"
+   "Galaxy S25 128GB Enterprise Edition, Handy",
+   "DeLonghi M.d.C. Magnifica Start Lattecrema ECAM220.60.B Black",
+   "AIRFRYER SERIE 3000 FRIGGITRICE AD ARIA DOPPIO CESTELLO 9L RAPID NERO",
+   "FRIGGITRICE AIRY FRYER OVEN 11 LT (ARI4619) NERO"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -152,9 +151,9 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi Clip Frost Purple",
    "Xiaomi Clip Sand Gold"
   ],
@@ -163,14 +162,14 @@
    "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover",
    "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T",
    "Protezione danno accidentale Xiaomi Care Xiaomi 17T",
-   "Protezione danno accidentale Xiaomi Care Xiaomi 17T Pro"
+   "Protezione danno accidentale e furto Xiaomi Care Xiaomi 17T Pro"
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
-   "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
    "Xiaomi Type-C Earphones Black",
-   "Xiaomi Type-C Earphones White"
+   "Xiaomi Type-C Earphones White",
+   "Xiaomi Monitor A22i EU 21.5\""
   ],
   "Honor IT | nessun prodotto del catalogo": [
    "HONOR Magic V2 16GB+512GB Black(PU) Dual Card",
@@ -294,16 +293,16 @@
   "eBay | verifica: annuncio chiuso": [
    "Poly Headset Voyager Legend 50 HP Wireless 100 20000 Hz Cuffie AV4P1AA#ABB",
    "Trust Ayda Cuffie con microfono per PC Nero Cablato 20 20000 Hz 25087",
+   "Motorola Smartphone Moto G15 Power 8GB 512GB 6000mAh Grigio (senza confezione)",
    "Emporia SIMPLICITYglam.4G 2.8\" 106 g Nero Telefono per anziani V227.LTE.V3.BK.01",
-   "Samsung Galaxy Tab S10 FE 10.9inch 8GB 128GB Android Tablet SM-X520NZAREEE",
-   "TCL TABLET PC NXTPAPER 14 MEDIATEK HELIO G99 G99 8GB 256GB 14 2.4K ANDROID"
+   "Samsung Galaxy Tab S10 FE 10.9inch 8GB 128GB Android Tablet SM-X520NZAREEE"
   ],
   "eBay | verifica: esaurito": [
    "Xiaomi 18 Pro 5G Cosmic Blue 256GB Memoria 12GB Ram Display 6.4\" 6.000mAh 200Mpx",
    "XIAOMI 17T 5G Purple 256GB 12GB Ram Display 6.59\" NUOVO 24 MESI DI GARANZIA",
-   "Xiaomi 17T Pro 5G Dual SIM 12GB RAM 512GB NUOVO 24 MESI DI GARANZIA",
-   "Apple iPhone 18 Pro 5G 256GB 6,3\" Nuovo Originale Smartphone Nero Black",
-   "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE"
+   "Xiaomi POCO M8 5G, Smartphone 8+256GB, Argento,Snapdragon® 6 Gen 3 Display",
+   "Apple iPhone 18 Pro MAX 256Gb - Glaciar",
+   "Apple iPhone 18 Pro 5G 256GB 6,3\" Nuovo Originale Smartphone Nero Black"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -321,9 +320,9 @@
   "eBay | verifica: annuncio non trovato (404)": [
    "APPLE iPHONE 11 PRO DUAL SIM 5.8\" 64GB ITALIA ARGENTO",
    "Samsung Galaxy Z Fold7 Smartphone AI, RAM 12GB, 256GB, Display 6,5\"/8\", Camera",
+   "SAMSUNG G766 GALAXY XCOVER7 PRO 5G DUAL SIM ENTERPRISE EDITION 6.6\" OCTA CORE 12",
    "Motorola razr 70 (8/256GB, Doppia camera 50MP, Display interno FHD+ 6.9\" 120Hz",
-   "Samsung Galaxy Z Fold8 F971B 5G 256GB 12GB RAM Lavender - Nuovo",
-   "SAMSUNG GALAXY TAB S11 ULTRA 5G 256 GB 37,1 CM (14.6\") 12 GB WI-FI 7 (802.11BE)"
+   "Samsung Galaxy Z Fold8 F971B 5G 256GB 12GB RAM Lavender - Nuovo"
   ],
   "eBay | verifica: spedito dall'estero": [
    "Original Ecran Tactile Titane Lunaire Avec Chassis Oppo A6 Pro 5G (ReLife)",
@@ -339,8 +338,7 @@
    "OPPO 14 5G Reno14 5G 16,7 cm (6.59\") Doppia SIM Android 15 USB tipo-C 12 GB"
   ],
   "eBay | verifica: versione 5G, non 4G": [
-   "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia",
-   "Desbloqueado OPPO A78 5G 8GB+256GB 50MP AI Cámara Altavoz Estéreo IPX4 Teléfono Móvil"
+   "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia"
   ],
   "eBay | verifica: versione Wi-Fi, non 5G": [
    "Samsung Galaxy Tab S10 Lite SM-X400NZSREUE, Wi-Fi 10,9″, 6/128 GB, argento con S",
@@ -356,9 +354,8 @@
   "eBay | verifica: altra sigla (g55c)": [
    "Samsung Odyssey Monitor Gaming G5 - G55C da 32'' QHD Curvo"
   ],
-  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung - Galaxy Z Fold7 AI 5G 256GB 12GB Ram Display 8' / 6.5' Main Camera 200MP USB Type",
-   "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
   ],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
@@ -367,6 +364,10 @@
    "HYPERX Cloud Stinger 2 Cuffie Gaming Cablate, Driver 50 mm, Jack 3,5 con DTS Headphone:X, ",
    "Trust GXT415 Zirox Cuffie Gaming con Cavo, Jack 3,5 mm, Driver da 50 Microfono Ribaltabile"
   ],
+  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung - Galaxy Z Fold7 AI 5G 256GB 12GB Ram Display 8' / 6.5' Main Camera 200MP USB Type",
+   "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
+  ],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "REDMI Buds 6 Play Blue",
@@ -374,10 +375,10 @@
   ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
-   "corpo motore/batterie rasoio serie 5000 philips S5420/S5620/s5520",
    "Philips Rifinitore All-in-one Multigroom Serie 7000 16 in 1 - Rifinitore per",
    "Versiegelt Neu Apple iPhone 13 mini 128GB 5G Smartphone Handys Ohne Vertrag 5,4\"",
-   "Smartphone Honor 90 5G 256GB/512GB 6.7\" Desbloqueado 200MP Cámara 5000mAh MagicOS"
+   "Smartphone Honor 90 5G 256GB/512GB 6.7\" Desbloqueado 200MP Cámara 5000mAh MagicOS",
+   "Totalmente Nuevo Sellado Honor 70 5G 256GB/512GB 4800mAh Doble Pantalla Curvada Desbloquea"
   ],
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
@@ -388,9 +389,6 @@
   ],
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
-  ],
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
   ],
   "Mediaworld | controllo finale: altra serie (reno 16)": [
    "Oppo Reno16 FS 5G, 512 GB, White"
@@ -404,9 +402,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: è un Galaxy A17 4G, non questo modello (6,5\" 5G)": [
    "SAMSUNG GALAXY A17 4G 4GB RAM 128GB DUAL SIM ANDROID 15 AMOLED 6.7 BLU ITALIA"
-  ],
-  "eBay | controllo finale: bloccato: venduto senza confezione: non è nuovo sigillato": [
-   "Motorola Smartphone Moto G15 Power 8GB 512GB 6000mAh Grigio (senza confezione)"
   ],
   "eBay | controllo finale: bloccato su questa scheda: versione Enterprise Edition, ha una scheda a parte": [
    "Samsung Galaxy XCover7 Enterprise Edition 128GB Unlocked Rugged Phone New in Box"
@@ -462,11 +457,7 @@
   "eBay | controllo finale: bloccato: prezzo assurdo per un Galaxy S22+ nuovo (annuncio estero, mo": [
    "Original Samsung Galaxy S22+ S22 Plus 5G S906N 6.6\" 256GB Débloqué SmartPhone"
   ],
-  "eBay | controllo finale: bloccato: Galaxy Z Flip3 \"nuovo\" a 228 €: prezzo da ricondizionato, no": [
-   "Neu Samsung Galaxy Z Flip3 (5G) 8GB+128GB/256GB SM-F711B Smartphone Ohne Vertrag"
-  ],
   "eBay | controllo finale: bloccato: Galaxy Note20 5G \"nuovo\" a 232 €: prezzo da ricondizionato, ": [
-   "Smartphone Samsung Galaxy Note20 5G N981N 8GB+256GB Desbloqueado Android Nuevo Sellado",
    "Smartphone Samsung Galaxy Note20 5G N981N 8GB+256GB Desbloqueado Android Nuevo Sellado"
   ],
   "eBay | controllo finale: bloccato: Galaxy Z Fold3 \"nuovo\" a 426 €: prezzo da ricondizionato, no": [
@@ -530,6 +521,9 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": [
    "Philips Series 2300 LatteGo EP2334/10 Macchina da caffè automatica 4 bevande"
+  ],
+  "eBay | controllo finale: bloccato: Galaxy Z Flip3 \"nuovo\" a 228 €: prezzo da ricondizionato, no": [
+   "Neu Samsung Galaxy Z Flip3 (5G) 8GB+128GB/256GB SM-F711B Smartphone Ohne Vertrag"
   ]
  }
 }
