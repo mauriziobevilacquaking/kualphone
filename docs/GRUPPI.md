@@ -5,6 +5,7 @@ Attenzione al campo `h`: è il minimo tra i negozi letti quel giorno. Un calo pu
 | Giorno | Prodotto | Prezzo | Pubblicato (gruppi) |
 |---|---|---|---|
 | 29/12 | OPPO Reno16 F 5G 8/256 | 399,99 Mediaworld; 445,98 Comet; 489,90 Unieuro; 507,90 Euronics (consegna inclusa, ore 14:15) | da confermare |
+| 30/12 | Motorola Edge 60 8/256 | 299,90 Unieuro (319,90 fino al 26/12); 315,98 Comet; 334,14 Eprice (consegna inclusa, ore 10:59) | da confermare |
 
 ## Bozza HONOR Magic9 Pro Max (DA APPROVARE, non pubblicare)
 Mancano: immagini ufficiali, condizioni, link Awin. Dati dall'email di Alessandro del 29/12.

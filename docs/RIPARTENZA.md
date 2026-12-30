@@ -55,8 +55,9 @@ Letti il 29/12 alle 11:46: SITO 108 clic in 30 giorni (Amazon 64, eBay 24, AliEx
 | 25/12 | 0 | 4 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Moto G57, G67 o G77 |
 | 26/12 | 0 | 1 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Friggitrice ad aria Philips da 4, 6, 7 o 9 litri |
 | 27/12 | 0 | 1 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Macchina caffè De'Longhi: Stilosa, Dedica o Icona |
-| 28/12 | non ancora disponibile | 2 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Soundbar JBL: Bar 2.0, SB510, SB550 o Bar 2.1 (dal report del lunedì: Samsung S90H) |
-| 29/12 (scritto alle 12) | non ancora disponibile | giorno in corso | giorno in corso | Nessuna nuova: migliorata `/come-scegliere/saldi/` |
+| 28/12 | 0 (8 visualizzazioni) | 2 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Soundbar JBL: Bar 2.0, SB510, SB550 o Bar 2.1 (dal report del lunedì: Samsung S90H) |
+| 29/12 | 0 (7 visualizzazioni, dato provvisorio) | 2 | Awin 0 (1 clic), Kelkoo 0 (160 clic, 0 pagati: robot); eBay e Amazon non letti | Nessuna nuova: migliorata `/come-scegliere/saldi/` |
+| 30/12 (scritto alle 12) | non ancora disponibile | giorno in corso | mese: Awin 20 clic e 0 vendite; Kelkoo 360 clic, 7 pagati, 0 vendite, 0,36 €; sito 110 clic in 30 giorni; eBay, Amazon e AliExpress non letti | Nessuna. Testo gruppi: Motorola Edge 60. Google: saldi, listino e tv-75-pollici indicizzate; iphone-17-16-o-16e sconosciuta |
 
 ## Temi suggeriti per le prossime pagine (25/12)
 Dalle ricerche più frequenti su Trovaprezzi (pagina senza data) e dai clic idealo ottobre-novembre. Il primo senza pagina nostra è il Moto G57:

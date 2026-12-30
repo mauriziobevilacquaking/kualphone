@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 30/12/2026 ore 12 – Giro dei numeri e testo per i gruppi
+- Testo del giorno: Motorola Edge 60 8/256, 299,90 € da Unieuro (registro in `docs/GRUPPI.md`). Pagina controllata nella copia del repo, non sul sito vero (accesso non concesso in quel giro).
+- "Prezzi veri" delle 10:58: prezzi pubblicati, ma il passo che ricostruisce le pagine è fallito (`page.goto: Timeout 30000ms`). Primo errore dopo 11 giri buoni: guardare se si ripete al giro dopo. Niente toccato.
+- Una guida (tv-75-pollici) ha avuto la prima visualizzazione su Google, posizione 38 (28-30/12).
+
 ## 30/12/2026 ore 9:30 – Clic Kelkoo: sono robot, trovati i nomi
 - Rapporto dettagliato Kelkoo del 29/12 (`kelkooOrigine` in `tools/numeri/leggi.js`, solo conteggi): 160 clic su 160 da robot, Reflectionbot 103 e SemrushBot 57. Kelkoo li riconosce e NON li segna come fraudolenti; non sono pagati. Non serve scrivere all'assistenza.
 - Ora i due robot sono esclusi in `robots.txt` (lista `AIB` in `tools/prerender.js`). Google e Bing non cambiano. Possono restare clic per qualche giorno: i robot hanno già in lista i vecchi link. Controllo il 2/1.
