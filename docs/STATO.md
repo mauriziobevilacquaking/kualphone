@@ -1,5 +1,9 @@
 # KualPhone – stato del progetto
 
+## 30/12/2026 ore 9:10 – Indicizzazione a mano: 9 guide su Google
+- Entrate anche (lette il 29/12, ora italiana): redmi-note-17-pro-o-pro-max 19:26, tv-55-mini-led 19:58, tv-65-pollici-tcl 20:30, friggitrice-ad-aria-philips 20:54.
+- Ancora da chiedere: samsung-s90h-48-55-65-o-77-pollici, tv, xiaomi-17t-o-17t-pro, iphone-18-pro-o-pro-max, iphone-17-16-o-16e. Il 29/12 la quota giornaliera di Search Console è finita alle 19:29, dopo circa 11 richieste riuscite.
+
 ## 29/12/2026 ore 18:30 – Richieste di indicizzazione a mano: 5 su 6 già su Google
 - Chieste da Maurizio verso le 15:20, controllate con `inspect_url`. Lette e indicizzate (ora italiana): saldi 15:20, listino 15:46, galaxy-a57-o-a37 16:36, tv-75-pollici 16:11, galaxy-s26-o-s26-fe 17:01. Manca iphone-17-16-o-16e: "Discovered" alle 15:27, "unknown" alle 18:28.
 - Quindi le guide non hanno un blocco tecnico: se richieste, Google le legge e le mette in elenco in 1-2 ore. Indicizzata non vuol dire vista: visualizzazioni da controllare dal 31/12.
