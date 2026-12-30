@@ -1,5 +1,13 @@
 # KualPhone – stato del progetto
 
+## 30/12/2026 ore 17:50 – HONOR ha risposto (email delle 9:58) – PROSSIMO LAVORO
+- Condizioni ufficiali: https://www.honor.com/it/notices/magic9-pro-Max-pacchetto-early-bird/ (da leggere e confrontare con la bozza in `docs/GRUPPI.md`).
+- Pagina di acquisto da usare con il nostro link Awin (inserzionista 28533): https://www.honor.com/it/accessories/pre-order-pack/buy/
+- Immagine ufficiale allegata alla mail (`20261214-150902.jpg`, posta bevilacquaking, messaggio `1a2c62c0e8de849d`).
+- Link o citazione di KualPhone sui canali HONOR: NO, per politiche interne. Non richiederlo.
+- Manca: testo finale approvato da Maurizio. Acquisto fino al 13/1. Nessuna risposta inviata ad Alessandro.
+- Il giro "Prezzi veri" fallito alle 10:58 si è ripreso: quello delle 14:12 è riuscito, prezzi aggiornati alle 17:27.
+
 ## 30/12/2026 ore 13:40 – Nuove preferenze di Maurizio
 - In `CLAUDE.md`, sezione "Come lavorare con Maurizio": valgono per tutte le chat e i compiti automatici. La "Regola zero" (decidere senza chiedere) è tolta.
 - Messaggi Telegram automatici delle 18:30 (`automatico.js`): spenti prima che ne uscisse uno, in attesa del suo sì. Restano i messaggi scritti approvati il 23/12.
