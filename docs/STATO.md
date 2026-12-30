@@ -3,6 +3,7 @@
 ## 30/12/2026 ore 13:40 – Nuove preferenze di Maurizio
 - In `CLAUDE.md`, sezione "Come lavorare con Maurizio": valgono per tutte le chat e i compiti automatici. La "Regola zero" (decidere senza chiedere) è tolta.
 - Messaggi Telegram automatici delle 18:30 (`automatico.js`): spenti prima che ne uscisse uno, in attesa del suo sì. Restano i messaggi scritti approvati il 23/12.
+- **Sì di Maurizio (30/12 ore 17:45)**: lasciare andare i 4 prodotti al giorno su Telegram e i 20 post social già in programma per gennaio. Per testi nuovi serve ancora il suo sì.
 
 ## 30/12/2026 ore 12 – Giro dei numeri e testo per i gruppi
 - Testo del giorno: Motorola Edge 60 8/256, 299,90 € da Unieuro (registro in `docs/GRUPPI.md`). Pagina controllata nella copia del repo, non sul sito vero (accesso non concesso in quel giro).
