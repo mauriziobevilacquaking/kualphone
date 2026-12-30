@@ -1,23 +1,24 @@
 {
- "agg": "2026-12-30T01:44:57.150Z",
- "totale_scartati": 27961,
+ "agg": "2026-12-30T04:29:37.391Z",
+ "totale_scartati": 27824,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 68,
-  "eBay | annuncio: venditore con poche recensioni": 28,
-  "eBay | nome: modello diverso": 286,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 17,
-  "eBay | nome: titolo da accessorio/usato": 97,
-  "eBay | nome: marca assente": 25,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 49,
+  "eBay | annuncio: venditore con poche recensioni": 21,
+  "eBay | controllo modello in cache: diverso": 1,
+  "eBay | nome: modello diverso": 213,
+  "eBay | nome: titolo da accessorio/usato": 67,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 16,
+  "eBay | nome: marca assente": 12,
   "Xiaomi IT | non disponibile": 611,
-  "Xiaomi IT | nessun prodotto del catalogo": 345,
+  "Xiaomi IT | nessun prodotto del catalogo": 354,
   "Xiaomi IT | accessorio o ricambio": 142,
-  "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
+  "Xiaomi IT | prezzo troppo basso (accessorio?)": 1,
   "Honor IT | nessun prodotto del catalogo": 52,
-  "Honor IT | non disponibile": 114,
+  "Honor IT | non disponibile": 115,
   "Honor IT | accessorio o ricambio": 2,
-  "LG IT | nessun prodotto del catalogo": 171,
-  "LG IT | non disponibile": 157,
-  "LG IT | senza prezzo": 13,
+  "LG IT | nessun prodotto del catalogo": 183,
+  "LG IT | non disponibile": 160,
+  "LG IT | senza prezzo": 11,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25479,
   "Kelkoo | ricambio o usato": 22,
@@ -25,7 +26,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 40,
+  "eBay | controllo finale: non è il prodotto": 39,
   "AliExpress | controllo finale: non è il prodotto": 1,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
@@ -35,7 +36,7 @@
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: annuncio chiuso": 27,
-  "eBay | verifica: esaurito": 29,
+  "eBay | verifica: esaurito": 27,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 9,
   "eBay | verifica: annuncio non trovato (404)": 13,
@@ -51,7 +52,7 @@
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 12,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
@@ -70,10 +71,6 @@
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": 1,
-  "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1,
-  "eBay | controllo finale: bloccato su questa scheda: Powerline Extreme Cyclonic senza sacco, la scheda ": 1,
-  "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": 1,
-  "eBay | controllo finale: bloccato su questa scheda: EP3321/40 del 2023, la scheda è un modello del 201": 1,
   "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": 1,
   "eBay | controllo finale: bloccato su questa scheda: Magnifica Evo Next, modello diverso dalla Magnific": 1,
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": 1,
@@ -99,7 +96,8 @@
   "eBay | controllo finale: bloccato: ricambio modulo fotocamera, non il telefono": 1,
   "eBay | controllo finale: bloccato su questa scheda: PS5 Slim 1 TB, la scheda è la PS5 825 GB": 2,
   "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1,
-  "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1
+  "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1,
+  "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -116,6 +114,9 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
+  "eBay | controllo modello in cache: diverso": [
+   "Ariete 2757 22V Lithium scopa elettrica senza fili 2 in 1 rossa e grigia"
+  ],
   "eBay | nome: modello diverso": [
    "Oppo Voda A16S Black",
    "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
@@ -123,26 +124,26 @@
    "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO ",
    "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO"
   ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
-   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue",
-   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
-   "HONOR Magic7 Lite BRP-NX1M Smartphone 512GB 8GB Titanium Purple Dual SIM 5G",
-   "Neu Motorola Razr+ Plus (2025) 5G XT2557 256GB 12GB RAM Smartphone,"
-  ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
-   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
-   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Écran OLED vitre tactile LCD +CHASSIS Pour Samsung Galaxy S20 GRIS G980/G981",
-   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone"
+   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
+   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
+   "NUEVO Samsung Galaxy S20+ Plus 5G 128GB 12GB RAM SM-G986U Smartphone desbloqueado",
+   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 SM-G981B huella digital",
+   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO"
+  ],
+  "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
+   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag",
+   "Neu Samsung Galaxy S25+ Plus (5G) 512GB 256GB Ohne SIM-Lock Smartphone 6,7 zoll",
+   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones",
+   "Samsung Galaxy S25 5G Enterprise Edition 256GB, Silver Shadow"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128 GB edición Enterprise, práctico",
-   ", Außendislay Komplett-Set für Razr 40 Ultra",
-   "ASPIRAPOLVERE SENZA FILO VACUUM CLEANER MI HANDHELD CORDLESS P30 - BIANCO (49387",
-   "ASPIRAPOLVERE SENZA FILO VACUUM CLEANER MI HANDHELD CORDLESS P30 - BIANCO (49387"
+   "Galaxy S25 128GB Enterprise Edition, Handy",
+   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir",
+   "Écran Externe pour  Razr 40 avec Vitre Tactile Noir",
+   "ASPIRAPOLVERE A BASTONE 2 IN 1 HOOVERHFX10H 011 1,2L 365W SENZA FILO LED TITANIO"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -166,11 +167,7 @@
    "Protezione danno accidentale Xiaomi Care Xiaomi 17T Pro"
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
-   "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
-   "Xiaomi Smart Temperature and Humidity Monitor 3",
-   "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones White",
-   "Xiaomi Type-C Earphones Black"
+   "Xiaomi Monitor A22i EU 21.5\""
   ],
   "Honor IT | nessun prodotto del catalogo": [
    "HONOR Magic V2 16GB+512GB Black(PU) Dual Card",
@@ -230,7 +227,7 @@
    "Amazfit ACTIVE EDGE 3,35 cm (1.32'') TFT 46 mm Digitale 360 x 360 Pixel Touch screen Nero ",
    "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
    "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
-   "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
+   "Canon EOS R6 Mark II - Impugnatura per Batteria BG-R20 - Full Frame - 24 Megapixel - ISO f"
   ],
   "Kelkoo | manca la versione (lite)": [
    "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
@@ -313,9 +310,9 @@
   "eBay | verifica: ricambio, non il prodotto": [
    "S313_NUOVO! SMARTPHONE APPLE IPHONE 12 128GB 5G NERO BLACK IOS (NO SEGNALE SIM)",
    "Original Display komplett für Motorola Edge 20 (Service Pack)",
-   "Original Samsung Galaxy S10 Lite G770F Display Service Pack  Bildschirm Schwarz",
    "DISPLAY ORIGINALE OPPO A77 5G CPH2339 TOUCH VETRO COMPLETO + FRAME SERVICE PACK",
-   "Original Display komplett für Motorola Edge 30 Fusion (XT2243-1) Service Pack"
+   "Original Display komplett für Motorola Edge 30 Fusion (XT2243-1) Service Pack",
+   "Original Display komplett für Motorola Moto G52 (Service Pack)"
   ],
   "eBay | verifica: annuncio non trovato (404)": [
    "APPLE iPHONE 11 PRO DUAL SIM 5.8\" 64GB ITALIA ARGENTO",
@@ -376,10 +373,10 @@
   ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
-   "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59",
-   "SPAZZOLA ORIGINALE ASPIRAPOLVERE H-FREE 500 HOOVER HF522LHM 011",
-   "Motore Hoover aspirapolvere scopa senza fili HF4 originale",
-   "corpo motore/batterie rasoio serie 5000 philips S5420/S5620/s5520"
+   "corpo motore/batterie rasoio serie 5000 philips S5420/S5620/s5520",
+   "Philips Rifinitore All-in-one Multigroom Serie 7000 16 in 1 - Rifinitore per",
+   "Versiegelt Neu Apple iPhone 13 mini 128GB 5G Smartphone Handys Ohne Vertrag 5,4\"",
+   "Smartphone Honor 90 5G 256GB/512GB 6.7\" Desbloqueado 200MP Cámara 5000mAh MagicOS"
   ],
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
@@ -433,18 +430,6 @@
   ],
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": [
    "MOTORE ORIGINALE ROWENTA SCOPA ELETTRICA RH98xx -X-FORCE FLEX 12.60"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": [
-   "Hoover HF1 CORE Flexi Aspirapolvere Scopa Senza Fili | 50 Min Autonomia |"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: Powerline Extreme Cyclonic senza sacco, la scheda ": [
-   "Rowenta RH8133WA Powerline Extreme Cyclonic, Scopa Elettrica con Filo e"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": [
-   "Scopa elettrica Hoover senza sacco Diva Evo DVE02BL all in one"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: EP3321/40 del 2023, la scheda è un modello del 201": [
-   "Philips Series 3300 EP3321/40 Macchina caffè automatica, 5 bevande, montalatt..."
   ],
   "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": [
    "Philips Series 2300 LatteGo EP2334/10 Macchina da caffè automatica 4 bevande"
@@ -529,6 +514,9 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": [
    "Indesit S 12 A1 D/I 2 frigorifero Da incasso 209 L E Acciaio inox Made in Italy"
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": [
+   "Hoover HF1 CORE Flexi Aspirapolvere Scopa Senza Fili | 50 Min Autonomia |"
   ]
  }
 }
