@@ -8,15 +8,23 @@ Attenzione al campo `h`: è il minimo tra i negozi letti quel giorno. Un calo pu
 | 30/12 | Motorola Edge 60 8/256 | 299,90 Unieuro (319,90 fino al 26/12); 315,98 Comet; 334,14 Eprice (consegna inclusa, ore 10:59) | da confermare |
 
 ## Bozza HONOR Magic9 Pro Max (DA APPROVARE, non pubblicare)
-Mancano: immagini ufficiali, condizioni, link Awin. Dati dall'email di Alessandro del 29/12.
+Corretta il 30/12 sera sulle condizioni ufficiali e sulla pagina di acquisto (aperta e acquistabile: 19,90 e 39,90 €). Immagine: allegato alla mail di Alessandro del 30/12.
+Link Awin (composto, non provato con un clic): https://www.awin1.com/cread.php?awinmid=28533&awinaffid=3180851&clickref=magic9-earlybird&ued=https%3A%2F%2Fwww.honor.com%2Fit%2Faccessories%2Fpre-order-pack%2Fbuy%2F
+Eccezione alla regola "mai al negozio": non c'è una pagina KualPhone per i pacchetti e il sito è fermo. Nei gruppi solo dove i link affiliati sono ammessi.
 
-> HONOR Magic9 Pro Max: con 19,90 € ti prendi un buono da 200 €
+> HONOR Magic9 Pro Max: con 19,90 € hai un coupon da 200 €. Conviene solo se il telefono lo compri davvero.
 >
-> Fino al 13 gennaio, salvo esaurimento scorte, sullo Store ufficiale HONOR ci sono due pacchetti:
-> - Power Charge, 19,90 €: caricatore da 100 W, buono da 200 € sul telefono, 70% di sconto su un teleconverter G200 o G500
-> - Audio Pack, 39,90 €: le stesse cose più gli auricolari
+> Sullo Store ufficiale HONOR, fino al 13 gennaio 2027 salvo esaurimento scorte:
+> - Power Charge, 19,90 €: caricatore HONOR da 100 W, coupon da 200 € per il Magic9 Pro Max, coupon del 70% per un teleconvertitore G200 o G500
+> - Audio Pack, 39,90 €: le stesse cose più gli auricolari HONOR CHOICE Earbuds X7e
 >
-> Il buono si usa dal 14 gennaio. Non è un preordine: il telefono si compra a parte. Prima di acquistare entra nel tuo account HONOR.
-> Ha senso solo se pensi davvero di comprare il Magic9 Pro Max.
+> Da sapere prima:
+> - Non è un preordine e non prenota il telefono, che si compra a parte.
+> - I coupon valgono dalle 10 del 14 gennaio al 12 febbraio 2027. Dopo scadono.
+> - Entra nel tuo account HONOR prima di pagare, altrimenti il coupon non arriva.
+> - Un solo coupon per ordine: telefono e teleconvertitore vanno in due ordini separati.
+> - Il cavo non è nel pacchetto: HONOR dice che è nella scatola del telefono.
+> - Spedizione gratuita. Recesso entro 14 giorni dalla consegna, ma i coupon non usati si annullano.
 >
-> Link affiliato: se compri, KualPhone può ricevere una commissione. Per te il prezzo non cambia.
+> Pubblicità, link affiliato: se compri, KualPhone può ricevere una commissione. Per te il prezzo non cambia.
+> [link Awin]

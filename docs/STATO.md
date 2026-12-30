@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 30/12/2026 sera – HONOR Magic9 Pro Max: bozza corretta, in attesa del sì
+- Lette condizioni e pagina di acquisto. Bozza e link Awin in `docs/GRUPPI.md`. Niente pubblicato, niente inviato.
+- Mancava nella bozza: coupon validi solo fino al 12/2/2027, un coupon per ordine, cavo non incluso, recesso.
+- Da chiarire con Alessandro (risposta proposta a Maurizio in chat): commissione Awin sui pacchetti e sul telefono comprato dal 14/1 col coupon; auricolari "X7e" (condizioni) o "X7e Active" (pagina di acquisto).
+- Prezzo del telefono: non indicato nelle due pagine.
+
 ## 30/12/2026 ore 17:50 – HONOR ha risposto (email delle 9:58) – PROSSIMO LAVORO
 - Condizioni ufficiali: https://www.honor.com/it/notices/magic9-pro-Max-pacchetto-early-bird/ (da leggere e confrontare con la bozza in `docs/GRUPPI.md`).
 - Pagina di acquisto da usare con il nostro link Awin (inserzionista 28533): https://www.honor.com/it/accessories/pre-order-pack/buy/
