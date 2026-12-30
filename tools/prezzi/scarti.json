@@ -1,13 +1,14 @@
 {
- "agg": "2026-12-30T13:37:33.303Z",
- "totale_scartati": 28276,
+ "agg": "2026-12-30T16:27:19.848Z",
+ "totale_scartati": 28098,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 87,
-  "eBay | annuncio: venditore con poche recensioni": 64,
-  "eBay | nome: modello diverso": 366,
-  "eBay | nome: titolo da accessorio/usato": 101,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 40,
-  "eBay | nome: marca assente": 11,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 65,
+  "eBay | annuncio: venditore con poche recensioni": 40,
+  "eBay | controllo modello in cache: diverso": 1,
+  "eBay | nome: modello diverso": 293,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 30,
+  "eBay | nome: marca assente": 13,
+  "eBay | nome: titolo da accessorio/usato": 49,
   "Xiaomi IT | non disponibile": 612,
   "Xiaomi IT | nessun prodotto del catalogo": 345,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -15,8 +16,8 @@
   "Honor IT | nessun prodotto del catalogo": 52,
   "Honor IT | non disponibile": 115,
   "Honor IT | accessorio o ricambio": 2,
-  "LG IT | nessun prodotto del catalogo": 176,
-  "LG IT | non disponibile": 159,
+  "LG IT | nessun prodotto del catalogo": 179,
+  "LG IT | non disponibile": 154,
   "LG IT | senza prezzo": 11,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25644,
@@ -25,21 +26,21 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 37,
+  "eBay | controllo finale: non è il prodotto": 39,
   "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
   "LG | controllo finale: non è il prodotto": 3,
   "eBay | verifica: versione 4G, non 5G": 3,
+  "eBay | verifica: esaurito": 26,
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 27,
-  "eBay | verifica: esaurito": 28,
+  "eBay | verifica: annuncio chiuso": 28,
+  "eBay | verifica: annuncio non trovato (404)": 20,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 9,
-  "eBay | verifica: annuncio non trovato (404)": 17,
-  "eBay | verifica: spedito dall'estero": 32,
+  "eBay | verifica: spedito dall'estero": 31,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 1,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
@@ -51,7 +52,7 @@
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 11,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 10,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
@@ -109,39 +110,42 @@
    "Gaggia Classic Evo Pro RI9481/12 red"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
+   "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
+  ],
+  "eBay | controllo modello in cache: diverso": [
+   "Ariete Friggitrice ad Aria 7 Litri 1800 W con Timer Rosso 4618/01 Airy Fryer XXL"
   ],
   "eBay | nome: modello diverso": [
-   "Oppo Voda A16S Black",
-   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO ",
-   "SAMSUNG GALAXY S20+ PLUS SM G985F 128 GB DUAL SIM 6.7\" 4G  NERO NUOVO SIGILLATO ",
-   "SAMSUNG GALAXY S20+ PLUS SM G985F 128 GB DUAL SIM 6.7\"  NUOVO SIGILLATO ITALIA ",
-   "SAMSUNG GALAXY S20+ PLUS SM G985F 128 GB DUAL SIM 6.7\" BLACK NUOVO SIGILLATO "
-  ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
-   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
-   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone",
-   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
-   "Neu Samsung Galaxy S20+ Plus (5G) SM-G986U 12GB+128GB Smartphone Ohne Vertrag"
+   "NUOVO! SMARTPHONE APPLE IPHONE SE2020 SE 2020 2A GEN (2020) 64GB 128GB 256GB IOS",
+   "Apple iPhone SE (2022) 256GB Starlight iOS Smartphone 4,7 Zoll",
+   "Apple iPhone SE (2020) 128GB – White – Neu & Originalverpackt – OVP",
+   "Apple iPhone SE (2020) – 2. Generation – 64GB – Schwarz – Neu & OVP",
+   "NEU Apple iPhone SE 2022 3rd 256GB/128GB/64GB 5G Smartphone Ohne Vertrag Handys"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
-   "Neu Samsung Galaxy S20 Ultra 5G 12+128GB Smartphone Handy Ohne Vertrag SM-G988U",
-   "Samsung Galaxy Z Flip7 17,3 cm (6,8\") 5G 12 GB 512 GB 4300 mAh nero",
-   "Neu Samsung Galaxy Z Flip3 (5G) SM-F711U 128GB/256GB Unlocked Handys Smartphone",
-   "Neu & Versiegelt Samsung Galaxy Z Fold3 5G 256GB/512GB F926U Handy,Ohne Vertrag"
+   "Apple iPhone SE 3rd Gen (2022) 5G 64GB/128GB/256GB Ohne Vertrag Smartphone - Neu",
+   "Neu Versiegelt Apple iPhone SE 2022 (5G) 256GB Ohne SIM-Lock Smartphone,4,7 Zoll",
+   "Neu Apple iPhone SE 3rd Gen (2022) 5G 256GB Ohne SIM-Lock Smartphones 4,7 zoll",
+   "Neu Apple iPhone SE 3rd Gen (2022) 128GB 256GB Einzel-SIM Handys - Ohne Vertrag",
+   "Samsung Galaxy A36 5G Enterprise Edition 128 GB Awesome Black Smartphone"
   ],
   "eBay | nome: marca assente": [
+   "Smartphone 6,57\" RENO16 F 5G Purple black ( 256GB Ram 8GB Batteria 6500mAh ) 11",
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128GB Enterprise Edition, Handy",
-   "DeLonghi M.d.C. Magnifica Start Lattecrema ECAM220.60.B Black",
-   "AIRFRYER SERIE 3000 FRIGGITRICE AD ARIA DOPPIO CESTELLO 9L RAPID NERO",
-   "FRIGGITRICE AIRY FRYER OVEN 11 LT (ARI4619) NERO"
+   "Galaxy S25 128 GB edición Enterprise, práctico",
+   "2 Contenitori con Manico per Airy Fryer Dual 4624",
+   "2 Behälter mit Griff für Airy Fryer Dual 4624"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "DISPLAY LCD FRAME NERO ORIGINALE OEM OPPO RENO 6 5G PEQM00 CPH2251 TOUCH SCHERMO",
+   "PANTALLA LCD MARCO GRIS ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
+   "PANTALLA LCD MARCO AZUL ORIGINAL SERVICE PACK OPPO RENO 6 PRO CPH2247 PANTALLA",
+   "PANTALLA LCD MARCO AZUL ORIGINAL PARA OPPO RENO 6 5G PEQM00 CPH2251 PANTALLA TÁCTIL",
+   "Oppo A72 CPH2067/ A92 CPH2059 Original LCD Display Einheit Touch Screen Rahmen"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -247,7 +251,7 @@
    "POLY Voyager 4310 Cuffie PC Wireless Bluetooth 5.2, Microfono Integrato, Adattatore USB-A,",
    "POLY Cuffie Pc Voyager 4310-nero",
    "VIVO MOBILE Smartphone V70 Fe 8+512 Special Pack-ocean Blue",
-   "HP Cuffie VOYAGER 4310 Nero"
+   "Samsung Galaxy Tab A11 - 11 pollici - 256GB - Grigio - WiFi - Android Sistema operativo"
   ],
   "eBay | controllo finale: non è il prodotto": [
    "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
@@ -278,6 +282,13 @@
    "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' NERO GARANZIA ITALY",
    "SAMSUNG GALAXY A17 4G 4GB RAM 128GB DUAL SIM ANDROID 15 AMOLED 6.7 BLACK ITALIA"
   ],
+  "eBay | verifica: esaurito": [
+   "Xiaomi 15T 5G Dual SIM 12GB RAM 256GB - Black EU",
+   "Xiaomi 18 Pro 5G Cosmic Blue 256GB Memoria 12GB Ram Display 6.4\" 6.000mAh 200Mpx",
+   "Xiaomi POCO M8 5G, Smartphone 8+256GB, Argento,Snapdragon® 6 Gen 3 Display",
+   "Apple iPhone 18 Pro MAX 256Gb - Glaciar",
+   "Apple iPhone 18 Pro 5G 256GB 6,3\" Nuovo Originale Smartphone Nero Black"
+  ],
   "eBay | verifica: altra versione (v)": [
    "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon",
    "Canon EOS R50 V Body Fotocamera Digitale Garanzia Ufficiale Canon"
@@ -293,16 +304,16 @@
   "eBay | verifica: annuncio chiuso": [
    "Poly Headset Voyager Legend 50 HP Wireless 100 20000 Hz Cuffie AV4P1AA#ABB",
    "Trust Ayda Cuffie con microfono per PC Nero Cablato 20 20000 Hz 25087",
+   "Samsung Galaxy S24 Ultra Enterprise Edition 17,3 cm (6.8\") Doppia SIM 5G USB tip",
    "Motorola Smartphone Moto G15 Power 8GB 512GB 6000mAh Grigio (senza confezione)",
-   "Emporia SIMPLICITYglam.4G 2.8\" 106 g Nero Telefono per anziani V227.LTE.V3.BK.01",
-   "Samsung Galaxy Tab S10 FE 10.9inch 8GB 128GB Android Tablet SM-X520NZAREEE"
+   "Emporia SIMPLICITYglam.4G 2.8\" 106 g Nero Telefono per anziani V227.LTE.V3.BK.01"
   ],
-  "eBay | verifica: esaurito": [
-   "Xiaomi 18 Pro 5G Cosmic Blue 256GB Memoria 12GB Ram Display 6.4\" 6.000mAh 200Mpx",
-   "XIAOMI 17T 5G Purple 256GB 12GB Ram Display 6.59\" NUOVO 24 MESI DI GARANZIA",
-   "Xiaomi POCO M8 5G, Smartphone 8+256GB, Argento,Snapdragon® 6 Gen 3 Display",
-   "Apple iPhone 18 Pro MAX 256Gb - Glaciar",
-   "Apple iPhone 18 Pro 5G 256GB 6,3\" Nuovo Originale Smartphone Nero Black"
+  "eBay | verifica: annuncio non trovato (404)": [
+   "Smartphone Xiaomi Redmi Note 17 128Gb 4Gb-RAM 4G Dual Sim Black Nero",
+   "APPLE iPHONE 11 PRO DUAL SIM 5.8\" 64GB ITALIA ARGENTO",
+   "Samsung Galaxy Z Fold7 Smartphone AI, RAM 12GB, 256GB, Display 6,5\"/8\", Camera",
+   "SAMSUNG G766 GALAXY XCOVER7 PRO 5G DUAL SIM ENTERPRISE EDITION 6.6\" OCTA CORE 12",
+   "Samsung Galaxy S26 FE S741 5G 128GB 8GB RAM Dual SIM Pistacchio - Nuovo"
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
@@ -316,13 +327,6 @@
    "DISPLAY ORIGINALE OPPO A77 5G CPH2339 TOUCH VETRO COMPLETO + FRAME SERVICE PACK",
    "Original Display komplett für Motorola Edge 30 Fusion (XT2243-1) Service Pack",
    "Original Display komplett für Motorola Moto G52 (Service Pack)"
-  ],
-  "eBay | verifica: annuncio non trovato (404)": [
-   "APPLE iPHONE 11 PRO DUAL SIM 5.8\" 64GB ITALIA ARGENTO",
-   "Samsung Galaxy Z Fold7 Smartphone AI, RAM 12GB, 256GB, Display 6,5\"/8\", Camera",
-   "SAMSUNG G766 GALAXY XCOVER7 PRO 5G DUAL SIM ENTERPRISE EDITION 6.6\" OCTA CORE 12",
-   "Motorola razr 70 (8/256GB, Doppia camera 50MP, Display interno FHD+ 6.9\" 120Hz",
-   "Samsung Galaxy Z Fold8 F971B 5G 256GB 12GB RAM Lavender - Nuovo"
   ],
   "eBay | verifica: spedito dall'estero": [
    "Original Ecran Tactile Titane Lunaire Avec Chassis Oppo A6 Pro 5G (ReLife)",
@@ -374,11 +378,11 @@
    "Xiaomi 14 Ultra Professional Photography Kit"
   ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
    "Philips Rifinitore All-in-one Multigroom Serie 7000 16 in 1 - Rifinitore per",
    "Versiegelt Neu Apple iPhone 13 mini 128GB 5G Smartphone Handys Ohne Vertrag 5,4\"",
    "Smartphone Honor 90 5G 256GB/512GB 6.7\" Desbloqueado 200MP Cámara 5000mAh MagicOS",
-   "Totalmente Nuevo Sellado Honor 70 5G 256GB/512GB 4800mAh Doble Pantalla Curvada Desbloquea"
+   "Totalmente Nuevo Sellado Honor 70 5G 256GB/512GB 4800mAh Doble Pantalla Curvada Desbloquea",
+   "Monitor PC Curvo 23.6 \" Full HD classe F VGA HDMI Philips 241E1SC/00 E Line"
   ],
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
