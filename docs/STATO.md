@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+## 30/12/2026 ore 19:35 – Video Galaxy S26 Ultra montato, DA APPROVARE
+- 26,9 s, 3 clip di Flow (ragazza mora, vestito viola). File in `social/video/spot/galaxy-s26-ultra/` (clip e video finito non nel progetto). Consegnato in chat, NON pubblicato: serve il sì di Maurizio.
+- Prezzi: 1.450 € in negozio di esempio; 969 € visto il 30/12 (scheda samsung-galaxy-s26-ultra-enterprise-edition, 8 negozi). La ragazza dice 969 a voce: ricontrollare prima di pubblicare.
+- Non usate le frasi "numero 1 in Italia" e "prezzi migliori di tutta Italia": non dimostrabili.
+- Da controllare: scheda samsung-galaxy-s25-ultra (1 TB) mostra anche un'offerta Euronics da 256 GB.
+- Voce controllata con sherpa-onnx (modello whisper small dalle release GitHub k2-fsa, raggiungibile dalla shell).
+
 ## 30/12/2026 sera – HONOR Magic9 Pro Max: bozza corretta, in attesa del sì
 - Lette condizioni e pagina di acquisto. Bozza e link Awin in `docs/GRUPPI.md`. Post NON pubblicato: serve il sì finale di Maurizio, da chiedere dopo la risposta di Alessandro o al più tardi il 2/1.
 - Mancava nella bozza: coupon validi solo fino al 12/2/2027, un coupon per ordine, cavo non incluso, recesso.

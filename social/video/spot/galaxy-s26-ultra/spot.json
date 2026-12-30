@@ -1,0 +1,8 @@
+{"uscita":"spot-galaxy-s26-ultra.mp4","musica":0.7,"dissolvenza":3,"scene":[
+{"tipo":"ragazza","file":"c1.mp4","da":0.3,"a":5.55,"tieni":0,"testi":[[0.4,3.15,"Samsung *Galaxy S26 Ultra*"],[3.3,9,"a *1.450 euro?*"]]},
+{"tipo":"ragazza","file":"c1.mp4","da":6.8,"a":7.75,"tieni":0,"testi":[[6.8,9,"*Troppo!*"]]},
+{"tipo":"ragazza","file":"clip2.mp4","da":0.3,"a":4.45,"tieni":0,"voce_fino":6.85,"testi":[[0.4,1.7,"Guardo sul sito"],[1.7,3.05,"*KualPhone.com*"],[3.1,9,"lo *stesso modello*"]]},
+{"tipo":"filmato","sec":4.0,"bip":0.05,"titolo":["Lista prezzi vera:","da *969 €*"],"cartella":"lista","ogni":2,"sfondo":"negozio-viola.jpg"},
+{"tipo":"confronto","sec":3.0,"titolo":["Galaxy S26 Ultra"],"negozio":["In negozio (esempio)","1.450 €"],"sito":["Su KualPhone.com","969 €"],"meno":"481 € in meno","note":["256 GB. Prezzo in negozio di esempio. Prezzo KualPhone","visto il 30/12/2026, consegna compresa. Può cambiare."]},
+{"tipo":"ragazza","file":"c3.mp4","da":0.3,"a":7.75,"tieni":0,"mosso":true,"schermo":"prezzi.jpg","testi":[[0.4,1.75,"*KualPhone.com*"],[1.75,3.35,"il comparatore *italiano*"],[3.4,4.35,"Cerchiamo per te"],[4.35,5.4,"il *prezzo migliore*"],[5.4,6.5,"tra i negozi"],[6.55,9,"*Clicca qui sotto!*"]]},
+{"tipo":"finale","sec":2.8,"titolo":["Confronta i prezzi","*prima di comprare*"],"schermo":"scheda.jpg","freccia":"Clicca qui sotto"}]}
