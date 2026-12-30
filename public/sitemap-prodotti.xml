@@ -75,7 +75,7 @@
 <url><loc>https://kualphone.com/prodotto/apple-iphone-12/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/apple-iphone-12-mini/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/apple-iphone-12-pro/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
-<url><loc>https://kualphone.com/prodotto/apple-iphone-12-pro-max/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/apple-iphone-12-pro-max/</loc></url>
 <url><loc>https://kualphone.com/prodotto/apple-iphone-13/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/apple-iphone-13-mini/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/apple-iphone-13-pro/</loc></url>
@@ -752,7 +752,7 @@
 <url><loc>https://kualphone.com/prodotto/hp-monitor-e27-g5/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/hp-monitor-e32k-g5-4k-usb-c/</loc></url>
 <url><loc>https://kualphone.com/prodotto/hp-monitor-video-conferenze/</loc></url>
-<url><loc>https://kualphone.com/prodotto/hp-monitor-touch-e24t-g5/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/hp-monitor-touch-e24t-g5/</loc></url>
 <url><loc>https://kualphone.com/prodotto/hp-omen-blast-headset/</loc></url>
 <url><loc>https://kualphone.com/prodotto/hp-omen-cuffie-by-mindframe/</loc></url>
 <url><loc>https://kualphone.com/prodotto/hp-omen-transcend-14-fb1005nl/</loc></url>
@@ -2108,7 +2108,7 @@
 <url><loc>https://kualphone.com/prodotto/rowenta-powerline/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/rowenta-powerline-extreme-bagged/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/rowenta-powerline-extreme-bagless/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
-<url><loc>https://kualphone.com/prodotto/rowenta-powerline-extreme-cyclonic/</loc></url>
+<url><loc>https://kualphone.com/prodotto/rowenta-powerline-extreme-cyclonic/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/rowenta-powerline-extreme-cylonic/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/rowenta-rh1129-aspirapolvere-a-bastone-2-in-1-batteria-secco/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/rowenta-rh2077-aspirapolvere-a-bastone-2-in-1-batteria-secco/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
@@ -2132,7 +2132,7 @@
 <url><loc>https://kualphone.com/prodotto/rowenta-x-force-flex-15-60/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/rowenta-x-force-flex-16-60-rh9c71e0-scopa-elettrica/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/rowenta-x-force-rh9679-aspirapolvere-a-bastone-2-in-1/</loc></url>
-<url><loc>https://kualphone.com/prodotto/rowenta-x-pert-3-60/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/rowenta-x-pert-3-60/</loc></url>
 <url><loc>https://kualphone.com/prodotto/rowenta-x-pert-7-60/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/rowenta-x-touch-ac9736-aspirabriciole-casa-e-auto/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/rowenta-xforce-flex-9-60/</loc></url>
@@ -2734,6 +2734,8 @@
 <url><loc>https://kualphone.com/prodotto/smart-tv-lg-oled55c66lb-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/smart-tv-lg-oled65c66lb-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/smart-tv-lg-oled77c65la-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/smart-tv-lg-2/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/smart-tv-lg-3/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/smart-tv-lg/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/sony-6700-milc-27-mp-exmor-r-cmos-6192-x-4128-ilce6700lb-cec/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/sony-7-iii-corpo-milc-24/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
@@ -2759,9 +2761,9 @@
 <url><loc>https://kualphone.com/prodotto/sony-interactive-entertainment-playstation-5-825-gb-wi-fi/</loc></url>
 <url><loc>https://kualphone.com/prodotto/sony-interactive-entertainment-playstation-5-c-chassis-825/</loc></url>
 <url><loc>https://kualphone.com/prodotto/sony-interactive-entertainment-playstation-5-digital-9396703/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
-<url><loc>https://kualphone.com/prodotto/sony-interactive-entertainment-playstation-5-model-group/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/sony-interactive-entertainment-playstation-5-model-group/</loc></url>
 <url><loc>https://kualphone.com/prodotto/sony-interactive-entertainment-playstation-5-pro-2-tb-wi-fi/</loc></url>
-<url><loc>https://kualphone.com/prodotto/sony-interactive-entertainment-playstation-5-slim-digital-1/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/sony-interactive-entertainment-playstation-5-slim-digital-1/</loc></url>
 <url><loc>https://kualphone.com/prodotto/sony-interactive-entertainment-playstation-5-slim-fortnite-1/</loc></url>
 <url><loc>https://kualphone.com/prodotto/sony-interactive-entertainment-playstation-5-standard-call/</loc></url>
 <url><loc>https://kualphone.com/prodotto/sony-interactive-entertainment-ps4-500-gb-f-fortnite-vch/</loc></url>
@@ -2884,10 +2886,12 @@
 <url><loc>https://kualphone.com/prodotto/tv-50-lg-nano-4k-50nu900b6la-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-50-lg-qned-ai-miniled-qned70b-4k-smart-tv-2026/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-50-lg-qned-evo-ai-miniled-qned86b-4k-smart-tv-2026/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/tv-50-lg-qned-evo-ai-miniled-qned87b-4k-smart-tv-2026/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-55-lg-mini-rgb-evo-ai-mrgb87-4k-smart-tv-2026-55mrgb87b6b/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-55-lg-nano-4k-55nu850b6la-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-55-lg-nano-4k-55nu900b6la-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-55-lg-oled55b65la-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/tv-55-lg-oled55b6elc-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-55-lg-oled55c65la-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-55-lg-oled55g64lw-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-55-lg-oled55g66ls-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
@@ -2907,6 +2911,7 @@
 <url><loc>https://kualphone.com/prodotto/tv-77-lg-oled77b65la-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-77-lg-oled77g64lw-api/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-83-lg/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://kualphone.com/prodotto/tv-83-pollici-lg/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-85-lg-nano-4k/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-85-lg-qned-ai-miniled-qned70b-4k-smart-tv-2026/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://kualphone.com/prodotto/tv-85-lg-qned-evo-ai-miniled-qned93b-4k-smart-tv-2026/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>

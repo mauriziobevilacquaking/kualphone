@@ -1,22 +1,21 @@
 {
- "agg": "2026-12-30T04:29:37.391Z",
- "totale_scartati": 27824,
+ "agg": "2026-12-30T07:54:39.274Z",
+ "totale_scartati": 27934,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 49,
-  "eBay | annuncio: venditore con poche recensioni": 21,
-  "eBay | controllo modello in cache: diverso": 1,
-  "eBay | nome: modello diverso": 213,
-  "eBay | nome: titolo da accessorio/usato": 67,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 16,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 54,
+  "eBay | annuncio: venditore con poche recensioni": 17,
+  "eBay | nome: modello diverso": 287,
+  "eBay | nome: titolo da accessorio/usato": 88,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 30,
   "eBay | nome: marca assente": 12,
   "Xiaomi IT | non disponibile": 611,
-  "Xiaomi IT | nessun prodotto del catalogo": 354,
+  "Xiaomi IT | nessun prodotto del catalogo": 345,
   "Xiaomi IT | accessorio o ricambio": 142,
-  "Xiaomi IT | prezzo troppo basso (accessorio?)": 1,
+  "Xiaomi IT | prezzo troppo basso (accessorio?)": 10,
   "Honor IT | nessun prodotto del catalogo": 52,
   "Honor IT | non disponibile": 115,
   "Honor IT | accessorio o ricambio": 2,
-  "LG IT | nessun prodotto del catalogo": 183,
+  "LG IT | nessun prodotto del catalogo": 176,
   "LG IT | non disponibile": 160,
   "LG IT | senza prezzo": 11,
   "LG IT | accessorio o ricambio": 13,
@@ -26,8 +25,8 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 39,
-  "AliExpress | controllo finale: non è il prodotto": 1,
+  "eBay | controllo finale: non è il prodotto": 38,
+  "AliExpress | controllo finale: non è il prodotto": 2,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
   "LG | controllo finale: non è il prodotto": 3,
@@ -35,11 +34,11 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 27,
-  "eBay | verifica: esaurito": 27,
+  "eBay | verifica: annuncio chiuso": 29,
+  "eBay | verifica: esaurito": 29,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 9,
-  "eBay | verifica: annuncio non trovato (404)": 13,
+  "eBay | verifica: annuncio non trovato (404)": 15,
   "eBay | verifica: spedito dall'estero": 33,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
@@ -47,15 +46,15 @@
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: altra sigla (g55c)": 1,
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 9,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 11,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
@@ -70,9 +69,9 @@
   "eBay | controllo finale: bloccato: prodotto aperto, non nuovo": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
+  "eBay | controllo finale: bloccato: spazzola (accessorio) per X-Pert 3.60, non la scopa elettric": 1,
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": 1,
   "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": 1,
-  "eBay | controllo finale: bloccato su questa scheda: Magnifica Evo Next, modello diverso dalla Magnific": 1,
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": 1,
   "eBay | controllo finale: bloccato su questa scheda: spazzolino per bambini, la scheda è per adulti": 1,
   "eBay | controllo finale: bloccato: kit con obiettivo RF 24-105, non il solo corpo EOS RP": 1,
@@ -95,9 +94,11 @@
   "eBay | controllo finale: bloccato su questa scheda: monitor AOC Q27G4XF, modello diverso da U27P2CA": 1,
   "eBay | controllo finale: bloccato: ricambio modulo fotocamera, non il telefono": 1,
   "eBay | controllo finale: bloccato su questa scheda: PS5 Slim 1 TB, la scheda è la PS5 825 GB": 2,
+  "eBay | controllo finale: bloccato: prezzo assurdo per un iPhone 12 Pro Max nuovo (probabile ric": 1,
   "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1,
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1,
-  "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1
+  "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1,
+  "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -108,14 +109,11 @@
    "Gaggia Classic Evo Pro RI9481/12 red"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
-   "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
-  ],
-  "eBay | controllo modello in cache: diverso": [
-   "Ariete 2757 22V Lithium scopa elettrica senza fili 2 in 1 rossa e grigia"
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
+   "DREAME R20 Aspirapolvere Senza Fili, Aspirazione Potente 22,000PA/190AW, Autonom"
   ],
   "eBay | nome: modello diverso": [
    "Oppo Voda A16S Black",
@@ -127,23 +125,23 @@
   "eBay | nome: titolo da accessorio/usato": [
    "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
    "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
-   "NUEVO Samsung Galaxy S20+ Plus 5G 128GB 12GB RAM SM-G986U Smartphone desbloqueado",
-   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 SM-G981B huella digital",
-   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO"
+   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO",
+   "GENUINO💯Samsung Galaxy S20 Plus Marco Pantalla LCD OLED🔥S20+- Original",
+   "NUEVO Samsung Galaxy S20+ Plus 5G 128GB 12GB RAM SM-G986U Smartphone desbloqueado"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag",
-   "Neu Samsung Galaxy S25+ Plus (5G) 512GB 256GB Ohne SIM-Lock Smartphone 6,7 zoll",
-   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones",
-   "Samsung Galaxy S25 5G Enterprise Edition 256GB, Silver Shadow"
+   "Neu Versiegelt Motorola Razr+ Plus (2025) 5G 256GB 12GB RAM XT2557 Smartphone",
+   "Neu Motorola Razr+ Plus (2025) 5G XT2557 256GB 12GB RAM Smartphone,",
+   "Neu Motorola Razr+ Plus (2025) 5G XT2557 12+256GB Smartphone,",
+   "Neu Motorola Razr 60 (2025) 256GB 8GB RAM Ohne Simlock Smartphone Ohne Vertrag"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128GB Enterprise Edition, Handy",
-   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir",
-   "Écran Externe pour  Razr 40 avec Vitre Tactile Noir",
-   "ASPIRAPOLVERE A BASTONE 2 IN 1 HOOVERHFX10H 011 1,2L 365W SENZA FILO LED TITANIO"
+   "Téléphone mobile débloqué GALAXY S25 ENTERPRISE EDITION 128GB 15,8 CM 4000 MAH",
+   "Téléphone mobile débloqué GALAXY S25 ENTERPRISE EDITION 128GB 15,8 CM 4000 MAH",
+   "Spazzola Elettrica Led 18V per Air Force Extreme RH8540, RH8548",
+   "Spazzola Elettrica Led 24V Air Force Extreme RH8775 RH8777 RH8778 RH8825"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -167,7 +165,11 @@
    "Protezione danno accidentale Xiaomi Care Xiaomi 17T Pro"
   ],
   "Xiaomi IT | prezzo troppo basso (accessorio?)": [
-   "Xiaomi Monitor A22i EU 21.5\""
+   "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
+   "Xiaomi Smart Temperature and Humidity Monitor 3",
+   "Xiaomi Dust Mite Vacuum Cleaner",
+   "Xiaomi Type-C Earphones White",
+   "Xiaomi Type-C Earphones Black"
   ],
   "Honor IT | nessun prodotto del catalogo": [
    "HONOR Magic V2 16GB+512GB Black(PU) Dual Card",
@@ -245,7 +247,7 @@
    "POLY Voyager 4310 Cuffie PC Wireless Bluetooth 5.2, Microfono Integrato, Adattatore USB-A,",
    "POLY Cuffie Pc Voyager 4310-nero",
    "VIVO MOBILE Smartphone V70 Fe 8+512 Special Pack-ocean Blue",
-   "Samsung Galaxy Tab A11 - 11 pollici - 256GB - Grigio - WiFi - Android Sistema operativo"
+   "HP Cuffie VOYAGER 4310 Nero"
   ],
   "eBay | controllo finale: non è il prodotto": [
    "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
@@ -255,7 +257,8 @@
    "Philips LatteGo Macchina Caffè Automatica Espresso Nero EP3347/90 Serie 3300"
   ],
   "AliExpress | controllo finale: non è il prodotto": [
-   "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d"
+   "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
+   "POCO F8 Ultra Snapdragon 8 Elite Gen 5 6500mAh 6.9\" 120Hz Display AMOLED POCO Hyper RGB co"
   ],
   "Xiaomi | controllo finale: non è il prodotto": [
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
@@ -352,8 +355,9 @@
   "eBay | verifica: altra sigla (g55c)": [
    "Samsung Odyssey Monitor Gaming G5 - G55C da 32'' QHD Curvo"
   ],
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
+  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung - Galaxy Z Fold7 AI 5G 256GB 12GB Ram Display 8' / 6.5' Main Camera 200MP USB Type",
+   "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
   ],
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "EMPORIA CELLULARE  SIMPLICITY V27 per anziani, tasto SOS, tasti grandi, base inclusa",
@@ -361,10 +365,6 @@
    "JBL WAVE BEAM AURICOLARI WIRELESS, Nero",
    "HYPERX Cloud Stinger 2 Cuffie Gaming Cablate, Driver 50 mm, Jack 3,5 con DTS Headphone:X, ",
    "Trust GXT415 Zirox Cuffie Gaming con Cavo, Jack 3,5 mm, Driver da 50 Microfono Ribaltabile"
-  ],
-  "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung - Galaxy Z Fold7 AI 5G 256GB 12GB Ram Display 8' / 6.5' Main Camera 200MP USB Type",
-   "Samsung - Galaxy Tab A11+ 5G Enterprise Ed. 128GB 6GB Ram Display 11' Grey"
   ],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
@@ -387,6 +387,9 @@
   ],
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
+  ],
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung Galaxy Watch6 Classic - 43mm Grafite Smartwatch - Bluetooth - AMOLED - IP68"
   ],
   "Mediaworld | controllo finale: altra serie (reno 16)": [
    "Oppo Reno16 FS 5G, 512 GB, White"
@@ -428,14 +431,14 @@
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": [
    "Lenovo LOQ | Notebook Gaming | Display 15.6'' FHD (1920x1080) | Processore AMD R"
   ],
+  "eBay | controllo finale: bloccato: spazzola (accessorio) per X-Pert 3.60, non la scopa elettric": [
+   "ROWENTA Spazzola Rullo Fluffy Parquet Aspirapolvere Scopa Elettrica X-Pert 3.60"
+  ],
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": [
    "MOTORE ORIGINALE ROWENTA SCOPA ELETTRICA RH98xx -X-FORCE FLEX 12.60"
   ],
   "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": [
    "Philips Series 2300 LatteGo EP2334/10 Macchina da caffè automatica 4 bevande"
-  ],
-  "eBay | controllo finale: bloccato su questa scheda: Magnifica Evo Next, modello diverso dalla Magnific": [
-   "De Longhi Magnifica Evo Next Automatica Macchina per espresso 1,8 L"
   ],
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": [
    "Braun pettine spessore guida 3-24mm rasoio 5427 HC3050 HC5010 HC5030 HC5050"
@@ -509,6 +512,9 @@
    "Sony PlayStation 5 1 TB Disc Disk Edition NUOVA SIGILLATA | 24 MESI GARANZIA",
    "Sony PlayStation 5 1 TB Disc Disk Edition NUOVA SIGILLATA | 24 MESI GARANZIA"
   ],
+  "eBay | controllo finale: bloccato: prezzo assurdo per un iPhone 12 Pro Max nuovo (probabile ric": [
+   "Neu Apple iPhone 12 Pro Max (5G) 128GB/256GB Smartphones Ohne Vertrag IOS Handys"
+  ],
   "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": [
    "Candy RapidÓ CF 3E7E0W Libera installazione 13 coperti"
   ],
@@ -517,6 +523,9 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": [
    "Hoover HF1 CORE Flexi Aspirapolvere Scopa Senza Fili | 50 Min Autonomia |"
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": [
+   "Scopa elettrica Hoover senza sacco Diva Evo DVE02BL all in one"
   ]
  }
 }
