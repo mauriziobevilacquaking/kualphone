@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-30T07:54:39.274Z",
- "totale_scartati": 27934,
+ "agg": "2026-12-30T10:23:55.379Z",
+ "totale_scartati": 27842,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 54,
-  "eBay | annuncio: venditore con poche recensioni": 17,
-  "eBay | nome: modello diverso": 287,
-  "eBay | nome: titolo da accessorio/usato": 88,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 30,
-  "eBay | nome: marca assente": 12,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 51,
+  "eBay | annuncio: venditore con poche recensioni": 31,
+  "eBay | nome: modello diverso": 164,
+  "eBay | nome: titolo da accessorio/usato": 116,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 20,
+  "eBay | nome: marca assente": 18,
   "Xiaomi IT | non disponibile": 611,
   "Xiaomi IT | nessun prodotto del catalogo": 345,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -16,7 +16,7 @@
   "Honor IT | non disponibile": 115,
   "Honor IT | accessorio o ricambio": 2,
   "LG IT | nessun prodotto del catalogo": 176,
-  "LG IT | non disponibile": 160,
+  "LG IT | non disponibile": 159,
   "LG IT | senza prezzo": 11,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25479,
@@ -34,12 +34,12 @@
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 29,
-  "eBay | verifica: esaurito": 29,
+  "eBay | verifica: annuncio chiuso": 28,
+  "eBay | verifica: esaurito": 27,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 9,
   "eBay | verifica: annuncio non trovato (404)": 15,
-  "eBay | verifica: spedito dall'estero": 33,
+  "eBay | verifica: spedito dall'estero": 32,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
@@ -71,7 +71,6 @@
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
   "eBay | controllo finale: bloccato: spazzola (accessorio) per X-Pert 3.60, non la scopa elettric": 1,
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": 1,
-  "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": 1,
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": 1,
   "eBay | controllo finale: bloccato su questa scheda: spazzolino per bambini, la scheda è per adulti": 1,
   "eBay | controllo finale: bloccato: kit con obiettivo RF 24-105, non il solo corpo EOS RP": 1,
@@ -98,7 +97,9 @@
   "eBay | controllo finale: bloccato su questa scheda: lavastoviglie, la scheda è un'asciugatrice": 1,
   "eBay | controllo finale: bloccato su questa scheda: S 12 A1 D/I 2, modello diverso da S 12 A1 D/I": 1,
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1,
-  "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": 1
+  "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": 1,
+  "eBay | controllo finale: bloccato su questa scheda: EP3321/40 del 2023, la scheda è un modello del 201": 1,
+  "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": 1
  },
  "esempi": {
   "eBay | annuncio: venditore con feedback sotto il 98%": [
@@ -119,29 +120,29 @@
    "Oppo Voda A16S Black",
    "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
    "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
-   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO ",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO"
+   "Smartphone Samsung Galaxy A20s 32/64GB Doble SIM 4G Desbloqueado Android -Nuevo Sellado",
+   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO "
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
-   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
-   "PANTALLA TÁCTIL LCD ORIGINAL SERVICIO PARA SAMSUNG GALAXY S20 + PLUS G985 G986 NEGRO",
-   "GENUINO💯Samsung Galaxy S20 Plus Marco Pantalla LCD OLED🔥S20+- Original",
-   "NUEVO Samsung Galaxy S20+ Plus 5G 128GB 12GB RAM SM-G986U Smartphone desbloqueado"
+   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
+   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
+   "Écran OLED vitre tactile LCD +CHASSIS Pour Samsung Galaxy S20 GRIS G980/G981",
+   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "Neu Versiegelt Motorola Razr+ Plus (2025) 5G 256GB 12GB RAM XT2557 Smartphone",
-   "Neu Motorola Razr+ Plus (2025) 5G XT2557 256GB 12GB RAM Smartphone,",
-   "Neu Motorola Razr+ Plus (2025) 5G XT2557 12+256GB Smartphone,",
-   "Neu Motorola Razr 60 (2025) 256GB 8GB RAM Ohne Simlock Smartphone Ohne Vertrag"
+   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
+   "Teléfono móvil libre GALAXY S25 ENTERPRISE EDITION 128GB 15,8 CM 4000 MAH",
+   "Teléfono móvil libre GALAXY S25 ENTERPRISE EDITION 128GB 15,8 CM 4000 MAH",
+   "Für LG K41S K410 K410EMW Display Komplettes Bildschirm LCD +Touch Screen Schwarz",
+   "Für LG K41S K410 K410EMW Display Komplettes Bildschirm LCD +Touch Screen Schwarz"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Téléphone mobile débloqué GALAXY S25 ENTERPRISE EDITION 128GB 15,8 CM 4000 MAH",
-   "Téléphone mobile débloqué GALAXY S25 ENTERPRISE EDITION 128GB 15,8 CM 4000 MAH",
-   "Spazzola Elettrica Led 18V per Air Force Extreme RH8540, RH8548",
-   "Spazzola Elettrica Led 24V Air Force Extreme RH8775 RH8777 RH8778 RH8825"
+   "Galaxy S25 128 GB edición Enterprise, práctico",
+   "XIAOMI ROBOT VACUUM CLEANER X10 BIANCO BHR6068EU ROBOT ASPIRAPOLVERE KIT",
+   "Xiaomi Vacuum Cleaner G20 Lite White EU BHR8195EU (T7J)",
+   "Xiaomi Vacuum Cleaner G20 Max (Aspirapolvere Senza Filo) - Gray EU"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -151,9 +152,9 @@
    "Xiaomi Braided Strap Lavender Purple"
   ],
   "Xiaomi IT | nessun prodotto del catalogo": [
-   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
+   "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi Clip Frost Purple",
    "Xiaomi Clip Sand Gold"
   ],
@@ -168,8 +169,8 @@
    "Xiaomi Smart Temperature and Humidity Monitor 3 Mini",
    "Xiaomi Smart Temperature and Humidity Monitor 3",
    "Xiaomi Dust Mite Vacuum Cleaner",
-   "Xiaomi Type-C Earphones White",
-   "Xiaomi Type-C Earphones Black"
+   "Xiaomi Type-C Earphones Black",
+   "Xiaomi Type-C Earphones White"
   ],
   "Honor IT | nessun prodotto del catalogo": [
    "HONOR Magic V2 16GB+512GB Black(PU) Dual Card",
@@ -437,9 +438,6 @@
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": [
    "MOTORE ORIGINALE ROWENTA SCOPA ELETTRICA RH98xx -X-FORCE FLEX 12.60"
   ],
-  "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": [
-   "Philips Series 2300 LatteGo EP2334/10 Macchina da caffè automatica 4 bevande"
-  ],
   "eBay | controllo finale: bloccato: accessorio (pettine guida per rasoio), non il prodotto": [
    "Braun pettine spessore guida 3-24mm rasoio 5427 HC3050 HC5010 HC5030 HC5050"
   ],
@@ -526,6 +524,12 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: Diva Evo senza sacco, la scheda è la Diva con sacc": [
    "Scopa elettrica Hoover senza sacco Diva Evo DVE02BL all in one"
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: EP3321/40 del 2023, la scheda è un modello del 201": [
+   "Philips Series 3300 EP3321/40 Macchina caffè automatica, 5 bevande, montalatt..."
+  ],
+  "eBay | controllo finale: bloccato su questa scheda: EP2334/10 del 2023, la scheda è un modello del 201": [
+   "Philips Series 2300 LatteGo EP2334/10 Macchina da caffè automatica 4 bevande"
   ]
  }
 }
