@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-29T22:18:08.288Z",
- "totale_scartati": 27751,
+ "agg": "2026-12-30T01:44:57.150Z",
+ "totale_scartati": 27961,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 46,
-  "eBay | annuncio: venditore con poche recensioni": 23,
-  "eBay | nome: modello diverso": 167,
-  "eBay | nome: titolo da accessorio/usato": 52,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 13,
-  "eBay | nome: marca assente": 9,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 68,
+  "eBay | annuncio: venditore con poche recensioni": 28,
+  "eBay | nome: modello diverso": 286,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 17,
+  "eBay | nome: titolo da accessorio/usato": 97,
+  "eBay | nome: marca assente": 25,
   "Xiaomi IT | non disponibile": 611,
   "Xiaomi IT | nessun prodotto del catalogo": 345,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -15,7 +15,7 @@
   "Honor IT | nessun prodotto del catalogo": 52,
   "Honor IT | non disponibile": 114,
   "Honor IT | accessorio o ricambio": 2,
-  "LG IT | nessun prodotto del catalogo": 173,
+  "LG IT | nessun prodotto del catalogo": 171,
   "LG IT | non disponibile": 157,
   "LG IT | senza prezzo": 13,
   "LG IT | accessorio o ricambio": 13,
@@ -25,7 +25,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 3,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 37,
+  "eBay | controllo finale: non è il prodotto": 40,
   "AliExpress | controllo finale: non è il prodotto": 1,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
@@ -39,7 +39,7 @@
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: ricambio, non il prodotto": 9,
   "eBay | verifica: annuncio non trovato (404)": 13,
-  "eBay | verifica: spedito dall'estero": 32,
+  "eBay | verifica: spedito dall'estero": 33,
   "eBay | verifica: nome della scheda troppo generico": 4,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
@@ -53,7 +53,6 @@
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 12,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
@@ -70,7 +69,6 @@
   "eBay | controllo finale: bloccato: prodotto aperto, non nuovo": 1,
   "eBay | controllo finale: bloccato su questa scheda: Legend 50-M UC, versione diversa dalla 50 UC": 1,
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": 1,
-  "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": 1,
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": 1,
   "eBay | controllo finale: bloccato su questa scheda: HF1 Core Flexi, modello diverso da HF1": 1,
   "eBay | controllo finale: bloccato su questa scheda: Powerline Extreme Cyclonic senza sacco, la scheda ": 1,
@@ -122,29 +120,29 @@
    "Oppo Voda A16S Black",
    "Oppo A16s Dual-SIM 64GB Pearl Blue Android Smartphone 6,52 Zoll 13 Megapixel",
    "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
-   "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO",
+   "SAMSUNG GALAXY S20 ULTRA 5G SM G988B 256 GB DUAL SIM 6.9\" GRAY NUOVO SIGILLATO ",
    "SAMSUNG GALAXY S20 FE BLU 128GB - 6 GB RAM DISPLAY 6.5\" AMOLED NUOVO SIGILLATO"
   ],
-  "eBay | nome: titolo da accessorio/usato": [
-   "PANTALLA LCD MARCO SUAVE OLED SAMSUNG GALAXY S20 ULTRA SM-G988 PANTALLA TÁCTIL NEGRA",
-   "NUEVO Samsung Galaxy S20+ Plus 5G 128GB 12GB RAM SM-G986U Smartphone desbloqueado",
-   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 Plus SM-G985F huella digi",
-   "DISPLAY LCD FRAME ORIGINALE SAMSUNG GALAXY S20+ PLUS SM-G985 G986 5G TOUCH NERO",
-   "Marco de repuesto de pantalla OLED suave para Samsung Galaxy S20 SM-G981B huella digital"
-  ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag",
-   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones",
-   "Neu Samsung Galaxy S25+ Plus (5G) 512GB 256GB Ohne SIM-Lock Smartphone 6,7 zoll",
-   "Samsung Galaxy S25 5G Enterprise Edition 256GB, Silver Shadow"
+   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
+   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue",
+   "Samsung Galaxy S20 FE - 5G - 128Go - Neuf sous blister - GARANTIE - PRO",
+   "HONOR Magic7 Lite BRP-NX1M Smartphone 512GB 8GB Titanium Purple Dual SIM 5G",
+   "Neu Motorola Razr+ Plus (2025) 5G XT2557 256GB 12GB RAM Smartphone,"
+  ],
+  "eBay | nome: titolo da accessorio/usato": [
+   "Samsung Galaxy S20 5G G981U G981U1 6.2\" 128GB Débloqué OctaCore SmartPhone",
+   "Original Samsung Galaxy S20 Ultra 5G G988U Débloqué 128GB Gris noir",
+   "Original Samsung Galaxy S20+ Plus 5G G986U1 128GB 6.7\" Débloqué SmartPhone",
+   "Écran OLED vitre tactile LCD +CHASSIS Pour Samsung Galaxy S20 GRIS G980/G981",
+   "Original Samsung Galaxy S20 FE 5G SM-G781U 6.5\" 128GB Débloqué SmartPhone"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128GB Enterprise Edition, Handy",
-   "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
-   "Écran Externe pour  Razr 40 avec Vitre Tactile Noir",
-   "SMARTPHONE DOPPIA SIM 6.72\" ANDROID 15 4G 4GB RAM 128GB STORAGE 5200MAH MOTO G15"
+   "Galaxy S25 128 GB edición Enterprise, práctico",
+   ", Außendislay Komplett-Set für Razr 40 Ultra",
+   "ASPIRAPOLVERE SENZA FILO VACUUM CLEANER MI HANDHELD CORDLESS P30 - BIANCO (49387",
+   "ASPIRAPOLVERE SENZA FILO VACUUM CLEANER MI HANDHELD CORDLESS P30 - BIANCO (49387"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -232,7 +230,7 @@
    "Amazfit ACTIVE EDGE 3,35 cm (1.32'') TFT 46 mm Digitale 360 x 360 Pixel Touch screen Nero ",
    "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
    "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
-   "Canon EOS R6 Mark II - Impugnatura per Batteria BG-R20 - Full Frame - 24 Megapixel - ISO f"
+   "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
   ],
   "Kelkoo | manca la versione (lite)": [
    "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
@@ -377,19 +375,15 @@
    "Xiaomi 14 Ultra Professional Photography Kit"
   ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "ARIETE SPAZZOLA MOTORIZZATA NERA  COMPLETA ASPIRAPOLVERE HANDY FORCE 2759",
    "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
    "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59",
    "SPAZZOLA ORIGINALE ASPIRAPOLVERE H-FREE 500 HOOVER HF522LHM 011",
-   "Motore Hoover aspirapolvere scopa senza fili HF4 originale"
+   "Motore Hoover aspirapolvere scopa senza fili HF4 originale",
+   "corpo motore/batterie rasoio serie 5000 philips S5420/S5620/s5520"
   ],
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
    "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL"
-  ],
-  "Miticoshop.com | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung s65uc 34\" va monitor, 3440 x 1440 uwqhd, 100hz, 5ms",
-   "Philips 43bfl2214 digital signage tv display 108 cm 43 \" (4k uhd, 3..."
   ],
   "AliExpress | controllo finale: altra serie (honor 400)": [
    "Versione UE dello smartphone HONOR 400 5G, Snapdragon 7 Gen 3, fotocamera AI da 200 MP, di"
@@ -436,9 +430,6 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: versione con processore AMD, la scheda è Intel i7": [
    "Lenovo LOQ | Notebook Gaming | Display 15.6'' FHD (1920x1080) | Processore AMD R"
-  ],
-  "eBay | controllo finale: bloccato: ricambio batteria per X-Pert 3.60, non la scopa": [
-   "ROWENTA Batteria Li-ion 22.2V Originale Aspirapolvere Scopa X-pert 3.60"
   ],
   "eBay | controllo finale: bloccato: ricambio motore per scopa Rowenta, non la scopa": [
    "MOTORE ORIGINALE ROWENTA SCOPA ELETTRICA RH98xx -X-FORCE FLEX 12.60"
