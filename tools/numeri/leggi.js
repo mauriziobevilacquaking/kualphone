@@ -19,6 +19,18 @@ async function kelkoo(da, a, nome) {
   const S = k => L.reduce((s, x) => s + n(x[k]), 0);
   console.log(`KELKOO ${nome} (${da} - ${a}): clic ${S("clickCount")}, clic pagati ${S("leadCount")}, vendite ${S("saleCount")}, guadagno stimato ${S("leadEstimatedRevenueInEur").toFixed(2)} EUR`);
 }
+// Da dove vengono i clic Kelkoo (rapporto /raw, un clic per riga). Si stampano SOLO conteggi: mai IP, identificativi o indirizzi interi.
+async function kelkooOrigine(da, a) {
+  const r = await fetch("https://api.kelkoogroup.net/publisher/reports/v1/raw?" + new URLSearchParams({ start: da, end: a }), { headers: { Authorization: "Bearer " + (process.env.KELKOO_TOKEN || "").trim(), Accept: "application/json" }, signal: AbortSignal.timeout(60000) });
+  if (!r.ok) throw Error("Kelkoo raw risponde " + r.status);
+  const t = await r.text(); let L; try { L = JSON.parse(t) } catch { L = t.trim().split("\n").map(x => { try { return JSON.parse(x) } catch { return null } }).filter(Boolean) }
+  if (!Array.isArray(L)) L = Object.values(L).find(Array.isArray) || [];
+  console.log(`KELKOO dettaglio ${da} - ${a}: ${L.length} clic. Campi: ${Object.keys(L[0] || {}).join(", ")}`);
+  const corto = (k, v) => { v = String(v); if (/timestamp|clickdate|clicktime|^date/i.test(k)) return (v.match(/T(\d\d)/) || [, v.slice(0, 13)])[1]; if (/url|refer/i.test(k)) { try { const u = new URL(v); return u.hostname + "/" + u.pathname.split("/")[1] } catch { return v ? "altro" : "vuoto" } } return v.slice(0, 60) };
+  for (const k of Object.keys(L[0] || {})) { if (/(^|[a-z])(ip|id|ids)$|Ip|token|cookie|email|query|title/i.test(k) && !/^(service|merchant)/i.test(k)) continue;
+    const m = new Map(); for (const x of L) { const v = corto(k, x[k] ?? "vuoto"); m.set(v, (m.get(v) || 0) + 1) } if (m.size > 60 && !/agent|merchant|browser/i.test(k)) continue;
+    console.log(`   ${k}: ` + [...m].sort((p, q) => q[1] - p[1]).slice(0, 14).map(([v, c]) => `${v} ${c}`).join(" | ")) }
+}
 // Clic ai negozi contati dal nostro sito (functions/api/conta.js): solo totali. Stessa pubblicazione su pages.dev, come tools/controllo-live.js.
 async function sito() {
   const r = await fetch("https://kualphone.pages.dev/api/conta?g=30", { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(60000) });
@@ -34,6 +46,7 @@ async function sito() {
   if (!T) { ko++; console.log("Errore: AWIN chiave AWIN_API_TOKEN mancante"); }
   else { await prova(() => awin(g(1), g(1), "ieri")); await prova(() => awin(mese, g(0), "questo mese")); }
   await prova(() => kelkoo(g(1), g(1), "ieri")); await prova(() => kelkoo(g(1).slice(0, 8) + "01", g(1), "questo mese"));   // Kelkoo non dà la giornata in corso (risponde 501)
+  await prova(() => kelkooOrigine(g(1), g(1)));
   await prova(sito);
   process.exit(ko ? 1 : 0);
 })();
