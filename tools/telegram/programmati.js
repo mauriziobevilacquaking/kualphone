@@ -6,7 +6,7 @@ const { fotoDi, esc, invia } = require("./comune"), DRY = !!process.env.DRY, TOK
 const L = JSON.parse(fs.readFileSync(F, "utf8")), oggi = process.env.OGGI || new Date().toLocaleDateString("sv", { timeZone: "Europe/Rome" });
 const scade = g => new Date(Date.parse(g) + 864e5).toISOString().slice(0, 10);
 const scritto = L.find(x => !x.uscito && x.g <= oggi && oggi <= (x.solo ? x.g : scade(x.g)));
-const auto = scritto ? null : require("./automatico"), m = scritto || auto.scegli();   // nessun messaggio scritto a mano: lo scelgono i dati
+const auto = scritto || !process.env.AUTO ? null : require("./automatico"), m = scritto || auto && auto.scegli();   // automatico SPENTO il 30/12: Maurizio vuole un sì prima di ogni messaggio nuovo. Per riaccenderlo dopo il suo sì: AUTO=1 in avvisi.yml
 (async () => {
   if (!m) return console.log("Programmati: niente per oggi, nessun calo vero", oggi);
   const testo = `<b>${esc(m.titolo)}</b>\n\n${esc(m.testo)}\n\n<i>Link di affiliazione: se compri possiamo ricevere una commissione, senza costi per te.</i>`;

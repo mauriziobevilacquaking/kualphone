@@ -1,5 +1,9 @@
 # KualPhone – stato del progetto
 
+## 30/12/2026 ore 13:40 – Nuove preferenze di Maurizio
+- In `CLAUDE.md`, sezione "Come lavorare con Maurizio": valgono per tutte le chat e i compiti automatici. La "Regola zero" (decidere senza chiedere) è tolta.
+- Messaggi Telegram automatici delle 18:30 (`automatico.js`): spenti prima che ne uscisse uno, in attesa del suo sì. Restano i messaggi scritti approvati il 23/12.
+
 ## 30/12/2026 ore 12 – Giro dei numeri e testo per i gruppi
 - Testo del giorno: Motorola Edge 60 8/256, 299,90 € da Unieuro (registro in `docs/GRUPPI.md`). Pagina controllata nella copia del repo, non sul sito vero (accesso non concesso in quel giro).
 - "Prezzi veri" delle 10:58: prezzi pubblicati, ma il passo che ricostruisce le pagine è fallito (`page.goto: Timeout 30000ms`). Primo errore dopo 11 giri buoni: guardare se si ripete al giro dopo. Niente toccato.
