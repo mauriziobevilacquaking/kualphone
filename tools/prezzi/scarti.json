@@ -1,13 +1,14 @@
 {
- "agg": "2026-12-31T01:42:56.970Z",
- "totale_scartati": 28005,
+ "agg": "2026-12-31T04:30:15.663Z",
+ "totale_scartati": 28540,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 40,
-  "eBay | annuncio: venditore con poche recensioni": 17,
-  "eBay | nome: modello diverso": 212,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 45,
-  "eBay | nome: titolo da accessorio/usato": 72,
-  "eBay | nome: marca assente": 10,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 102,
+  "eBay | annuncio: venditore con poche recensioni": 23,
+  "eBay | controllo modello in cache: diverso": 1,
+  "eBay | nome: modello diverso": 520,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 46,
+  "eBay | nome: titolo da accessorio/usato": 180,
+  "eBay | nome: marca assente": 76,
   "Xiaomi IT | non disponibile": 613,
   "Xiaomi IT | nessun prodotto del catalogo": 344,
   "Xiaomi IT | accessorio o ricambio": 142,
@@ -15,9 +16,9 @@
   "Honor IT | nessun prodotto del catalogo": 52,
   "Honor IT | non disponibile": 116,
   "Honor IT | accessorio o ricambio": 2,
-  "LG IT | nessun prodotto del catalogo": 177,
-  "LG IT | non disponibile": 155,
-  "LG IT | senza prezzo": 11,
+  "LG IT | nessun prodotto del catalogo": 181,
+  "LG IT | non disponibile": 153,
+  "LG IT | senza prezzo": 10,
   "LG IT | accessorio o ricambio": 13,
   "GSMnet IT | negozio di accessori": 25644,
   "Kelkoo | ricambio o usato": 22,
@@ -25,24 +26,24 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 4,
   "Kelkoo | manca la versione (plus)": 6,
-  "eBay | controllo finale: non è il prodotto": 43,
-  "AliExpress | controllo finale: non è il prodotto": 1,
+  "eBay | controllo finale: non è il prodotto": 39,
   "Xiaomi | controllo finale: non è il prodotto": 2,
+  "AliExpress | controllo finale: non è il prodotto": 1,
   "Honor | controllo finale: non è il prodotto": 2,
   "LG | controllo finale: non è il prodotto": 3,
-  "eBay | verifica: versione 4G, non 5G": 3,
+  "eBay | verifica: versione 4G, non 5G": 2,
   "eBay | verifica: altra versione (v)": 2,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 28,
-  "eBay | verifica: esaurito": 26,
-  "eBay | verifica: annuncio non trovato (404)": 20,
-  "eBay | verifica: altra serie (redmi)": 4,
+  "eBay | verifica: annuncio chiuso": 27,
   "eBay | verifica: ricambio, non il prodotto": 8,
-  "eBay | verifica: spedito dall'estero": 32,
+  "eBay | verifica: annuncio non trovato (404)": 19,
+  "eBay | verifica: esaurito": 17,
+  "eBay | verifica: spedito dall'estero": 31,
   "eBay | verifica: nome della scheda troppo generico": 4,
-  "eBay | verifica: versione 5G, non 4G": 1,
+  "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
+  "eBay | verifica: altra serie (redmi)": 3,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: altra sigla (g55c)": 1,
@@ -50,7 +51,7 @@
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 8,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
-  "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 10,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
@@ -113,6 +114,9 @@
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
+  "eBay | controllo modello in cache: diverso": [
+   "Canon EOS R100 + RF-S 18-45mm F4.5-6.3 IS STM"
+  ],
   "eBay | nome: modello diverso": [
    "Oppo Voda A16S Black",
    "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
@@ -121,11 +125,11 @@
    "SAMSUNG GALAXY S20+ PLUS SM G985F 128 GB DUAL SIM 6.7\"  NUOVO SIGILLATO ITALIA "
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "NEW OPPO Reno15 5G 8+512GB 6,59\" 120Hz HDR10+ AMOLED Snapdragon7 Gen4 6500mAh",
    "DISPLAY TOUCH FRAME AMOLED SAMSUNG GALAXY S20 4G 5G SM-G980 G981 SCHERMO GLA",
    "Nuevo Samsung Galaxy S20+ Plus (5G) SM-G986U 128GB Desbloqueado Smartphone 6,7\"",
-   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones",
-   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag",
-   "Neu Samsung Galaxy S25+ Plus (5G) 512GB 256GB Ohne SIM-Lock Smartphone 6,7 zoll"
+   "Neu Motorola Razr+ Plus (2025) 5G XT2557 256GB 12GB RAM Smartphone,",
+   "Neu Versiegelt Motorola Razr+ Plus (2025) 5G 256GB 12GB RAM XT2557 Smartphone"
   ],
   "eBay | nome: titolo da accessorio/usato": [
    "Smartphone Samsung Galaxy S20 5G SM-G981U1 128GB+8GB Desbloqueado Andriod Nuevo Sellado",
@@ -136,10 +140,10 @@
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128GB Enterprise Edition, Handy",
-   "Fotocamera mirrorless 24,1Mpx APS C EOS R100 Kit RF S 18 45mm F4.5 6.3 IS STM +",
-   "Fotocamera mirrorless 24,1Mpx APS C EOS R100 Kit RF S 18 45mm F4,5 6,3 IS STM +",
-   "Fotocamera mirrorless 24,1Mpx APS C EOS R100 Kit RF S 18 45mm F4.5. 6.3 IS STM"
+   "Téléphone mobile débloqué GALAXY S25 ENTERPRISE EDITION 128GB 15,8 CM 4000 MAH",
+   "Téléphone mobile débloqué GALAXY S25 ENTERPRISE EDITION 128GB 15,8 CM 4000 MAH",
+   "Original Ecran tactile Blue Hinge Sur Châssis Pour Galaxy Z Fold 2 F916",
+   "Bluetooth Speaker 40W XIAOMI"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -255,12 +259,12 @@
    "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
    "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB"
   ],
-  "AliExpress | controllo finale: non è il prodotto": [
-   "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d"
-  ],
   "Xiaomi | controllo finale: non è il prodotto": [
    "Xiaomi Pad 8 / 8 Pro Keyboard Italy",
    "Xiaomi Smart Band 8/9/10 Straps White"
+  ],
+  "AliExpress | controllo finale: non è il prodotto": [
+   "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d"
   ],
   "Honor | controllo finale: non è il prodotto": [
    "HONOR Magic4 Lite 6+128GB/Snapdragon 680/Ocean Blue",
@@ -273,7 +277,6 @@
   ],
   "eBay | verifica: versione 4G, non 5G": [
    "XIAOMI  Redmi Note 15 Pro 4G 8/256 Black",
-   "XIAOMI REDMI NOTE 17 4G 6GB RAM 256GB DUAL SIM DISPLAY 6,99' NERO GARANZIA ITALY",
    "SAMSUNG GALAXY A17 4G 4GB RAM 128GB DUAL SIM ANDROID 15 AMOLED 6.7 BLACK ITALIA"
   ],
   "eBay | verifica: altra versione (v)": [
@@ -295,32 +298,26 @@
    "Motorola Smartphone Moto G15 Power 8GB 512GB 6000mAh Grigio (senza confezione)",
    "Emporia SIMPLICITYglam.4G 2.8\" 106 g Nero Telefono per anziani V227.LTE.V3.BK.01"
   ],
-  "eBay | verifica: esaurito": [
-   "Xiaomi 18 Pro 5G Cosmic Blue 256GB Memoria 12GB Ram Display 6.4\" 6.000mAh 200Mpx",
-   "Xiaomi POCO M8 5G, Smartphone 8+256GB, Argento,Snapdragon® 6 Gen 3 Display",
-   "Apple iPhone 18 Pro MAX 256Gb - Glaciar",
-   "APPLE IPHONE 17e 256GB 5G SMARTPHONE BIANCO ORIGINALE IOS GARANZIA APPLE",
-   "Apple iPhone 17 Pro 256GB Arancione Cosmic Orange Nuovo Smartphone 5G"
-  ],
-  "eBay | verifica: annuncio non trovato (404)": [
-   "Smartphone Xiaomi Redmi Note 17 128Gb 4Gb-RAM 4G Dual Sim Black Nero",
-   "APPLE iPHONE 11 PRO DUAL SIM 5.8\" 64GB ITALIA ARGENTO",
-   "Samsung Galaxy Z Fold7 Smartphone AI, RAM 12GB, 256GB, Display 6,5\"/8\", Camera",
-   "SAMSUNG G766 GALAXY XCOVER7 PRO 5G DUAL SIM ENTERPRISE EDITION 6.6\" OCTA CORE 12",
-   "Samsung Galaxy S26 FE S741 5G 128GB 8GB RAM Dual SIM Pistacchio - Nuovo"
-  ],
-  "eBay | verifica: altra serie (redmi)": [
-   "Xiaomi Redmi 13x 8gb 256gb Black Smartphone 108mp 90hz Dual Sim Android 14_",
-   "XIAOMI REDMI WATCH 5 OBSIDIAN SMARTWATCH BLACK NERO BHR9389GL",
-   "Xiaomi Redmi Buds 6 Play, In-ear Auricolari Wireless, 7.5h+36h Durata, Blu",
-   "XIAOMI REDMI BUDS 5 PRO MIDNIGHT BLACK NERO BHR7660GL"
-  ],
   "eBay | verifica: ricambio, non il prodotto": [
    "S313_NUOVO! SMARTPHONE APPLE IPHONE 12 128GB 5G NERO BLACK IOS (NO SEGNALE SIM)",
    "Original Display komplett für Motorola Edge 20 (Service Pack)",
    "Original Display komplett für Motorola Edge 30 Fusion (XT2243-1) Service Pack",
    "Original Display komplett für Motorola Moto G52 (Service Pack)",
    "Samsung TV The Frame AI  50\" QE50LS03FAUXZT 4K, ean 8806097108818"
+  ],
+  "eBay | verifica: annuncio non trovato (404)": [
+   "APPLE iPHONE 11 PRO DUAL SIM 5.8\" 64GB ITALIA ARGENTO",
+   "Samsung Galaxy Z Fold7 Smartphone AI, RAM 12GB, 256GB, Display 6,5\"/8\", Camera",
+   "SAMSUNG G766 GALAXY XCOVER7 PRO 5G DUAL SIM ENTERPRISE EDITION 6.6\" OCTA CORE 12",
+   "Samsung Galaxy S26 FE S741 5G 128GB 8GB RAM Dual SIM Pistacchio - Nuovo",
+   "Motorola razr 70 (8/256GB, Doppia camera 50MP, Display interno FHD+ 6.9\" 120Hz"
+  ],
+  "eBay | verifica: esaurito": [
+   "Samsung Galaxy S26 5G 256GB 12GB RAM Black Nero Nuovo Originale Garanzia 24 Mesi",
+   "Samsung Galaxy S25 Ultra 512GB Memoria 12GB Ram Display 6.9\" 5G 50MP Silver Blue",
+   "Samsung Galaxy Z Fold8 Ultra 5G F976 Dual SIM 12GB RAM 256GB - Graphite EU",
+   "Honor X5C Plus Midnight Black 256GB Memoria 4GB Ram Display 6.7\" 4G 50Mpx Nero",
+   "Lenovo Idea Tab ZAFR1016SE 6+128GB Wifi 11\" 2.5k Luna Grey + Pen ITA"
   ],
   "eBay | verifica: spedito dall'estero": [
    "Original Ecran Tactile Titane Lunaire Avec Chassis Oppo A6 Pro 5G (ReLife)",
@@ -336,11 +333,17 @@
    "OPPO 14 5G Reno14 5G 16,7 cm (6.59\") Doppia SIM Android 15 USB tipo-C 12 GB"
   ],
   "eBay | verifica: versione 5G, non 4G": [
-   "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia"
+   "TCL K70 5G 4/128GB, Nero, Nuovo - Garanzia Italia",
+   "Desbloqueado OPPO A78 5G 8GB+256GB 50MP AI Cámara Altavoz Estéreo IPX4 Teléfono Móvil"
   ],
   "eBay | verifica: versione Wi-Fi, non 5G": [
    "Samsung Galaxy Tab S10 Lite SM-X400NZSREUE, Wi-Fi 10,9″, 6/128 GB, argento con S",
    "Lenovo Tab K11 Gen 2 MediaTek Dimensity 128GB 11\" 4GB Wi-Fi 5 Tablet ZAFS0025SE"
+  ],
+  "eBay | verifica: altra serie (redmi)": [
+   "XIAOMI REDMI WATCH 5 OBSIDIAN SMARTWATCH BLACK NERO BHR9389GL",
+   "Xiaomi Redmi Buds 6 Play, In-ear Auricolari Wireless, 7.5h+36h Durata, Blu",
+   "XIAOMI REDMI BUDS 5 PRO MIDNIGHT BLACK NERO BHR7660GL"
   ],
   "eBay | verifica: altra versione (play)": [
    "Xiaomi Redmi Buds 6 Play, In-ear Auricolari Wireless, 7.5h+36h Durata, Blu"
@@ -368,8 +371,7 @@
   ],
   "Euronics | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "REDMI Buds 6 Play Blue",
-   "Xiaomi 14 Ultra Professional Photography Kit"
+   "REDMI Buds 6 Play Blue"
   ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Versiegelt Neu Apple iPhone 13 mini 128GB 5G Smartphone Handys Ohne Vertrag 5,4\"",
