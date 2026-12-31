@@ -6,6 +6,7 @@ Attenzione al campo `h`: è il minimo tra i negozi letti quel giorno. Un calo pu
 |---|---|---|---|
 | 29/12 | OPPO Reno16 F 5G 8/256 | 399,99 Mediaworld; 445,98 Comet; 489,90 Unieuro; 507,90 Euronics (consegna inclusa, ore 14:15) | da confermare |
 | 30/12 | Motorola Edge 60 8/256 | 299,90 Unieuro (319,90 fino al 26/12); 315,98 Comet; 334,14 Eprice (consegna inclusa, ore 10:59) | da confermare |
+| 31/12 | Samsung Galaxy Watch9 40 mm Bluetooth | 229,00 Smarterstore, versione Europa (239 dal 23 al 27/12); 259,00 Unieuro; 286,99 Eprice; 412,90 Euronics (consegna inclusa, ore 10:59) | da confermare |
 
 ## Bozza HONOR Magic9 Pro Max (DA APPROVARE, non pubblicare)
 Corretta il 30/12 sera sulle condizioni ufficiali e sulla pagina di acquisto (aperta e acquistabile: 19,90 e 39,90 €). Immagine: allegato alla mail di Alessandro del 30/12.

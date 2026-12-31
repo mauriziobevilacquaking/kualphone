@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 31/12/2026 ore 12 – Giro dei numeri e testo per i gruppi
+- Testo del giorno: Galaxy Watch9 40 mm, 229 € da Smarterstore (registro in `docs/GRUPPI.md`). Pagina controllata nella copia del repo, non sul sito vero (accesso non concesso in questo giro).
+- Kelkoo 30/12: 226 clic, tutti da robot riconosciuti (Reflectionbot 132, SemrushBot 94), 0 pagati. Più dei 160 del 29/12, anche se dal 30/12 sono esclusi in `robots.txt`: possono avere già in lista i vecchi link. Ricontrollare il 2/1.
+- Google 29/12: 0 clic, 9 visualizzazioni.
+
 ## 30/12/2026 ore 19:35 – Video Galaxy S26 Ultra montato, DA APPROVARE
 - 26,9 s, 3 clip di Flow (ragazza mora, vestito viola). File in `social/video/spot/galaxy-s26-ultra/` (clip e video finito non nel progetto). Consegnato in chat, NON pubblicato: serve il sì di Maurizio.
 - Prezzi: 1.450 € in negozio di esempio; 969 € visto il 30/12 (scheda samsung-galaxy-s26-ultra-enterprise-edition, 8 negozi). La ragazza dice 969 a voce: ricontrollare prima di pubblicare.
