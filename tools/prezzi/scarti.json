@@ -1,15 +1,15 @@
 {
- "agg": "2026-12-31T16:24:08.574Z",
- "totale_scartati": 28866,
+ "agg": "2026-12-31T19:26:37.231Z",
+ "totale_scartati": 28870,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 181,
-  "eBay | annuncio: venditore con poche recensioni": 86,
-  "eBay | nome: titolo da accessorio/usato": 146,
-  "eBay | nome: modello diverso": 769,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 63,
-  "eBay | nome: marca assente": 52,
-  "Xiaomi IT | non disponibile": 615,
-  "Xiaomi IT | nessun prodotto del catalogo": 344,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 169,
+  "eBay | annuncio: venditore con poche recensioni": 61,
+  "eBay | nome: titolo da accessorio/usato": 176,
+  "eBay | nome: modello diverso": 663,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 40,
+  "eBay | nome: marca assente": 30,
+  "Xiaomi IT | non disponibile": 617,
+  "Xiaomi IT | nessun prodotto del catalogo": 343,
   "Xiaomi IT | accessorio o ricambio": 141,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 9,
   "Honor IT | nessun prodotto del catalogo": 50,
@@ -19,7 +19,7 @@
   "LG IT | non disponibile": 153,
   "LG IT | senza prezzo": 10,
   "LG IT | accessorio o ricambio": 13,
-  "GSMnet IT | negozio di accessori": 25644,
+  "GSMnet IT | negozio di accessori": 25801,
   "Kelkoo | ricambio o usato": 20,
   "Kelkoo | manca la versione (lite)": 1,
   "Kelkoo | manca la versione (fe)": 4,
@@ -32,14 +32,14 @@
   "eBay | verifica: versione 4G, non 5G": 4,
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
-  "eBay | verifica: annuncio chiuso": 23,
+  "eBay | verifica: annuncio chiuso": 24,
   "eBay | verifica: esaurito": 15,
-  "eBay | verifica: annuncio non trovato (404)": 9,
+  "eBay | verifica: annuncio non trovato (404)": 8,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: altra versione (play)": 1,
-  "eBay | verifica: spedito dall'estero": 27,
-  "eBay | verifica: ricambio, non il prodotto": 11,
+  "eBay | verifica: spedito dall'estero": 32,
+  "eBay | verifica: ricambio, non il prodotto": 12,
   "eBay | verifica: altra sigla (g55c)": 1,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: altra versione (v)": 1,
@@ -47,12 +47,11 @@
   "eBay | verifica: nome della scheda troppo generico": 3,
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
-  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 7,
+  "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 13,
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
-  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
@@ -101,39 +100,39 @@
    "Gaggia RI9481-14 Classic Evo Pro Macchina da caffe' Semiautomatica colore Nero"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
+   "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Xiaomi G20 Vacuum Cleaner 150w 60 Min. Aspirapolvere"
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
   "eBay | nome: titolo da accessorio/usato": [
    "Original Samsung Galaxy A71 SM-A715F LCD Display Einheit Touchscreen Digitizer",
    "Samsung Galaxy A71 5G SM-A716U A716B 128GB Unlocked, 64MP 6.7\" Smartphone",
    "100% ORIGINAL LCD Touchscreen Display Einheit Black Samsung Galaxy A71 A715F NEU",
-   "originale ecran lcd extérieur OLED noir Motorola Razr 40 Ultra (XT2321/2023)",
-   "Original Ecran LCD Complet Extérieur Pour Motorola Razr 40 Ultra (Service Pack)"
+   "Original Ecran LCD + Vitre tactile Black Beauty pour Motorola Edge 50 Pro",
+   "LCD MOTOROLA XT2243 MOTO EDGE 30 FUSION + FRAME GRIGIO ORIGINALE 5D68C21527"
   ],
   "eBay | nome: modello diverso": [
    "Oppo Voda A16S Black",
-   "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
    "Aglow.it Samsung Galaxy A137 A13 Bianco 4+64GB White Italia, Rete mobile 4G, Dis",
-   "SAMSUNG Galaxy S25 Ultra AI 256 GB Titanblau TELEFON SIMLOCKFREI NETZBETRIEB",
-   "SAMSUNG Galaxy S25 Ultra AI 256 GB Silber Titan TELEFON SIMLOCKFREI NETZTEIL"
+   "SAMSUNG Galaxy S25 Ultra AI  256 Go Argent Titane TÉLÉPHONE DÉBLOQUÉ OPÉRATEUR",
+   "SAMSUNG Galaxy S25 Ultra AI  256 Go Gris Titane  TÉLÉPHONE DÉBLOQUÉ OPÉRATEUR",
+   "SAMSUNG Galaxy S25 Ultra AI 256 Go Bleu Titane  TÉLÉPHONE DÉBLOQUÉ OPÉRATEUR"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Neu Samsung Galaxy S25 Ultra 256GB 12GB RAM ohne SIM-Lock Handy - Ohne Vertrag",
-   "Neu Versiegelt Samsung Galaxy S25+ Plus 256GB 12GB RAM Smartphone - Ohne Vertrag",
-   "Neu Samsung Galaxy S25+ Plus (5G) 512GB 256GB Ohne SIM-Lock Smartphone 6,7 zoll",
-   "Neu Samsung Galaxy S25+ Plus (5G) 256GB 512GB 12GB RAM Ohne SIM-Lock Smartphones",
-   "Neu Samsung Galaxy S25+ Plus 12+256GB 5G Smartphones SM-S936B/DS,Ohne Vertrag"
+   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue",
+   "Neu Samsung Galaxy Note 20 5G 128GB 8GB RAM ohne Simlock Smartphone,Ohne Vertrag",
+   "Neu Original Samsung Galaxy Note 20 5G 128GB 8GB RAM Smartphone - Freigeschaltet",
+   "Neu Samsung Galaxy Note 20 Ultra 5G Smartphone Handys 128GB+12GB - Ohne Vertrag",
+   "Neu Samsung Galaxy Note 20 5G SM-N981U 128GB Netlock entsperrt Smartphone Handys"
   ],
   "eBay | nome: marca assente": [
-   "Écran Externe pour  Razr 40 Ultra avec Vitre Tactile Noir",
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Galaxy S25 128GB Enterprise Edition, Handy",
-   "Smartphone 6,36\" EDGE 60 NEO 5G Pantone grisaille ( 256GB Ram 8GB Batteria 5000",
-   ", Außendislay Komplett-Set für Razr 40 Ultra"
+   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE",
+   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE",
+   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0009ES",
+   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0009ES"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -146,8 +145,8 @@
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Velvet Red",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Graphite Black",
    "Xiaomi UltraThin Magnetic Power Bank 10000 25W Glacier Silver",
-   "Xiaomi Clip Pearl White",
-   "Xiaomi Clip Graphite Black"
+   "Xiaomi Clip Frost Purple",
+   "Xiaomi Clip Sand Gold"
   ],
   "Xiaomi IT | accessorio o ricambio": [
    "Xiaomi Robot VacuumH50 Pro/H50/S40 Pro Brush Cover",
@@ -210,18 +209,18 @@
    "Frigorifero Multidoor | Classe E, 600L | Total No Frost, Cassetto Fresh Switch, Ripiani in"
   ],
   "GSMnet IT | negozio di accessori": [
+   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Blu Scuro",
+   "Caricabatterie Wireless UGREEN W713 2in1, 25W, Blu",
    "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Rossa",
-   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Verde Scuro",
-   "Custodia per Oppo Reno15 FS / Reno15 F, Techsuit, Magskin Book, Nera",
-   "Custodia per Xiaomi Redmi Note 15 Pro 5G, Techsuit, eFold, Viola"
+   "Custodia per Honor Magic8 Lite, Techsuit, Magic Shield, Rossa"
   ],
   "Kelkoo | ricambio o usato": [
    "Amazfit Bip 6 Black 5 cm (1.97'') AMOLED Digitale 390 x 450 Pixel Touch screen Nero GPS (s",
    "Amazfit ACTIVE EDGE 3,35 cm (1.32'') TFT 46 mm Digitale 360 x 360 Pixel Touch screen Nero ",
    "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
    "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
-   "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
+   "Canon EOS R6 Mark II - Impugnatura per Batteria BG-R20 - Full Frame - 24 Megapixel - ISO f"
   ],
   "Kelkoo | manca la versione (lite)": [
    "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
@@ -309,11 +308,11 @@
    "Xiaomi Redmi Buds 6 Play, In-ear Auricolari Wireless, 7.5h+36h Durata, Blu"
   ],
   "eBay | verifica: spedito dall'estero": [
-   "Mainboard TV LG OLED55GX6LA OLED65GX6LA OLED77GX6LA OLED55GX9 OLED65GX9 EAX69066",
    "TV de placa base LG OLED55GX6LA OLED65GX6LA OLED77GX6LA OLED55GX9 OLED65GX9 EAX69066",
    "Netzteil LG TV OLED65A13LA EAY65768822 EAX68999602(1.1) OLED65A16LA OLED",
    "Placa madre 5B28C18978 Lenovo Tab P11 5G (TB-J607Z) 6+128G ~D~",
-   "Samsung SM-X526BZSPEUE Galaxy Tab S10 Fe 5G  Exynos Lte-Tdd & Lte-Fdd 256 Gb ~E~"
+   "Samsung SM-X526BZSPEUE Galaxy Tab S10 Fe 5G  Exynos Lte-Tdd & Lte-Fdd 256 Gb ~E~",
+   "VIVO Y21 5G 4GB+128GB BLACK Dual SIM Octa Core Unlocked Android Mobile Phone"
   ],
   "eBay | verifica: ricambio, non il prodotto": [
    "Samsung TV The Frame AI  50\" QE50LS03FAUXZT 4K, ean 8806097108818",
@@ -354,16 +353,16 @@
    "REDMI Buds 6 Play Blue",
    "Xiaomi 14 Ultra Professional Photography Kit"
   ],
-  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Samsung 34\" LED - Odyssey G5 C34G55TWWP",
-   "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
-  ],
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
    "Monitor PC Curvo 23.6 \" Full HD classe F VGA HDMI Philips 241E1SC/00 E Line",
    "LG InstaView GSGV80PYLD Frigorifero Side-by-Side , Classe D, 635L, Wi-Fi, Con...",
    "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59",
-   "SPAZZOLA ORIGINALE ASPIRAPOLVERE H-FREE 500 HOOVER HF522LHM 011",
-   "Motore Hoover aspirapolvere scopa senza fili HF4 originale"
+   "SPAZZOLA ORIGINALE ASPIRAPOLVERE H-FREE 500 HOOVER HF522LHM 011"
+  ],
+  "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
+   "Samsung 34\" LED - Odyssey G5 C34G55TWWP",
+   "Philips 43BFL2214 Digital Signage TV Display 108 cm 43 \" (4K UHD, 350 cd/m, WLAN, Android "
   ],
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
@@ -371,7 +370,6 @@
    "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL",
    "Samsung SM-F966BZSBEUB smartphone 20,3 cm (8\") Android 16.0 5G 12 GB 256 GB 4400 mAh Argen"
   ],
-  "Smarterstore | controllo finale: prezzo troppo basso rispetto agli altri negozi": [],
   "AliExpress | controllo finale: altra serie (honor 400)": [
    "Versione UE dello smartphone HONOR 400 5G, Snapdragon 7 Gen 3, fotocamera AI da 200 MP, di"
   ],
@@ -467,8 +465,8 @@
    "HONOR 90 Lite 8GB+256GB Midnight Black",
    "HONOR 90 12GB+512GB Midnight Black",
    "HONOR 200 12GB+512GB Emerald Green",
-   "HONOR Magic V2 16GB+512GB Purple Dual Card",
-   "HONOR Magic6 Pro 12GB+512GB Epi Green"
+   "HONOR Magic6 Pro 12GB+512GB Epi Green",
+   "HONOR Magic V2 16GB+512GB Purple Dual Card"
   ],
   "eBay | controllo finale: bloccato: iPhone 13 Pro Max a 472 euro da annuncio estero generico: pr": [
    "Neu Apple iPhone 13 Pro Max (5G) 128GB/256GB iOS Ohne Vertrag Smartphone Handys"
