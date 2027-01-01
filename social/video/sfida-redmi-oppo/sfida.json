@@ -1,0 +1,15 @@
+{"bpm":128,"gancio":"75 € di differenza","gancio2":"Cosa ti danno in più?",
+"tel":[{"nome":"Redmi Note 17 Pro","prezzo":"295 €","taglio":"6 + 256 GB","negozio":"Smarterstore"},{"nome":"OPPO Reno15 F","prezzo":"370 €","taglio":"8 + 256 GB","negozio":"Unieuro"}],
+"sfide":[
+{"nome":"Schermo","val":["6,83\"","6,57\""],"sotto":["AMOLED 1.5K","AMOLED FHD+"],"vince":0},
+{"nome":"Batteria","val":["8.340","7.000"],"sotto":["mAh","mAh"],"vince":0},
+{"nome":"Ricarica","val":["67 W","80 W"],"vince":1},
+{"nome":"Selfie","val":["16 MP","50 MP"],"vince":1},
+{"nome":"Fotocamera","val":["50 MP","50 MP"],"sotto":["con stabilizzatore","con stabilizzatore"],"vince":-1},
+{"nome":"RAM","val":["6 GB","8 GB"],"sotto":["a questo prezzo","a questo prezzo"],"vince":1},
+{"nome":"Peso","val":["223 g","195 g"],"vince":1},
+{"nome":"Spessore","val":["8,6 mm","8,14 mm"],"vince":1}],
+"prezzo_vince":0,"nota_prezzo":"Prezzi dell'1/1/2027 su kualphone.com, possono cambiare",
+"altri_prezzi":[["Mediaworld 346 €","Comet 358 €","Unieuro 370 €"],["Comet 375 €","Mediaworld 389 €"]],
+"fonti":["mi.com/it (scheda tecnica ufficiale)","oppo.com (scheda tecnica ufficiale)"],
+"finale":["Comparatore prezzi","Trovi subito il negozio che costa meno"]}
