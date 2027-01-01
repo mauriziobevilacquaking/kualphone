@@ -57,8 +57,9 @@ Letti il 29/12 alle 11:46: SITO 108 clic in 30 giorni (Amazon 64, eBay 24, AliEx
 | 27/12 | 0 | 1 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Macchina caffè De'Longhi: Stilosa, Dedica o Icona |
 | 28/12 | 0 (8 visualizzazioni) | 2 | Awin 0, Kelkoo 0; eBay e Amazon non letti | Soundbar JBL: Bar 2.0, SB510, SB550 o Bar 2.1 (dal report del lunedì: Samsung S90H) |
 | 29/12 | 0 (9 visualizzazioni) | 2 | Awin 0 (1 clic), Kelkoo 0 (160 clic, 0 pagati: robot); eBay e Amazon non letti | Nessuna nuova: migliorata `/come-scegliere/saldi/` |
-| 30/12 | non ancora disponibile | 2 | Awin 0 (0 clic), Kelkoo 0 (226 clic, 0 pagati: tutti robot); eBay, Amazon e AliExpress non letti | Nessuna. Testo gruppi: Motorola Edge 60 |
-| 31/12 (scritto alle 12) | non ancora disponibile | 1, giorno in corso | mese: Awin 20 clic e 0 vendite; Kelkoo fino al 30/12 586 clic, 7 pagati, 0 vendite, 0,36 €; sito 113 clic in 30 giorni; eBay, Amazon e AliExpress non letti | Nessuna. Testo gruppi: Galaxy Watch9 40 mm. Google: saldi, listino e tv-75-pollici indicizzate; iphone-17-16-o-16e sconosciuta |
+| 30/12 | 0 (10 visualizzazioni) | 2 | Awin 0 (0 clic), Kelkoo 0 (226 clic, 0 pagati: tutti robot); eBay, Amazon e AliExpress non letti | Nessuna. Testo gruppi: Motorola Edge 60 |
+| 31/12 (scritto alle 12) | non ancora disponibile | 1 (giorno chiuso) | mese: Awin 20 clic e 0 vendite; Kelkoo fino al 30/12 586 clic, 7 pagati, 0 vendite, 0,36 €; sito 113 clic in 30 giorni; eBay, Amazon e AliExpress non letti | Nessuna. Testo gruppi: Galaxy Watch9 40 mm. Google: saldi, listino e tv-75-pollici indicizzate; iphone-17-16-o-16e sconosciuta |
+| 1/1 (scritto alle 12) | non ancora disponibile | giorno in corso, non letto | 31/12: Awin 0 clic, 0 vendite; Kelkoo 166 clic (165 robot, 1 pagato). Dicembre Kelkoo: 752 clic, 8 pagati, 0 vendite, 0,41 €. Sito 113 clic in 30 giorni; eBay, Amazon e AliExpress non letti | Nessuna. Testo gruppi: Galaxy A18. Google: saldi, listino e tv-75-pollici indicizzate (lette il 29/12); iphone-17-16-o-16e sconosciuta |
 
 ## Temi suggeriti per le prossime pagine (25/12)
 Dalle ricerche più frequenti su Trovaprezzi (pagina senza data) e dai clic idealo ottobre-novembre. Il primo senza pagina nostra è il Moto G57:

@@ -1,6 +1,13 @@
 # KualPhone – stato del progetto
 
 
+## 01/01/2027 ore 12 – Giro dei numeri e testo per i gruppi
+- Testo del giorno: Galaxy A18 4/128, 179 € da Smarterstore (registro in `docs/GRUPPI.md`). Pagina controllata nella copia del repo, non sul sito vero (accesso non concesso neanche oggi).
+- **Da controllare, prezzi fermi**: alle 11:46 l'ultimo giro "Prezzi veri" era quello delle 2:24; di solito parte circa ogni 3 ore. Nessun giro fallito: quelli dopo non sono partiti. Causa non verificata. Non avviato a mano, perché dopo ogni giro partono gli avvisi Telegram.
+- **Da controllare, Euronics ed Eprice spariti**: 627 e 166 offerte nel giro del 31/12 alle 11:26, 0 da quello delle 14:38 in poi. Kelkoo non segnala errori. Causa non nota.
+- Kelkoo 31/12: 166 clic, 165 da robot riconosciuti (Reflectionbot 103, SemrushBot 62), 1 pagato. Erano 226 il 30/12. Nessun messaggio all'assistenza: l'origine è nota.
+- Google 30/12: 0 clic, 10 visualizzazioni.
+
 ## 01/01 – Video sfida HONOR Magic8 Lite vs Galaxy A56 (chat con Maurizio)
 - `social/video/sfida-honor-samsung/`: `python3 sfida.py monta uscita.mp4` (32 s, 1080x1920, musica originale). Dati ufficiali (honor.com, samsung.com/it) in `sfida.json`; prezzi dell'1/1 ore 02:25; Honor vince 7 a 2 (Samsung: spessore e aggiornamenti). Foto mandate da Maurizio (sfondo tolto: `a.png`, `b.png`); `pagina.jpg` = confronto del sito con quelle foto.
 - È contenuto della collaborazione HONOR su Awin: nel video e nel post va la frase sui link affiliati (#adv).
