@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 01/01/2027 – HONOR: risposta ricevuta e nostra email inviata
+- Alessandro (31/12): commissione Awin sì su entrambi i pacchetti Early Bird, no sul Magic9 Pro Max comprato poi con il coupon. Auricolari: X7e Active (bozza in `docs/GRUPPI.md` corretta).
+- **Email inviata ad Alessandro l'1/1 con il sì di Maurizio** (messaggio `1a2d049b3c223d2a`). Non riscrivergli. Chiesti: commissione sul telefono senza coupon e percentuale; offerte di lancio nel feed 116022; prezzo, scheda e immagini per il 14/1.
+- Post sui pacchetti ancora NON pubblicato: serve il sì di Maurizio al testo, vendita fino al 13/1. Promesso ad Alessandro il link appena è online.
+
 ## 31/12/2026 ore 12 – Giro dei numeri e testo per i gruppi
 - Testo del giorno: Galaxy Watch9 40 mm, 229 € da Smarterstore (registro in `docs/GRUPPI.md`). Pagina controllata nella copia del repo, non sul sito vero (accesso non concesso in questo giro).
 - Kelkoo 30/12: 226 clic, tutti da robot riconosciuti (Reflectionbot 132, SemrushBot 94), 0 pagati. Più dei 160 del 29/12, anche se dal 30/12 sono esclusi in `robots.txt`: possono avere già in lista i vecchi link. Ricontrollare il 2/1.

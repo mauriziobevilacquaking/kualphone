@@ -17,7 +17,7 @@ Eccezione alla regola "mai al negozio": non c'è una pagina KualPhone per i pacc
 >
 > Sullo Store ufficiale HONOR, fino al 13 gennaio 2027 salvo esaurimento scorte:
 > - Power Charge, 19,90 €: caricatore HONOR da 100 W, coupon da 200 € per il Magic9 Pro Max, coupon del 70% per un teleconvertitore G200 o G500
-> - Audio Pack, 39,90 €: le stesse cose più gli auricolari HONOR CHOICE Earbuds X7e
+> - Audio Pack, 39,90 €: le stesse cose più gli auricolari HONOR CHOICE Earbuds X7e Active
 >
 > Da sapere prima:
 > - Non è un preordine e non prenota il telefono, che si compra a parte.
