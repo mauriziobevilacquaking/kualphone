@@ -1,0 +1,16 @@
+{"bpm":128,"gancio":"Honor o Samsung?","gancio2":"Stesso prezzo. 8 sfide.",
+"tel":[{"nome":"HONOR Magic8 Lite","prezzo":"300 €","taglio":"8 + 256 GB","negozio":"Comet"},{"nome":"Galaxy A56","prezzo":"319 €","taglio":"8 + 128 GB","negozio":"Smarterstore"}],
+"sfide":[
+{"nome":"Schermo","val":["6,79\"","6,7\""],"sotto":["AMOLED 1.5K","AMOLED FHD+"],"vince":0},
+{"nome":"Batteria","val":["7.500","5.000"],"sotto":["mAh","mAh"],"vince":0},
+{"nome":"Ricarica","val":["66 W","45 W"],"vince":0},
+{"nome":"Fotocamera","val":["108 MP","50 MP"],"sotto":["principale","principale"],"vince":0},
+{"nome":"Selfie","val":["16 MP","12 MP"],"vince":0},
+{"nome":"Resistenza","val":["IP68\nIP69K","IP67"],"sotto":["cadute 2,5 m","nessun test cadute"],"vince":0},
+{"nome":"Spessore","val":["7,76 mm","7,4 mm"],"vince":1},
+{"nome":"Aggiornamenti","val":["non\ndichiarati","6 anni"],"vince":1}],
+"prezzo_vince":0,"nota_prezzo":"Prezzi dell'1/1/2027 su kualphone.com, possono cambiare",
+"altri_prezzi":[["Mediaworld 329 €","Unieuro 340 €"],["Price1 479 €"]],
+"fonti":["honor.com/it (pagina ufficiale Magic8 Lite)","samsung.com/it (scheda tecnica ufficiale Galaxy A56)"],
+"avviso":"Link affiliati: KualPhone riceve una commissione dai negozi, anche dallo Store HONOR (Awin)",
+"finale":["Comparatore prezzi","Trovi subito il negozio che costa meno"]}
