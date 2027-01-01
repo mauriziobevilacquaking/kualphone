@@ -1,13 +1,13 @@
 {
- "agg": "2026-12-31T22:16:42.425Z",
- "totale_scartati": 28116,
+ "agg": "2027-01-01T01:49:54.131Z",
+ "totale_scartati": 28365,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 108,
-  "eBay | annuncio: venditore con poche recensioni": 14,
-  "eBay | nome: titolo da accessorio/usato": 66,
-  "eBay | nome: modello diverso": 183,
-  "eBay | nome: marca assente": 3,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 11,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 131,
+  "eBay | annuncio: venditore con poche recensioni": 36,
+  "eBay | nome: titolo da accessorio/usato": 72,
+  "eBay | nome: modello diverso": 374,
+  "eBay | nome: marca assente": 7,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 9,
   "Xiaomi IT | non disponibile": 618,
   "Xiaomi IT | nessun prodotto del catalogo": 342,
   "Xiaomi IT | accessorio o ricambio": 141,
@@ -25,7 +25,7 @@
   "Kelkoo | manca la versione (fe)": 4,
   "Kelkoo | manca la versione (plus)": 2,
   "eBay | controllo finale: non è il prodotto": 40,
-  "AliExpress | controllo finale: non è il prodotto": 2,
+  "AliExpress | controllo finale: non è il prodotto": 3,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
   "LG | controllo finale: non è il prodotto": 3,
@@ -33,13 +33,13 @@
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 2,
   "eBay | verifica: annuncio chiuso": 24,
-  "eBay | verifica: esaurito": 16,
+  "eBay | verifica: esaurito": 18,
   "eBay | verifica: annuncio non trovato (404)": 8,
   "eBay | verifica: versione Wi-Fi, non 5G": 2,
   "eBay | verifica: altra serie (redmi)": 4,
   "eBay | verifica: altra versione (play)": 1,
   "eBay | verifica: ricambio, non il prodotto": 12,
-  "eBay | verifica: spedito dall'estero": 31,
+  "eBay | verifica: spedito dall'estero": 33,
   "eBay | verifica: altra sigla (g55c)": 1,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: altra versione (v)": 1,
@@ -49,9 +49,9 @@
   "Mediaworld | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 6,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 13,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 14,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
-  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
+  "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "AliExpress | controllo finale: altra serie (honor 400)": 1,
   "Mediaworld | controllo finale: altra serie (reno 16)": 1,
   "AliExpress | controllo finale: ricambio, non il prodotto": 1,
@@ -96,40 +96,42 @@
    "OPPO RENO 14 F 5G 8/256GB ITA Green",
    "HONOR 400 5G 8GB RAM 512GB Smartphone AMOLED 6,55\" 200MP AI 5300mAh 66W NFC IP65",
    "honor 400 5g Black 512 gb 8 gb ram",
-   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W",
-   "Gaggia RI9481-14 Classic Evo Pro Macchina da caffe' Semiautomatica colore Nero"
+   "De'Longhi Magnifica S ECAM22.110.B, Macchina Da Caffè Automatica, Chicchi Macina",
+   "Gaggia RI9481-11 Classic Evo Pro Macchina da caffe' Manuale 2,1 L 15 bar 1200 W"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
+   "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Xiaomi G20 Vacuum Cleaner 150w 60 Min. Aspirapolvere"
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Original Samsung Galaxy A71 SM-A715F LCD Display Einheit Touchscreen Digitizer",
    "Samsung Galaxy A71 5G SM-A716U A716B 128GB Unlocked, 64MP 6.7\" Smartphone",
+   "Original Samsung Galaxy A71 SM-A715F LCD Display Einheit Touchscreen Digitizer",
    "100% ORIGINAL LCD Touchscreen Display Einheit Black Samsung Galaxy A71 A715F NEU",
-   "Oppo A72 CPH2067/ A92 CPH2059 Original LCD Display Einheit Touch Screen Rahmen",
-   "PANTALLA TÁCTIL LCD MARCO NEGRO ORIGINAL SERVICIO PARA MOTOROLA EDGE 50 PRO XT2403"
+   "PANTALLA TÁCTIL LCD MARCO NEGRO ORIGINAL SERVICIO PARA MOTOROLA EDGE 50 PRO XT2403",
+   "PANTALLA TÁCTIL LCD MARCO LAVANDA SERVICIO ORIGINAL MOTOROLA EDGE 50 PRO XT2403"
   ],
   "eBay | nome: modello diverso": [
    "Oppo Voda A16S Black",
    "Oppo Reno 8 Lite 5G DS 8GB/128GB Black EU",
+   "45w Schnellladegerät mit Usb-c Kabel für Oppo A5 Pro 5g | Power Delivery",
    "Motorola edge 60 pro con Moto AI (12/512GB, Fotocamera 50+50+10MP, selfie",
-   "Motorola edge 50 Pro 16,9 cm (6.67\") Doppia SIM Android 14 5G USB tipo-C 12 GB 5",
-   "Motorola edge 60 pro con Moto AI (12/512GB, Fotocamera 50+50+10MP, selfie"
+   "Motorola edge 50 Pro 16,9 cm (6.67\") Doppia SIM Android 14 5G USB tipo-C 12 GB 5"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
    ", Außendislay Komplett-Set für Razr 40 Ultra",
-   "10set TV LED Streifen Für 50UM7600PLB 50UM7400PLB 50UM7400PLA 50UM7300PUA"
+   "TV LED 32\" 32LB651C6LA HD SMART TV WEBOS WIFI DVB-T2",
+   "TV LED 32\" 32LQ631C0ZA FULL HD SMART TV WIFI DVB-T2",
+   "TV LED 32\" 32LB651C6LA HD SMART TV WEBOS WIFI DVB-T2"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
    "Écran Samsung Galaxy Note 20 Ultra 5G (SM-N986B) Original Service Pack avec Châ",
    "Neu Motorola Razr+ Plus (2025) 5G XT2557 256GB 12GB RAM Smartphone,",
-   "Neu Motorola Razr 60 (2025) 256GB 8GB RAM Ohne Simlock Smartphone Ohne Vertrag",
    "Neu Versiegelt Motorola Razr+ Plus (2025) 5G 256GB 12GB RAM XT2557 Smartphone",
+   "Neu Motorola Razr 60 (2025) 256GB 8GB RAM Ohne Simlock Smartphone Ohne Vertrag",
    "Neu Motorola Razr+ Plus (2025) 5G XT2557 12+256GB Smartphone,"
   ],
   "Xiaomi IT | non disponibile": [
@@ -218,7 +220,7 @@
    "Amazfit ACTIVE EDGE 3,35 cm (1.32'') TFT 46 mm Digitale 360 x 360 Pixel Touch screen Nero ",
    "Xiaomi REDMI WATCH 6 LITE 4,98 cm (1.96'') AMOLED Digitale 410 x 502 Pixel Touch screen Ne",
    "Samsung TV 55 POLL FRAME SERIE 2021 (QE55LS03AAUXZT)",
-   "Honor InfoWear Watch 2i 4,7 cm (1.85'') AMOLED 49.7 mm Digitale 390 x 450 Pixel Touch scre"
+   "Canon EOS R6 Mark II - Impugnatura per Batteria BG-R20 - Full Frame - 24 Megapixel - ISO f"
   ],
   "Kelkoo | manca la versione (lite)": [
    "Samsung GALAXY TAB S 128 GB - Tablet (SM-X406BZSREUE)"
@@ -241,6 +243,7 @@
    "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB"
   ],
   "AliExpress | controllo finale: non è il prodotto": [
+   "Versione Globale Xiaomi Redmi Watch 6 Active Smartwatch con Schermo AMOLED da 1,85'', 18 G",
    "POCO F8 Ultra Snapdragon 8 Elite Gen 5 6500mAh 6.9\" 120Hz Display AMOLED POCO Hyper RGB co",
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d"
   ],
@@ -354,7 +357,7 @@
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
    "Monitor PC Curvo 23.6 \" Full HD classe F VGA HDMI Philips 241E1SC/00 E Line",
-   "LG InstaView GSGV80PYLD Frigorifero Side-by-Side , Classe D, 635L, Wi-Fi, Con...",
+   "Candy RapidÓ CI 3E53L0W A scomparsa totale 13 coperti",
    "ROWENTA BATTERIA ORIGINALE  X-FORCE FLEX 14.60 SS-2230002589  PER RH9958/59",
    "SPAZZOLA ORIGINALE ASPIRAPOLVERE H-FREE 500 HOOVER HF522LHM 011"
   ],
@@ -364,7 +367,6 @@
   ],
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "Samsung Odyssey LS27BG650EU 68,6 cm (27\") 2560 x 1440 Pixel Quad HD LCD Nero (LS27BG650EUX",
-   "LG InstaView GSGV80PYLD Frigorifero Side-by-Side , Classe D, 635L, Wi-Fi, Con allaccio",
    "Philips 75BFL2214/12 TV 190,5 cm (75\") 4K Ultra HD Smart TV Wi-Fi Antracite, Grigio (75BFL",
    "Samsung SM-F966BZSBEUB smartphone 20,3 cm (8\") Android 16.0 5G 12 GB 256 GB 4400 mAh Argen"
   ],
