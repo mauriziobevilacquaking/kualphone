@@ -1,19 +1,19 @@
 {
- "agg": "2027-01-01T20:12:36.205Z",
- "totale_scartati": 28525,
+ "agg": "2027-01-01T20:56:22.443Z",
+ "totale_scartati": 28290,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 144,
-  "eBay | annuncio: venditore con poche recensioni": 37,
-  "eBay | nome: titolo da accessorio/usato": 97,
-  "eBay | nome: modello diverso": 555,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 12,
-  "eBay | nome: marca assente": 19,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 174,
+  "eBay | annuncio: venditore con poche recensioni": 21,
+  "eBay | nome: titolo da accessorio/usato": 59,
+  "eBay | nome: modello diverso": 329,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 19,
+  "eBay | nome: marca assente": 22,
   "Xiaomi IT | non disponibile": 622,
   "Xiaomi IT | nessun prodotto del catalogo": 340,
   "Xiaomi IT | accessorio o ricambio": 141,
   "Xiaomi IT | prezzo troppo basso (accessorio?)": 9,
-  "Honor IT | nessun prodotto del catalogo": 51,
-  "Honor IT | non disponibile": 114,
+  "Honor IT | nessun prodotto del catalogo": 50,
+  "Honor IT | non disponibile": 116,
   "Honor IT | accessorio o ricambio": 2,
   "LG IT | nessun prodotto del catalogo": 181,
   "LG IT | non disponibile": 154,
@@ -27,7 +27,7 @@
   "Kelkoo | manca la versione (fe)": 4,
   "Kelkoo | non disponibile": 1,
   "eBay | controllo finale: non è il prodotto": 40,
-  "AliExpress | controllo finale: non è il prodotto": 3,
+  "AliExpress | controllo finale: non è il prodotto": 4,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
   "LG | controllo finale: non è il prodotto": 3,
@@ -36,15 +36,15 @@
   "eBay | verifica: altra versione (gen)": 1,
   "eBay | verifica: annuncio chiuso": 7,
   "eBay | verifica: esaurito": 12,
-  "eBay | verifica: ricambio, non il prodotto": 12,
+  "eBay | verifica: ricambio, non il prodotto": 13,
   "eBay | verifica: altra sigla (g55c)": 1,
-  "eBay | verifica: spedito dall'estero": 34,
+  "eBay | verifica: spedito dall'estero": 35,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: altra versione (v)": 1,
   "eBay | verifica: versione 5G, non 4G": 2,
   "eBay | verifica: altra serie (redmi)": 1,
   "eBay | verifica: nome della scheda troppo generico": 3,
-  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 16,
+  "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 17,
   "Eudion | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
@@ -116,22 +116,22 @@
    "LCD Display Touchscreen + Schalter Seitentasten Schwarz Original für Oppo A74 5G",
    "Original Samsung Galaxy A71 SM-A715F LCD Display Einheit Touchscreen Digitizer",
    "Samsung Galaxy A71 5G SM-A716U A716B 128GB Unlocked, 64MP 6.7\" Smartphone",
-   "LCD Touchscreen Display + Seitentasten Schwarz Original für Oppo Reno8 Lite 5G",
-   "Original Ecran LCD + Vitre tactile Black Beauty pour Motorola Edge 50 Pro"
+   "Original Ecran LCD + Vitre tactile Black Beauty pour Motorola Edge 50 Pro",
+   "LCD MOTOROLA XT2243 MOTO EDGE 30 FUSION + FRAME GRIGIO ORIGINALE 5D68C21527"
   ],
   "eBay | nome: modello diverso": [
    "Oppo Voda A16S Black",
-   "Oppo A16s Dual-SIM 64GB Crystal Black Android Smartphone Neu",
-   "SAMSUNG Galaxy S25 Ultra AI  256 Go Argent Titane TÉLÉPHONE DÉBLOQUÉ OPÉRATEUR",
-   "SAMSUNG Galaxy S25 Ultra AI  256 Go Gris Titane  TÉLÉPHONE DÉBLOQUÉ OPÉRATEUR",
-   "SAMSUNG Galaxy S25 Ultra AI 256 Go Bleu Titane  TÉLÉPHONE DÉBLOQUÉ OPÉRATEUR"
+   "SAMSUNG Galaxy S25 Ultra AI 256 GB Titanblau TELEFON SIMLOCKFREI NETZBETRIEB",
+   "SAMSUNG Galaxy S25 Ultra AI 256 GB Silber Titan TELEFON SIMLOCKFREI NETZTEIL",
+   "SAMSUNG Galaxy S25 Ultra AI 256 GB Titangrau TELEFON SIMLOCKFREI NETZTEIL",
+   "Samsung Galaxy S25 Ultra 5G Soft OLED 120 Hz mit Rahmen Farbwahl"
   ],
   "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "New OPPO Reno15 F 5G 8+256GB entsperrt 6,57\" 120Hz 6500mAh IP69 Twilight Blue",
-   "OPPO 14 F 5G Reno14 F 5G 6,57\" Dual SIM Android 15 USB-C 8 GB 256 GB Verde",
-   "OPPO 14 5G Reno14 5G 6,59\" Dual SIM Android 15 USB-C 12 GB 512 GB 6000 mAh Verde",
-   "Neu Samsung Galaxy S23 Ultra 5G S918U 256GB/512GB Ohne Vertrag Handy Smartphone ",
-   "Neu Samsung Galaxy S23 Ultra 5G 256GB/512GB Ohne Vertrag Handy S918U Smartphone"
+   "Neu Samsung Galaxy S25 Ultra 256GB 12GB RAM ohne SIM-Lock Handy - Ohne Vertrag",
+   "Neu Samsung Galaxy Note 20 5G 128GB 8GB RAM ohne Simlock Smartphone,Ohne Vertrag",
+   "Neu Original Samsung Galaxy Note 20 5G 128GB 8GB RAM Smartphone - Freigeschaltet",
+   "Neu Samsung Galaxy Note 20 Ultra 5G Smartphone Handys 128GB+12GB - Ohne Vertrag",
+   "Neu Samsung Galaxy Note 20 5G SM-N981U 128GB Netlock entsperrt Smartphone Handys"
   ],
   "eBay | nome: marca assente": [
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
@@ -250,7 +250,7 @@
    "Daikin a pavimento Perfera Floor unita' interna 12000 BTU condizionatore inverter gas R32"
   ],
   "eBay | controllo finale: non è il prodotto": [
-   "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
+   "SMARTPHONE XIAOMI 15T 12/256GB BLACK",
    "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
    "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
    "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
@@ -259,6 +259,7 @@
   "AliExpress | controllo finale: non è il prodotto": [
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
    "HONOR 600 Smart 5G, Versione EU, Smartphone 5G, Display LCD da 6,87 pollici, Batteria da 7",
+   "Xiaomi Pad 8 Versione Globale, Tablet con Display LCD da 11.2 Pollici 3.2K 144Hz, Snapdrag",
    "Versione Globale Xiaomi Redmi Watch 6 Active Smartwatch con Schermo AMOLED da 1,85'', 18 G"
   ],
   "Xiaomi | controllo finale: non è il prodotto": [
