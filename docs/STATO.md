@@ -1,5 +1,12 @@
 # KualPhone – stato del progetto
 
+
+## 01/01 – Video sfida HONOR Magic8 Lite vs Galaxy A56 (chat con Maurizio)
+- `social/video/sfida-honor-samsung/`: `python3 sfida.py monta uscita.mp4` (32 s, 1080x1920, musica originale). Dati ufficiali (honor.com, samsung.com/it) in `sfida.json`; prezzi dell'1/1 ore 02:25; Honor vince 7 a 2 (Samsung: spessore e aggiornamenti). Foto mandate da Maurizio (sfondo tolto: `a.png`, `b.png`); `pagina.jpg` = confronto del sito con quelle foto.
+- È contenuto della collaborazione HONOR su Awin: nel video e nel post va la frase sui link affiliati (#adv).
+- Da questo ambiente i siti delle immagini (Icecat, eBay, honor.com, samsung.com) sono bloccati: per fare i video da soli servono i domini consentiti nelle impostazioni di Claude.
+- Trovati dati sbagliati sul sito (non corretti, serve il sì di Maurizio): Oppo Reno 15 F 6500 mAh/80 W in una pagina e 7000 mAh/45 W nella scheda IG (ufficiale: 7000 mAh, 80 W, 195 g, IP non dichiarato); Redmi Note 17 Pro 90 W/226 g nella scheda IG (ufficiale 67 W, 223 g). Preparato anche `sfida-redmi-oppo/` (senza foto).
+
 ## 01/01/2027 – HONOR: risposta ricevuta e nostra email inviata
 - Alessandro (31/12): commissione Awin sì su entrambi i pacchetti Early Bird, no sul Magic9 Pro Max comprato poi con il coupon. Auricolari: X7e Active (bozza in `docs/GRUPPI.md` corretta).
 - **Email inviata ad Alessandro l'1/1 con il sì di Maurizio** (messaggio `1a2d049b3c223d2a`). Non riscrivergli. Chiesti: commissione sul telefono senza coupon e percentuale; offerte di lancio nel feed 116022; prezzo, scheda e immagini per il 14/1.

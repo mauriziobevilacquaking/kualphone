@@ -39,9 +39,9 @@ def back(x): x=np.clip(x,0,1); return 1+2.7*(x-1)**3+1.7*(x-1)**2 if x>0 else 0.
 eo=lambda x:1-(1-np.clip(x,0,1))**3
 def bump(t,v=9): return float(np.exp(-((t/BT)%1)*BT*v))
 # ---- telefoni e schermate con il prezzo ----
-PW=462
+PW=480
 def tel(f): i=cv2.cvtColor(cv2.imread(Q+"/"+f,-1),cv2.COLOR_BGRA2RGBA); return cv2.resize(i,(PW,int(PW*i.shape[0]/i.shape[1])),interpolation=cv2.INTER_AREA)
-TEL=[tel("a.png"),tel("b.png")]; RECT=[(.431,.021,.971,.979,.022),(.444,.017,.976,.981,.058)]
+TEL=[tel("a.png"),tel("b.png")]; RECT=[(.402,.02,.972,.98,.05),(.40,.025,.963,.97,.05)]
 logo=Image.open(Q+"/../../../public/img/logo-k.webp").convert("RGBA")
 def schermo(i):
     x0,y0,x1,y1,r=RECT[i]; h,w=TEL[i].shape[:2]; sw,sh=int((x1-x0)*w)+2,int((y1-y0)*h)+1; S=2
@@ -110,7 +110,7 @@ def tabellone(fr,t):
         xx=(W/2-105,W/2+105)[i]; metti(fr,PT,xx,262,1+.22*g); metti(fr,txt(str(p[i]),88,VERDE if g>.05 else (255,255,255),ombra=False),xx,258,1+.3*g)
     metti(fr,txt("-",60),W/2,258)
 def bumpda(t,a): return float(np.exp(-(t-a)*5)) if t>=a else 0.
-def nomi(fr,y=1012,al=1):
+def nomi(fr,y=1040,al=1):
     for i in(0,1): metti(fr,txt(N[i],50,maxw=440),X[i],y,1,al)
 def frame(t):
     br=t/BAR; forza=1. if br>=2 and not 11.5<=br<12 else .55
@@ -139,6 +139,7 @@ def frame(t):
             metti(fr,txt(D["tel"][i]["prezzo"],116,maxw=390),XC[i],1306,g,1 if v else 1-.4*kv); metti(fr,txt(D["tel"][i]["taglio"],36,(214,208,255),F6,ombra=False),XC[i],1412,g)
             if v: metti(fr,OK,XC[i]+190,1192,back(su(u,BAR+2*BT,.22)))
         metti(fr,txt(D["nota_prezzo"],30,(226,222,255),F6,maxw=860),534,1524,1,su(u,.6))
+        for i in(0,1): metti(fr,txt("altri negozi:\n"+"\n".join(D["altri_prezzi"][i]),30,(226,222,255),F6,maxw=430),XC[i],1650,1,su(u,.9))
     elif br<14:
         u=t-12*BAR; p=punti(t); v=0 if p[0]>p[1] else 1; k=back(su(u,0,.4))
         metti(fr,AL[2],W/2,800,1.5*(1+.08*bump(t,7)),.9*su(u,0)); metti(fr,ON[v],W/2,820,k*1.42*(1+.025*bump(t,9)))
@@ -151,7 +152,7 @@ def frame(t):
         sc=eo(su(u,1.0,.9))*.42+eo(su(u,2.7,.9))*.58; h=FIN.shape[0]; maxs=PAG.shape[0]-(h-36); y0=int(sc*min(maxs,2060)); f=FIN.copy(); r=f[18:18+h-36,18:18+PAG.shape[1]]; q=PAG[y0:y0+h-36]; m=FM; r[...,:3]=np.where(m[...,None]>127,q,r[...,:3])
         metti(fr,AL[0],W/2,860,1.5*(1+.06*bump(t,7)),.8*su(u,0)); metti(fr,f,W/2,850+(1-back(su(u,0,.45)))*900,1+.012*bump(t,9))
         metti(fr,BOT,W/2,1424,back(su(u,.7))*(1+.05*bump(t,8))); metti(fr,txt("kualphone.com",68,ombra=False),W/2,1421,back(su(u,.7))*(1+.05*bump(t,8)))
-        metti(fr,txt("Clicca qui sotto",46),W/2,1530,back(su(u,1.2))); cx,cy=W//2,int(1584+12*bump(t,5)); 
+        metti(fr,txt("Clicca qui sotto",46),W/2,1530,back(su(u,1.2))); metti(fr,txt(D["avviso"],30,(226,222,255),F6,maxw=980),W/2,1700,1,su(u,1.5)); cx,cy=W//2,int(1584+12*bump(t,5)); 
         if u>1.3: cv2.polylines(fr,[np.array([[cx-34,cy],[cx,cy+30],[cx+34,cy]])],False,(255,255,255),12,cv2.LINE_AA)
     return fr
 p=cv2.cvtColor(cv2.imread(Q+"/pagina.jpg"),cv2.COLOR_BGR2RGB); PAG=cv2.resize(p,(520,int(520*p.shape[0]/p.shape[1])),interpolation=cv2.INTER_AREA)
