@@ -1,6 +1,10 @@
 # KualPhone – stato del progetto
 
 
+## 01/01/2027 ore 21:30 – Guardiano: prezzi fermi da 8 ore, ripartiti
+- I giri programmati di "Prezzi veri" dopo le 12:11 non sono partiti (nessuno fallito, nessun codice cambiato): partenze saltate o in ritardo da GitHub, motivo non noto. Rilanciato a mano alle 20:43: riuscito, prezzi delle 21:12. Alle 20:55 è ripartito anche quello programmato.
+- Se si ripete, valutare con Maurizio un avvio da fuori GitHub (oggi gli orari non sono stati toccati).
+
 ## 01/01/2027 ore 12 – Giro dei numeri e testo per i gruppi
 - Testo del giorno: Galaxy A18 4/128, 179 € da Smarterstore (registro in `docs/GRUPPI.md`). Pagina controllata nella copia del repo, non sul sito vero (accesso non concesso neanche oggi).
 - **Da controllare, prezzi fermi**: alle 11:46 l'ultimo giro "Prezzi veri" era quello delle 2:24; di solito parte circa ogni 3 ore. Nessun giro fallito: quelli dopo non sono partiti. Causa non verificata. Non avviato a mano, perché dopo ogni giro partono gli avvisi Telegram.
