@@ -1,13 +1,13 @@
 {
- "agg": "2027-01-02T09:55:46.729Z",
- "totale_scartati": 28599,
+ "agg": "2027-01-02T10:53:37.155Z",
+ "totale_scartati": 28700,
  "per_motivo": {
-  "eBay | annuncio: venditore con feedback sotto il 98%": 70,
-  "eBay | annuncio: venditore con poche recensioni": 45,
-  "eBay | nome: modello diverso": 686,
-  "eBay | annuncio: senza spedizione (ritiro in zona)": 32,
-  "eBay | nome: titolo da accessorio/usato": 55,
-  "eBay | nome: marca assente": 29,
+  "eBay | annuncio: venditore con feedback sotto il 98%": 108,
+  "eBay | annuncio: venditore con poche recensioni": 34,
+  "eBay | nome: titolo da accessorio/usato": 140,
+  "eBay | nome: modello diverso": 587,
+  "eBay | annuncio: senza spedizione (ritiro in zona)": 62,
+  "eBay | nome: marca assente": 83,
   "Xiaomi IT | non disponibile": 625,
   "Xiaomi IT | nessun prodotto del catalogo": 338,
   "Xiaomi IT | accessorio o ricambio": 141,
@@ -26,7 +26,7 @@
   "Kelkoo | manca la versione (pro)": 1,
   "Kelkoo | manca la versione (fe)": 4,
   "Kelkoo | non disponibile": 1,
-  "eBay | controllo finale: non è il prodotto": 40,
+  "eBay | controllo finale: non è il prodotto": 41,
   "AliExpress | controllo finale: non è il prodotto": 4,
   "Xiaomi | controllo finale: non è il prodotto": 2,
   "Honor | controllo finale: non è il prodotto": 2,
@@ -35,14 +35,14 @@
   "eBay | verifica: altra versione (a)": 2,
   "eBay | verifica: altra versione (gen)": 3,
   "eBay | verifica: esaurito": 17,
-  "eBay | verifica: annuncio chiuso": 5,
+  "eBay | verifica: annuncio chiuso": 6,
   "eBay | verifica: ricambio, non il prodotto": 16,
   "eBay | verifica: altra sigla (g55c)": 1,
-  "eBay | verifica: spedito dall'estero": 40,
+  "eBay | verifica: spedito dall'estero": 42,
   "eBay | verifica: altra versione (plus)": 2,
   "eBay | verifica: altra versione (v)": 1,
   "eBay | verifica: versione 5G, non 4G": 2,
-  "eBay | verifica: altra serie (redmi)": 2,
+  "eBay | verifica: altra serie (redmi)": 3,
   "eBay | verifica: nome della scheda troppo generico": 3,
   "eBay | verifica: versione Wi-Fi, non 5G": 3,
   "eBay | controllo finale: prezzo troppo basso rispetto agli altri negozi": 17,
@@ -50,7 +50,7 @@
   "Comet | controllo finale: prezzo troppo basso rispetto agli altri negozi": 4,
   "Price1 | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
   "Supermedia | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
-  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
+  "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": 1,
   "Xiaomi | controllo finale: prezzo troppo basso rispetto agli altri negozi": 2,
   "Eprice | controllo finale: prezzo troppo basso rispetto agli altri negozi": 3,
@@ -95,12 +95,12 @@
   "eBay | controllo finale: bloccato su questa scheda: versione Enterprise Edition, ha una scheda a parte": 1,
   "eBay | controllo finale: bloccato su questa scheda: Motorola edge 70 plus, modello diverso dall'edge p": 1,
   "AliExpress | controllo finale: nome della scheda troppo generico": 1,
-  "AliExpress | controllo finale: bloccato: caratteristiche false (Snapdragon 4 Gen 4, schermo 6,87): pr": 1,
   "eBay | controllo finale: bloccato: Xperia 1 IV \"nuovo\" a 398 €: prezzo da ricondizionato, annun": 1,
   "eBay | controllo finale: bloccato su questa scheda: TV LG NANO81 da 55\", la scheda è il modello da 65\"": 1,
   "eBay | controllo finale: bloccato su questa scheda: TV LG QNED70 da 43\", la scheda è il modello da 65\"": 1,
   "eBay | controllo finale: bloccato su questa scheda: è lo Yoga Tab da 11,1\", non lo Yoga Tab 13\" di que": 1,
   "eBay | controllo finale: bloccato su questa scheda: è il Lenovo Tab One 8,7 pollici, non il Lenovo Tab": 1,
+  "eBay | controllo finale: bloccato: prodotto aperto, non nuovo": 1,
   "LG | controllo finale: bloccato su questa scheda: è un monitor LG UltraFine 27 pollici, non un TV 55": 1,
   "Comet | controllo finale: bloccato su questa scheda: prezzo impossibile per un TV LG 4K da 55 pollici (": 1,
   "Mediaworld | controllo finale: bloccato su questa scheda: prezzo impossibile per un TV LG 4K da 55 pollici (": 1,
@@ -118,39 +118,39 @@
    "Gaggia RI9481-14 Classic Evo Pro Macchina da caffe' Semiautomatica colore Nero"
   ],
   "eBay | annuncio: venditore con poche recensioni": [
-   "Nothing Phone (3a) Smartphone 5G Snapdragon 7s Gen 3, 6.77 inch Display",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Ses875bss2eeu",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
    "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
-   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87"
-  ],
-  "eBay | nome: modello diverso": [
-   "NUOVO! SMARTPHONE APPLE IPHONE SE2020 SE 2020 2A GEN (2020) 64GB 128GB 256GB IOS",
-   "Apple iPhone SE (2022) 256GB Starlight iOS Smartphone 4,7 Zoll",
-   "Apple iPhone SE (2020) 128GB – White – Neu & Originalverpackt – OVP",
-   "Apple iPhone SE (2020) – 2. Generation – 64GB – Schwarz – Neu & OVP",
-   "Apple iPhone SE 2020 ✔64GB Rot✔ohne Vertrag ✔SMARTPHONE ✔NEU & OVP✔Mwst. ausw."
-  ],
-  "eBay | annuncio: senza spedizione (ritiro in zona)": [
-   "Apple iPhone SE 3rd Gen (2022) 5G 64GB/128GB/256GB Ohne Vertrag Smartphone - Neu",
-   "Neu Versiegelt Apple iPhone SE 2022 (5G) 256GB Ohne SIM-Lock Smartphone,4,7 Zoll",
-   "Neu Apple iPhone SE 3rd Gen (2022) 128GB 256GB Einzel-SIM Handys - Ohne Vertrag",
-   "Neu Apple iPhone SE 3rd Gen (2022) 5G 256GB Ohne SIM-Lock Smartphones 4,7 zoll",
-   "Neu Apple iPhone SE 3rd Gen (2022) 64/128GB/256GB Ohne Simlock Simfree 5G Handys"
+   "Macchina Per Espresso Con Macinacaffè - Sage - The Barista Express Impress Ses87",
+   "Xiaomi G20 Vacuum Cleaner 150w 60 Min. Aspirapolvere"
   ],
   "eBay | nome: titolo da accessorio/usato": [
-   "Samsung Galaxy A71 SM-A715F/DSN (Global) 6+128GB Unlocked, 64MP 6.7\" sealed",
-   "LCD Display Touch Screen Digitizer Replacement for Samsung Galaxy A71 4G SM-A715",
-   "Original Ecran LCD Oled Complet Noir Sur Châssis Pour Samsung Galaxy A71 (A715F)",
-   "Écran LCD + tactile + Cache Avant Originale Samsung Galaxy A71 (Service Pack)",
-   "Original AMOLED LCD Display Touch Screen with Frame for Samsung Galaxy A71"
+   "Original Samsung Galaxy A71 SM-A715F LCD Display Einheit Touchscreen Digitizer",
+   "Samsung Galaxy A71 5G SM-A716U A716B 128GB Unlocked, 64MP 6.7\" Smartphone",
+   "100% ORIGINAL LCD Touchscreen Display Einheit Black Samsung Galaxy A71 A715F NEU",
+   "Original Ecran LCD + Vitre tactile Black Beauty pour Motorola Edge 50 Pro",
+   "GENUINE SAMSUNG GALAXY A41 A415 SM-A415F LCD SCREEN DISPLAY SERVICE PACK A415"
+  ],
+  "eBay | nome: modello diverso": [
+   "Oppo Voda A16S Black",
+   "SAMSUNG Galaxy S25 Ultra AI 256 GB Silber Titan TELEFON SIMLOCKFREI NETZTEIL",
+   "SAMSUNG Galaxy S25 Ultra AI 256 GB Titanblau TELEFON SIMLOCKFREI NETZBETRIEB",
+   "SAMSUNG Galaxy S25 Ultra AI 256 GB Titangrau TELEFON SIMLOCKFREI NETZTEIL",
+   "Samsung Galaxy S25 Ultra 5G Soft OLED PRO 120 Hz mit Rahmen Farbwahl"
+  ],
+  "eBay | annuncio: senza spedizione (ritiro in zona)": [
+   "Neu Samsung Galaxy S25 Ultra 256GB 12GB RAM ohne SIM-Lock Handy - Ohne Vertrag",
+   "Écran Samsung Galaxy Note 20 Ultra 5G (SM-N986B) Original Service Pack avec Châ",
+   "Neu Motorola Razr+ Plus (2025) 5G XT2557 256GB 12GB RAM Smartphone,",
+   "Neu Versiegelt Motorola Razr+ Plus (2025) 5G 256GB 12GB RAM XT2557 Smartphone",
+   "Neu Motorola Razr 60 (2025) 256GB 8GB RAM Ohne Simlock Smartphone Ohne Vertrag"
   ],
   "eBay | nome: marca assente": [
-   "Smartphone 6,57\" RENO16 FS 5G Pop white ( 512GB Ram 8GB Batteria 6500mAh ) 1100",
-   "Smartphone 6,57\" RENO16 F 5G Purple black ( 256GB Ram 8GB Batteria 6500mAh ) 11",
    "Smartphone 6,67\" EDGE 60 PRO 5G Pantone Shadow green ( 512GB Ram 12GB Batteria",
-   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE",
-   "Robustes Mobiltelefon für Unternehmen THINKPHONE-25 8GB 256GB PB5W0001SE"
+   ", Außendislay Komplett-Set für Razr 40 Ultra",
+   "4x Optimum Tonerkartuschen für Canon imageRUNNER Advance C3520i C3520iIII",
+   "4x XXL Drucker Tonerkartuschen  für Canon IR-C 3500 II IR-C 3520 i IR-C 3520i II",
+   "Redmi Watch 5 Lite, Smartwatch Uomo Donna, GPS, Batteria 18 Giorno, Nero"
   ],
   "Xiaomi IT | non disponibile": [
    "Mijia Refrigerator Pro Multi-Door 546L French Door",
@@ -264,9 +264,9 @@
   "eBay | controllo finale: non è il prodotto": [
    "SMARTPHONE XIAOMI 15T 12/256GB ROSE GOLD",
    "XIAOMI 15 12+512GB 6.36\" 5G BLACK DS ITA",
+   "Samsung Galaxy S25 FE 17 cm (6.7\") Doppia SIM Android 16.0 5G USB tipo-C 8 GB",
    "GOOGLE PIXEL 9A 8+128GB 6.3\" 5G OBSIDIAN BLACK DS EU",
-   "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA",
-   "OnePlus Nord 5 17,4 cm (6.83\") Doppia SIM Android 15 5G USB tipo-C 12 GB 512 GB"
+   "MOTOROLA MOTO G85 12+256GB 6.67 5G URBAN GREY ITA"
   ],
   "AliExpress | controllo finale: non è il prodotto": [
    "TL140ADXP20 14 ''Schermo LCD Del Computer Portatile Per XIAOMI RedmiBook14 J7265 Display d",
@@ -303,11 +303,11 @@
    "Lenovo Idea Tab Plus Gen 2 12,1\" Dim. 7400 8GB 128GB Wi-Fi Android16 senza alim."
   ],
   "eBay | verifica: esaurito": [
-   "Lenovo LOQ | Notebook Gaming | Display 15.6'' FHD (1920x1080) | Processore AMD R",
    "SS-2230003536 SPAZZOLA ELETTRICA ORIGINALE X ROWENTA X-FORCE FLEX 13.60 RH9A30WO",
    "MOTORE ORIGINALE ROWENTA SCOPA ELETTRICA RH98xx -X-FORCE FLEX 12.60",
    "Samsung A135F/DS Galaxy A13, Dual, 64GB 4GB RAM, Black",
-   "HP E-Series Monitor E27k G5 4K USB-C"
+   "HP E-Series Monitor E27k G5 4K USB-C",
+   "Lenovo ThinkVision P27u-20 Monitor"
   ],
   "eBay | verifica: annuncio chiuso": [
    "Lenovo ThinkPad E16 Gen 3 [AMD] AMD Ryzen™ 5 220 Computer portatile 40,6 cm [16]",
@@ -346,7 +346,8 @@
   ],
   "eBay | verifica: altra serie (redmi)": [
    "Xiaomi Redmi Note 14 Smartphone 8GB 256GB NFC, Charger Not Included",
-   "Xiaomi Redmi Watch 5 - Obsidian Black EU"
+   "Xiaomi Redmi Watch 5 - Obsidian Black EU",
+   "XIAOMI REDMI BUDS 5 PRO MIDNIGHT BLACK NERO BHR7660GL"
   ],
   "eBay | verifica: nome della scheda troppo generico": [
    "MOTOROLA MOTO G17 128GB ANDROID DUAL SIM 4GB RAM DISPLAY 6.72\" EU EVENING BLUE",
@@ -381,8 +382,7 @@
    "Indesit LAVATRICE CF INCASSO 7KG 1200GG BIWMIL7125 Classe energetica: A+++-"
   ],
   "Unieuro | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
-   "Whirlpool Lavatrice a libera installazione - FFB 1048 BSV IT Made in Italy",
-   "Samsung Galaxy Watch8 Galaxy Watch 8, Bluetooth, 44mm"
+   "Whirlpool Lavatrice a libera installazione - FFB 1048 BSV IT Made in Italy"
   ],
   "Assperr | controllo finale: prezzo troppo basso rispetto agli altri negozi": [
    "DeLonghi Macch Caffe Superaut 1450W 15Bar 1.8L Reg.q.ta Caffe/Acqua"
@@ -526,9 +526,6 @@
   "AliExpress | controllo finale: nome della scheda troppo generico": [
    "10 Pz 8 Pin Altoparlante Microfono PTT per Motorola GM300 GM340 CM160 CM200 CM300 EM200 Ra"
   ],
-  "AliExpress | controllo finale: bloccato: caratteristiche false (Snapdragon 4 Gen 4, schermo 6,87): pr": [
-   "Honor Magic8 Pro 5G, batteria da 7.100 mAh, schermo ampio da 6,872 pollici, Android 16, pr"
-  ],
   "eBay | controllo finale: bloccato: Xperia 1 IV \"nuovo\" a 398 €: prezzo da ricondizionato, annun": [
    "Neu Sony Xperia 1 IV (5G) 256GB Einzel-SIM Ohne Vertrag Smartphone Ohne NFC 6,5\""
   ],
@@ -543,6 +540,9 @@
   ],
   "eBay | controllo finale: bloccato su questa scheda: è il Lenovo Tab One 8,7 pollici, non il Lenovo Tab": [
    "0000069036 Lenovo TABLET TAB ONE TB305FU 8.7\" 4+64GB WIFI LUNA GREY GRIGIO (ZAF0"
+  ],
+  "eBay | controllo finale: bloccato: prodotto aperto, non nuovo": [
+   "Samsung Galaxy Watch Ultra (2025) L705 47mm LTE - Titanium Gray EU - Aperto"
   ],
   "LG | controllo finale: bloccato su questa scheda: è un monitor LG UltraFine 27 pollici, non un TV 55": [
    "Monitor LG UltraFine 27\" | Serie U711B | UHD 4K, IPS, HDR10, 60Hz, 5ms - 27U711B-B.AEU | L"
