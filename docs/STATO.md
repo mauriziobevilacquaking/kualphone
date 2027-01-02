@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 02/01/2027 ore 11:20 – Video "Stesso telefono" n. 2, DA APPROVARE
+- Fatto con `divario.js` e `dati.json` (Galaxy S26, Z Flip8, iPhone 17 Pro Max, tutti 256 GB; prezzi delle 3:26). Consegnato in chat, NON pubblicato. Proposta: al posto dei post generici TikTok 2/1 19:30, Reel IG 3/1 19:00, Reel FB 3/1 20:00. Ricontrollare i prezzi prima di programmare.
+- Visualizzazioni lette da Metricool (14/12-2/1): TikTok 14 video, 2.885; Reel Facebook 8, 646. Clic veri ai negozi negli stessi giorni: 1-2 al giorno. Su TikTok il link nel testo non si può premere.
+- Nei post manuali compare "Comparatore prezzi numero 1 in Italia": non dimostrabile, segnalato a Maurizio.
+
 ## 02/01/2027 ore 10:28 – Prezzi: di nuovo partenze saltate
 - Dopo il giro delle 2:59 non ne è partito un altro (previsto ogni 3 ore). Secondo giorno di fila. Rilanciato a mano alle 10:27: esito da verificare. Nessun orario cambiato.
 

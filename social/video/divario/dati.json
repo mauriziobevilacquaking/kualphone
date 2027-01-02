@@ -1,4 +1,41 @@
-{"g":"28 dicembre 2026","p":[
-{"n":"Galaxy Z Fold8 Ultra","v":"256 GB","a":["ePrice",1369.99],"b":["Un altro negozio",2246.9]},
-{"n":"Galaxy Watch9","v":"40 mm, Bluetooth","a":["Smarterstore",229],"b":["Un altro negozio",412.9]},
-{"n":"Oppo Reno16 F 5G","v":"256 GB","a":["MediaWorld",399.99],"b":["Un altro negozio",507.9]}]}
+{
+ "g": "2 gennaio 2027",
+ "p": [
+  {
+   "n": "Galaxy S26",
+   "v": "256 GB",
+   "a": [
+    "Smarterstore",
+    669
+   ],
+   "b": [
+    "Un altro negozio",
+    1032.22
+   ]
+  },
+  {
+   "n": "Galaxy Z Flip8",
+   "v": "256 GB",
+   "a": [
+    "ePrice",
+    845.99
+   ],
+   "b": [
+    "Un altro negozio",
+    1207.98
+   ]
+  },
+  {
+   "n": "iPhone 17 Pro Max",
+   "v": "256 GB",
+   "a": [
+    "Smarterstore",
+    1199
+   ],
+   "b": [
+    "Un altro negozio",
+    1401.11
+   ]
+  }
+ ]
+}
