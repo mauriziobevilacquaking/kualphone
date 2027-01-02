@@ -1,5 +1,8 @@
 # KualPhone – stato del progetto
 
+## 02/01/2027 ore 10:20 – HONOR: bozza riletta e mostrata a Maurizio
+- Nessun sollecito da fare: Alessandro ha già risposto a tutto sui pacchetti. Aspettiamo solo il sì di Maurizio al testo (chiesto in chat oggi). Niente pubblicato.
+
 ## 02/01/2027 ore 9:15 – Controllo Google, robot, HONOR
 - Google: 0 clic; visualizzazioni 27/12-31/12: 11, 8, 9, 10, 24. Un giorno solo in salita, non è ancora una tendenza.
 - Le 8 guide date a Maurizio il 30/12 risultano tutte sconosciute a Google, mai lette. Non si sa se le richieste sono state fatte: chiederglielo.

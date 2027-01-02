@@ -11,6 +11,7 @@ Attenzione al campo `h`: è il minimo tra i negozi letti quel giorno. Un calo pu
 
 ## Bozza HONOR Magic9 Pro Max (DA APPROVARE, non pubblicare)
 Corretta il 30/12 sera sulle condizioni ufficiali e sulla pagina di acquisto (aperta e acquistabile: 19,90 e 39,90 €). Immagine: allegato alla mail di Alessandro del 30/12.
+Riletta il 2/1 sulle condizioni ufficiali: aggiunti reso a carico del cliente e non cumulabilità. Disponibilità di oggi non certa dal testo della pagina.
 Link Awin (composto, non provato con un clic): https://www.awin1.com/cread.php?awinmid=28533&awinaffid=3180851&clickref=magic9-earlybird&ued=https%3A%2F%2Fwww.honor.com%2Fit%2Faccessories%2Fpre-order-pack%2Fbuy%2F
 Eccezione alla regola "mai al negozio": non c'è una pagina KualPhone per i pacchetti e il sito è fermo. Nei gruppi solo dove i link affiliati sono ammessi.
 
@@ -25,8 +26,9 @@ Eccezione alla regola "mai al negozio": non c'è una pagina KualPhone per i pacc
 > - I coupon valgono dalle 10 del 14 gennaio al 12 febbraio 2027. Dopo scadono.
 > - Entra nel tuo account HONOR prima di pagare, altrimenti il coupon non arriva.
 > - Un solo coupon per ordine: telefono e teleconvertitore vanno in due ordini separati.
-> - Il cavo non è nel pacchetto: HONOR dice che è nella scatola del telefono.
-> - Spedizione gratuita. Recesso entro 14 giorni dalla consegna, ma i coupon non usati si annullano.
+> - Nel pacchetto non risulta il cavo.
+> - Il coupon da 200 € non si somma ai vantaggi del preordine Image Pioneer Creator Club.
+> - Spedizione gratuita. Recesso entro 14 giorni dalla consegna: la restituzione la paghi tu e i coupon non usati si annullano.
 >
 > Pubblicità, link affiliato: se compri, KualPhone può ricevere una commissione. Per te il prezzo non cambia.
 > [link Awin]
