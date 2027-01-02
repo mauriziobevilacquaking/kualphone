@@ -1,5 +1,8 @@
 # KualPhone – stato del progetto
 
+## 02/01/2027 ore 10:28 – Prezzi: di nuovo partenze saltate
+- Dopo il giro delle 2:59 non ne è partito un altro (previsto ogni 3 ore). Secondo giorno di fila. Rilanciato a mano alle 10:27: esito da verificare. Nessun orario cambiato.
+
 ## 02/01/2027 ore 10:25 – HONOR: post Early Bird uscito su Telegram
 - Con il sì di Maurizio a quel testo: foto (messaggio 108) e testo (109), https://t.me/kualphoneofferte/109. Una volta sola, non ripubblicare.
 - Nuovo `tools/telegram/post.js`: post lunghi approvati, parte solo a mano (`avvisi.yml`, cosa=post).
