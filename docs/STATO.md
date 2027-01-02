@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 2/1 11:25 – Video "Stesso telefono" al posto dei tre post generici (sì di Maurizio)
+- Metricool: TikTok 2/1 19:30 (id 499208608), Instagram 3/1 19:00 (499208628), Facebook 3/1 20:00 (499208644). Video `public/social/video/stesso-telefono-gennaio.mp4`, prezzi ricontrollati alle 10:55.
+- Misura il 5/1: iscritti Telegram (partenza 2) e clic ai negozi da `/prodotto/samsung-galaxy-s26/`.
+- Pubblicità a pagamento: proposta a Maurizio una prova Facebook/Instagram da 20 €. NON approvata finché non lo scrive; prima serve l'approvazione eBay per il traffico a pagamento. TikTok Ads: minimo ufficiale oltre 50 $ a campagna, fuori budget.
+
 ## 02/01/2027 ore 11:20 – Video "Stesso telefono" n. 2, DA APPROVARE
 - Fatto con `divario.js` e `dati.json` (Galaxy S26, Z Flip8, iPhone 17 Pro Max, tutti 256 GB; prezzi delle 3:26). Consegnato in chat, NON pubblicato. Proposta: al posto dei post generici TikTok 2/1 19:30, Reel IG 3/1 19:00, Reel FB 3/1 20:00. Ricontrollare i prezzi prima di programmare.
 - Visualizzazioni lette da Metricool (14/12-2/1): TikTok 14 video, 2.885; Reel Facebook 8, 646. Clic veri ai negozi negli stessi giorni: 1-2 al giorno. Su TikTok il link nel testo non si può premere.
