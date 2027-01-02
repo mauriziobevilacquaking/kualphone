@@ -4,7 +4,7 @@
 - Con il sì di Maurizio a quel testo: foto (messaggio 108) e testo (109), https://t.me/kualphoneofferte/109. Una volta sola, non ripubblicare.
 - Nuovo `tools/telegram/post.js`: post lunghi approvati, parte solo a mano (`avvisi.yml`, cosa=post).
 - Da misurare: clic Awin con riferimento `magic9-earlybird` (link non ancora provato). Smentita: clic sul canale ma zero su Awin = link da correggere.
-- Ad Alessandro è promesso il link del post: email NON inviata, serve il sì di Maurizio al testo.
+- **Link del post inviato ad Alessandro il 2/1 con il sì di Maurizio** (messaggio `1a2d5b78cf5216a0`). Non riscrivergli: aspettare la risposta alle domande dell'1/1.
 
 ## 02/01/2027 ore 9:15 – Controllo Google, robot, HONOR
 - Google: 0 clic; visualizzazioni 27/12-31/12: 11, 8, 9, 10, 24. Un giorno solo in salita, non è ancora una tendenza.
