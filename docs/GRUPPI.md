@@ -9,9 +9,10 @@ Attenzione al campo `h`: è il minimo tra i negozi letti quel giorno. Un calo pu
 | 31/12 | Samsung Galaxy Watch9 40 mm Bluetooth | 229,00 Smarterstore, versione Europa (239 dal 23 al 27/12); 259,00 Unieuro; 286,99 Eprice; 412,90 Euronics (consegna inclusa, ore 10:59) | da confermare |
 | 1/1 | Samsung Galaxy A18 4G 4/128 | 179,00 Smarterstore, versione Europa (minimo visto circa 181 il 29/12, 192 il 16/12); 233,99 Comet; 239,90 Unieuro (consegna inclusa, ore 2:25); eBay 190 controllato il 31/12 | da confermare |
 
-## Bozza HONOR Magic9 Pro Max (DA APPROVARE, non pubblicare)
+## HONOR Magic9 Pro Max – approvato da Maurizio il 2/1, uscito su Telegram alle 10:21 (https://t.me/kualphoneofferte/109)
+Nei gruppi Facebook lo pubblica lui. Il testo esatto uscito è in `tools/telegram/post/honor-magic9-earlybird.txt`.
 Corretta il 30/12 sera sulle condizioni ufficiali e sulla pagina di acquisto (aperta e acquistabile: 19,90 e 39,90 €). Immagine: allegato alla mail di Alessandro del 30/12.
-Riletta il 2/1 sulle condizioni ufficiali: aggiunti reso a carico del cliente e non cumulabilità. Disponibilità di oggi non certa dal testo della pagina.
+Riletta il 2/1 sulle condizioni ufficiali: aggiunti reso a carico del cliente e non cumulabilità. Il 2/1 alle 10:20 la pagina mostra "Acquista ora" per il Power Charge; Audio Pack in elenco a 39,90 €.
 Link Awin (composto, non provato con un clic): https://www.awin1.com/cread.php?awinmid=28533&awinaffid=3180851&clickref=magic9-earlybird&ued=https%3A%2F%2Fwww.honor.com%2Fit%2Faccessories%2Fpre-order-pack%2Fbuy%2F
 Eccezione alla regola "mai al negozio": non c'è una pagina KualPhone per i pacchetti e il sito è fermo. Nei gruppi solo dove i link affiliati sono ammessi.
 

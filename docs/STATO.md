@@ -1,7 +1,10 @@
 # KualPhone – stato del progetto
 
-## 02/01/2027 ore 10:20 – HONOR: bozza riletta e mostrata a Maurizio
-- Nessun sollecito da fare: Alessandro ha già risposto a tutto sui pacchetti. Aspettiamo solo il sì di Maurizio al testo (chiesto in chat oggi). Niente pubblicato.
+## 02/01/2027 ore 10:25 – HONOR: post Early Bird uscito su Telegram
+- Con il sì di Maurizio a quel testo: foto (messaggio 108) e testo (109), https://t.me/kualphoneofferte/109. Una volta sola, non ripubblicare.
+- Nuovo `tools/telegram/post.js`: post lunghi approvati, parte solo a mano (`avvisi.yml`, cosa=post).
+- Da misurare: clic Awin con riferimento `magic9-earlybird` (link non ancora provato). Smentita: clic sul canale ma zero su Awin = link da correggere.
+- Ad Alessandro è promesso il link del post: email NON inviata, serve il sì di Maurizio al testo.
 
 ## 02/01/2027 ore 9:15 – Controllo Google, robot, HONOR
 - Google: 0 clic; visualizzazioni 27/12-31/12: 11, 8, 9, 10, 24. Un giorno solo in salita, non è ancora una tendenza.
