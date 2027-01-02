@@ -1,5 +1,10 @@
 # KualPhone – stato del progetto
 
+## 02/01/2027 ore 9:15 – Controllo Google, robot, HONOR
+- Google: 0 clic; visualizzazioni 27/12-31/12: 11, 8, 9, 10, 24. Un giorno solo in salita, non è ancora una tendenza.
+- Le 8 guide date a Maurizio il 30/12 risultano tutte sconosciute a Google, mai lette. Non si sa se le richieste sono state fatte: chiederglielo.
+- Kelkoo 1/1: 170 clic, tutti robot (Reflectionbot 103, SemrushBot 67), 0 pagati. Il blocco in robots.txt del 30/12 non li ha fatti calare (160, 226, 166, 170).
+- HONOR: nessuna risposta dopo la nostra email dell'1/1. Post pacchetti in attesa del sì.
 
 ## 01/01/2027 ore 21:30 – Guardiano: prezzi fermi da 8 ore, ripartiti
 - I giri programmati di "Prezzi veri" dopo le 12:11 non sono partiti (nessuno fallito, nessun codice cambiato): partenze saltate o in ritardo da GitHub, motivo non noto. Rilanciato a mano alle 20:43: riuscito, prezzi delle 21:12. Alle 20:55 è ripartito anche quello programmato.
