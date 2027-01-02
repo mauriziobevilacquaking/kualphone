@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 02/01/2027 ore 15:45 – PASSAGGIO A NUOVA CHAT
+- In attesa del sì di Maurizio: prova Facebook/Instagram da 20 € (5 € x 4 giorni, pagina Galaxy S26; soglia proposta 100 visite e 15 clic ai negozi). Non preparata, non inviata, 0 € spesi. Prima: approvazione eBay "PLA / Paid Traffic" (https://partnernetwork.ebay.com/sbm) e regole Amazon e degli altri negozi da verificare.
+- SearchFit e Traffik sono istruzioni usate nelle chat: non lavorano da soli. Detto a Maurizio.
+- HONOR (Alessandro): nessuna risposta in posta alle 15:40.
+- Maurizio chiede che le iniziative per il traffico le proponga Claude per primo.
+
 ## 02/01/2027 ore 12 – Giro dei numeri e testo per i gruppi
 - Testo del giorno: OPPO Find X10 Pro Max 12/512, 1.653,99 € da Comet (registro in `docs/GRUPPI.md`). Calo verificato sullo stesso annuncio dello stesso negozio. Pagina controllata nella copia del repo (`/prodotto/oppo-find-x10-pro-max-5g-box/`), non sul sito vero (accesso non concesso).
 - **Cali apparenti scartati** guardando i prezzi negozio per negozio nei giri precedenti: iPhone 17 Pro (Unieuro 1.399 era il 512 GB, 1.199 è il 256 GB; Eprice ha cambiato colore), Galaxy S26 FE (si è aggiunto Interteria). Il campo `h` da solo non basta: controllare sempre il titolo nei commit precedenti di `public/data/prezzi.js`.
