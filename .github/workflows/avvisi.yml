@@ -14,7 +14,7 @@ on:
     inputs:
       cosa:
         type: choice
-        options: [avvisi, impronta, collega, programmati, video]
+        options: [avvisi, impronta, collega, programmati, video, post]
         default: avvisi
 permissions:
   contents: write
@@ -49,6 +49,9 @@ jobs:
       - name: Video sul canale
         if: github.event_name == 'push' || inputs.cosa == 'video'
         run: node tools/telegram/video.js
+      - name: Post approvato sul canale
+        if: inputs.cosa == 'post'
+        run: node tools/telegram/post.js
       - name: Salva
-        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.cosa == 'programmati' || inputs.cosa == 'impronta' || inputs.cosa == 'video'
-        run: tools/pubblica.sh "Bot Telegram, dati aggiornati" tools/telegram/programmati.json tools/telegram/auto-inviati.json tools/telegram/video.json functions/_tgkey.js
+        if: (success() || (always() && inputs.cosa == 'post')) && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.cosa == 'programmati' || inputs.cosa == 'impronta' || inputs.cosa == 'video' || inputs.cosa == 'post')
+        run: tools/pubblica.sh "Bot Telegram, dati aggiornati" tools/telegram/programmati.json tools/telegram/auto-inviati.json tools/telegram/video.json tools/telegram/post.json functions/_tgkey.js
