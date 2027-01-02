@@ -1,5 +1,11 @@
 # KualPhone – stato del progetto
 
+## 02/01/2027 ore 12 – Giro dei numeri e testo per i gruppi
+- Testo del giorno: OPPO Find X10 Pro Max 12/512, 1.653,99 € da Comet (registro in `docs/GRUPPI.md`). Calo verificato sullo stesso annuncio dello stesso negozio. Pagina controllata nella copia del repo (`/prodotto/oppo-find-x10-pro-max-5g-box/`), non sul sito vero (accesso non concesso).
+- **Cali apparenti scartati** guardando i prezzi negozio per negozio nei giri precedenti: iPhone 17 Pro (Unieuro 1.399 era il 512 GB, 1.199 è il 256 GB; Eprice ha cambiato colore), Galaxy S26 FE (si è aggiunto Interteria). Il campo `h` da solo non basta: controllare sempre il titolo nei commit precedenti di `public/data/prezzi.js`.
+- Da controllare: per i negozi Awin (es. Xiaomi) una consegna non indicata nel feed diventa 0 e la pagina scrive "Consegna inclusa" (`feedRow` in `tools/prezzi/aggiorna.js`). Letto nel codice, non verificato sul negozio. Nulla modificato.
+- Google 31/12: 0 clic, 24 visualizzazioni. Kelkoo 1/1: 170 clic, tutti robot; origine nota, nessun messaggio all'assistenza.
+
 ## 2/1 11:25 – Video "Stesso telefono" al posto dei tre post generici (sì di Maurizio)
 - Metricool: TikTok 2/1 19:30 (id 499208608), Instagram 3/1 19:00 (499208628), Facebook 3/1 20:00 (499208644). Video `public/social/video/stesso-telefono-gennaio.mp4`, prezzi ricontrollati alle 10:55.
 - Misura il 5/1: iscritti Telegram (partenza 2) e clic ai negozi da `/prodotto/samsung-galaxy-s26/`.

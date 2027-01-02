@@ -8,6 +8,7 @@ Attenzione al campo `h`: è il minimo tra i negozi letti quel giorno. Un calo pu
 | 30/12 | Motorola Edge 60 8/256 | 299,90 Unieuro (319,90 fino al 26/12); 315,98 Comet; 334,14 Eprice (consegna inclusa, ore 10:59) | da confermare |
 | 31/12 | Samsung Galaxy Watch9 40 mm Bluetooth | 229,00 Smarterstore, versione Europa (239 dal 23 al 27/12); 259,00 Unieuro; 286,99 Eprice; 412,90 Euronics (consegna inclusa, ore 10:59) | da confermare |
 | 1/1 | Samsung Galaxy A18 4G 4/128 | 179,00 Smarterstore, versione Europa (minimo visto circa 181 il 29/12, 192 il 16/12); 233,99 Comet; 239,90 Unieuro (consegna inclusa, ore 2:25); eBay 190 controllato il 31/12 | da confermare |
+| 2/1 | OPPO Find X10 Pro Max 5G 12/512, confezione Box | 1.653,99 Comet (stesso annuncio a 1.803,99 fino al giro delle 3:26); 1.799,00 Mediaworld con cover e caricatore 80W; 2.068,43 Price1, annuncio senza memoria scritta (consegna inclusa, ore 10:27). Minimo visto prima: 1.731,90 Euronics, fino al 31/12 | da confermare |
 
 ## HONOR Magic9 Pro Max – approvato da Maurizio il 2/1, uscito su Telegram alle 10:21 (https://t.me/kualphoneofferte/109)
 Nei gruppi Facebook lo pubblica lui. Il testo esatto uscito è in `tools/telegram/post/honor-magic9-earlybird.txt`.
